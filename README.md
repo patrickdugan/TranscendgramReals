@@ -1,0 +1,12 @@
+# TranscendgramReals
+
+Research into computable-real optimizer synthesis, tensor geometry, and hybrid classical/quantum learning dynamics. Initial campaign: **TGR-HYBRID-MUON-01**.
+
+The first candidate is a metric-aware spectral update with separate classical Fisher and quantum state geometry. It is an experimental reference, not an optimizer replacement. The initial seven-arm synthetic trial favors ordinary polar updates.
+
+- [Source ledger and research roadmap](research/SOURCES.md)
+- [First experiment and mathematical derivation](research/TGR-HYBRID-MUON-01/REPORT.md)
+- [Executable CPU reference](experiments/hybrid_metric.js)
+- [Deterministic public fixture receipt](research/TGR-HYBRID-MUON-01/receipt.json)
+
+Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no dependencies, credentials, model weights, downloads, or hardware allocations. The receipt is deliberately small and generated from public seeds.

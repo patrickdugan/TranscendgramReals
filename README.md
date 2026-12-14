@@ -22,3 +22,7 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 ## Trained Fourier loops
 
 [TGR-FOURIER-LOOP-01–03](research/TGR-FOURIER-LOOP-01/REPORT.md) trains small tied-core oscillator models, tests frozen causal Fourier masks and compares off-grid/linear forecasts. Deterministic terminal guards have zero coverage. Independently calibrated selective endpoint forecasts project 48.95% fewer recurrence steps at 0.256% conditional mismatch in a synthetic held-out panel. Real models, physical QPU runs and measured runtime are open.
+
+## Context-conditioned spectral prediction
+
+[TGR-SPECTRAL-JEPA-01](research/TGR-SPECTRAL-JEPA-01/REPORT.md) tests a tied attention core on random pointer graphs. Fixed spectral shortcuts fail the risk gate; a 5.14M parameter run fails task qualification. A task-specific verified transition-table sieve matches 16,384 endpoint queries and measures 1.93x–7.37x CPU speed ratios versus recurrence. Direct symbolic composition is the much faster task oracle. Real model/QPU gates remain open.

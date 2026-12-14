@@ -1,0 +1,6904 @@
+{
+  "experiment": "TGR-QSIEVE-02",
+  "n": 5,
+  "limit": 64,
+  "checks": 848945,
+  "summary": {
+    "commuting_readout/single": {
+      "depth": {
+        "base": 97.25,
+        "fused": 91.375,
+        "cone": 88.0625,
+        "sieve": 0,
+        "uncapped": 0,
+        "blind": 0
+      },
+      "twoQ": {
+        "base": 80,
+        "fused": 75.5,
+        "cone": 71.5,
+        "sieve": 0,
+        "uncapped": 0,
+        "blind": 0
+      },
+      "maxExactError": 7.771561172376096e-16,
+      "blindFailures": 0,
+      "fallbacks": 0,
+      "meanLazyVisits": 0,
+      "meanLazyPeak": 1
+    },
+    "commuting_readout/joint": {
+      "depth": {
+        "base": 97.25,
+        "fused": 91.375,
+        "cone": 91,
+        "sieve": 84.0625,
+        "uncapped": 83.1875,
+        "blind": 83.0625
+      },
+      "twoQ": {
+        "base": 80,
+        "fused": 75.5,
+        "cone": 75,
+        "sieve": 67.5,
+        "uncapped": 66.375,
+        "blind": 68
+      },
+      "maxExactError": 1.9984014443252818e-15,
+      "blindFailures": 15,
+      "fallbacks": 16,
+      "meanLazyVisits": 7098.375,
+      "meanLazyPeak": 205.25
+    },
+    "localized/single": {
+      "depth": {
+        "base": 70.1875,
+        "fused": 64.9375,
+        "cone": 39.5,
+        "sieve": 36.3125,
+        "uncapped": 36.3125,
+        "blind": 21.0625
+      },
+      "twoQ": {
+        "base": 61.5,
+        "fused": 58.25,
+        "cone": 20,
+        "sieve": 18.125,
+        "uncapped": 18.125,
+        "blind": 20
+      },
+      "maxExactError": 2.55351295663786e-15,
+      "blindFailures": 16,
+      "fallbacks": 0,
+      "meanLazyVisits": 54.5,
+      "meanLazyPeak": 3.9375
+    },
+    "localized/joint": {
+      "depth": {
+        "base": 70.1875,
+        "fused": 64.9375,
+        "cone": 63.8125,
+        "sieve": 61.375,
+        "uncapped": 61.375,
+        "blind": 60
+      },
+      "twoQ": {
+        "base": 61.5,
+        "fused": 58.25,
+        "cone": 57.625,
+        "sieve": 54.75,
+        "uncapped": 54.75,
+        "blind": 54
+      },
+      "maxExactError": 2.7755575615628914e-15,
+      "blindFailures": 14,
+      "fallbacks": 8,
+      "meanLazyVisits": 1620.3125,
+      "meanLazyPeak": 48.375
+    },
+    "generic/single": {
+      "depth": {
+        "base": 98.375,
+        "fused": 94.25,
+        "cone": 90.625,
+        "sieve": 71.5,
+        "uncapped": 71.5,
+        "blind": 69.3125
+      },
+      "twoQ": {
+        "base": 80,
+        "fused": 77,
+        "cone": 72.5,
+        "sieve": 55.125,
+        "uncapped": 55.125,
+        "blind": 56
+      },
+      "maxExactError": 2.3314683517128287e-15,
+      "blindFailures": 16,
+      "fallbacks": 14,
+      "meanLazyVisits": 6199.5,
+      "meanLazyPeak": 332.75
+    },
+    "generic/joint": {
+      "depth": {
+        "base": 98.375,
+        "fused": 94.25,
+        "cone": 94.1875,
+        "sieve": 91.3125,
+        "uncapped": 90.9375,
+        "blind": 91.5625
+      },
+      "twoQ": {
+        "base": 80,
+        "fused": 77,
+        "cone": 76.5,
+        "sieve": 73.375,
+        "uncapped": 73.125,
+        "blind": 74.5
+      },
+      "maxExactError": 2.3314683517128287e-15,
+      "blindFailures": 12,
+      "fallbacks": 16,
+      "meanLazyVisits": 24258.5,
+      "meanLazyPeak": 479.1875
+    },
+    "dense_mixing/single": {
+      "depth": {
+        "base": 172.75,
+        "fused": 168.1875,
+        "cone": 166.3125,
+        "sieve": 155.625,
+        "uncapped": 155.625,
+        "blind": 153
+      },
+      "twoQ": {
+        "base": 131.125,
+        "fused": 131.125,
+        "cone": 129.375,
+        "sieve": 119.75,
+        "uncapped": 119.75,
+        "blind": 118.5
+      },
+      "maxExactError": 8.43769498715119e-15,
+      "blindFailures": 16,
+      "fallbacks": 16,
+      "meanLazyVisits": 52998.1875,
+      "meanLazyPeak": 1022.9375
+    },
+    "dense_mixing/joint": {
+      "depth": {
+        "base": 172.75,
+        "fused": 168.1875,
+        "cone": 168.125,
+        "sieve": 167.125,
+        "uncapped": 167.125,
+        "blind": 164.75
+      },
+      "twoQ": {
+        "base": 131.125,
+        "fused": 131.125,
+        "cone": 131.125,
+        "sieve": 130.125,
+        "uncapped": 130.125,
+        "blind": 127.75
+      },
+      "maxExactError": 8.992806499463768e-15,
+      "blindFailures": 13,
+      "fallbacks": 16,
+      "meanLazyVisits": 162947.1875,
+      "meanLazyPeak": 1023
+    }
+  },
+  "cases": [
+    {
+      "family": "commuting_readout",
+      "root": 93000,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 88
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 78,
+        "depth": 85
+      },
+      "cone": {
+        "terms": 56,
+        "one": 56,
+        "two": 76,
+        "depth": 85
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 2.636779683484747e-16,
+      "errFuse": 9.71445146547012e-17,
+      "errCone": 2.0816681711721685e-16,
+      "errUncapped": 2.636779683484747e-16,
+      "errLazy": 2.636779683484747e-16,
+      "errBlind": 2.636779683484747e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 59,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93000,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 88
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 78,
+        "depth": 85
+      },
+      "cone": {
+        "terms": 58,
+        "one": 58,
+        "two": 78,
+        "depth": 85
+      },
+      "sieve": {
+        "terms": 54,
+        "one": 54,
+        "two": 70,
+        "depth": 79
+      },
+      "uncapped": {
+        "terms": 54,
+        "one": 54,
+        "two": 70,
+        "depth": 79
+      },
+      "blind": {
+        "terms": 54,
+        "one": 54,
+        "two": 70,
+        "depth": 75
+      },
+      "err": 2.220446049250313e-16,
+      "errFuse": 2.636779683484747e-16,
+      "errCone": 2.7755575615628914e-16,
+      "errUncapped": 2.220446049250313e-16,
+      "errLazy": 8.326672684688674e-16,
+      "errBlind": 0.3495196347702755,
+      "lazyVisits": 4047,
+      "lazyPeak": 201,
+      "supportVisits": 638,
+      "peakSupport": 68,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93001,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 84
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 76,
+        "depth": 78
+      },
+      "cone": {
+        "terms": 53,
+        "one": 53,
+        "two": 72,
+        "depth": 73
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 6.938893903907228e-16,
+      "errFuse": 4.440892098500626e-16,
+      "errCone": 5.273559366969494e-16,
+      "errUncapped": 6.938893903907228e-16,
+      "errLazy": 6.938893903907228e-16,
+      "errBlind": 6.938893903907228e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 58,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93001,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 84
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 76,
+        "depth": 78
+      },
+      "cone": {
+        "terms": 58,
+        "one": 58,
+        "two": 76,
+        "depth": 78
+      },
+      "sieve": {
+        "terms": 55,
+        "one": 55,
+        "two": 70,
+        "depth": 72
+      },
+      "uncapped": {
+        "terms": 55,
+        "one": 55,
+        "two": 70,
+        "depth": 72
+      },
+      "blind": {
+        "terms": 55,
+        "one": 55,
+        "two": 70,
+        "depth": 75
+      },
+      "err": 4.440892098500626e-16,
+      "errFuse": 5.551115123125783e-16,
+      "errCone": 5.551115123125783e-16,
+      "errUncapped": 4.440892098500626e-16,
+      "errLazy": 1.9984014443252818e-15,
+      "errBlind": 0.11659213690930918,
+      "lazyVisits": 5783,
+      "lazyPeak": 252,
+      "supportVisits": 788,
+      "peakSupport": 67,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93002,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 96
+      },
+      "fused": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 96
+      },
+      "cone": {
+        "terms": 55,
+        "one": 55,
+        "two": 76,
+        "depth": 92
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 4.163336342344337e-16,
+      "errFuse": 0,
+      "errCone": 1.3877787807814457e-16,
+      "errUncapped": 4.163336342344337e-16,
+      "errLazy": 4.163336342344337e-16,
+      "errBlind": 4.163336342344337e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 60,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93002,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 96
+      },
+      "fused": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 96
+      },
+      "cone": {
+        "terms": 59,
+        "one": 59,
+        "two": 80,
+        "depth": 96
+      },
+      "sieve": {
+        "terms": 58,
+        "one": 58,
+        "two": 78,
+        "depth": 96
+      },
+      "uncapped": {
+        "terms": 58,
+        "one": 58,
+        "two": 78,
+        "depth": 96
+      },
+      "blind": {
+        "terms": 58,
+        "one": 58,
+        "two": 76,
+        "depth": 89
+      },
+      "err": 1.6653345369377348e-16,
+      "errFuse": 0,
+      "errCone": 1.6653345369377348e-16,
+      "errUncapped": 1.6653345369377348e-16,
+      "errLazy": 7.216449660063518e-16,
+      "errBlind": 0.16972113109630135,
+      "lazyVisits": 11586,
+      "lazyPeak": 255,
+      "supportVisits": 441,
+      "peakSupport": 80,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93003,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 95
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 78,
+        "depth": 92
+      },
+      "cone": {
+        "terms": 58,
+        "one": 58,
+        "two": 78,
+        "depth": 92
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 4.996003610813204e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 2.220446049250313e-16,
+      "errUncapped": 4.996003610813204e-16,
+      "errLazy": 4.996003610813204e-16,
+      "errBlind": 4.996003610813204e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 59,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93003,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 95
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 78,
+        "depth": 92
+      },
+      "cone": {
+        "terms": 58,
+        "one": 58,
+        "two": 78,
+        "depth": 92
+      },
+      "sieve": {
+        "terms": 50,
+        "one": 50,
+        "two": 68,
+        "depth": 85
+      },
+      "uncapped": {
+        "terms": 48,
+        "one": 48,
+        "two": 66,
+        "depth": 85
+      },
+      "blind": {
+        "terms": 50,
+        "one": 50,
+        "two": 68,
+        "depth": 82
+      },
+      "err": 2.7755575615628914e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 2.498001805406602e-16,
+      "errUncapped": 4.2327252813834093e-16,
+      "errLazy": 5.551115123125783e-16,
+      "errBlind": 0.29104657578673554,
+      "lazyVisits": 4575,
+      "lazyPeak": 121,
+      "supportVisits": 624,
+      "peakSupport": 84,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93004,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 109
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 76,
+        "depth": 103
+      },
+      "cone": {
+        "terms": 53,
+        "one": 53,
+        "two": 70,
+        "depth": 98
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 2.7755575615628914e-16,
+      "errFuse": 1.5265566588595902e-16,
+      "errCone": 2.636779683484747e-16,
+      "errUncapped": 2.7755575615628914e-16,
+      "errLazy": 2.7755575615628914e-16,
+      "errBlind": 2.7755575615628914e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 58,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93004,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 109
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 76,
+        "depth": 103
+      },
+      "cone": {
+        "terms": 58,
+        "one": 58,
+        "two": 76,
+        "depth": 103
+      },
+      "sieve": {
+        "terms": 53,
+        "one": 53,
+        "two": 68,
+        "depth": 97
+      },
+      "uncapped": {
+        "terms": 52,
+        "one": 52,
+        "two": 66,
+        "depth": 94
+      },
+      "blind": {
+        "terms": 53,
+        "one": 53,
+        "two": 72,
+        "depth": 102
+      },
+      "err": 4.614364446098307e-16,
+      "errFuse": 2.706168622523819e-16,
+      "errCone": 2.706168622523819e-16,
+      "errUncapped": 6.938893903907228e-16,
+      "errLazy": 5.828670879282072e-16,
+      "errBlind": 0.2113888548953415,
+      "lazyVisits": 5453,
+      "lazyPeak": 160,
+      "supportVisits": 813,
+      "peakSupport": 91,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93005,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 96
+      },
+      "fused": {
+        "terms": 55,
+        "one": 55,
+        "two": 70,
+        "depth": 84
+      },
+      "cone": {
+        "terms": 44,
+        "one": 44,
+        "two": 56,
+        "depth": 65
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 7.771561172376096e-16,
+      "errFuse": 5.828670879282072e-16,
+      "errCone": 5.828670879282072e-16,
+      "errUncapped": 7.771561172376096e-16,
+      "errLazy": 7.771561172376096e-16,
+      "errBlind": 7.771561172376096e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 55,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93005,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 96
+      },
+      "fused": {
+        "terms": 55,
+        "one": 55,
+        "two": 70,
+        "depth": 84
+      },
+      "cone": {
+        "terms": 52,
+        "one": 52,
+        "two": 68,
+        "depth": 80
+      },
+      "sieve": {
+        "terms": 48,
+        "one": 48,
+        "two": 62,
+        "depth": 74
+      },
+      "uncapped": {
+        "terms": 48,
+        "one": 48,
+        "two": 62,
+        "depth": 74
+      },
+      "blind": {
+        "terms": 48,
+        "one": 48,
+        "two": 60,
+        "depth": 76
+      },
+      "err": 4.996003610813204e-16,
+      "errFuse": 5.828670879282072e-16,
+      "errCone": 4.440892098500626e-16,
+      "errUncapped": 4.996003610813204e-16,
+      "errLazy": 8.326672684688674e-16,
+      "errBlind": 0.4505689608419735,
+      "lazyVisits": 5932,
+      "lazyPeak": 192,
+      "supportVisits": 547,
+      "peakSupport": 73,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93006,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 101
+      },
+      "fused": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 101
+      },
+      "cone": {
+        "terms": 59,
+        "one": 59,
+        "two": 80,
+        "depth": 101
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 3.7470027081099033e-16,
+      "errFuse": 0,
+      "errCone": 8.326672684688674e-17,
+      "errUncapped": 3.7470027081099033e-16,
+      "errLazy": 3.7470027081099033e-16,
+      "errBlind": 3.7470027081099033e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 60,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93006,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 101
+      },
+      "fused": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 101
+      },
+      "cone": {
+        "terms": 59,
+        "one": 59,
+        "two": 80,
+        "depth": 101
+      },
+      "sieve": {
+        "terms": 54,
+        "one": 54,
+        "two": 72,
+        "depth": 91
+      },
+      "uncapped": {
+        "terms": 53,
+        "one": 53,
+        "two": 70,
+        "depth": 91
+      },
+      "blind": {
+        "terms": 54,
+        "one": 54,
+        "two": 72,
+        "depth": 95
+      },
+      "err": 2.220446049250313e-16,
+      "errFuse": 0,
+      "errCone": 1.6653345369377348e-16,
+      "errUncapped": 4.718447854656915e-16,
+      "errLazy": 9.992007221626409e-16,
+      "errBlind": 0.3665218383935909,
+      "lazyVisits": 5886,
+      "lazyPeak": 216,
+      "supportVisits": 340,
+      "peakSupport": 73,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93007,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 98
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 78,
+        "depth": 97
+      },
+      "cone": {
+        "terms": 56,
+        "one": 56,
+        "two": 74,
+        "depth": 94
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 5.273559366969494e-16,
+      "errFuse": 1.1102230246251565e-16,
+      "errCone": 1.43982048506075e-16,
+      "errUncapped": 5.273559366969494e-16,
+      "errLazy": 5.273559366969494e-16,
+      "errBlind": 5.273559366969494e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 59,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93007,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 98
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 78,
+        "depth": 97
+      },
+      "cone": {
+        "terms": 59,
+        "one": 59,
+        "two": 78,
+        "depth": 97
+      },
+      "sieve": {
+        "terms": 52,
+        "one": 52,
+        "two": 66,
+        "depth": 88
+      },
+      "uncapped": {
+        "terms": 49,
+        "one": 49,
+        "two": 60,
+        "depth": 83
+      },
+      "blind": {
+        "terms": 52,
+        "one": 52,
+        "two": 72,
+        "depth": 90
+      },
+      "err": 2.220446049250313e-16,
+      "errFuse": 1.1102230246251565e-16,
+      "errCone": 1.1102230246251565e-16,
+      "errUncapped": 4.85722573273506e-16,
+      "errLazy": 7.216449660063518e-16,
+      "errBlind": 0.5433453190256657,
+      "lazyVisits": 6310,
+      "lazyPeak": 126,
+      "supportVisits": 338,
+      "peakSupport": 70,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93008,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 103
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 94
+      },
+      "cone": {
+        "terms": 47,
+        "one": 47,
+        "two": 64,
+        "depth": 87
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 6.938893903907228e-16,
+      "errFuse": 5.551115123125783e-16,
+      "errCone": 6.661338147750939e-16,
+      "errUncapped": 6.938893903907228e-16,
+      "errLazy": 6.938893903907228e-16,
+      "errBlind": 6.938893903907228e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 57,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93008,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 103
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 94
+      },
+      "cone": {
+        "terms": 56,
+        "one": 56,
+        "two": 74,
+        "depth": 94
+      },
+      "sieve": {
+        "terms": 53,
+        "one": 53,
+        "two": 68,
+        "depth": 91
+      },
+      "uncapped": {
+        "terms": 53,
+        "one": 53,
+        "two": 68,
+        "depth": 91
+      },
+      "blind": {
+        "terms": 53,
+        "one": 53,
+        "two": 68,
+        "depth": 84
+      },
+      "err": 5.828670879282072e-16,
+      "errFuse": 5.551115123125783e-16,
+      "errCone": 5.551115123125783e-16,
+      "errUncapped": 5.828670879282072e-16,
+      "errLazy": 8.604228440844963e-16,
+      "errBlind": 0.31190032999517536,
+      "lazyVisits": 11554,
+      "lazyPeak": 255,
+      "supportVisits": 739,
+      "peakSupport": 92,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93009,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 97
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 88
+      },
+      "cone": {
+        "terms": 54,
+        "one": 54,
+        "two": 70,
+        "depth": 88
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 4.891920202254596e-16,
+      "errFuse": 2.498001805406602e-16,
+      "errCone": 2.463307335887066e-16,
+      "errUncapped": 4.891920202254596e-16,
+      "errLazy": 4.891920202254596e-16,
+      "errBlind": 4.891920202254596e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 57,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93009,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 97
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 88
+      },
+      "cone": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 88
+      },
+      "sieve": {
+        "terms": 52,
+        "one": 52,
+        "two": 64,
+        "depth": 83
+      },
+      "uncapped": {
+        "terms": 52,
+        "one": 52,
+        "two": 64,
+        "depth": 83
+      },
+      "blind": {
+        "terms": 52,
+        "one": 52,
+        "two": 66,
+        "depth": 81
+      },
+      "err": 2.7755575615628914e-16,
+      "errFuse": 2.498001805406602e-16,
+      "errCone": 2.498001805406602e-16,
+      "errUncapped": 2.7755575615628914e-16,
+      "errLazy": 9.43689570931383e-16,
+      "errBlind": 0.4266712348556601,
+      "lazyVisits": 6259,
+      "lazyPeak": 186,
+      "supportVisits": 333,
+      "peakSupport": 66,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93010,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 88
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 84
+      },
+      "cone": {
+        "terms": 52,
+        "one": 52,
+        "two": 68,
+        "depth": 80
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 2.7755575615628914e-16,
+      "errFuse": 4.440892098500626e-16,
+      "errCone": 2.220446049250313e-16,
+      "errUncapped": 2.7755575615628914e-16,
+      "errLazy": 2.7755575615628914e-16,
+      "errBlind": 2.7755575615628914e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 57,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93010,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 88
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 84
+      },
+      "cone": {
+        "terms": 55,
+        "one": 55,
+        "two": 72,
+        "depth": 84
+      },
+      "sieve": {
+        "terms": 49,
+        "one": 49,
+        "two": 66,
+        "depth": 75
+      },
+      "uncapped": {
+        "terms": 49,
+        "one": 49,
+        "two": 66,
+        "depth": 75
+      },
+      "blind": {
+        "terms": 49,
+        "one": 49,
+        "two": 66,
+        "depth": 76
+      },
+      "err": 3.0531133177191805e-16,
+      "errFuse": 4.440892098500626e-16,
+      "errCone": 3.885780586188048e-16,
+      "errUncapped": 3.0531133177191805e-16,
+      "errLazy": 4.996003610813204e-16,
+      "errBlind": 0.7304589237262381,
+      "lazyVisits": 10350,
+      "lazyPeak": 254,
+      "supportVisits": 516,
+      "peakSupport": 65,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93011,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 109
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 102
+      },
+      "cone": {
+        "terms": 55,
+        "one": 55,
+        "two": 74,
+        "depth": 102
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 9.497611030973019e-17,
+      "errFuse": 1.249000902703301e-16,
+      "errCone": 2.11148373091552e-16,
+      "errUncapped": 9.497611030973019e-17,
+      "errLazy": 9.497611030973019e-17,
+      "errBlind": 9.497611030973019e-17,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 57,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93011,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 109
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 102
+      },
+      "cone": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 102
+      },
+      "sieve": {
+        "terms": 53,
+        "one": 53,
+        "two": 66,
+        "depth": 93
+      },
+      "uncapped": {
+        "terms": 53,
+        "one": 53,
+        "two": 66,
+        "depth": 93
+      },
+      "blind": {
+        "terms": 53,
+        "one": 53,
+        "two": 68,
+        "depth": 94
+      },
+      "err": 2.498001805406602e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 2.220446049250313e-16,
+      "errUncapped": 2.498001805406602e-16,
+      "errLazy": 7.771561172376096e-16,
+      "errBlind": 0.32734317790954015,
+      "lazyVisits": 6007,
+      "lazyPeak": 184,
+      "supportVisits": 487,
+      "peakSupport": 65,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93012,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 101
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 92
+      },
+      "cone": {
+        "terms": 54,
+        "one": 54,
+        "two": 72,
+        "depth": 92
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 2.7755575615628914e-16,
+      "errFuse": 2.7755575615628914e-16,
+      "errCone": 2.7755575615628914e-16,
+      "errUncapped": 2.7755575615628914e-16,
+      "errLazy": 2.7755575615628914e-16,
+      "errBlind": 2.7755575615628914e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 57,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93012,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 101
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 92
+      },
+      "cone": {
+        "terms": 55,
+        "one": 55,
+        "two": 72,
+        "depth": 92
+      },
+      "sieve": {
+        "terms": 46,
+        "one": 46,
+        "two": 56,
+        "depth": 76
+      },
+      "uncapped": {
+        "terms": 43,
+        "one": 43,
+        "two": 50,
+        "depth": 70
+      },
+      "blind": {
+        "terms": 46,
+        "one": 46,
+        "two": 62,
+        "depth": 75
+      },
+      "err": 3.885780586188048e-16,
+      "errFuse": 5.551115123125783e-16,
+      "errCone": 4.996003610813204e-16,
+      "errUncapped": 6.106226635438361e-16,
+      "errLazy": 5.828670879282072e-16,
+      "errBlind": 0.31008565608948024,
+      "lazyVisits": 3565,
+      "lazyPeak": 124,
+      "supportVisits": 897,
+      "peakSupport": 110,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93013,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 91
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 84
+      },
+      "cone": {
+        "terms": 54,
+        "one": 54,
+        "two": 72,
+        "depth": 84
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 2.7755575615628914e-16,
+      "errFuse": 1.942890293094024e-16,
+      "errCone": 2.5500435096859064e-16,
+      "errUncapped": 2.7755575615628914e-16,
+      "errLazy": 2.7755575615628914e-16,
+      "errBlind": 2.7755575615628914e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 57,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93013,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 91
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 84
+      },
+      "cone": {
+        "terms": 56,
+        "one": 56,
+        "two": 74,
+        "depth": 84
+      },
+      "sieve": {
+        "terms": 56,
+        "one": 56,
+        "two": 74,
+        "depth": 84
+      },
+      "uncapped": {
+        "terms": 56,
+        "one": 56,
+        "two": 74,
+        "depth": 84
+      },
+      "blind": {
+        "terms": 56,
+        "one": 56,
+        "two": 74,
+        "depth": 84
+      },
+      "err": 2.220446049250313e-16,
+      "errFuse": 1.942890293094024e-16,
+      "errCone": 2.220446049250313e-16,
+      "errUncapped": 2.220446049250313e-16,
+      "errLazy": 6.38378239159465e-16,
+      "errBlind": 2.220446049250313e-16,
+      "lazyVisits": 11941,
+      "lazyPeak": 255,
+      "supportVisits": 418,
+      "peakSupport": 91,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93014,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 105
+      },
+      "fused": {
+        "terms": 55,
+        "one": 55,
+        "two": 70,
+        "depth": 90
+      },
+      "cone": {
+        "terms": 50,
+        "one": 50,
+        "two": 64,
+        "depth": 84
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 4.579669976578771e-16,
+      "errFuse": 3.608224830031759e-16,
+      "errCone": 4.996003610813204e-16,
+      "errUncapped": 4.579669976578771e-16,
+      "errLazy": 4.579669976578771e-16,
+      "errBlind": 4.579669976578771e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 55,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93014,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 105
+      },
+      "fused": {
+        "terms": 55,
+        "one": 55,
+        "two": 70,
+        "depth": 90
+      },
+      "cone": {
+        "terms": 54,
+        "one": 54,
+        "two": 68,
+        "depth": 88
+      },
+      "sieve": {
+        "terms": 45,
+        "one": 45,
+        "two": 58,
+        "depth": 76
+      },
+      "uncapped": {
+        "terms": 45,
+        "one": 45,
+        "two": 58,
+        "depth": 76
+      },
+      "blind": {
+        "terms": 45,
+        "one": 45,
+        "two": 54,
+        "depth": 68
+      },
+      "err": 4.163336342344337e-16,
+      "errFuse": 4.579669976578771e-16,
+      "errCone": 4.440892098500626e-16,
+      "errUncapped": 4.163336342344337e-16,
+      "errLazy": 1.1102230246251565e-15,
+      "errBlind": 0.6263610067889791,
+      "lazyVisits": 7869,
+      "lazyPeak": 249,
+      "supportVisits": 282,
+      "peakSupport": 73,
+      "fallback": true
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93015,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 95
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 78,
+        "depth": 92
+      },
+      "cone": {
+        "terms": 58,
+        "one": 58,
+        "two": 78,
+        "depth": 92
+      },
+      "sieve": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "uncapped": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "blind": {
+        "terms": 0,
+        "one": 0,
+        "two": 0,
+        "depth": 0
+      },
+      "err": 3.972516759986888e-16,
+      "errFuse": 2.463307335887066e-16,
+      "errCone": 1.6653345369377348e-16,
+      "errUncapped": 3.972516759986888e-16,
+      "errLazy": 3.972516759986888e-16,
+      "errBlind": 3.972516759986888e-16,
+      "lazyVisits": 0,
+      "lazyPeak": 1,
+      "supportVisits": 59,
+      "peakSupport": 1,
+      "fallback": false
+    },
+    {
+      "family": "commuting_readout",
+      "root": 93015,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 80,
+        "depth": 95
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 78,
+        "depth": 92
+      },
+      "cone": {
+        "terms": 58,
+        "one": 58,
+        "two": 78,
+        "depth": 92
+      },
+      "sieve": {
+        "terms": 54,
+        "one": 54,
+        "two": 74,
+        "depth": 85
+      },
+      "uncapped": {
+        "terms": 54,
+        "one": 54,
+        "two": 74,
+        "depth": 85
+      },
+      "blind": {
+        "terms": 54,
+        "one": 54,
+        "two": 70,
+        "depth": 83
+      },
+      "err": 4.163336342344337e-16,
+      "errFuse": 2.463307335887066e-16,
+      "errCone": 2.7755575615628914e-16,
+      "errUncapped": 4.163336342344337e-16,
+      "errLazy": 1.1102230246251565e-15,
+      "errBlind": 0.15836724013109596,
+      "lazyVisits": 6457,
+      "lazyPeak": 254,
+      "supportVisits": 737,
+      "peakSupport": 71,
+      "fallback": true
+    },
+    {
+      "family": "localized",
+      "root": 93000,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 58,
+        "depth": 65
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 56,
+        "depth": 62
+      },
+      "cone": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 39
+      },
+      "sieve": {
+        "terms": 16,
+        "one": 16,
+        "two": 16,
+        "depth": 32
+      },
+      "uncapped": {
+        "terms": 16,
+        "one": 16,
+        "two": 16,
+        "depth": 32
+      },
+      "blind": {
+        "terms": 16,
+        "one": 16,
+        "two": 14,
+        "depth": 15
+      },
+      "err": 4.649058915617843e-16,
+      "errFuse": 1.1102230246251565e-16,
+      "errCone": 5.273559366969494e-16,
+      "errUncapped": 4.649058915617843e-16,
+      "errLazy": 4.371503159461554e-16,
+      "errBlind": 0.15434139428247035,
+      "lazyVisits": 44,
+      "lazyPeak": 4,
+      "supportVisits": 140,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93000,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 58,
+        "depth": 65
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 56,
+        "depth": 62
+      },
+      "cone": {
+        "terms": 56,
+        "one": 56,
+        "two": 54,
+        "depth": 58
+      },
+      "sieve": {
+        "terms": 54,
+        "one": 54,
+        "two": 52,
+        "depth": 58
+      },
+      "uncapped": {
+        "terms": 54,
+        "one": 54,
+        "two": 52,
+        "depth": 58
+      },
+      "blind": {
+        "terms": 54,
+        "one": 54,
+        "two": 52,
+        "depth": 58
+      },
+      "err": 2.7755575615628914e-16,
+      "errFuse": 2.7755575615628914e-16,
+      "errCone": 3.885780586188048e-16,
+      "errUncapped": 2.7755575615628914e-16,
+      "errLazy": 1.887379141862766e-15,
+      "errBlind": 0.7530810899653416,
+      "lazyVisits": 2223,
+      "lazyPeak": 62,
+      "supportVisits": 1356,
+      "peakSupport": 67,
+      "fallback": true
+    },
+    {
+      "family": "localized",
+      "root": 93001,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 58,
+        "depth": 67
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 56,
+        "depth": 64
+      },
+      "cone": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "sieve": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "uncapped": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "blind": {
+        "terms": 20,
+        "one": 20,
+        "two": 16,
+        "depth": 19
+      },
+      "err": 1.942890293094024e-16,
+      "errFuse": 1.6653345369377348e-16,
+      "errCone": 1.942890293094024e-16,
+      "errUncapped": 1.942890293094024e-16,
+      "errLazy": 3.0531133177191805e-16,
+      "errBlind": 0.07556489177158676,
+      "lazyVisits": 62,
+      "lazyPeak": 4,
+      "supportVisits": 183,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93001,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 58,
+        "depth": 67
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 56,
+        "depth": 64
+      },
+      "cone": {
+        "terms": 59,
+        "one": 59,
+        "two": 56,
+        "depth": 64
+      },
+      "sieve": {
+        "terms": 52,
+        "one": 52,
+        "two": 52,
+        "depth": 58
+      },
+      "uncapped": {
+        "terms": 52,
+        "one": 52,
+        "two": 52,
+        "depth": 58
+      },
+      "blind": {
+        "terms": 52,
+        "one": 52,
+        "two": 48,
+        "depth": 57
+      },
+      "err": 1.8735013540549517e-16,
+      "errFuse": 1.6653345369377348e-16,
+      "errCone": 1.6653345369377348e-16,
+      "errUncapped": 1.8735013540549517e-16,
+      "errLazy": 8.881784197001252e-16,
+      "errBlind": 0.5726670434463412,
+      "lazyVisits": 1675,
+      "lazyPeak": 60,
+      "supportVisits": 776,
+      "peakSupport": 66,
+      "fallback": true
+    },
+    {
+      "family": "localized",
+      "root": 93002,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 58,
+        "depth": 66
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 56,
+        "depth": 62
+      },
+      "cone": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 39
+      },
+      "sieve": {
+        "terms": 15,
+        "one": 15,
+        "two": 14,
+        "depth": 29
+      },
+      "uncapped": {
+        "terms": 15,
+        "one": 15,
+        "two": 14,
+        "depth": 29
+      },
+      "blind": {
+        "terms": 15,
+        "one": 15,
+        "two": 16,
+        "depth": 21
+      },
+      "err": 1.5543122344752192e-15,
+      "errFuse": 2.636779683484747e-16,
+      "errCone": 9.992007221626409e-16,
+      "errUncapped": 1.5543122344752192e-15,
+      "errLazy": 2.55351295663786e-15,
+      "errBlind": 0.6813844702448163,
+      "lazyVisits": 39,
+      "lazyPeak": 4,
+      "supportVisits": 127,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93002,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 58,
+        "depth": 66
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 56,
+        "depth": 62
+      },
+      "cone": {
+        "terms": 56,
+        "one": 56,
+        "two": 56,
+        "depth": 61
+      },
+      "sieve": {
+        "terms": 52,
+        "one": 52,
+        "two": 52,
+        "depth": 61
+      },
+      "uncapped": {
+        "terms": 52,
+        "one": 52,
+        "two": 52,
+        "depth": 61
+      },
+      "blind": {
+        "terms": 52,
+        "one": 52,
+        "two": 48,
+        "depth": 52
+      },
+      "err": 3.191891195797325e-16,
+      "errFuse": 2.636779683484747e-16,
+      "errCone": 3.2612801348363973e-16,
+      "errUncapped": 3.191891195797325e-16,
+      "errLazy": 2.7755575615628914e-15,
+      "errBlind": 1.3884458049710762,
+      "lazyVisits": 1966,
+      "lazyPeak": 63,
+      "supportVisits": 918,
+      "peakSupport": 65,
+      "fallback": true
+    },
+    {
+      "family": "localized",
+      "root": 93003,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 70,
+        "depth": 82
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 64,
+        "depth": 73
+      },
+      "cone": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 39
+      },
+      "sieve": {
+        "terms": 18,
+        "one": 18,
+        "two": 18,
+        "depth": 36
+      },
+      "uncapped": {
+        "terms": 18,
+        "one": 18,
+        "two": 18,
+        "depth": 36
+      },
+      "blind": {
+        "terms": 18,
+        "one": 18,
+        "two": 20,
+        "depth": 18
+      },
+      "err": 8.881784197001252e-16,
+      "errFuse": 3.0531133177191805e-16,
+      "errCone": 8.881784197001252e-16,
+      "errUncapped": 8.881784197001252e-16,
+      "errLazy": 1.4432899320127035e-15,
+      "errBlind": 1.5071485837541956,
+      "lazyVisits": 60,
+      "lazyPeak": 4,
+      "supportVisits": 174,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93003,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 70,
+        "depth": 82
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 64,
+        "depth": 73
+      },
+      "cone": {
+        "terms": 55,
+        "one": 55,
+        "two": 62,
+        "depth": 70
+      },
+      "sieve": {
+        "terms": 52,
+        "one": 52,
+        "two": 60,
+        "depth": 70
+      },
+      "uncapped": {
+        "terms": 52,
+        "one": 52,
+        "two": 60,
+        "depth": 70
+      },
+      "blind": {
+        "terms": 52,
+        "one": 52,
+        "two": 58,
+        "depth": 61
+      },
+      "err": 2.5673907444456745e-16,
+      "errFuse": 3.0531133177191805e-16,
+      "errCone": 3.0531133177191805e-16,
+      "errUncapped": 2.5673907444456745e-16,
+      "errLazy": 1.4432899320127035e-15,
+      "errBlind": 0.352204364590063,
+      "lazyVisits": 2088,
+      "lazyPeak": 63,
+      "supportVisits": 871,
+      "peakSupport": 65,
+      "fallback": true
+    },
+    {
+      "family": "localized",
+      "root": 93004,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 60,
+        "depth": 66
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 58,
+        "depth": 63
+      },
+      "cone": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "sieve": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "uncapped": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "blind": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 19
+      },
+      "err": 1.6653345369377348e-16,
+      "errFuse": 1.6653345369377348e-16,
+      "errCone": 1.6653345369377348e-16,
+      "errUncapped": 1.6653345369377348e-16,
+      "errLazy": 5.273559366969494e-16,
+      "errBlind": 0.5749599736795421,
+      "lazyVisits": 68,
+      "lazyPeak": 4,
+      "supportVisits": 198,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93004,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 60,
+        "depth": 66
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 58,
+        "depth": 63
+      },
+      "cone": {
+        "terms": 58,
+        "one": 58,
+        "two": 58,
+        "depth": 63
+      },
+      "sieve": {
+        "terms": 56,
+        "one": 56,
+        "two": 56,
+        "depth": 62
+      },
+      "uncapped": {
+        "terms": 56,
+        "one": 56,
+        "two": 56,
+        "depth": 62
+      },
+      "blind": {
+        "terms": 56,
+        "one": 56,
+        "two": 58,
+        "depth": 63
+      },
+      "err": 7.771561172376096e-16,
+      "errFuse": 2.7755575615628914e-16,
+      "errCone": 2.7755575615628914e-16,
+      "errUncapped": 7.771561172376096e-16,
+      "errLazy": 1.3322676295501878e-15,
+      "errBlind": 0.06141368476763928,
+      "lazyVisits": 2228,
+      "lazyPeak": 62,
+      "supportVisits": 1496,
+      "peakSupport": 67,
+      "fallback": true
+    },
+    {
+      "family": "localized",
+      "root": 93005,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 56,
+        "depth": 66
+      },
+      "fused": {
+        "terms": 55,
+        "one": 55,
+        "two": 50,
+        "depth": 55
+      },
+      "cone": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 39
+      },
+      "sieve": {
+        "terms": 18,
+        "one": 18,
+        "two": 18,
+        "depth": 36
+      },
+      "uncapped": {
+        "terms": 18,
+        "one": 18,
+        "two": 18,
+        "depth": 36
+      },
+      "blind": {
+        "terms": 18,
+        "one": 18,
+        "two": 16,
+        "depth": 21
+      },
+      "err": 2.1094237467877974e-15,
+      "errFuse": 3.0531133177191805e-16,
+      "errCone": 1.9984014443252818e-15,
+      "errUncapped": 2.1094237467877974e-15,
+      "errLazy": 2.1094237467877974e-15,
+      "errBlind": 0.30508514368726425,
+      "lazyVisits": 52,
+      "lazyPeak": 4,
+      "supportVisits": 150,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93005,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 56,
+        "depth": 66
+      },
+      "fused": {
+        "terms": 55,
+        "one": 55,
+        "two": 50,
+        "depth": 55
+      },
+      "cone": {
+        "terms": 54,
+        "one": 54,
+        "two": 50,
+        "depth": 55
+      },
+      "sieve": {
+        "terms": 51,
+        "one": 51,
+        "two": 46,
+        "depth": 51
+      },
+      "uncapped": {
+        "terms": 51,
+        "one": 51,
+        "two": 46,
+        "depth": 51
+      },
+      "blind": {
+        "terms": 51,
+        "one": 51,
+        "two": 48,
+        "depth": 52
+      },
+      "err": 4.440892098500626e-16,
+      "errFuse": 3.0531133177191805e-16,
+      "errCone": 4.163336342344337e-16,
+      "errUncapped": 4.440892098500626e-16,
+      "errLazy": 2.1094237467877974e-15,
+      "errBlind": 0.691829622472262,
+      "lazyVisits": 1240,
+      "lazyPeak": 39,
+      "supportVisits": 1264,
+      "peakSupport": 47,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93006,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 60,
+        "depth": 72
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 60,
+        "depth": 70
+      },
+      "cone": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "sieve": {
+        "terms": 18,
+        "one": 18,
+        "two": 18,
+        "depth": 36
+      },
+      "uncapped": {
+        "terms": 18,
+        "one": 18,
+        "two": 18,
+        "depth": 36
+      },
+      "blind": {
+        "terms": 18,
+        "one": 18,
+        "two": 24,
+        "depth": 24
+      },
+      "err": 9.992007221626409e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 8.881784197001252e-16,
+      "errUncapped": 9.992007221626409e-16,
+      "errLazy": 1.3322676295501878e-15,
+      "errBlind": 1.1717965116082736,
+      "lazyVisits": 38,
+      "lazyPeak": 4,
+      "supportVisits": 115,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93006,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 60,
+        "depth": 72
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 60,
+        "depth": 70
+      },
+      "cone": {
+        "terms": 58,
+        "one": 58,
+        "two": 60,
+        "depth": 70
+      },
+      "sieve": {
+        "terms": 58,
+        "one": 58,
+        "two": 60,
+        "depth": 70
+      },
+      "uncapped": {
+        "terms": 58,
+        "one": 58,
+        "two": 60,
+        "depth": 70
+      },
+      "blind": {
+        "terms": 58,
+        "one": 58,
+        "two": 60,
+        "depth": 70
+      },
+      "err": 2.498001805406602e-16,
+      "errFuse": 2.498001805406602e-16,
+      "errCone": 2.498001805406602e-16,
+      "errUncapped": 2.498001805406602e-16,
+      "errLazy": 1.9984014443252818e-15,
+      "errBlind": 2.498001805406602e-16,
+      "lazyVisits": 1795,
+      "lazyPeak": 58,
+      "supportVisits": 1795,
+      "peakSupport": 65,
+      "fallback": true
+    },
+    {
+      "family": "localized",
+      "root": 93007,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 62,
+        "depth": 71
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 58,
+        "depth": 65
+      },
+      "cone": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "sieve": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "uncapped": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "blind": {
+        "terms": 20,
+        "one": 20,
+        "two": 28,
+        "depth": 23
+      },
+      "err": 6.661338147750939e-16,
+      "errFuse": 1.8041124150158794e-16,
+      "errCone": 6.661338147750939e-16,
+      "errUncapped": 6.661338147750939e-16,
+      "errLazy": 1.1657341758564144e-15,
+      "errBlind": 0.5470392166003493,
+      "lazyVisits": 68,
+      "lazyPeak": 4,
+      "supportVisits": 196,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93007,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 62,
+        "depth": 71
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 58,
+        "depth": 65
+      },
+      "cone": {
+        "terms": 54,
+        "one": 54,
+        "two": 56,
+        "depth": 61
+      },
+      "sieve": {
+        "terms": 53,
+        "one": 53,
+        "two": 56,
+        "depth": 61
+      },
+      "uncapped": {
+        "terms": 53,
+        "one": 53,
+        "two": 56,
+        "depth": 61
+      },
+      "blind": {
+        "terms": 53,
+        "one": 53,
+        "two": 56,
+        "depth": 60
+      },
+      "err": 3.3306690738754696e-16,
+      "errFuse": 3.0531133177191805e-16,
+      "errCone": 3.3306690738754696e-16,
+      "errUncapped": 3.3306690738754696e-16,
+      "errLazy": 2.220446049250313e-15,
+      "errBlind": 0.09541710468380842,
+      "lazyVisits": 1519,
+      "lazyPeak": 32,
+      "supportVisits": 1544,
+      "peakSupport": 40,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93008,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 62,
+        "depth": 67
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 58,
+        "depth": 61
+      },
+      "cone": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 39
+      },
+      "sieve": {
+        "terms": 16,
+        "one": 16,
+        "two": 16,
+        "depth": 32
+      },
+      "uncapped": {
+        "terms": 16,
+        "one": 16,
+        "two": 16,
+        "depth": 32
+      },
+      "blind": {
+        "terms": 16,
+        "one": 16,
+        "two": 14,
+        "depth": 19
+      },
+      "err": 3.0531133177191805e-16,
+      "errFuse": 1.8735013540549517e-16,
+      "errCone": 3.608224830031759e-16,
+      "errUncapped": 3.0531133177191805e-16,
+      "errLazy": 4.996003610813204e-16,
+      "errBlind": 0.42795635994963177,
+      "lazyVisits": 46,
+      "lazyPeak": 4,
+      "supportVisits": 148,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93008,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 62,
+        "depth": 67
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 58,
+        "depth": 61
+      },
+      "cone": {
+        "terms": 57,
+        "one": 57,
+        "two": 58,
+        "depth": 61
+      },
+      "sieve": {
+        "terms": 50,
+        "one": 50,
+        "two": 50,
+        "depth": 50
+      },
+      "uncapped": {
+        "terms": 50,
+        "one": 50,
+        "two": 50,
+        "depth": 50
+      },
+      "blind": {
+        "terms": 50,
+        "one": 50,
+        "two": 50,
+        "depth": 51
+      },
+      "err": 2.220446049250313e-16,
+      "errFuse": 1.8735013540549517e-16,
+      "errCone": 2.0816681711721685e-16,
+      "errUncapped": 2.220446049250313e-16,
+      "errLazy": 8.326672684688674e-16,
+      "errBlind": 0.6160828602795236,
+      "lazyVisits": 909,
+      "lazyPeak": 36,
+      "supportVisits": 947,
+      "peakSupport": 44,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93009,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 70,
+        "depth": 78
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 64,
+        "depth": 69
+      },
+      "cone": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "sieve": {
+        "terms": 19,
+        "one": 19,
+        "two": 18,
+        "depth": 37
+      },
+      "uncapped": {
+        "terms": 19,
+        "one": 19,
+        "two": 18,
+        "depth": 37
+      },
+      "blind": {
+        "terms": 19,
+        "one": 19,
+        "two": 24,
+        "depth": 22
+      },
+      "err": 1.0547118733938987e-15,
+      "errFuse": 2.7755575615628914e-16,
+      "errCone": 9.992007221626409e-16,
+      "errUncapped": 1.0547118733938987e-15,
+      "errLazy": 1.4432899320127035e-15,
+      "errBlind": 0.23567569507720865,
+      "lazyVisits": 58,
+      "lazyPeak": 4,
+      "supportVisits": 170,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93009,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 70,
+        "depth": 78
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 64,
+        "depth": 69
+      },
+      "cone": {
+        "terms": 57,
+        "one": 57,
+        "two": 64,
+        "depth": 69
+      },
+      "sieve": {
+        "terms": 56,
+        "one": 56,
+        "two": 62,
+        "depth": 69
+      },
+      "uncapped": {
+        "terms": 56,
+        "one": 56,
+        "two": 62,
+        "depth": 69
+      },
+      "blind": {
+        "terms": 56,
+        "one": 56,
+        "two": 62,
+        "depth": 69
+      },
+      "err": 6.106226635438361e-16,
+      "errFuse": 4.440892098500626e-16,
+      "errCone": 4.440892098500626e-16,
+      "errUncapped": 6.106226635438361e-16,
+      "errLazy": 1.887379141862766e-15,
+      "errBlind": 0.17426634857296452,
+      "lazyVisits": 1510,
+      "lazyPeak": 30,
+      "supportVisits": 1525,
+      "peakSupport": 38,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93010,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 60,
+        "depth": 69
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 58,
+        "depth": 65
+      },
+      "cone": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 39
+      },
+      "sieve": {
+        "terms": 18,
+        "one": 18,
+        "two": 18,
+        "depth": 36
+      },
+      "uncapped": {
+        "terms": 18,
+        "one": 18,
+        "two": 18,
+        "depth": 36
+      },
+      "blind": {
+        "terms": 18,
+        "one": 18,
+        "two": 26,
+        "depth": 23
+      },
+      "err": 4.440892098500626e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 4.440892098500626e-16,
+      "errUncapped": 4.440892098500626e-16,
+      "errLazy": 9.43689570931383e-16,
+      "errBlind": 0.598716382531768,
+      "lazyVisits": 48,
+      "lazyPeak": 3,
+      "supportVisits": 146,
+      "peakSupport": 3,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93010,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 60,
+        "depth": 69
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 58,
+        "depth": 65
+      },
+      "cone": {
+        "terms": 56,
+        "one": 56,
+        "two": 56,
+        "depth": 62
+      },
+      "sieve": {
+        "terms": 47,
+        "one": 47,
+        "two": 48,
+        "depth": 54
+      },
+      "uncapped": {
+        "terms": 47,
+        "one": 47,
+        "two": 48,
+        "depth": 54
+      },
+      "blind": {
+        "terms": 47,
+        "one": 47,
+        "two": 48,
+        "depth": 54
+      },
+      "err": 3.3306690738754696e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 2.7755575615628914e-16,
+      "errUncapped": 3.3306690738754696e-16,
+      "errLazy": 1.5543122344752192e-15,
+      "errBlind": 0.283382667674309,
+      "lazyVisits": 973,
+      "lazyPeak": 42,
+      "supportVisits": 1030,
+      "peakSupport": 46,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93011,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 60,
+        "depth": 69
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 56,
+        "depth": 63
+      },
+      "cone": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 39
+      },
+      "sieve": {
+        "terms": 18,
+        "one": 18,
+        "two": 18,
+        "depth": 36
+      },
+      "uncapped": {
+        "terms": 18,
+        "one": 18,
+        "two": 18,
+        "depth": 36
+      },
+      "blind": {
+        "terms": 18,
+        "one": 18,
+        "two": 20,
+        "depth": 18
+      },
+      "err": 4.440892098500626e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 3.885780586188048e-16,
+      "errUncapped": 4.440892098500626e-16,
+      "errLazy": 1.1102230246251565e-15,
+      "errBlind": 0.24596177107195152,
+      "lazyVisits": 42,
+      "lazyPeak": 4,
+      "supportVisits": 126,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93011,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 60,
+        "depth": 69
+      },
+      "fused": {
+        "terms": 58,
+        "one": 58,
+        "two": 56,
+        "depth": 63
+      },
+      "cone": {
+        "terms": 57,
+        "one": 57,
+        "two": 56,
+        "depth": 63
+      },
+      "sieve": {
+        "terms": 52,
+        "one": 52,
+        "two": 52,
+        "depth": 60
+      },
+      "uncapped": {
+        "terms": 52,
+        "one": 52,
+        "two": 52,
+        "depth": 60
+      },
+      "blind": {
+        "terms": 52,
+        "one": 52,
+        "two": 46,
+        "depth": 52
+      },
+      "err": 7.494005416219807e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 3.3306690738754696e-16,
+      "errUncapped": 7.494005416219807e-16,
+      "errLazy": 1.887379141862766e-15,
+      "errBlind": 0.5753450553120406,
+      "lazyVisits": 1382,
+      "lazyPeak": 30,
+      "supportVisits": 1498,
+      "peakSupport": 38,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93012,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 56,
+        "depth": 63
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 54,
+        "depth": 60
+      },
+      "cone": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "sieve": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "uncapped": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "blind": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 21
+      },
+      "err": 1.1102230246251565e-15,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 1.1102230246251565e-15,
+      "errUncapped": 1.1102230246251565e-15,
+      "errLazy": 1.9984014443252818e-15,
+      "errBlind": 0.8692018395367679,
+      "lazyVisits": 68,
+      "lazyPeak": 4,
+      "supportVisits": 200,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93012,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 56,
+        "depth": 63
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 54,
+        "depth": 60
+      },
+      "cone": {
+        "terms": 59,
+        "one": 59,
+        "two": 54,
+        "depth": 60
+      },
+      "sieve": {
+        "terms": 55,
+        "one": 55,
+        "two": 50,
+        "depth": 54
+      },
+      "uncapped": {
+        "terms": 55,
+        "one": 55,
+        "two": 50,
+        "depth": 54
+      },
+      "blind": {
+        "terms": 55,
+        "one": 55,
+        "two": 52,
+        "depth": 60
+      },
+      "err": 4.518954654919582e-16,
+      "errFuse": 3.716645047280309e-16,
+      "errCone": 3.716645047280309e-16,
+      "errUncapped": 4.518954654919582e-16,
+      "errLazy": 1.9984014443252818e-15,
+      "errBlind": 0.4964888097613504,
+      "lazyVisits": 1620,
+      "lazyPeak": 57,
+      "supportVisits": 1560,
+      "peakSupport": 65,
+      "fallback": true
+    },
+    {
+      "family": "localized",
+      "root": 93013,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 70,
+        "depth": 81
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 64,
+        "depth": 72
+      },
+      "cone": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 39
+      },
+      "sieve": {
+        "terms": 16,
+        "one": 16,
+        "two": 16,
+        "depth": 32
+      },
+      "uncapped": {
+        "terms": 16,
+        "one": 16,
+        "two": 16,
+        "depth": 32
+      },
+      "blind": {
+        "terms": 16,
+        "one": 16,
+        "two": 24,
+        "depth": 28
+      },
+      "err": 6.661338147750939e-16,
+      "errFuse": 3.3306690738754696e-16,
+      "errCone": 5.828670879282072e-16,
+      "errUncapped": 6.661338147750939e-16,
+      "errLazy": 1.7763568394002505e-15,
+      "errBlind": 1.5465124797810237,
+      "lazyVisits": 50,
+      "lazyPeak": 4,
+      "supportVisits": 155,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93013,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 70,
+        "depth": 81
+      },
+      "fused": {
+        "terms": 57,
+        "one": 57,
+        "two": 64,
+        "depth": 72
+      },
+      "cone": {
+        "terms": 55,
+        "one": 55,
+        "two": 64,
+        "depth": 72
+      },
+      "sieve": {
+        "terms": 54,
+        "one": 54,
+        "two": 62,
+        "depth": 72
+      },
+      "uncapped": {
+        "terms": 54,
+        "one": 54,
+        "two": 62,
+        "depth": 72
+      },
+      "blind": {
+        "terms": 54,
+        "one": 54,
+        "two": 62,
+        "depth": 71
+      },
+      "err": 3.885780586188048e-16,
+      "errFuse": 3.3306690738754696e-16,
+      "errCone": 4.996003610813204e-16,
+      "errUncapped": 3.885780586188048e-16,
+      "errLazy": 1.7763568394002505e-15,
+      "errBlind": 0.30157128454506926,
+      "lazyVisits": 1402,
+      "lazyPeak": 57,
+      "supportVisits": 1219,
+      "peakSupport": 65,
+      "fallback": true
+    },
+    {
+      "family": "localized",
+      "root": 93014,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 64,
+        "depth": 76
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 62,
+        "depth": 73
+      },
+      "cone": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "sieve": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 39
+      },
+      "uncapped": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 39
+      },
+      "blind": {
+        "terms": 19,
+        "one": 19,
+        "two": 20,
+        "depth": 26
+      },
+      "err": 3.885780586188048e-16,
+      "errFuse": 1.942890293094024e-16,
+      "errCone": 3.608224830031759e-16,
+      "errUncapped": 3.885780586188048e-16,
+      "errLazy": 4.718447854656915e-16,
+      "errBlind": 0.23956506040536824,
+      "lazyVisits": 61,
+      "lazyPeak": 4,
+      "supportVisits": 182,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93014,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 64,
+        "depth": 76
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 62,
+        "depth": 73
+      },
+      "cone": {
+        "terms": 57,
+        "one": 57,
+        "two": 60,
+        "depth": 70
+      },
+      "sieve": {
+        "terms": 57,
+        "one": 57,
+        "two": 60,
+        "depth": 70
+      },
+      "uncapped": {
+        "terms": 57,
+        "one": 57,
+        "two": 60,
+        "depth": 70
+      },
+      "blind": {
+        "terms": 57,
+        "one": 57,
+        "two": 58,
+        "depth": 68
+      },
+      "err": 2.0816681711721685e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 2.0816681711721685e-16,
+      "errUncapped": 2.0816681711721685e-16,
+      "errLazy": 9.43689570931383e-16,
+      "errBlind": 0.15057817815115898,
+      "lazyVisits": 1679,
+      "lazyPeak": 51,
+      "supportVisits": 1685,
+      "peakSupport": 59,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93015,
+      "mode": "single",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 60,
+        "depth": 65
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 58,
+        "depth": 62
+      },
+      "cone": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "sieve": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "uncapped": {
+        "terms": 20,
+        "one": 20,
+        "two": 20,
+        "depth": 40
+      },
+      "blind": {
+        "terms": 20,
+        "one": 20,
+        "two": 18,
+        "depth": 20
+      },
+      "err": 6.106226635438361e-16,
+      "errFuse": 2.7755575615628914e-16,
+      "errCone": 6.106226635438361e-16,
+      "errUncapped": 6.106226635438361e-16,
+      "errLazy": 7.771561172376096e-16,
+      "errBlind": 0.36619171329217437,
+      "lazyVisits": 68,
+      "lazyPeak": 4,
+      "supportVisits": 200,
+      "peakSupport": 4,
+      "fallback": false
+    },
+    {
+      "family": "localized",
+      "root": 93015,
+      "mode": "joint",
+      "base": {
+        "terms": 60,
+        "one": 60,
+        "two": 60,
+        "depth": 65
+      },
+      "fused": {
+        "terms": 59,
+        "one": 59,
+        "two": 58,
+        "depth": 62
+      },
+      "cone": {
+        "terms": 59,
+        "one": 59,
+        "two": 58,
+        "depth": 62
+      },
+      "sieve": {
+        "terms": 59,
+        "one": 59,
+        "two": 58,
+        "depth": 62
+      },
+      "uncapped": {
+        "terms": 59,
+        "one": 59,
+        "two": 58,
+        "depth": 62
+      },
+      "blind": {
+        "terms": 59,
+        "one": 59,
+        "two": 58,
+        "depth": 62
+      },
+      "err": 2.7755575615628914e-16,
+      "errFuse": 2.7755575615628914e-16,
+      "errCone": 2.7755575615628914e-16,
+      "errUncapped": 2.7755575615628914e-16,
+      "errLazy": 1.2212453270876722e-15,
+      "errBlind": 2.7755575615628914e-16,
+      "lazyVisits": 1716,
+      "lazyPeak": 32,
+      "supportVisits": 1716,
+      "peakSupport": 40,
+      "fallback": false
+    },
+    {
+      "family": "generic",
+      "root": 93000,
+      "mode": "single",
+      "base": {
+        "terms": 64,
+        "one": 64,
+        "two": 80,
+        "depth": 102
+      },
+      "fused": {
+        "terms": 60,
+        "one": 60,
+        "two": 72,
+        "depth": 84
+      },
+      "cone": {
+        "terms": 54,
+        "one": 54,
+        "two": 66,
+        "depth": 81
+      },
+      "sieve": {
+        "terms": 31,
+        "one": 31,
+        "two": 34,
+        "depth": 45
+      },
+      "uncapped": {
+        "terms": 31,
+        "one": 31,
+        "two": 34,
+        "depth": 45
+      },
+      "blind": {
+        "terms": 31,
+        "one": 31,
+        "two": 40,
+        "depth": 52
+      },
+      "err": 7.216449660063518e-16,
+      "errFuse": 5.48172618408671e-16,
+      "errCone": 5.551115123125783e-16,
+      "errUncapped": 7.216449660063518e-16,
+      "errLazy": 9.159339953157541e-16,
+      "errBlind": 0.15365202778973652,
+      "lazyVisits": 493,
+      "lazyPeak": 53,
+      "supportVisits": 545,
+      "peakSupport": 53,
+      "fallback": false
+    },
+    {
+      "family": "generic",
+      "root": 93000,
+      "mode": "joint",
+      "base": {
+        "terms": 64,
+        "one": 64,
+        "two": 80,
+        "depth": 102
+      },
+      "fused": {
+        "terms": 60,
+        "one": 60,
+        "two": 72,
+        "depth": 84
+      },
+      "cone": {
+        "terms": 59,
+        "one": 59,
+        "two": 72,
+        "depth": 84
+      },
+      "sieve": {
+        "terms": 56,
+        "one": 56,
+        "two": 68,
+        "depth": 83
+      },
+      "uncapped": {
+        "terms": 56,
+        "one": 56,
+        "two": 68,
+        "depth": 83
+      },
+      "blind": {
+        "terms": 56,
+        "one": 56,
+        "two": 68,
+        "depth": 81
+      },
+      "err": 4.440892098500626e-16,
+      "errFuse": 5.48172618408671e-16,
+      "errCone": 5.204170427930421e-16,
+      "errUncapped": 4.440892098500626e-16,
+      "errLazy": 1.3877787807814457e-15,
+      "errBlind": 0.589437683240086,
+      "lazyVisits": 21796,
+      "lazyPeak": 497,
+      "supportVisits": 279,
+      "peakSupport": 65,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93001,
+      "mode": "single",
+      "base": {
+        "terms": 71,
+        "one": 71,
+        "two": 80,
+        "depth": 109
+      },
+      "fused": {
+        "terms": 68,
+        "one": 68,
+        "two": 74,
+        "depth": 100
+      },
+      "cone": {
+        "terms": 54,
+        "one": 54,
+        "two": 60,
+        "depth": 83
+      },
+      "sieve": {
+        "terms": 53,
+        "one": 53,
+        "two": 58,
+        "depth": 80
+      },
+      "uncapped": {
+        "terms": 53,
+        "one": 53,
+        "two": 58,
+        "depth": 80
+      },
+      "blind": {
+        "terms": 53,
+        "one": 53,
+        "two": 54,
+        "depth": 72
+      },
+      "err": 3.885780586188048e-16,
+      "errFuse": 2.498001805406602e-16,
+      "errCone": 2.220446049250313e-16,
+      "errUncapped": 3.885780586188048e-16,
+      "errLazy": 3.2612801348363973e-16,
+      "errBlind": 0.3551225384428447,
+      "lazyVisits": 10028,
+      "lazyPeak": 509,
+      "supportVisits": 300,
+      "peakSupport": 73,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93001,
+      "mode": "joint",
+      "base": {
+        "terms": 71,
+        "one": 71,
+        "two": 80,
+        "depth": 109
+      },
+      "fused": {
+        "terms": 68,
+        "one": 68,
+        "two": 74,
+        "depth": 100
+      },
+      "cone": {
+        "terms": 67,
+        "one": 67,
+        "two": 74,
+        "depth": 100
+      },
+      "sieve": {
+        "terms": 66,
+        "one": 66,
+        "two": 72,
+        "depth": 96
+      },
+      "uncapped": {
+        "terms": 66,
+        "one": 66,
+        "two": 72,
+        "depth": 96
+      },
+      "blind": {
+        "terms": 66,
+        "one": 66,
+        "two": 74,
+        "depth": 100
+      },
+      "err": 2.714842239903703e-16,
+      "errFuse": 2.498001805406602e-16,
+      "errCone": 3.3306690738754696e-16,
+      "errUncapped": 2.714842239903703e-16,
+      "errLazy": 1.4432899320127035e-15,
+      "errBlind": 0.6676986912946762,
+      "lazyVisits": 39921,
+      "lazyPeak": 512,
+      "supportVisits": 396,
+      "peakSupport": 91,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93002,
+      "mode": "single",
+      "base": {
+        "terms": 66,
+        "one": 66,
+        "two": 80,
+        "depth": 91
+      },
+      "fused": {
+        "terms": 66,
+        "one": 66,
+        "two": 80,
+        "depth": 91
+      },
+      "cone": {
+        "terms": 62,
+        "one": 62,
+        "two": 76,
+        "depth": 91
+      },
+      "sieve": {
+        "terms": 59,
+        "one": 59,
+        "two": 70,
+        "depth": 88
+      },
+      "uncapped": {
+        "terms": 59,
+        "one": 59,
+        "two": 70,
+        "depth": 88
+      },
+      "blind": {
+        "terms": 59,
+        "one": 59,
+        "two": 70,
+        "depth": 82
+      },
+      "err": 4.0245584642661925e-16,
+      "errFuse": 0,
+      "errCone": 9.020562075079397e-17,
+      "errUncapped": 4.0245584642661925e-16,
+      "errLazy": 5.551115123125783e-16,
+      "errBlind": 0.19090703755267865,
+      "lazyVisits": 5919,
+      "lazyPeak": 355,
+      "supportVisits": 702,
+      "peakSupport": 70,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93002,
+      "mode": "joint",
+      "base": {
+        "terms": 66,
+        "one": 66,
+        "two": 80,
+        "depth": 91
+      },
+      "fused": {
+        "terms": 66,
+        "one": 66,
+        "two": 80,
+        "depth": 91
+      },
+      "cone": {
+        "terms": 65,
+        "one": 65,
+        "two": 80,
+        "depth": 91
+      },
+      "sieve": {
+        "terms": 65,
+        "one": 65,
+        "two": 80,
+        "depth": 91
+      },
+      "uncapped": {
+        "terms": 65,
+        "one": 65,
+        "two": 80,
+        "depth": 91
+      },
+      "blind": {
+        "terms": 65,
+        "one": 65,
+        "two": 80,
+        "depth": 91
+      },
+      "err": 1.3877787807814457e-16,
+      "errFuse": 0,
+      "errCone": 1.3877787807814457e-16,
+      "errUncapped": 1.3877787807814457e-16,
+      "errLazy": 9.71445146547012e-16,
+      "errBlind": 0.4657640065172734,
+      "lazyVisits": 17149,
+      "lazyPeak": 447,
+      "supportVisits": 701,
+      "peakSupport": 77,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93003,
+      "mode": "single",
+      "base": {
+        "terms": 66,
+        "one": 66,
+        "two": 80,
+        "depth": 94
+      },
+      "fused": {
+        "terms": 65,
+        "one": 65,
+        "two": 78,
+        "depth": 91
+      },
+      "cone": {
+        "terms": 63,
+        "one": 63,
+        "two": 76,
+        "depth": 90
+      },
+      "sieve": {
+        "terms": 36,
+        "one": 36,
+        "two": 44,
+        "depth": 60
+      },
+      "uncapped": {
+        "terms": 36,
+        "one": 36,
+        "two": 44,
+        "depth": 60
+      },
+      "blind": {
+        "terms": 36,
+        "one": 36,
+        "two": 44,
+        "depth": 58
+      },
+      "err": 3.608224830031759e-16,
+      "errFuse": 1.249000902703301e-16,
+      "errCone": 1.6653345369377348e-16,
+      "errUncapped": 3.608224830031759e-16,
+      "errLazy": 6.661338147750939e-16,
+      "errBlind": 0.3326540116366553,
+      "lazyVisits": 800,
+      "lazyPeak": 58,
+      "supportVisits": 929,
+      "peakSupport": 58,
+      "fallback": false
+    },
+    {
+      "family": "generic",
+      "root": 93003,
+      "mode": "joint",
+      "base": {
+        "terms": 66,
+        "one": 66,
+        "two": 80,
+        "depth": 94
+      },
+      "fused": {
+        "terms": 65,
+        "one": 65,
+        "two": 78,
+        "depth": 91
+      },
+      "cone": {
+        "terms": 63,
+        "one": 63,
+        "two": 76,
+        "depth": 90
+      },
+      "sieve": {
+        "terms": 62,
+        "one": 62,
+        "two": 74,
+        "depth": 90
+      },
+      "uncapped": {
+        "terms": 62,
+        "one": 62,
+        "two": 74,
+        "depth": 90
+      },
+      "blind": {
+        "terms": 62,
+        "one": 62,
+        "two": 76,
+        "depth": 91
+      },
+      "err": 2.7755575615628914e-16,
+      "errFuse": 1.249000902703301e-16,
+      "errCone": 1.6653345369377348e-16,
+      "errUncapped": 2.7755575615628914e-16,
+      "errLazy": 7.91033905045424e-16,
+      "errBlind": 0.7162392964175531,
+      "lazyVisits": 10738,
+      "lazyPeak": 406,
+      "supportVisits": 612,
+      "peakSupport": 87,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93004,
+      "mode": "single",
+      "base": {
+        "terms": 65,
+        "one": 65,
+        "two": 80,
+        "depth": 100
+      },
+      "fused": {
+        "terms": 63,
+        "one": 63,
+        "two": 76,
+        "depth": 99
+      },
+      "cone": {
+        "terms": 61,
+        "one": 61,
+        "two": 76,
+        "depth": 99
+      },
+      "sieve": {
+        "terms": 48,
+        "one": 48,
+        "two": 58,
+        "depth": 75
+      },
+      "uncapped": {
+        "terms": 48,
+        "one": 48,
+        "two": 58,
+        "depth": 75
+      },
+      "blind": {
+        "terms": 48,
+        "one": 48,
+        "two": 62,
+        "depth": 82
+      },
+      "err": 2.3592239273284576e-16,
+      "errFuse": 1.1102230246251565e-16,
+      "errCone": 1.3877787807814457e-16,
+      "errUncapped": 2.3592239273284576e-16,
+      "errLazy": 8.326672684688674e-16,
+      "errBlind": 0.44265945327303824,
+      "lazyVisits": 3634,
+      "lazyPeak": 217,
+      "supportVisits": 652,
+      "peakSupport": 85,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93004,
+      "mode": "joint",
+      "base": {
+        "terms": 65,
+        "one": 65,
+        "two": 80,
+        "depth": 100
+      },
+      "fused": {
+        "terms": 63,
+        "one": 63,
+        "two": 76,
+        "depth": 99
+      },
+      "cone": {
+        "terms": 61,
+        "one": 61,
+        "two": 76,
+        "depth": 99
+      },
+      "sieve": {
+        "terms": 56,
+        "one": 56,
+        "two": 70,
+        "depth": 90
+      },
+      "uncapped": {
+        "terms": 56,
+        "one": 56,
+        "two": 70,
+        "depth": 90
+      },
+      "blind": {
+        "terms": 56,
+        "one": 56,
+        "two": 72,
+        "depth": 95
+      },
+      "err": 4.718447854656915e-16,
+      "errFuse": 4.163336342344337e-16,
+      "errCone": 4.440892098500626e-16,
+      "errUncapped": 4.718447854656915e-16,
+      "errLazy": 8.881784197001252e-16,
+      "errBlind": 0.5393574357230545,
+      "lazyVisits": 13822,
+      "lazyPeak": 402,
+      "supportVisits": 460,
+      "peakSupport": 91,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93005,
+      "mode": "single",
+      "base": {
+        "terms": 66,
+        "one": 66,
+        "two": 80,
+        "depth": 104
+      },
+      "fused": {
+        "terms": 65,
+        "one": 65,
+        "two": 78,
+        "depth": 101
+      },
+      "cone": {
+        "terms": 62,
+        "one": 62,
+        "two": 74,
+        "depth": 100
+      },
+      "sieve": {
+        "terms": 56,
+        "one": 56,
+        "two": 64,
+        "depth": 85
+      },
+      "uncapped": {
+        "terms": 56,
+        "one": 56,
+        "two": 64,
+        "depth": 85
+      },
+      "blind": {
+        "terms": 56,
+        "one": 56,
+        "two": 66,
+        "depth": 86
+      },
+      "err": 2.220446049250313e-16,
+      "errFuse": 4.128641872824801e-16,
+      "errCone": 4.0245584642661925e-16,
+      "errUncapped": 2.220446049250313e-16,
+      "errLazy": 1.6653345369377348e-15,
+      "errBlind": 0.3227294788203056,
+      "lazyVisits": 11282,
+      "lazyPeak": 505,
+      "supportVisits": 399,
+      "peakSupport": 72,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93005,
+      "mode": "joint",
+      "base": {
+        "terms": 66,
+        "one": 66,
+        "two": 80,
+        "depth": 104
+      },
+      "fused": {
+        "terms": 65,
+        "one": 65,
+        "two": 78,
+        "depth": 101
+      },
+      "cone": {
+        "terms": 65,
+        "one": 65,
+        "two": 78,
+        "depth": 101
+      },
+      "sieve": {
+        "terms": 64,
+        "one": 64,
+        "two": 76,
+        "depth": 101
+      },
+      "uncapped": {
+        "terms": 62,
+        "one": 62,
+        "two": 72,
+        "depth": 95
+      },
+      "blind": {
+        "terms": 64,
+        "one": 64,
+        "two": 76,
+        "depth": 96
+      },
+      "err": 3.5388358909926865e-16,
+      "errFuse": 4.128641872824801e-16,
+      "errCone": 4.128641872824801e-16,
+      "errUncapped": 3.191891195797325e-16,
+      "errLazy": 1.6653345369377348e-15,
+      "errBlind": 0.0008748270847930839,
+      "lazyVisits": 37343,
+      "lazyPeak": 511,
+      "supportVisits": 267,
+      "peakSupport": 86,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93006,
+      "mode": "single",
+      "base": {
+        "terms": 69,
+        "one": 69,
+        "two": 80,
+        "depth": 99
+      },
+      "fused": {
+        "terms": 69,
+        "one": 69,
+        "two": 80,
+        "depth": 99
+      },
+      "cone": {
+        "terms": 66,
+        "one": 66,
+        "two": 78,
+        "depth": 99
+      },
+      "sieve": {
+        "terms": 50,
+        "one": 50,
+        "two": 54,
+        "depth": 70
+      },
+      "uncapped": {
+        "terms": 50,
+        "one": 50,
+        "two": 54,
+        "depth": 70
+      },
+      "blind": {
+        "terms": 50,
+        "one": 50,
+        "two": 54,
+        "depth": 62
+      },
+      "err": 1.942890293094024e-16,
+      "errFuse": 0,
+      "errCone": 1.6653345369377348e-16,
+      "errUncapped": 1.942890293094024e-16,
+      "errLazy": 7.494005416219807e-16,
+      "errBlind": 0.35389801169679413,
+      "lazyVisits": 6644,
+      "lazyPeak": 464,
+      "supportVisits": 625,
+      "peakSupport": 80,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93006,
+      "mode": "joint",
+      "base": {
+        "terms": 69,
+        "one": 69,
+        "two": 80,
+        "depth": 99
+      },
+      "fused": {
+        "terms": 69,
+        "one": 69,
+        "two": 80,
+        "depth": 99
+      },
+      "cone": {
+        "terms": 66,
+        "one": 66,
+        "two": 78,
+        "depth": 99
+      },
+      "sieve": {
+        "terms": 66,
+        "one": 66,
+        "two": 78,
+        "depth": 99
+      },
+      "uncapped": {
+        "terms": 66,
+        "one": 66,
+        "two": 78,
+        "depth": 99
+      },
+      "blind": {
+        "terms": 66,
+        "one": 66,
+        "two": 76,
+        "depth": 93
+      },
+      "err": 1.6653345369377348e-16,
+      "errFuse": 0,
+      "errCone": 1.6653345369377348e-16,
+      "errUncapped": 1.6653345369377348e-16,
+      "errLazy": 1.6653345369377348e-15,
+      "errBlind": 0.16433713367683755,
+      "lazyVisits": 30641,
+      "lazyPeak": 508,
+      "supportVisits": 623,
+      "peakSupport": 91,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93007,
+      "mode": "single",
+      "base": {
+        "terms": 68,
+        "one": 68,
+        "two": 80,
+        "depth": 98
+      },
+      "fused": {
+        "terms": 68,
+        "one": 68,
+        "two": 80,
+        "depth": 98
+      },
+      "cone": {
+        "terms": 66,
+        "one": 66,
+        "two": 78,
+        "depth": 98
+      },
+      "sieve": {
+        "terms": 65,
+        "one": 65,
+        "two": 78,
+        "depth": 97
+      },
+      "uncapped": {
+        "terms": 65,
+        "one": 65,
+        "two": 78,
+        "depth": 97
+      },
+      "blind": {
+        "terms": 65,
+        "one": 65,
+        "two": 74,
+        "depth": 92
+      },
+      "err": 8.326672684688674e-17,
+      "errFuse": 0,
+      "errCone": 1.1102230246251565e-16,
+      "errUncapped": 8.326672684688674e-17,
+      "errLazy": 7.771561172376096e-16,
+      "errBlind": 0.6315292921889071,
+      "lazyVisits": 14743,
+      "lazyPeak": 510,
+      "supportVisits": 317,
+      "peakSupport": 72,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93007,
+      "mode": "joint",
+      "base": {
+        "terms": 68,
+        "one": 68,
+        "two": 80,
+        "depth": 98
+      },
+      "fused": {
+        "terms": 68,
+        "one": 68,
+        "two": 80,
+        "depth": 98
+      },
+      "cone": {
+        "terms": 68,
+        "one": 68,
+        "two": 80,
+        "depth": 98
+      },
+      "sieve": {
+        "terms": 68,
+        "one": 68,
+        "two": 80,
+        "depth": 98
+      },
+      "uncapped": {
+        "terms": 68,
+        "one": 68,
+        "two": 80,
+        "depth": 98
+      },
+      "blind": {
+        "terms": 68,
+        "one": 68,
+        "two": 80,
+        "depth": 98
+      },
+      "err": 0,
+      "errFuse": 0,
+      "errCone": 0,
+      "errUncapped": 0,
+      "errLazy": 1.0547118733938987e-15,
+      "errBlind": 0,
+      "lazyVisits": 37618,
+      "lazyPeak": 510,
+      "supportVisits": 293,
+      "peakSupport": 78,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93008,
+      "mode": "single",
+      "base": {
+        "terms": 69,
+        "one": 69,
+        "two": 80,
+        "depth": 99
+      },
+      "fused": {
+        "terms": 68,
+        "one": 68,
+        "two": 78,
+        "depth": 96
+      },
+      "cone": {
+        "terms": 66,
+        "one": 66,
+        "two": 76,
+        "depth": 96
+      },
+      "sieve": {
+        "terms": 61,
+        "one": 61,
+        "two": 68,
+        "depth": 84
+      },
+      "uncapped": {
+        "terms": 61,
+        "one": 61,
+        "two": 68,
+        "depth": 84
+      },
+      "blind": {
+        "terms": 61,
+        "one": 61,
+        "two": 68,
+        "depth": 83
+      },
+      "err": 1.942890293094024e-16,
+      "errFuse": 1.1102230246251565e-16,
+      "errCone": 1.942890293094024e-16,
+      "errUncapped": 1.942890293094024e-16,
+      "errLazy": 5.828670879282072e-16,
+      "errBlind": 0.5870666635303865,
+      "lazyVisits": 8530,
+      "lazyPeak": 478,
+      "supportVisits": 267,
+      "peakSupport": 66,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93008,
+      "mode": "joint",
+      "base": {
+        "terms": 69,
+        "one": 69,
+        "two": 80,
+        "depth": 99
+      },
+      "fused": {
+        "terms": 68,
+        "one": 68,
+        "two": 78,
+        "depth": 96
+      },
+      "cone": {
+        "terms": 68,
+        "one": 68,
+        "two": 78,
+        "depth": 96
+      },
+      "sieve": {
+        "terms": 65,
+        "one": 65,
+        "two": 72,
+        "depth": 87
+      },
+      "uncapped": {
+        "terms": 65,
+        "one": 65,
+        "two": 72,
+        "depth": 87
+      },
+      "blind": {
+        "terms": 65,
+        "one": 65,
+        "two": 74,
+        "depth": 92
+      },
+      "err": 2.220446049250313e-16,
+      "errFuse": 1.1102230246251565e-16,
+      "errCone": 1.1102230246251565e-16,
+      "errUncapped": 2.220446049250313e-16,
+      "errLazy": 1.4432899320127035e-15,
+      "errBlind": 0.34770888533501754,
+      "lazyVisits": 13378,
+      "lazyPeak": 478,
+      "supportVisits": 315,
+      "peakSupport": 66,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93009,
+      "mode": "single",
+      "base": {
+        "terms": 67,
+        "one": 67,
+        "two": 80,
+        "depth": 83
+      },
+      "fused": {
+        "terms": 66,
+        "one": 66,
+        "two": 78,
+        "depth": 80
+      },
+      "cone": {
+        "terms": 64,
+        "one": 64,
+        "two": 76,
+        "depth": 80
+      },
+      "sieve": {
+        "terms": 59,
+        "one": 59,
+        "two": 66,
+        "depth": 77
+      },
+      "uncapped": {
+        "terms": 59,
+        "one": 59,
+        "two": 66,
+        "depth": 77
+      },
+      "blind": {
+        "terms": 59,
+        "one": 59,
+        "two": 72,
+        "depth": 74
+      },
+      "err": 8.326672684688674e-17,
+      "errFuse": 8.326672684688674e-17,
+      "errCone": 1.6653345369377348e-16,
+      "errUncapped": 8.326672684688674e-17,
+      "errLazy": 4.718447854656915e-16,
+      "errBlind": 0.41756351320992074,
+      "lazyVisits": 11889,
+      "lazyPeak": 501,
+      "supportVisits": 491,
+      "peakSupport": 81,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93009,
+      "mode": "joint",
+      "base": {
+        "terms": 67,
+        "one": 67,
+        "two": 80,
+        "depth": 83
+      },
+      "fused": {
+        "terms": 66,
+        "one": 66,
+        "two": 78,
+        "depth": 80
+      },
+      "cone": {
+        "terms": 65,
+        "one": 65,
+        "two": 76,
+        "depth": 80
+      },
+      "sieve": {
+        "terms": 65,
+        "one": 65,
+        "two": 76,
+        "depth": 80
+      },
+      "uncapped": {
+        "terms": 65,
+        "one": 65,
+        "two": 76,
+        "depth": 80
+      },
+      "blind": {
+        "terms": 65,
+        "one": 65,
+        "two": 76,
+        "depth": 77
+      },
+      "err": 1.1102230246251565e-16,
+      "errFuse": 8.326672684688674e-17,
+      "errCone": 1.1102230246251565e-16,
+      "errUncapped": 1.1102230246251565e-16,
+      "errLazy": 7.216449660063518e-16,
+      "errBlind": 0.37034384461982406,
+      "lazyVisits": 34826,
+      "lazyPeak": 501,
+      "supportVisits": 523,
+      "peakSupport": 84,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93010,
+      "mode": "single",
+      "base": {
+        "terms": 65,
+        "one": 65,
+        "two": 80,
+        "depth": 100
+      },
+      "fused": {
+        "terms": 61,
+        "one": 61,
+        "two": 72,
+        "depth": 89
+      },
+      "cone": {
+        "terms": 47,
+        "one": 47,
+        "two": 58,
+        "depth": 76
+      },
+      "sieve": {
+        "terms": 36,
+        "one": 36,
+        "two": 42,
+        "depth": 56
+      },
+      "uncapped": {
+        "terms": 36,
+        "one": 36,
+        "two": 42,
+        "depth": 56
+      },
+      "blind": {
+        "terms": 36,
+        "one": 36,
+        "two": 44,
+        "depth": 64
+      },
+      "err": 5.551115123125783e-16,
+      "errFuse": 4.996003610813204e-16,
+      "errCone": 4.996003610813204e-16,
+      "errUncapped": 5.551115123125783e-16,
+      "errLazy": 1.5543122344752192e-15,
+      "errBlind": 0.41725337233223503,
+      "lazyVisits": 1184,
+      "lazyPeak": 116,
+      "supportVisits": 622,
+      "peakSupport": 78,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93010,
+      "mode": "joint",
+      "base": {
+        "terms": 65,
+        "one": 65,
+        "two": 80,
+        "depth": 100
+      },
+      "fused": {
+        "terms": 61,
+        "one": 61,
+        "two": 72,
+        "depth": 89
+      },
+      "cone": {
+        "terms": 60,
+        "one": 60,
+        "two": 70,
+        "depth": 89
+      },
+      "sieve": {
+        "terms": 57,
+        "one": 57,
+        "two": 64,
+        "depth": 87
+      },
+      "uncapped": {
+        "terms": 57,
+        "one": 57,
+        "two": 64,
+        "depth": 87
+      },
+      "blind": {
+        "terms": 57,
+        "one": 57,
+        "two": 70,
+        "depth": 88
+      },
+      "err": 6.661338147750939e-16,
+      "errFuse": 4.996003610813204e-16,
+      "errCone": 4.996003610813204e-16,
+      "errUncapped": 6.661338147750939e-16,
+      "errLazy": 1.5543122344752192e-15,
+      "errBlind": 0.8367858027798561,
+      "lazyVisits": 16588,
+      "lazyPeak": 482,
+      "supportVisits": 497,
+      "peakSupport": 66,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93011,
+      "mode": "single",
+      "base": {
+        "terms": 74,
+        "one": 74,
+        "two": 80,
+        "depth": 104
+      },
+      "fused": {
+        "terms": 73,
+        "one": 73,
+        "two": 78,
+        "depth": 101
+      },
+      "cone": {
+        "terms": 68,
+        "one": 68,
+        "two": 74,
+        "depth": 101
+      },
+      "sieve": {
+        "terms": 63,
+        "one": 63,
+        "two": 66,
+        "depth": 93
+      },
+      "uncapped": {
+        "terms": 63,
+        "one": 63,
+        "two": 66,
+        "depth": 93
+      },
+      "blind": {
+        "terms": 63,
+        "one": 63,
+        "two": 64,
+        "depth": 75
+      },
+      "err": 2.498001805406602e-16,
+      "errFuse": 1.1102230246251565e-16,
+      "errCone": 1.942890293094024e-16,
+      "errUncapped": 2.498001805406602e-16,
+      "errLazy": 1.0269562977782698e-15,
+      "errBlind": 0.36008139685658797,
+      "lazyVisits": 11319,
+      "lazyPeak": 506,
+      "supportVisits": 575,
+      "peakSupport": 92,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93011,
+      "mode": "joint",
+      "base": {
+        "terms": 74,
+        "one": 74,
+        "two": 80,
+        "depth": 104
+      },
+      "fused": {
+        "terms": 73,
+        "one": 73,
+        "two": 78,
+        "depth": 101
+      },
+      "cone": {
+        "terms": 73,
+        "one": 73,
+        "two": 78,
+        "depth": 101
+      },
+      "sieve": {
+        "terms": 72,
+        "one": 72,
+        "two": 76,
+        "depth": 98
+      },
+      "uncapped": {
+        "terms": 72,
+        "one": 72,
+        "two": 76,
+        "depth": 98
+      },
+      "blind": {
+        "terms": 72,
+        "one": 72,
+        "two": 78,
+        "depth": 101
+      },
+      "err": 2.255140518769849e-16,
+      "errFuse": 2.3592239273284576e-16,
+      "errCone": 2.3592239273284576e-16,
+      "errUncapped": 2.255140518769849e-16,
+      "errLazy": 1.5543122344752192e-15,
+      "errBlind": 0.6898718252858161,
+      "lazyVisits": 37636,
+      "lazyPeak": 509,
+      "supportVisits": 529,
+      "peakSupport": 84,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93012,
+      "mode": "single",
+      "base": {
+        "terms": 75,
+        "one": 75,
+        "two": 80,
+        "depth": 102
+      },
+      "fused": {
+        "terms": 74,
+        "one": 74,
+        "two": 78,
+        "depth": 99
+      },
+      "cone": {
+        "terms": 73,
+        "one": 73,
+        "two": 78,
+        "depth": 99
+      },
+      "sieve": {
+        "terms": 50,
+        "one": 50,
+        "two": 56,
+        "depth": 70
+      },
+      "uncapped": {
+        "terms": 50,
+        "one": 50,
+        "two": 56,
+        "depth": 70
+      },
+      "blind": {
+        "terms": 50,
+        "one": 50,
+        "two": 50,
+        "depth": 61
+      },
+      "err": 3.885780586188048e-16,
+      "errFuse": 1.3877787807814457e-16,
+      "errCone": 1.249000902703301e-16,
+      "errUncapped": 3.885780586188048e-16,
+      "errLazy": 1.0824674490095276e-15,
+      "errBlind": 0.5545519793311409,
+      "lazyVisits": 7578,
+      "lazyPeak": 461,
+      "supportVisits": 594,
+      "peakSupport": 87,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93012,
+      "mode": "joint",
+      "base": {
+        "terms": 75,
+        "one": 75,
+        "two": 80,
+        "depth": 102
+      },
+      "fused": {
+        "terms": 74,
+        "one": 74,
+        "two": 78,
+        "depth": 99
+      },
+      "cone": {
+        "terms": 74,
+        "one": 74,
+        "two": 78,
+        "depth": 99
+      },
+      "sieve": {
+        "terms": 70,
+        "one": 70,
+        "two": 74,
+        "depth": 95
+      },
+      "uncapped": {
+        "terms": 70,
+        "one": 70,
+        "two": 74,
+        "depth": 95
+      },
+      "blind": {
+        "terms": 70,
+        "one": 70,
+        "two": 76,
+        "depth": 98
+      },
+      "err": 4.440892098500626e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 2.220446049250313e-16,
+      "errUncapped": 4.440892098500626e-16,
+      "errLazy": 1.7208456881689926e-15,
+      "errBlind": 0.44919786233324815,
+      "lazyVisits": 30008,
+      "lazyPeak": 506,
+      "supportVisits": 525,
+      "peakSupport": 73,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93013,
+      "mode": "single",
+      "base": {
+        "terms": 68,
+        "one": 68,
+        "two": 80,
+        "depth": 99
+      },
+      "fused": {
+        "terms": 66,
+        "one": 66,
+        "two": 76,
+        "depth": 96
+      },
+      "cone": {
+        "terms": 58,
+        "one": 58,
+        "two": 66,
+        "depth": 79
+      },
+      "sieve": {
+        "terms": 50,
+        "one": 50,
+        "two": 54,
+        "depth": 75
+      },
+      "uncapped": {
+        "terms": 50,
+        "one": 50,
+        "two": 54,
+        "depth": 75
+      },
+      "blind": {
+        "terms": 50,
+        "one": 50,
+        "two": 58,
+        "depth": 70
+      },
+      "err": 2.8449465006019636e-16,
+      "errFuse": 1.491862189340054e-16,
+      "errCone": 2.220446049250313e-16,
+      "errUncapped": 2.8449465006019636e-16,
+      "errLazy": 2.706168622523819e-16,
+      "errBlind": 0.4546986553510284,
+      "lazyVisits": 2088,
+      "lazyPeak": 236,
+      "supportVisits": 595,
+      "peakSupport": 68,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93013,
+      "mode": "joint",
+      "base": {
+        "terms": 68,
+        "one": 68,
+        "two": 80,
+        "depth": 99
+      },
+      "fused": {
+        "terms": 66,
+        "one": 66,
+        "two": 76,
+        "depth": 96
+      },
+      "cone": {
+        "terms": 66,
+        "one": 66,
+        "two": 76,
+        "depth": 96
+      },
+      "sieve": {
+        "terms": 66,
+        "one": 66,
+        "two": 76,
+        "depth": 96
+      },
+      "uncapped": {
+        "terms": 66,
+        "one": 66,
+        "two": 76,
+        "depth": 96
+      },
+      "blind": {
+        "terms": 66,
+        "one": 66,
+        "two": 76,
+        "depth": 96
+      },
+      "err": 2.220446049250313e-16,
+      "errFuse": 2.220446049250313e-16,
+      "errCone": 2.220446049250313e-16,
+      "errUncapped": 2.220446049250313e-16,
+      "errLazy": 1.1102230246251565e-15,
+      "errBlind": 2.220446049250313e-16,
+      "lazyVisits": 17977,
+      "lazyPeak": 477,
+      "supportVisits": 343,
+      "peakSupport": 74,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93014,
+      "mode": "single",
+      "base": {
+        "terms": 65,
+        "one": 65,
+        "two": 80,
+        "depth": 91
+      },
+      "fused": {
+        "terms": 63,
+        "one": 63,
+        "two": 76,
+        "depth": 88
+      },
+      "cone": {
+        "terms": 62,
+        "one": 62,
+        "two": 74,
+        "depth": 88
+      },
+      "sieve": {
+        "terms": 41,
+        "one": 41,
+        "two": 46,
+        "depth": 58
+      },
+      "uncapped": {
+        "terms": 41,
+        "one": 41,
+        "two": 46,
+        "depth": 58
+      },
+      "blind": {
+        "terms": 41,
+        "one": 41,
+        "two": 50,
+        "depth": 61
+      },
+      "err": 3.885780586188048e-16,
+      "errFuse": 3.3306690738754696e-16,
+      "errCone": 3.3306690738754696e-16,
+      "errUncapped": 3.885780586188048e-16,
+      "errLazy": 2.3314683517128287e-15,
+      "errBlind": 0.048787517416116866,
+      "lazyVisits": 2726,
+      "lazyPeak": 274,
+      "supportVisits": 474,
+      "peakSupport": 81,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93014,
+      "mode": "joint",
+      "base": {
+        "terms": 65,
+        "one": 65,
+        "two": 80,
+        "depth": 91
+      },
+      "fused": {
+        "terms": 63,
+        "one": 63,
+        "two": 76,
+        "depth": 88
+      },
+      "cone": {
+        "terms": 63,
+        "one": 63,
+        "two": 76,
+        "depth": 88
+      },
+      "sieve": {
+        "terms": 63,
+        "one": 63,
+        "two": 76,
+        "depth": 88
+      },
+      "uncapped": {
+        "terms": 63,
+        "one": 63,
+        "two": 76,
+        "depth": 88
+      },
+      "blind": {
+        "terms": 63,
+        "one": 63,
+        "two": 76,
+        "depth": 88
+      },
+      "err": 3.3306690738754696e-16,
+      "errFuse": 3.3306690738754696e-16,
+      "errCone": 3.3306690738754696e-16,
+      "errUncapped": 3.3306690738754696e-16,
+      "errLazy": 2.3314683517128287e-15,
+      "errBlind": 3.3306690738754696e-16,
+      "lazyVisits": 19135,
+      "lazyPeak": 498,
+      "supportVisits": 489,
+      "peakSupport": 65,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93015,
+      "mode": "single",
+      "base": {
+        "terms": 66,
+        "one": 66,
+        "two": 80,
+        "depth": 99
+      },
+      "fused": {
+        "terms": 65,
+        "one": 65,
+        "two": 78,
+        "depth": 96
+      },
+      "cone": {
+        "terms": 57,
+        "one": 57,
+        "two": 74,
+        "depth": 90
+      },
+      "sieve": {
+        "terms": 20,
+        "one": 20,
+        "two": 24,
+        "depth": 31
+      },
+      "uncapped": {
+        "terms": 20,
+        "one": 20,
+        "two": 24,
+        "depth": 31
+      },
+      "blind": {
+        "terms": 20,
+        "one": 20,
+        "two": 26,
+        "depth": 35
+      },
+      "err": 4.996003610813204e-16,
+      "errFuse": 2.740863092043355e-16,
+      "errCone": 3.3306690738754696e-16,
+      "errUncapped": 4.996003610813204e-16,
+      "errLazy": 6.38378239159465e-16,
+      "errBlind": 0.2718824084226234,
+      "lazyVisits": 335,
+      "lazyPeak": 81,
+      "supportVisits": 381,
+      "peakSupport": 81,
+      "fallback": true
+    },
+    {
+      "family": "generic",
+      "root": 93015,
+      "mode": "joint",
+      "base": {
+        "terms": 66,
+        "one": 66,
+        "two": 80,
+        "depth": 99
+      },
+      "fused": {
+        "terms": 65,
+        "one": 65,
+        "two": 78,
+        "depth": 96
+      },
+      "cone": {
+        "terms": 64,
+        "one": 64,
+        "two": 78,
+        "depth": 96
+      },
+      "sieve": {
+        "terms": 55,
+        "one": 55,
+        "two": 62,
+        "depth": 82
+      },
+      "uncapped": {
+        "terms": 55,
+        "one": 55,
+        "two": 62,
+        "depth": 82
+      },
+      "blind": {
+        "terms": 55,
+        "one": 55,
+        "two": 64,
+        "depth": 80
+      },
+      "err": 2.983724378680108e-16,
+      "errFuse": 2.740863092043355e-16,
+      "errCone": 2.3592239273284576e-16,
+      "errUncapped": 2.983724378680108e-16,
+      "errLazy": 2.220446049250313e-15,
+      "errBlind": 0.569432725445479,
+      "lazyVisits": 9560,
+      "lazyPeak": 423,
+      "supportVisits": 525,
+      "peakSupport": 68,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93000,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 140,
+        "depth": 178
+      },
+      "fused": {
+        "terms": 102,
+        "one": 102,
+        "two": 140,
+        "depth": 178
+      },
+      "cone": {
+        "terms": 99,
+        "one": 99,
+        "two": 140,
+        "depth": 178
+      },
+      "sieve": {
+        "terms": 94,
+        "one": 94,
+        "two": 128,
+        "depth": 163
+      },
+      "uncapped": {
+        "terms": 94,
+        "one": 94,
+        "two": 128,
+        "depth": 163
+      },
+      "blind": {
+        "terms": 94,
+        "one": 94,
+        "two": 134,
+        "depth": 172
+      },
+      "err": 8.049116928532385e-16,
+      "errFuse": 6.661338147750939e-16,
+      "errCone": 7.771561172376096e-16,
+      "errUncapped": 8.049116928532385e-16,
+      "errLazy": 2.4702462297909733e-15,
+      "errBlind": 0.3770552758552616,
+      "lazyVisits": 54793,
+      "lazyPeak": 1023,
+      "supportVisits": 244,
+      "peakSupport": 66,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93000,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 140,
+        "depth": 178
+      },
+      "fused": {
+        "terms": 102,
+        "one": 102,
+        "two": 140,
+        "depth": 178
+      },
+      "cone": {
+        "terms": 101,
+        "one": 101,
+        "two": 140,
+        "depth": 178
+      },
+      "sieve": {
+        "terms": 100,
+        "one": 100,
+        "two": 136,
+        "depth": 173
+      },
+      "uncapped": {
+        "terms": 100,
+        "one": 100,
+        "two": 136,
+        "depth": 173
+      },
+      "blind": {
+        "terms": 100,
+        "one": 100,
+        "two": 134,
+        "depth": 173
+      },
+      "err": 1.4432899320127035e-15,
+      "errFuse": 1.3877787807814457e-15,
+      "errCone": 1.3322676295501878e-15,
+      "errUncapped": 1.4432899320127035e-15,
+      "errLazy": 5.6066262743570405e-15,
+      "errBlind": 0.41149844718740686,
+      "lazyVisits": 166355,
+      "lazyPeak": 1023,
+      "supportVisits": 433,
+      "peakSupport": 73,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93001,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 132,
+        "depth": 161
+      },
+      "fused": {
+        "terms": 102,
+        "one": 102,
+        "two": 132,
+        "depth": 157
+      },
+      "cone": {
+        "terms": 97,
+        "one": 97,
+        "two": 132,
+        "depth": 156
+      },
+      "sieve": {
+        "terms": 96,
+        "one": 96,
+        "two": 132,
+        "depth": 156
+      },
+      "uncapped": {
+        "terms": 96,
+        "one": 96,
+        "two": 132,
+        "depth": 156
+      },
+      "blind": {
+        "terms": 96,
+        "one": 96,
+        "two": 118,
+        "depth": 145
+      },
+      "err": 4.163336342344337e-16,
+      "errFuse": 4.0245584642661925e-16,
+      "errCone": 4.0245584642661925e-16,
+      "errUncapped": 4.163336342344337e-16,
+      "errLazy": 1.3877787807814457e-15,
+      "errBlind": 0.3757645227235398,
+      "lazyVisits": 58052,
+      "lazyPeak": 1023,
+      "supportVisits": 483,
+      "peakSupport": 67,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93001,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 132,
+        "depth": 161
+      },
+      "fused": {
+        "terms": 102,
+        "one": 102,
+        "two": 132,
+        "depth": 157
+      },
+      "cone": {
+        "terms": 101,
+        "one": 101,
+        "two": 132,
+        "depth": 157
+      },
+      "sieve": {
+        "terms": 100,
+        "one": 100,
+        "two": 132,
+        "depth": 157
+      },
+      "uncapped": {
+        "terms": 100,
+        "one": 100,
+        "two": 132,
+        "depth": 157
+      },
+      "blind": {
+        "terms": 100,
+        "one": 100,
+        "two": 126,
+        "depth": 151
+      },
+      "err": 5.551115123125783e-16,
+      "errFuse": 5.551115123125783e-16,
+      "errCone": 6.38378239159465e-16,
+      "errUncapped": 5.551115123125783e-16,
+      "errLazy": 2.7200464103316335e-15,
+      "errBlind": 0.4408560293849153,
+      "lazyVisits": 168562,
+      "lazyPeak": 1023,
+      "supportVisits": 476,
+      "peakSupport": 95,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93002,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 126,
+        "depth": 175
+      },
+      "fused": {
+        "terms": 100,
+        "one": 100,
+        "two": 126,
+        "depth": 169
+      },
+      "cone": {
+        "terms": 91,
+        "one": 91,
+        "two": 120,
+        "depth": 163
+      },
+      "sieve": {
+        "terms": 88,
+        "one": 88,
+        "two": 114,
+        "depth": 161
+      },
+      "uncapped": {
+        "terms": 88,
+        "one": 88,
+        "two": 114,
+        "depth": 161
+      },
+      "blind": {
+        "terms": 88,
+        "one": 88,
+        "two": 108,
+        "depth": 149
+      },
+      "err": 7.355227538141662e-16,
+      "errFuse": 6.106226635438361e-16,
+      "errCone": 7.494005416219807e-16,
+      "errUncapped": 7.355227538141662e-16,
+      "errLazy": 1.915134717478395e-15,
+      "errBlind": 0.21536016304608863,
+      "lazyVisits": 50068,
+      "lazyPeak": 1023,
+      "supportVisits": 559,
+      "peakSupport": 72,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93002,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 126,
+        "depth": 175
+      },
+      "fused": {
+        "terms": 100,
+        "one": 100,
+        "two": 126,
+        "depth": 169
+      },
+      "cone": {
+        "terms": 99,
+        "one": 99,
+        "two": 126,
+        "depth": 169
+      },
+      "sieve": {
+        "terms": 97,
+        "one": 97,
+        "two": 124,
+        "depth": 168
+      },
+      "uncapped": {
+        "terms": 97,
+        "one": 97,
+        "two": 124,
+        "depth": 168
+      },
+      "blind": {
+        "terms": 97,
+        "one": 97,
+        "two": 120,
+        "depth": 164
+      },
+      "err": 6.522560269672795e-16,
+      "errFuse": 6.661338147750939e-16,
+      "errCone": 7.494005416219807e-16,
+      "errUncapped": 6.522560269672795e-16,
+      "errLazy": 2.0261570199409107e-15,
+      "errBlind": 0.176566052147117,
+      "lazyVisits": 117921,
+      "lazyPeak": 1023,
+      "supportVisits": 553,
+      "peakSupport": 69,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93003,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 128,
+        "depth": 174
+      },
+      "fused": {
+        "terms": 110,
+        "one": 110,
+        "two": 128,
+        "depth": 174
+      },
+      "cone": {
+        "terms": 107,
+        "one": 107,
+        "two": 128,
+        "depth": 174
+      },
+      "sieve": {
+        "terms": 90,
+        "one": 90,
+        "two": 98,
+        "depth": 141
+      },
+      "uncapped": {
+        "terms": 90,
+        "one": 90,
+        "two": 98,
+        "depth": 141
+      },
+      "blind": {
+        "terms": 90,
+        "one": 90,
+        "two": 104,
+        "depth": 142
+      },
+      "err": 1.1102230246251565e-15,
+      "errFuse": 8.326672684688674e-16,
+      "errCone": 9.992007221626409e-16,
+      "errUncapped": 1.1102230246251565e-15,
+      "errLazy": 3.6637359812630166e-15,
+      "errBlind": 0.1028173767549239,
+      "lazyVisits": 51006,
+      "lazyPeak": 1023,
+      "supportVisits": 399,
+      "peakSupport": 93,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93003,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 128,
+        "depth": 174
+      },
+      "fused": {
+        "terms": 110,
+        "one": 110,
+        "two": 128,
+        "depth": 174
+      },
+      "cone": {
+        "terms": 109,
+        "one": 109,
+        "two": 128,
+        "depth": 174
+      },
+      "sieve": {
+        "terms": 109,
+        "one": 109,
+        "two": 128,
+        "depth": 174
+      },
+      "uncapped": {
+        "terms": 109,
+        "one": 109,
+        "two": 128,
+        "depth": 174
+      },
+      "blind": {
+        "terms": 109,
+        "one": 109,
+        "two": 128,
+        "depth": 173
+      },
+      "err": 1.3322676295501878e-15,
+      "errFuse": 1.6653345369377348e-15,
+      "errCone": 1.3322676295501878e-15,
+      "errUncapped": 1.3322676295501878e-15,
+      "errLazy": 8.992806499463768e-15,
+      "errBlind": 0.4688408973840919,
+      "lazyVisits": 180921,
+      "lazyPeak": 1023,
+      "supportVisits": 429,
+      "peakSupport": 68,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93004,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 124,
+        "depth": 163
+      },
+      "fused": {
+        "terms": 114,
+        "one": 114,
+        "two": 124,
+        "depth": 163
+      },
+      "cone": {
+        "terms": 111,
+        "one": 111,
+        "two": 124,
+        "depth": 163
+      },
+      "sieve": {
+        "terms": 110,
+        "one": 110,
+        "two": 122,
+        "depth": 163
+      },
+      "uncapped": {
+        "terms": 110,
+        "one": 110,
+        "two": 122,
+        "depth": 163
+      },
+      "blind": {
+        "terms": 110,
+        "one": 110,
+        "two": 122,
+        "depth": 162
+      },
+      "err": 4.440892098500626e-16,
+      "errFuse": 4.440892098500626e-16,
+      "errCone": 6.106226635438361e-16,
+      "errUncapped": 4.440892098500626e-16,
+      "errLazy": 4.052314039881821e-15,
+      "errBlind": 0.148531965191889,
+      "lazyVisits": 63676,
+      "lazyPeak": 1023,
+      "supportVisits": 504,
+      "peakSupport": 67,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93004,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 124,
+        "depth": 163
+      },
+      "fused": {
+        "terms": 114,
+        "one": 114,
+        "two": 124,
+        "depth": 163
+      },
+      "cone": {
+        "terms": 114,
+        "one": 114,
+        "two": 124,
+        "depth": 163
+      },
+      "sieve": {
+        "terms": 113,
+        "one": 113,
+        "two": 122,
+        "depth": 163
+      },
+      "uncapped": {
+        "terms": 113,
+        "one": 113,
+        "two": 122,
+        "depth": 163
+      },
+      "blind": {
+        "terms": 113,
+        "one": 113,
+        "two": 122,
+        "depth": 163
+      },
+      "err": 8.326672684688674e-16,
+      "errFuse": 9.992007221626409e-16,
+      "errCone": 9.992007221626409e-16,
+      "errUncapped": 8.326672684688674e-16,
+      "errLazy": 5.218048215738236e-15,
+      "errBlind": 0.020918547971023393,
+      "lazyVisits": 155296,
+      "lazyPeak": 1023,
+      "supportVisits": 477,
+      "peakSupport": 65,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93005,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 102,
+        "depth": 135
+      },
+      "fused": {
+        "terms": 108,
+        "one": 108,
+        "two": 102,
+        "depth": 135
+      },
+      "cone": {
+        "terms": 105,
+        "one": 105,
+        "two": 96,
+        "depth": 128
+      },
+      "sieve": {
+        "terms": 104,
+        "one": 104,
+        "two": 92,
+        "depth": 123
+      },
+      "uncapped": {
+        "terms": 104,
+        "one": 104,
+        "two": 92,
+        "depth": 123
+      },
+      "blind": {
+        "terms": 104,
+        "one": 104,
+        "two": 98,
+        "depth": 129
+      },
+      "err": 6.661338147750939e-16,
+      "errFuse": 6.661338147750939e-16,
+      "errCone": 7.771561172376096e-16,
+      "errUncapped": 6.661338147750939e-16,
+      "errLazy": 4.107825191113079e-15,
+      "errBlind": 0.5138056523858758,
+      "lazyVisits": 58090,
+      "lazyPeak": 1023,
+      "supportVisits": 425,
+      "peakSupport": 67,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93005,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 102,
+        "depth": 135
+      },
+      "fused": {
+        "terms": 108,
+        "one": 108,
+        "two": 102,
+        "depth": 135
+      },
+      "cone": {
+        "terms": 108,
+        "one": 108,
+        "two": 102,
+        "depth": 135
+      },
+      "sieve": {
+        "terms": 107,
+        "one": 107,
+        "two": 100,
+        "depth": 131
+      },
+      "uncapped": {
+        "terms": 107,
+        "one": 107,
+        "two": 100,
+        "depth": 131
+      },
+      "blind": {
+        "terms": 107,
+        "one": 107,
+        "two": 102,
+        "depth": 135
+      },
+      "err": 8.881784197001252e-16,
+      "errFuse": 9.992007221626409e-16,
+      "errCone": 9.992007221626409e-16,
+      "errUncapped": 8.881784197001252e-16,
+      "errLazy": 6.439293542825908e-15,
+      "errBlind": 0.4952648146293067,
+      "lazyVisits": 193989,
+      "lazyPeak": 1023,
+      "supportVisits": 415,
+      "peakSupport": 80,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93006,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 146,
+        "depth": 188
+      },
+      "fused": {
+        "terms": 110,
+        "one": 110,
+        "two": 146,
+        "depth": 182
+      },
+      "cone": {
+        "terms": 109,
+        "one": 109,
+        "two": 146,
+        "depth": 182
+      },
+      "sieve": {
+        "terms": 102,
+        "one": 102,
+        "two": 130,
+        "depth": 162
+      },
+      "uncapped": {
+        "terms": 102,
+        "one": 102,
+        "two": 130,
+        "depth": 162
+      },
+      "blind": {
+        "terms": 102,
+        "one": 102,
+        "two": 128,
+        "depth": 160
+      },
+      "err": 4.163336342344337e-16,
+      "errFuse": 4.440892098500626e-16,
+      "errCone": 4.996003610813204e-16,
+      "errUncapped": 4.163336342344337e-16,
+      "errLazy": 2.525757381022231e-15,
+      "errBlind": 0.2186407638510025,
+      "lazyVisits": 59110,
+      "lazyPeak": 1023,
+      "supportVisits": 450,
+      "peakSupport": 76,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93006,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 146,
+        "depth": 188
+      },
+      "fused": {
+        "terms": 110,
+        "one": 110,
+        "two": 146,
+        "depth": 182
+      },
+      "cone": {
+        "terms": 110,
+        "one": 110,
+        "two": 146,
+        "depth": 182
+      },
+      "sieve": {
+        "terms": 110,
+        "one": 110,
+        "two": 146,
+        "depth": 182
+      },
+      "uncapped": {
+        "terms": 110,
+        "one": 110,
+        "two": 146,
+        "depth": 182
+      },
+      "blind": {
+        "terms": 110,
+        "one": 110,
+        "two": 146,
+        "depth": 182
+      },
+      "err": 1.0547118733938987e-15,
+      "errFuse": 1.0547118733938987e-15,
+      "errCone": 1.0547118733938987e-15,
+      "errUncapped": 1.0547118733938987e-15,
+      "errLazy": 4.718447854656915e-15,
+      "errBlind": 1.0547118733938987e-15,
+      "lazyVisits": 189067,
+      "lazyPeak": 1023,
+      "supportVisits": 553,
+      "peakSupport": 88,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93007,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 150,
+        "depth": 206
+      },
+      "fused": {
+        "terms": 100,
+        "one": 100,
+        "two": 150,
+        "depth": 193
+      },
+      "cone": {
+        "terms": 94,
+        "one": 94,
+        "two": 150,
+        "depth": 193
+      },
+      "sieve": {
+        "terms": 72,
+        "one": 72,
+        "two": 118,
+        "depth": 155
+      },
+      "uncapped": {
+        "terms": 72,
+        "one": 72,
+        "two": 118,
+        "depth": 155
+      },
+      "blind": {
+        "terms": 72,
+        "one": 72,
+        "two": 106,
+        "depth": 137
+      },
+      "err": 2.1649348980190553e-15,
+      "errFuse": 1.1657341758564144e-15,
+      "errCone": 1.4988010832439613e-15,
+      "errUncapped": 2.1649348980190553e-15,
+      "errLazy": 4.551914400963142e-15,
+      "errBlind": 0.3047468563786767,
+      "lazyVisits": 29221,
+      "lazyPeak": 1022,
+      "supportVisits": 332,
+      "peakSupport": 67,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93007,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 150,
+        "depth": 206
+      },
+      "fused": {
+        "terms": 100,
+        "one": 100,
+        "two": 150,
+        "depth": 193
+      },
+      "cone": {
+        "terms": 97,
+        "one": 97,
+        "two": 150,
+        "depth": 193
+      },
+      "sieve": {
+        "terms": 95,
+        "one": 95,
+        "two": 148,
+        "depth": 191
+      },
+      "uncapped": {
+        "terms": 95,
+        "one": 95,
+        "two": 148,
+        "depth": 191
+      },
+      "blind": {
+        "terms": 95,
+        "one": 95,
+        "two": 126,
+        "depth": 165
+      },
+      "err": 1.4432899320127035e-15,
+      "errFuse": 1.1657341758564144e-15,
+      "errCone": 1.27675647831893e-15,
+      "errUncapped": 1.4432899320127035e-15,
+      "errLazy": 4.551914400963142e-15,
+      "errBlind": 0.432805614557332,
+      "lazyVisits": 132057,
+      "lazyPeak": 1023,
+      "supportVisits": 373,
+      "peakSupport": 72,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93008,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 136,
+        "depth": 181
+      },
+      "fused": {
+        "terms": 98,
+        "one": 98,
+        "two": 136,
+        "depth": 175
+      },
+      "cone": {
+        "terms": 94,
+        "one": 94,
+        "two": 132,
+        "depth": 169
+      },
+      "sieve": {
+        "terms": 93,
+        "one": 93,
+        "two": 126,
+        "depth": 162
+      },
+      "uncapped": {
+        "terms": 93,
+        "one": 93,
+        "two": 126,
+        "depth": 162
+      },
+      "blind": {
+        "terms": 93,
+        "one": 93,
+        "two": 132,
+        "depth": 170
+      },
+      "err": 2.6645352591003757e-15,
+      "errFuse": 2.3314683517128287e-15,
+      "errCone": 2.9976021664879227e-15,
+      "errUncapped": 2.6645352591003757e-15,
+      "errLazy": 8.43769498715119e-15,
+      "errBlind": 0.7527732380904721,
+      "lazyVisits": 55950,
+      "lazyPeak": 1023,
+      "supportVisits": 317,
+      "peakSupport": 73,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93008,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 136,
+        "depth": 181
+      },
+      "fused": {
+        "terms": 98,
+        "one": 98,
+        "two": 136,
+        "depth": 175
+      },
+      "cone": {
+        "terms": 97,
+        "one": 97,
+        "two": 136,
+        "depth": 174
+      },
+      "sieve": {
+        "terms": 97,
+        "one": 97,
+        "two": 136,
+        "depth": 174
+      },
+      "uncapped": {
+        "terms": 97,
+        "one": 97,
+        "two": 136,
+        "depth": 174
+      },
+      "blind": {
+        "terms": 97,
+        "one": 97,
+        "two": 136,
+        "depth": 175
+      },
+      "err": 2.4424906541753444e-15,
+      "errFuse": 2.3314683517128287e-15,
+      "errCone": 2.4424906541753444e-15,
+      "errUncapped": 2.4424906541753444e-15,
+      "errLazy": 8.43769498715119e-15,
+      "errBlind": 0.337756367968904,
+      "lazyVisits": 171466,
+      "lazyPeak": 1023,
+      "supportVisits": 182,
+      "peakSupport": 71,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93009,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 120,
+        "depth": 157
+      },
+      "fused": {
+        "terms": 104,
+        "one": 104,
+        "two": 120,
+        "depth": 154
+      },
+      "cone": {
+        "terms": 101,
+        "one": 101,
+        "two": 120,
+        "depth": 154
+      },
+      "sieve": {
+        "terms": 99,
+        "one": 99,
+        "two": 118,
+        "depth": 152
+      },
+      "uncapped": {
+        "terms": 99,
+        "one": 99,
+        "two": 118,
+        "depth": 152
+      },
+      "blind": {
+        "terms": 99,
+        "one": 99,
+        "two": 110,
+        "depth": 140
+      },
+      "err": 7.494005416219807e-16,
+      "errFuse": 4.996003610813204e-16,
+      "errCone": 6.938893903907228e-16,
+      "errUncapped": 7.494005416219807e-16,
+      "errLazy": 3.941291737419306e-15,
+      "errBlind": 0.4560476093919093,
+      "lazyVisits": 54130,
+      "lazyPeak": 1023,
+      "supportVisits": 582,
+      "peakSupport": 90,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93009,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 120,
+        "depth": 157
+      },
+      "fused": {
+        "terms": 104,
+        "one": 104,
+        "two": 120,
+        "depth": 154
+      },
+      "cone": {
+        "terms": 103,
+        "one": 103,
+        "two": 120,
+        "depth": 154
+      },
+      "sieve": {
+        "terms": 103,
+        "one": 103,
+        "two": 120,
+        "depth": 154
+      },
+      "uncapped": {
+        "terms": 103,
+        "one": 103,
+        "two": 120,
+        "depth": 154
+      },
+      "blind": {
+        "terms": 103,
+        "one": 103,
+        "two": 116,
+        "depth": 149
+      },
+      "err": 1.2212453270876722e-15,
+      "errFuse": 1.0547118733938987e-15,
+      "errCone": 1.2212453270876722e-15,
+      "errUncapped": 1.2212453270876722e-15,
+      "errLazy": 4.884981308350689e-15,
+      "errBlind": 0.14708446190263963,
+      "lazyVisits": 157184,
+      "lazyPeak": 1023,
+      "supportVisits": 486,
+      "peakSupport": 73,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93010,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 122,
+        "depth": 169
+      },
+      "fused": {
+        "terms": 110,
+        "one": 110,
+        "two": 122,
+        "depth": 165
+      },
+      "cone": {
+        "terms": 107,
+        "one": 107,
+        "two": 122,
+        "depth": 165
+      },
+      "sieve": {
+        "terms": 104,
+        "one": 104,
+        "two": 118,
+        "depth": 160
+      },
+      "uncapped": {
+        "terms": 104,
+        "one": 104,
+        "two": 118,
+        "depth": 160
+      },
+      "blind": {
+        "terms": 104,
+        "one": 104,
+        "two": 112,
+        "depth": 152
+      },
+      "err": 4.996003610813204e-16,
+      "errFuse": 6.661338147750939e-16,
+      "errCone": 6.938893903907228e-16,
+      "errUncapped": 4.996003610813204e-16,
+      "errLazy": 2.7478019859472624e-15,
+      "errBlind": 0.4987261863264763,
+      "lazyVisits": 59391,
+      "lazyPeak": 1023,
+      "supportVisits": 527,
+      "peakSupport": 84,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93010,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 122,
+        "depth": 169
+      },
+      "fused": {
+        "terms": 110,
+        "one": 110,
+        "two": 122,
+        "depth": 165
+      },
+      "cone": {
+        "terms": 109,
+        "one": 109,
+        "two": 122,
+        "depth": 165
+      },
+      "sieve": {
+        "terms": 109,
+        "one": 109,
+        "two": 122,
+        "depth": 165
+      },
+      "uncapped": {
+        "terms": 109,
+        "one": 109,
+        "two": 122,
+        "depth": 165
+      },
+      "blind": {
+        "terms": 109,
+        "one": 109,
+        "two": 122,
+        "depth": 165
+      },
+      "err": 6.106226635438361e-16,
+      "errFuse": 6.661338147750939e-16,
+      "errCone": 6.106226635438361e-16,
+      "errUncapped": 6.106226635438361e-16,
+      "errLazy": 2.9698465908722937e-15,
+      "errBlind": 0.20287907985145792,
+      "lazyVisits": 161098,
+      "lazyPeak": 1023,
+      "supportVisits": 517,
+      "peakSupport": 70,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93011,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 168,
+        "depth": 210
+      },
+      "fused": {
+        "terms": 102,
+        "one": 102,
+        "two": 168,
+        "depth": 204
+      },
+      "cone": {
+        "terms": 98,
+        "one": 98,
+        "two": 164,
+        "depth": 204
+      },
+      "sieve": {
+        "terms": 89,
+        "one": 89,
+        "two": 146,
+        "depth": 184
+      },
+      "uncapped": {
+        "terms": 89,
+        "one": 89,
+        "two": 146,
+        "depth": 184
+      },
+      "blind": {
+        "terms": 89,
+        "one": 89,
+        "two": 150,
+        "depth": 182
+      },
+      "err": 5.273559366969494e-16,
+      "errFuse": 3.0531133177191805e-16,
+      "errCone": 3.608224830031759e-16,
+      "errUncapped": 5.273559366969494e-16,
+      "errLazy": 1.915134717478395e-15,
+      "errBlind": 0.33117922887178164,
+      "lazyVisits": 44904,
+      "lazyPeak": 1023,
+      "supportVisits": 503,
+      "peakSupport": 91,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93011,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 168,
+        "depth": 210
+      },
+      "fused": {
+        "terms": 102,
+        "one": 102,
+        "two": 168,
+        "depth": 204
+      },
+      "cone": {
+        "terms": 100,
+        "one": 100,
+        "two": 168,
+        "depth": 204
+      },
+      "sieve": {
+        "terms": 99,
+        "one": 99,
+        "two": 166,
+        "depth": 204
+      },
+      "uncapped": {
+        "terms": 99,
+        "one": 99,
+        "two": 166,
+        "depth": 204
+      },
+      "blind": {
+        "terms": 99,
+        "one": 99,
+        "two": 168,
+        "depth": 202
+      },
+      "err": 8.326672684688674e-16,
+      "errFuse": 7.771561172376096e-16,
+      "errCone": 9.43689570931383e-16,
+      "errUncapped": 8.326672684688674e-16,
+      "errLazy": 2.9976021664879227e-15,
+      "errBlind": 0.5841485902100205,
+      "lazyVisits": 161808,
+      "lazyPeak": 1023,
+      "supportVisits": 386,
+      "peakSupport": 67,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93012,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 114,
+        "depth": 151
+      },
+      "fused": {
+        "terms": 106,
+        "one": 106,
+        "two": 114,
+        "depth": 145
+      },
+      "cone": {
+        "terms": 102,
+        "one": 102,
+        "two": 114,
+        "depth": 144
+      },
+      "sieve": {
+        "terms": 92,
+        "one": 92,
+        "two": 98,
+        "depth": 126
+      },
+      "uncapped": {
+        "terms": 92,
+        "one": 92,
+        "two": 98,
+        "depth": 126
+      },
+      "blind": {
+        "terms": 92,
+        "one": 92,
+        "two": 100,
+        "depth": 137
+      },
+      "err": 6.661338147750939e-16,
+      "errFuse": 6.106226635438361e-16,
+      "errCone": 4.440892098500626e-16,
+      "errUncapped": 6.661338147750939e-16,
+      "errLazy": 3.0253577421035516e-15,
+      "errBlind": 0.3342816319781115,
+      "lazyVisits": 42393,
+      "lazyPeak": 1023,
+      "supportVisits": 399,
+      "peakSupport": 68,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93012,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 114,
+        "depth": 151
+      },
+      "fused": {
+        "terms": 106,
+        "one": 106,
+        "two": 114,
+        "depth": 145
+      },
+      "cone": {
+        "terms": 103,
+        "one": 103,
+        "two": 114,
+        "depth": 145
+      },
+      "sieve": {
+        "terms": 102,
+        "one": 102,
+        "two": 112,
+        "depth": 142
+      },
+      "uncapped": {
+        "terms": 102,
+        "one": 102,
+        "two": 112,
+        "depth": 142
+      },
+      "blind": {
+        "terms": 102,
+        "one": 102,
+        "two": 108,
+        "depth": 143
+      },
+      "err": 1.1102230246251565e-15,
+      "errFuse": 8.881784197001252e-16,
+      "errCone": 1.1102230246251565e-15,
+      "errUncapped": 1.1102230246251565e-15,
+      "errLazy": 6.106226635438361e-15,
+      "errBlind": 0.769702116141353,
+      "lazyVisits": 154909,
+      "lazyPeak": 1023,
+      "supportVisits": 460,
+      "peakSupport": 79,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93013,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 122,
+        "depth": 158
+      },
+      "fused": {
+        "terms": 102,
+        "one": 102,
+        "two": 122,
+        "depth": 155
+      },
+      "cone": {
+        "terms": 99,
+        "one": 99,
+        "two": 122,
+        "depth": 155
+      },
+      "sieve": {
+        "terms": 97,
+        "one": 97,
+        "two": 120,
+        "depth": 153
+      },
+      "uncapped": {
+        "terms": 97,
+        "one": 97,
+        "two": 120,
+        "depth": 153
+      },
+      "blind": {
+        "terms": 97,
+        "one": 97,
+        "two": 122,
+        "depth": 153
+      },
+      "err": 1.0547118733938987e-15,
+      "errFuse": 5.620504062164855e-16,
+      "errCone": 8.881784197001252e-16,
+      "errUncapped": 1.0547118733938987e-15,
+      "errLazy": 2.831068712794149e-15,
+      "errBlind": 0.5998734573062496,
+      "lazyVisits": 58875,
+      "lazyPeak": 1023,
+      "supportVisits": 520,
+      "peakSupport": 79,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93013,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 122,
+        "depth": 158
+      },
+      "fused": {
+        "terms": 102,
+        "one": 102,
+        "two": 122,
+        "depth": 155
+      },
+      "cone": {
+        "terms": 101,
+        "one": 101,
+        "two": 122,
+        "depth": 155
+      },
+      "sieve": {
+        "terms": 100,
+        "one": 100,
+        "two": 122,
+        "depth": 154
+      },
+      "uncapped": {
+        "terms": 100,
+        "one": 100,
+        "two": 122,
+        "depth": 154
+      },
+      "blind": {
+        "terms": 100,
+        "one": 100,
+        "two": 122,
+        "depth": 154
+      },
+      "err": 8.881784197001252e-16,
+      "errFuse": 8.881784197001252e-16,
+      "errCone": 8.326672684688674e-16,
+      "errUncapped": 8.881784197001252e-16,
+      "errLazy": 3.941291737419306e-15,
+      "errBlind": 0.15706845539173972,
+      "lazyVisits": 177410,
+      "lazyPeak": 1023,
+      "supportVisits": 377,
+      "peakSupport": 69,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93014,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 124,
+        "depth": 172
+      },
+      "fused": {
+        "terms": 100,
+        "one": 100,
+        "two": 124,
+        "depth": 166
+      },
+      "cone": {
+        "terms": 98,
+        "one": 98,
+        "two": 124,
+        "depth": 166
+      },
+      "sieve": {
+        "terms": 97,
+        "one": 97,
+        "two": 124,
+        "depth": 166
+      },
+      "uncapped": {
+        "terms": 97,
+        "one": 97,
+        "two": 124,
+        "depth": 166
+      },
+      "blind": {
+        "terms": 97,
+        "one": 97,
+        "two": 124,
+        "depth": 166
+      },
+      "err": 1.6653345369377348e-15,
+      "errFuse": 1.3322676295501878e-15,
+      "errCone": 1.6653345369377348e-15,
+      "errUncapped": 1.6653345369377348e-15,
+      "errLazy": 4.218847493575595e-15,
+      "errBlind": 0.45989732779316594,
+      "lazyVisits": 53160,
+      "lazyPeak": 1023,
+      "supportVisits": 443,
+      "peakSupport": 80,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93014,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 124,
+        "depth": 172
+      },
+      "fused": {
+        "terms": 100,
+        "one": 100,
+        "two": 124,
+        "depth": 166
+      },
+      "cone": {
+        "terms": 100,
+        "one": 100,
+        "two": 124,
+        "depth": 166
+      },
+      "sieve": {
+        "terms": 100,
+        "one": 100,
+        "two": 124,
+        "depth": 166
+      },
+      "uncapped": {
+        "terms": 100,
+        "one": 100,
+        "two": 124,
+        "depth": 166
+      },
+      "blind": {
+        "terms": 100,
+        "one": 100,
+        "two": 124,
+        "depth": 166
+      },
+      "err": 1.6653345369377348e-15,
+      "errFuse": 1.6653345369377348e-15,
+      "errCone": 1.6653345369377348e-15,
+      "errUncapped": 1.6653345369377348e-15,
+      "errLazy": 5.88418203051333e-15,
+      "errBlind": 1.6653345369377348e-15,
+      "lazyVisits": 151966,
+      "lazyPeak": 1023,
+      "supportVisits": 314,
+      "peakSupport": 71,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93015,
+      "mode": "single",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 144,
+        "depth": 186
+      },
+      "fused": {
+        "terms": 100,
+        "one": 100,
+        "two": 144,
+        "depth": 176
+      },
+      "cone": {
+        "terms": 94,
+        "one": 94,
+        "two": 136,
+        "depth": 167
+      },
+      "sieve": {
+        "terms": 93,
+        "one": 93,
+        "two": 132,
+        "depth": 163
+      },
+      "uncapped": {
+        "terms": 93,
+        "one": 93,
+        "two": 132,
+        "depth": 163
+      },
+      "blind": {
+        "terms": 93,
+        "one": 93,
+        "two": 128,
+        "depth": 152
+      },
+      "err": 6.106226635438361e-16,
+      "errFuse": 5.273559366969494e-16,
+      "errCone": 5.828670879282072e-16,
+      "errUncapped": 6.106226635438361e-16,
+      "errLazy": 2.0261570199409107e-15,
+      "errBlind": 0.22775692208384168,
+      "lazyVisits": 55152,
+      "lazyPeak": 1023,
+      "supportVisits": 269,
+      "peakSupport": 72,
+      "fallback": true
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93015,
+      "mode": "joint",
+      "base": {
+        "terms": 120,
+        "one": 120,
+        "two": 144,
+        "depth": 186
+      },
+      "fused": {
+        "terms": 100,
+        "one": 100,
+        "two": 144,
+        "depth": 176
+      },
+      "cone": {
+        "terms": 100,
+        "one": 100,
+        "two": 144,
+        "depth": 176
+      },
+      "sieve": {
+        "terms": 100,
+        "one": 100,
+        "two": 144,
+        "depth": 176
+      },
+      "uncapped": {
+        "terms": 100,
+        "one": 100,
+        "two": 144,
+        "depth": 176
+      },
+      "blind": {
+        "terms": 100,
+        "one": 100,
+        "two": 144,
+        "depth": 176
+      },
+      "err": 6.38378239159465e-16,
+      "errFuse": 6.38378239159465e-16,
+      "errCone": 6.38378239159465e-16,
+      "errUncapped": 6.38378239159465e-16,
+      "errLazy": 2.1649348980190553e-15,
+      "errBlind": 6.38378239159465e-16,
+      "lazyVisits": 167146,
+      "lazyPeak": 1023,
+      "supportVisits": 321,
+      "peakSupport": 71,
+      "fallback": true
+    }
+  ],
+  "exports": [
+    {
+      "family": "commuting_readout",
+      "root": 93000,
+      "observable": "Z0",
+      "mask": 1,
+      "expected": 2.636779683484747e-16,
+      "variants": {
+        "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[1];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[4];\nrz(-146*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[1],q[4];\nrz(426*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[1];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[1];\nrz(-146*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[2],q[3];\nrz(-512*pi/1024) q[3];\ncx q[2],q[3];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[2];\ncx q[0],q[3];\nrz(426*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\nh q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[3],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-256*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[4];\nrz(-148*pi/1024) q[4];\ncx q[0],q[4];\nh q[1];\ncx q[1],q[3];\nrz(-146*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[0],q[4];\nrz(-34*pi/1024) q[4];\ncx q[0],q[4];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\ncx q[0],q[4];\nrz(58*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[1];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nmeasure q[0] -> c[0];\n",
+        "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[1];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[4];\nrz(-146*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[1],q[4];\nrz(426*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[1];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[1];\nrz(-146*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[2],q[3];\nrz(-512*pi/1024) q[3];\ncx q[2],q[3];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[2];\ncx q[0],q[3];\nrz(426*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\nh q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[3],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-256*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[4];\nrz(-148*pi/1024) q[4];\ncx q[0],q[4];\nh q[1];\ncx q[1],q[3];\nrz(-146*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[0],q[4];\nrz(-34*pi/1024) q[4];\ncx q[0],q[4];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\ncx q[0],q[4];\nrz(58*pi/1024) q[4];\ncx q[0],q[4];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nmeasure q[0] -> c[0];\n",
+        "sieve": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\nmeasure q[0] -> c[0];\n",
+        "blind": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\nmeasure q[0] -> c[0];\n"
+      }
+    },
+    {
+      "family": "localized",
+      "root": 93000,
+      "observable": "Z0",
+      "mask": 1,
+      "expected": -0.05686697889032265,
+      "variants": {
+        "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nrz(-2*pi/1024) q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\nrz(-146*pi/1024) q[4];\ncx q[0],q[1];\nrz(-2*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nrz(116*pi/1024) q[3];\nh q[4];\ncx q[2],q[3];\nrz(-1024*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nrz(-1024*pi/1024) q[4];\nh q[2];\nrz(-512*pi/1024) q[2];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[2],q[4];\nrz(-512*pi/1024) q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[2];\nh q[4];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[3],q[4];\nrz(58*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[2];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\nrz(58*pi/1024) q[3];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[2];\nh q[3];\nrz(-1024*pi/1024) q[2];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[3],q[4];\nrz(-966*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[2],q[4];\nrz(-2*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\nrz(-2*pi/1024) q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nmeasure q[0] -> c[0];\n",
+        "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-2*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nmeasure q[0] -> c[0];\n",
+        "sieve": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-2*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nmeasure q[0] -> c[0];\n",
+        "blind": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\ncx q[0],q[1];\nrz(-2*pi/1024) q[1];\ncx q[0],q[1];\nrz(116*pi/1024) q[3];\nh q[2];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[2];\nh q[4];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\ncx q[3],q[4];\nrz(58*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[1];\nrz(58*pi/1024) q[3];\nh q[3];\nrz(-1024*pi/1024) q[2];\ncx q[3],q[4];\nrz(-966*pi/1024) q[4];\ncx q[3],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nmeasure q[0] -> c[0];\n"
+      }
+    },
+    {
+      "family": "generic",
+      "root": 93000,
+      "observable": "Z0",
+      "mask": 1,
+      "expected": -0.01777991785658991,
+      "variants": {
+        "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[3];\ncx q[2],q[3];\nrz(58*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[1],q[3];\nrz(-1026*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[2];\nrz(-1024*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[3],q[4];\nrz(-180*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[2];\nrz(-1536*pi/1024) q[2];\ncx q[1],q[2];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-146*pi/1024) q[3];\ncx q[0],q[3];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[4];\ncx q[0],q[2];\nrz(-34*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[0],q[4];\nrz(-2*pi/1024) q[4];\ncx q[0],q[4];\ncx q[0],q[2];\nrz(-2*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-512*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[0];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\nh q[1];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[3];\nrz(-1536*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[1],q[4];\nrz(-2*pi/1024) q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[3];\ncx q[1],q[2];\nrz(-2*pi/1024) q[2];\ncx q[1],q[2];\ncx q[1],q[3];\nrz(-1024*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\nmeasure q[0] -> c[0];\n",
+        "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[3];\ncx q[2],q[3];\nrz(58*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[1],q[3];\nrz(-1026*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[2];\nrz(-1024*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[3],q[4];\nrz(-180*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[2];\nrz(-1536*pi/1024) q[2];\ncx q[1],q[2];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-146*pi/1024) q[3];\ncx q[0],q[3];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[4];\ncx q[0],q[2];\nrz(-34*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[0],q[4];\nrz(-2*pi/1024) q[4];\ncx q[0],q[4];\ncx q[0],q[2];\nrz(-2*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-512*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[0];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\nh q[1];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[3];\nrz(-1536*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[1],q[4];\nrz(-2*pi/1024) q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[0],q[4];\nmeasure q[0] -> c[0];\n",
+        "sieve": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[3];\ncx q[2],q[3];\nrz(58*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[1],q[3];\nrz(-1026*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[2];\nrz(-1024*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[3],q[4];\nrz(-180*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[2];\nrz(-1536*pi/1024) q[2];\ncx q[1],q[2];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-146*pi/1024) q[3];\ncx q[0],q[3];\nh q[2];\nh q[4];\nh q[1];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[0],q[4];\nrz(-2*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[0];\nmeasure q[0] -> c[0];\n",
+        "blind": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[3];\ncx q[2],q[3];\nrz(58*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nrz(-1026*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[2];\nrz(-1024*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\ncx q[3],q[4];\nrz(-180*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-146*pi/1024) q[3];\ncx q[0],q[3];\nh q[2];\ncx q[0],q[2];\nrz(-34*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\nh q[2];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\nh q[1];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\ncx q[1],q[4];\nrz(-2*pi/1024) q[4];\ncx q[1],q[4];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nmeasure q[0] -> c[0];\n"
+      }
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93000,
+      "observable": "Z0",
+      "mask": 1,
+      "expected": -0.06660305760912463,
+      "variants": {
+        "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[0];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\nh q[2];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\nh q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nrz(-256*pi/1024) q[4];\nh q[3];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[1];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[4];\ncx q[0],q[2];\ncx q[1],q[2];\nrz(-146*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[2];\nh q[4];\nh q[0];\nrz(-34*pi/1024) q[2];\nh q[2];\nh q[0];\nmeasure q[0] -> c[0];\n",
+        "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[0];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\nh q[2];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\nh q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nrz(-256*pi/1024) q[4];\nh q[3];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[1];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[4];\ncx q[0],q[2];\ncx q[1],q[2];\nrz(-146*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[2];\nh q[0];\nh q[0];\nmeasure q[0] -> c[0];\n",
+        "sieve": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[0];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\nh q[2];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\nh q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nrz(-256*pi/1024) q[4];\nh q[3];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nh q[0];\nh q[0];\nmeasure q[0] -> c[0];\n",
+        "blind": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nh q[3];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[1];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[4];\ncx q[0],q[2];\ncx q[1],q[2];\nrz(-146*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[2];\nh q[4];\nh q[0];\nrz(-34*pi/1024) q[2];\nh q[2];\nh q[0];\nmeasure q[0] -> c[0];\n"
+      }
+    }
+  ]
+}

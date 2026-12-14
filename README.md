@@ -14,3 +14,7 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 ## Fourier sieve
 
 [TGR-FOURIER-SIEVE-01](research/TGR-FOURIER-SIEVE-01/REPORT.md) tests exact cyclotomic loop-mode interventions and lazy commuting phase fusion with a rational error budget. Run `node experiments/fourier_sieve.js`. The favorable circuit depth reduction is synthetic; QPU and real model gates remain open.
+
+## Observable-directed lazy contraction
+
+[TGR-QSIEVE-02](research/TGR-QSIEVE-02/REPORT.md) derives a backward Pauli support sieve and product-state lazy contraction. The generic single-readout panel reduces mean ideal depth 94.25 -> 71.5 after phase fusion. Dense mixing and joint readouts constrain savings. The receipt includes 32 QASM programs with independent primitive-gate replay. Native transpilation and QPU execution are open.

@@ -34,3 +34,7 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 ## Reversible latent factors
 
 [TGR-LATENT-FACTOR-01](research/TGR-LATENT-FACTOR-01/REPORT.md) learns an opaque-state instruction interpreter, extracts its finite word dynamics and proves the maximal reversible retraction and minimal eventual observable quotient. 76,800 compiled task answers match, with 35 longer-horizon discrepancies against uninterrupted neural recurrence. The selected observable fits a mean 1.25125-bit factor instead of the four-bit full state. Exact two-bit circuit synthesis is prepared; real transformer and QPU qualification remain open.
+
+## Uncertain-transition reversible sieve
+
+[TGR-RELATION-SIEVE-01](research/TGR-RELATION-SIEVE-01/REPORT.md) proves the universal reversible congruence and minimal eventual observable factor for total finite relations, checks every two-/three-state relation, and tests long-period rational interval fixtures and learned tied-attention transition supports. Safe finite task factors pass every true-edge check; continuous neural recurrence diverges at longer horizons. Native/QPU and sound continuous neural abstraction remain open.

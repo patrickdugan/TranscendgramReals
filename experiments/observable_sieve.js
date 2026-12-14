@@ -91,10 +91,46 @@ function experiment(){
     for(const g of gs){if(g.h!==undefined){emit([g.h]);continue;}const qs=Array.from({length:n},(_,q)=>q).filter(q=>g.mask&(1<<q));const t=qs.pop();for(const c of qs)emit([c,t]);emit([t]);for(const c of qs.reverse())emit([c,t]);}
     return {terms:gs.length,one,two,depth:Math.max(...layers)};
   }
-  function qasm(gs,obs){
+  const local={
+    "0":{a:[1,0],b:[0,0],bloch:[0,0,1]},
+    "1":{a:[0,1],b:[0,0],bloch:[0,0,-1]},
+    "+":{a:[Math.SQRT1_2,Math.SQRT1_2],b:[0,0],bloch:[1,0,0]},
+    "-":{a:[Math.SQRT1_2,-Math.SQRT1_2],b:[0,0],bloch:[-1,0,0]},
+    "i":{a:[Math.SQRT1_2,0],b:[0,Math.SQRT1_2],bloch:[0,1,0]}
+  };
+  const patterns=["+++++","0+i1+","1i+0-"];
+  function productInput(pattern){
+    const r=[],i=[];
+    for(let j=0;j<N;j++){
+      let a=1,b=0;
+      for(let q=0;q<n;q++){const l=local[pattern[q]],k=(j>>q)&1,c=l.a[k],d=l.b[k];[a,b]=[a*c-b*d,a*d+b*c];}
+      r.push(a);i.push(b);
+    }
+    return {r,i};
+  }
+  function productExpect(pattern,terms){
+    // No full state vector or dense tensor is materialized.
+    let sum=0,nonzero=0;
+    for(const [p,c] of terms){
+      let w=c;
+      for(let q=0;q<n&&w!==0;q++){
+        const b=1<<q,x=!!(xx(p)&b),z=!!(zz(p)&b);
+        if(x||z)w*=local[pattern[q]].bloch[x?(z?1:0):2];
+      }
+      if(w!==0){sum+=w;nonzero++;}
+    }
+    return {sum,nonzero};
+  }
+  function qasm(gs,obs,pattern){
     const lines=["OPENQASM 2.0;",'include "qelib1.inc";',`qreg q[${n}];`,`creg c[${n}];`];
-    // Fixed |+> input, basis rotations for one requested Pauli observable.
-    for(let q=0;q<n;q++)lines.push(`h q[${q}];`);
+    // Product-state input and basis rotations for one requested Pauli observable.
+    for(let q=0;q<n;q++){
+      const p=pattern[q];
+      if(p==="1")lines.push(`x q[${q}];`);
+      if(p==="+"||p==="-"||p==="i")lines.push(`h q[${q}];`);
+      if(p==="-")lines.push(`z q[${q}];`);
+      if(p==="i")lines.push(`s q[${q}];`);
+    }
     for(const g of gs){
       if(g.h!==undefined){lines.push(`h q[${g.h}];`);continue;}
       const qs=Array.from({length:n},(_,q)=>q).filter(q=>g.mask&(1<<q));const t=qs.pop();
@@ -134,7 +170,7 @@ function experiment(){
       // Blind deletion at the same logical gate count (not same physical depth).
       const order=fused.map((_,j)=>({j,r:r()})).sort((a,b)=>a.r-b.r);
       const deleted=new Set(order.slice(0,sieve.dropped.length).map(x=>x.j)),blind=fused.filter((_,j)=>!deleted.has(j));
-      let err=0,errCone=0,errFuse=0,errUncapped=0,errLazy=0,errBlind=0,lazyVisits=0,lazyPeak=0;
+      let err=0,errCone=0,errFuse=0,errUncapped=0,errLazy=0,errBlind=0,lazyVisits=0,lazyPeak=0,productError=0,productNonzero=0;
       const lazy=os.map(p=>propagate(sieve.gates,p));
       for(const v of lazy){lazyVisits+=v.visits;lazyPeak=Math.max(lazyPeak,v.peak);}
       for(const x of input){
@@ -144,12 +180,23 @@ function experiment(){
           errFuse=Math.max(errFuse,Math.abs(t-v[1]));errCone=Math.max(errCone,Math.abs(t-v[2]));err=Math.max(err,Math.abs(t-v[3]));errUncapped=Math.max(errUncapped,Math.abs(t-v[4]));errBlind=Math.max(errBlind,Math.abs(t-v[5]));errLazy=Math.max(errLazy,Math.abs(t-lazyExpect(x,lazy[j].terms)));
         }
       }
-      check(Math.max(err,errFuse,errCone,errUncapped,errLazy)<1e-10,"observable replay");
+      for(const pattern of patterns){
+        const input=productInput(pattern),out=state(base,input);
+        for(let j=0;j<os.length;j++){
+          const v=productExpect(pattern,lazy[j].terms);
+          productError=Math.max(productError,Math.abs(v.sum-expect(out,os[j])));
+          productNonzero+=v.nonzero;
+        }
+      }
+      check(Math.max(err,errFuse,errCone,errUncapped,errLazy,productError)<1e-10,"observable replay");
       check(sieve.gates.length<=fused.length&&uncapped.gates.length<=sieve.gates.length,"retention counts");
       const bc=cost(base),fc=cost(fused),cc=cost(structural),sc=cost(sieve.gates),uc=cost(uncapped.gates);
-      cases.push({family,root:id,mode,base:bc,fused:fc,cone:cc,sieve:sc,uncapped:uc,blind:cost(blind),err,errFuse,errCone,errUncapped,errLazy,errBlind,lazyVisits,lazyPeak,supportVisits:sieve.visits,peakSupport:sieve.peakSupport,fallback:sieve.fallback});
+      cases.push({family,root:id,mode,base:bc,fused:fc,cone:cc,sieve:sc,uncapped:uc,blind:cost(blind),err,errFuse,errCone,errUncapped,errLazy,errBlind,lazyVisits,lazyPeak,productError,productNonzero,supportVisits:sieve.visits,peakSupport:sieve.peakSupport,fallback:sieve.fallback});
       if(root===0&&mode==="single"){
-        exports.push({family,root:id,observable:"Z0",mask:1,expected:expect(state(base,input[0]),obs[0]),variants:{fused:qasm(fused,obs[0]),cone:qasm(structural,obs[0]),sieve:qasm(sieve.gates,obs[0]),blind:qasm(blind,obs[0])}});
+        for(const pattern of patterns.slice(0,2)){
+          const product=productInput(pattern),expected=expect(state(base,product),obs[0]);
+          exports.push({family,root:id,pattern,observable:"Z0",mask:1,expected,blindExpected:expect(state(blind,product),obs[0]),variants:{fused:qasm(fused,obs[0],pattern),cone:qasm(structural,obs[0],pattern),sieve:qasm(sieve.gates,obs[0],pattern),blind:qasm(blind,obs[0],pattern)}});
+        }
       }
     }
   }
@@ -164,7 +211,7 @@ function experiment(){
   const summary={};const mean=(a,f)=>a.reduce((s,v)=>s+f(v),0)/a.length;
   for(const family of families)for(const mode of ["single","joint"]){
     const a=cases.filter(x=>x.family===family&&x.mode===mode);
-    summary[family+"/"+mode]={depth:Object.fromEntries(["base","fused","cone","sieve","uncapped","blind"].map(k=>[k,mean(a,x=>x[k].depth)])),twoQ:Object.fromEntries(["base","fused","cone","sieve","uncapped","blind"].map(k=>[k,mean(a,x=>x[k].two)])),maxExactError:Math.max(...a.map(x=>Math.max(x.err,x.errLazy,x.errUncapped))),blindFailures:a.filter(x=>x.errBlind>1e-3).length,fallbacks:a.filter(x=>x.fallback).length,meanLazyVisits:mean(a,x=>x.lazyVisits),meanLazyPeak:mean(a,x=>x.lazyPeak)};
+    summary[family+"/"+mode]={depth:Object.fromEntries(["base","fused","cone","sieve","uncapped","blind"].map(k=>[k,mean(a,x=>x[k].depth)])),twoQ:Object.fromEntries(["base","fused","cone","sieve","uncapped","blind"].map(k=>[k,mean(a,x=>x[k].two)])),maxExactError:Math.max(...a.map(x=>Math.max(x.err,x.errLazy,x.errUncapped,x.productError))),blindFailures:a.filter(x=>x.errBlind>1e-3).length,fallbacks:a.filter(x=>x.fallback).length,meanLazyVisits:mean(a,x=>x.lazyVisits),meanLazyPeak:mean(a,x=>x.lazyPeak),meanProductNonzero:mean(a,x=>x.productNonzero)/(patterns.length*(mode==='single'?1:3))};
   }
   return {experiment:"TGR-QSIEVE-02",n,limit,checks,summary,cases,exports};
 }

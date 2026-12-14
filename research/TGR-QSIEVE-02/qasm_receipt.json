@@ -1,0 +1,263 @@
+{
+  "programs": 32,
+  "checks": 5954,
+  "maxError": 2.4424906541753444e-15,
+  "results": [
+    {
+      "family": "commuting_readout",
+      "pattern": "+++++",
+      "variant": "fused",
+      "expected": -4.371503159461554e-16,
+      "actual": -3.8163916471489756e-16,
+      "absError": 5.551115123125783e-17
+    },
+    {
+      "family": "commuting_readout",
+      "pattern": "+++++",
+      "variant": "cone",
+      "expected": -4.371503159461554e-16,
+      "actual": -5.134781488891349e-16,
+      "absError": 7.632783294297951e-17
+    },
+    {
+      "family": "commuting_readout",
+      "pattern": "+++++",
+      "variant": "sieve",
+      "expected": -4.371503159461554e-16,
+      "actual": 0,
+      "absError": 4.371503159461554e-16
+    },
+    {
+      "family": "commuting_readout",
+      "pattern": "+++++",
+      "variant": "blind",
+      "expected": 0,
+      "actual": 0,
+      "absError": 0
+    },
+    {
+      "family": "commuting_readout",
+      "pattern": "0+i1+",
+      "variant": "fused",
+      "expected": 1.0000000000000027,
+      "actual": 1.0000000000000022,
+      "absError": 4.440892098500626e-16
+    },
+    {
+      "family": "commuting_readout",
+      "pattern": "0+i1+",
+      "variant": "cone",
+      "expected": 1.0000000000000027,
+      "actual": 1.0000000000000022,
+      "absError": 4.440892098500626e-16
+    },
+    {
+      "family": "commuting_readout",
+      "pattern": "0+i1+",
+      "variant": "sieve",
+      "expected": 1.0000000000000027,
+      "actual": 1.0000000000000002,
+      "absError": 2.4424906541753444e-15
+    },
+    {
+      "family": "commuting_readout",
+      "pattern": "0+i1+",
+      "variant": "blind",
+      "expected": 1.0000000000000002,
+      "actual": 1.0000000000000002,
+      "absError": 0
+    },
+    {
+      "family": "localized",
+      "pattern": "+++++",
+      "variant": "fused",
+      "expected": -0.05686697889032245,
+      "actual": -0.05686697889032262,
+      "absError": 1.6653345369377348e-16
+    },
+    {
+      "family": "localized",
+      "pattern": "+++++",
+      "variant": "cone",
+      "expected": -0.05686697889032245,
+      "actual": -0.05686697889032212,
+      "absError": 3.3306690738754696e-16
+    },
+    {
+      "family": "localized",
+      "pattern": "+++++",
+      "variant": "sieve",
+      "expected": -0.05686697889032245,
+      "actual": -0.05686697889032232,
+      "absError": 1.3183898417423734e-16
+    },
+    {
+      "family": "localized",
+      "pattern": "+++++",
+      "variant": "blind",
+      "expected": 0,
+      "actual": 0,
+      "absError": 0
+    },
+    {
+      "family": "localized",
+      "pattern": "0+i1+",
+      "variant": "fused",
+      "expected": 0.003047077140010606,
+      "actual": 0.0030470771400103944,
+      "absError": 2.1163626406917047e-16
+    },
+    {
+      "family": "localized",
+      "pattern": "0+i1+",
+      "variant": "cone",
+      "expected": 0.003047077140010606,
+      "actual": 0.003047077140010568,
+      "absError": 3.8163916471489756e-17
+    },
+    {
+      "family": "localized",
+      "pattern": "0+i1+",
+      "variant": "sieve",
+      "expected": 0.003047077140010606,
+      "actual": 0.0030470771400105123,
+      "absError": 9.367506770274758e-17
+    },
+    {
+      "family": "localized",
+      "pattern": "0+i1+",
+      "variant": "blind",
+      "expected": 1.0000000000000013,
+      "actual": 1.0000000000000013,
+      "absError": 0
+    },
+    {
+      "family": "generic",
+      "pattern": "+++++",
+      "variant": "fused",
+      "expected": -0.017779917856589937,
+      "actual": -0.01777991785658989,
+      "absError": 4.85722573273506e-17
+    },
+    {
+      "family": "generic",
+      "pattern": "+++++",
+      "variant": "cone",
+      "expected": -0.017779917856589937,
+      "actual": -0.017779917856589972,
+      "absError": 3.469446951953614e-17
+    },
+    {
+      "family": "generic",
+      "pattern": "+++++",
+      "variant": "sieve",
+      "expected": -0.017779917856589937,
+      "actual": -0.017779917856589902,
+      "absError": 3.469446951953614e-17
+    },
+    {
+      "family": "generic",
+      "pattern": "+++++",
+      "variant": "blind",
+      "expected": 8.326672684688674e-17,
+      "actual": 8.326672684688674e-17,
+      "absError": 0
+    },
+    {
+      "family": "generic",
+      "pattern": "0+i1+",
+      "variant": "fused",
+      "expected": -0.04352485188739086,
+      "actual": -0.04352485188739087,
+      "absError": 1.3877787807814457e-17
+    },
+    {
+      "family": "generic",
+      "pattern": "0+i1+",
+      "variant": "cone",
+      "expected": -0.04352485188739086,
+      "actual": -0.0435248518873908,
+      "absError": 5.551115123125783e-17
+    },
+    {
+      "family": "generic",
+      "pattern": "0+i1+",
+      "variant": "sieve",
+      "expected": -0.04352485188739086,
+      "actual": -0.04352485188739074,
+      "absError": 1.1796119636642288e-16
+    },
+    {
+      "family": "generic",
+      "pattern": "0+i1+",
+      "variant": "blind",
+      "expected": 1.6653345369377348e-16,
+      "actual": 1.6653345369377348e-16,
+      "absError": 0
+    },
+    {
+      "family": "dense_mixing",
+      "pattern": "+++++",
+      "variant": "fused",
+      "expected": -0.06660305760912492,
+      "actual": -0.06660305760912481,
+      "absError": 1.1102230246251565e-16
+    },
+    {
+      "family": "dense_mixing",
+      "pattern": "+++++",
+      "variant": "cone",
+      "expected": -0.06660305760912492,
+      "actual": -0.06660305760912469,
+      "absError": 2.3592239273284576e-16
+    },
+    {
+      "family": "dense_mixing",
+      "pattern": "+++++",
+      "variant": "sieve",
+      "expected": -0.06660305760912492,
+      "actual": -0.06660305760912474,
+      "absError": 1.8041124150158794e-16
+    },
+    {
+      "family": "dense_mixing",
+      "pattern": "+++++",
+      "variant": "blind",
+      "expected": 0.04848284121380428,
+      "actual": 0.04848284121380428,
+      "absError": 0
+    },
+    {
+      "family": "dense_mixing",
+      "pattern": "0+i1+",
+      "variant": "fused",
+      "expected": 0.22445512644360288,
+      "actual": 0.22445512644360238,
+      "absError": 4.996003610813204e-16
+    },
+    {
+      "family": "dense_mixing",
+      "pattern": "0+i1+",
+      "variant": "cone",
+      "expected": 0.22445512644360288,
+      "actual": 0.22445512644360222,
+      "absError": 6.661338147750939e-16
+    },
+    {
+      "family": "dense_mixing",
+      "pattern": "0+i1+",
+      "variant": "sieve",
+      "expected": 0.22445512644360288,
+      "actual": 0.2244551264436022,
+      "absError": 6.938893903907228e-16
+    },
+    {
+      "family": "dense_mixing",
+      "pattern": "0+i1+",
+      "variant": "blind",
+      "expected": 0.24041357824443935,
+      "actual": 0.24041357824443935,
+      "absError": 0
+    }
+  ]
+}

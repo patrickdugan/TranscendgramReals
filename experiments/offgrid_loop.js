@@ -1,5 +1,5 @@
 "use strict";
-function experiment(){
+function experiment(mode){
   "use strict";
   const H=8,I=4,O=3,P=8,T=16,TRAIN=220,B=12,ROOTS=4;
   let checks=0;const check=(x,m)=>{if(!x)throw Error(m);checks++};
@@ -174,6 +174,7 @@ function experiment(){
       const norm2=Math.min(Math.sqrt(L*L1),Math.sqrt(W.reduce((s,row)=>s+l2(row),0)),Math.max(0,M.reduce((s,row,i)=>s+row[i],0))**(1/16));
       return {best,ar,rows,absRows,L,norm2,read,choice:select(p,dev)};
     }
+    if(mode==="helpers")return {train,make,forward,prepare,P,H,O,ROOTS,sign,dot};
     const allcases=[];
     for(const kind of ["periodic","detuned"])for(let i=0;i<ROOTS;i++){
       const seed=81000+i+(kind==="detuned"?100:0),p=train(seed,kind),dev=make(seed+20000,48,kind),test=make(seed+40000,96,kind),c=prepare(p,dev);
@@ -213,4 +214,4 @@ function experiment(){
   }
   return offgrid();
 }
-console.log(JSON.stringify(experiment(),null,2));
+if(typeof module!=="undefined"){module.exports={experiment};if(require.main===module)console.log(JSON.stringify(experiment(),null,2));}else console.log(JSON.stringify(experiment(),null,2));

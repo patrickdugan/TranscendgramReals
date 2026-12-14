@@ -1,0 +1,173 @@
+{
+  "experiment": "TGR-RELATION-SIEVE-01",
+  "checks": 430340,
+  "exhaustive": {
+    "relationCases": 352,
+    "labelCases": 2780,
+    "partitionChecks": 3124,
+    "possible": 1048,
+    "impossible": 1732
+  },
+  "cases": [
+    {
+      "root": 0,
+      "periods": [
+        5,
+        7
+      ],
+      "states": 288,
+      "edges": 768,
+      "stable": 36,
+      "quotient": 12,
+      "maximal": 12,
+      "meanThreshold": 0.8333333333333334,
+      "maxThreshold": 2,
+      "immediate": 144,
+      "huge": 288,
+      "faultStatus": "IMPOSSIBLE",
+      "faultMaximal": 8,
+      "localStates": 168,
+      "localQuotient": 7
+    },
+    {
+      "root": 1,
+      "periods": [
+        7,
+        11
+      ],
+      "states": 432,
+      "edges": 1152,
+      "stable": 54,
+      "quotient": 18,
+      "maximal": 18,
+      "meanThreshold": 0.8333333333333334,
+      "maxThreshold": 2,
+      "immediate": 216,
+      "huge": 432,
+      "faultStatus": "IMPOSSIBLE",
+      "faultMaximal": 12,
+      "localStates": 264,
+      "localQuotient": 11
+    },
+    {
+      "root": 2,
+      "periods": [
+        11,
+        13
+      ],
+      "states": 576,
+      "edges": 1536,
+      "stable": 72,
+      "quotient": 24,
+      "maximal": 24,
+      "meanThreshold": 0.8333333333333334,
+      "maxThreshold": 2,
+      "immediate": 288,
+      "huge": 576,
+      "faultStatus": "IMPOSSIBLE",
+      "faultMaximal": 14,
+      "localStates": 312,
+      "localQuotient": 13
+    },
+    {
+      "root": 3,
+      "periods": [
+        5,
+        13
+      ],
+      "states": 432,
+      "edges": 1152,
+      "stable": 54,
+      "quotient": 18,
+      "maximal": 18,
+      "meanThreshold": 0.8333333333333334,
+      "maxThreshold": 2,
+      "immediate": 216,
+      "huge": 432,
+      "faultStatus": "IMPOSSIBLE",
+      "faultMaximal": 14,
+      "localStates": 312,
+      "localQuotient": 13
+    },
+    {
+      "root": 4,
+      "periods": [
+        5,
+        7
+      ],
+      "states": 288,
+      "edges": 768,
+      "stable": 36,
+      "quotient": 12,
+      "maximal": 12,
+      "meanThreshold": 0.8333333333333334,
+      "maxThreshold": 2,
+      "immediate": 144,
+      "huge": 288,
+      "faultStatus": "IMPOSSIBLE",
+      "faultMaximal": 8,
+      "localStates": 168,
+      "localQuotient": 7
+    },
+    {
+      "root": 5,
+      "periods": [
+        7,
+        11
+      ],
+      "states": 432,
+      "edges": 1152,
+      "stable": 54,
+      "quotient": 18,
+      "maximal": 18,
+      "meanThreshold": 0.8333333333333334,
+      "maxThreshold": 2,
+      "immediate": 216,
+      "huge": 432,
+      "faultStatus": "IMPOSSIBLE",
+      "faultMaximal": 12,
+      "localStates": 264,
+      "localQuotient": 11
+    },
+    {
+      "root": 6,
+      "periods": [
+        11,
+        13
+      ],
+      "states": 576,
+      "edges": 1536,
+      "stable": 72,
+      "quotient": 24,
+      "maximal": 24,
+      "meanThreshold": 0.8333333333333334,
+      "maxThreshold": 2,
+      "immediate": 288,
+      "huge": 576,
+      "faultStatus": "IMPOSSIBLE",
+      "faultMaximal": 14,
+      "localStates": 312,
+      "localQuotient": 13
+    },
+    {
+      "root": 7,
+      "periods": [
+        5,
+        13
+      ],
+      "states": 432,
+      "edges": 1152,
+      "stable": 54,
+      "quotient": 18,
+      "maximal": 18,
+      "meanThreshold": 0.8333333333333334,
+      "maxThreshold": 2,
+      "immediate": 216,
+      "huge": 432,
+      "faultStatus": "IMPOSSIBLE",
+      "faultMaximal": 14,
+      "localStates": 312,
+      "localQuotient": 13
+    }
+  ]
+}

@@ -18,3 +18,7 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 ## Observable-directed lazy contraction
 
 [TGR-QSIEVE-02](research/TGR-QSIEVE-02/REPORT.md) derives a backward Pauli support sieve and product-state lazy contraction. The generic single-readout panel reduces mean ideal depth 94.25 -> 71.5 after phase fusion. Dense mixing and joint readouts constrain savings. The receipt includes 32 QASM programs with independent primitive-gate replay. Native transpilation and QPU execution are open.
+
+## Trained Fourier loops
+
+[TGR-FOURIER-LOOP-01–03](research/TGR-FOURIER-LOOP-01/REPORT.md) trains small tied-core oscillator models, tests frozen causal Fourier masks and compares off-grid/linear forecasts. Deterministic terminal guards have zero coverage. Independently calibrated selective endpoint forecasts project 48.95% fewer recurrence steps at 0.256% conditional mismatch in a synthetic held-out panel. Real models, physical QPU runs and measured runtime are open.

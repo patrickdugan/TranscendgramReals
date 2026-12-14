@@ -58,6 +58,32 @@ function pilot() {
     if(det>0){const n=Math.hypot(a+d,c-b);return [(a+d)/n,(b-c)/n,(c-b)/n,(a+d)/n];}
     const n=Math.hypot(a-d,b+c);return [(a-d)/n,(b+c)/n,(b+c)/n,(d-a)/n];
   }
+  function spectralClip(a) {
+    const [x,y,z,t]=a, u=x*x+z*z, v=x*y+z*t, w=y*y+t*t;
+    const phi=.5*Math.atan2(2*v,u-w), c=Math.cos(phi), s=Math.sin(phi);
+    const l1=Math.hypot(x*c+y*s,z*c+t*s), l2=Math.hypot(-x*s+y*c,-z*s+t*c);
+    const k1=1/Math.max(1,l1), k2=1/Math.max(1,l2);
+    const b00=k1*c*c+k2*s*s, b01=(k1-k2)*c*s, b11=k1*s*s+k2*c*c;
+    return [x*b00+y*b01,x*b01+y*b11,z*b00+t*b01,z*b01+t*b11];
+  }
+  function nuclear(a){return Math.sqrt(dot(a,a)+2*Math.abs(a[0]*a[3]-a[1]*a[2]));}
+  function opnorm(a){const [x,y,z,t]=a;return Math.sqrt((dot(a,a)+Math.hypot(x*x+z*z-y*y-t*t,2*(x*y+z*t)))/2);}
+  function metricSpectral(m,g){
+    // Minimize a convex quadratic over the matrix spectral ball.
+    const L=Math.max(...m.map(r=>r.reduce((s,v)=>s+Math.abs(v),0)));
+    let d=zeros(4), gap=Infinity;
+    for(let i=0;i<512;i++){
+      const a=sub(g,m.map(r=>dot(r,d)));
+      gap=nuclear(a)-dot(a,d);
+      if(gap<=1e-8*Math.max(1,norm(g)))break;
+      d=spectralClip(add(d,scale(a,1/L)));
+    }
+    const a=sub(g,m.map(r=>dot(r,d)));
+    gap=nuclear(a)-dot(a,d);
+    check(opnorm(d)<=1+1e-12 && gap>=-1e-12,"spectral feasibility and gap");
+    check(gap<=1e-6*Math.max(1,norm(g)),"spectral solve gap");
+    return d;
+  }
   function guard(w,v,data,depth){
     let c=0,q=0;
     const per=Array.from({length:depth},()=>[0,0]);
@@ -67,7 +93,7 @@ function pilot() {
     }
     for(const row of per){c=Math.max(c,row[0]);q=Math.max(q,row[1]);}return [c,q];
   }
-  const arms=["raw","polar","classical","quantum","hybrid"], results={};
+  const arms=["raw","polar","classical","quantum","hybrid","hybrid_polar","hybrid_spectral"], results={};
   for(const a of arms)results[a]=[];
   const budget=.02, depth=3, steps=30, ridge=.05, roots=16;
   for(let root=0;root<roots;root++){
@@ -88,7 +114,8 @@ function pilot() {
         else if(arm!=="raw"){
           const [c,q]=metrics(w,train,depth);
           const m=c.map((row,i)=>row.map((v,j)=>(arm==="quantum"?0:v)+(arm==="classical"?0:q[i][j])+(i===j?ridge:0)));
-          d=solve(m,g);
+          d=arm==="hybrid_spectral"?metricSpectral(m,g):solve(m,g);
+          if(arm==="hybrid_polar")d=polar(d);
           check(dot(d,g)>=-1e-10,"metric descent");
         }
         if(norm(d)<1e-12){zero++;continue;}

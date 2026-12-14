@@ -10,3 +10,7 @@ The first candidate is a metric-aware spectral update with separate classical Fi
 - [Deterministic public fixture receipt](research/TGR-HYBRID-MUON-01/receipt.json)
 
 Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no dependencies, credentials, model weights, downloads, or hardware allocations. The receipt is deliberately small and generated from public seeds.
+
+## Fourier sieve
+
+[TGR-FOURIER-SIEVE-01](research/TGR-FOURIER-SIEVE-01/REPORT.md) tests exact cyclotomic loop-mode interventions and lazy commuting phase fusion with a rational error budget. Run `node experiments/fourier_sieve.js`. The favorable circuit depth reduction is synthetic; QPU and real model gates remain open.

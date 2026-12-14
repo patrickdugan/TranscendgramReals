@@ -30,3 +30,7 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 ## Context-specific semigroups and quantum powers
 
 [TGR-CONTEXT-OPERATOR-02](research/TGR-CONTEXT-OPERATOR-02/REPORT.md) learns compact context-conditioned transitions on graph-identity-disjoint pools; all 98,304 endpoint records match task/core, with an exact rational-chain guard and measured CPU microbenchmarks. [TGR-QPOWER-01](research/TGR-QPOWER-01/REPORT.md) exhaustively certifies a weighted three-qubit reversible gate-family compiler and directly synthesizes learned permutation powers. Native transpilation and QPU validation remain open.
+
+## Reversible latent factors
+
+[TGR-LATENT-FACTOR-01](research/TGR-LATENT-FACTOR-01/REPORT.md) learns an opaque-state instruction interpreter, extracts its finite word dynamics and proves the maximal reversible retraction and minimal eventual observable quotient. 76,800 compiled task answers match, with 35 longer-horizon discrepancies against uninterrupted neural recurrence. The selected observable fits a mean 1.25125-bit factor instead of the four-bit full state. Exact two-bit circuit synthesis is prepared; real transformer and QPU qualification remain open.

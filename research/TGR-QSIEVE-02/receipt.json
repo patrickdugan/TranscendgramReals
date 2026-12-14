@@ -21,11 +21,12 @@
         "uncapped": 0,
         "blind": 0
       },
-      "maxExactError": 7.771561172376096e-16,
+      "maxExactError": 3.552713678800501e-15,
       "blindFailures": 0,
       "fallbacks": 0,
       "meanLazyVisits": 0,
-      "meanLazyPeak": 1
+      "meanLazyPeak": 1,
+      "meanProductNonzero": 0.6666666666666666
     },
     "commuting_readout/joint": {
       "depth": {
@@ -44,11 +45,12 @@
         "uncapped": 66.375,
         "blind": 68
       },
-      "maxExactError": 1.9984014443252818e-15,
+      "maxExactError": 3.552713678800501e-15,
       "blindFailures": 15,
       "fallbacks": 16,
       "meanLazyVisits": 7098.375,
-      "meanLazyPeak": 205.25
+      "meanLazyPeak": 205.25,
+      "meanProductNonzero": 6.1875
     },
     "localized/single": {
       "depth": {
@@ -67,11 +69,12 @@
         "uncapped": 18.125,
         "blind": 20
       },
-      "maxExactError": 2.55351295663786e-15,
+      "maxExactError": 2.7755575615628914e-15,
       "blindFailures": 16,
       "fallbacks": 0,
       "meanLazyVisits": 54.5,
-      "meanLazyPeak": 3.9375
+      "meanLazyPeak": 3.9375,
+      "meanProductNonzero": 0.9791666666666666
     },
     "localized/joint": {
       "depth": {
@@ -90,11 +93,12 @@
         "uncapped": 54.75,
         "blind": 54
       },
-      "maxExactError": 2.7755575615628914e-15,
+      "maxExactError": 3.774758283725532e-15,
       "blindFailures": 14,
       "fallbacks": 8,
       "meanLazyVisits": 1620.3125,
-      "meanLazyPeak": 48.375
+      "meanLazyPeak": 48.375,
+      "meanProductNonzero": 2.423611111111111
     },
     "generic/single": {
       "depth": {
@@ -113,11 +117,12 @@
         "uncapped": 55.125,
         "blind": 56
       },
-      "maxExactError": 2.3314683517128287e-15,
+      "maxExactError": 4.3298697960381105e-15,
       "blindFailures": 16,
       "fallbacks": 14,
       "meanLazyVisits": 6199.5,
-      "meanLazyPeak": 332.75
+      "meanLazyPeak": 332.75,
+      "meanProductNonzero": 10.270833333333334
     },
     "generic/joint": {
       "depth": {
@@ -136,11 +141,12 @@
         "uncapped": 73.125,
         "blind": 74.5
       },
-      "maxExactError": 2.3314683517128287e-15,
+      "maxExactError": 4.3298697960381105e-15,
       "blindFailures": 12,
       "fallbacks": 16,
       "meanLazyVisits": 24258.5,
-      "meanLazyPeak": 479.1875
+      "meanLazyPeak": 479.1875,
+      "meanProductNonzero": 11.833333333333334
     },
     "dense_mixing/single": {
       "depth": {
@@ -163,7 +169,8 @@
       "blindFailures": 16,
       "fallbacks": 16,
       "meanLazyVisits": 52998.1875,
-      "meanLazyPeak": 1022.9375
+      "meanLazyPeak": 1022.9375,
+      "meanProductNonzero": 31
     },
     "dense_mixing/joint": {
       "depth": {
@@ -182,11 +189,12 @@
         "uncapped": 130.125,
         "blind": 127.75
       },
-      "maxExactError": 8.992806499463768e-15,
+      "maxExactError": 9.43689570931383e-15,
       "blindFailures": 13,
       "fallbacks": 16,
       "meanLazyVisits": 162947.1875,
-      "meanLazyPeak": 1023
+      "meanLazyPeak": 1023,
+      "meanProductNonzero": 31
     }
   },
   "cases": [
@@ -238,6 +246,8 @@
       "errBlind": 2.636779683484747e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 2.6645352591003757e-15,
+      "productNonzero": 2,
       "supportVisits": 59,
       "peakSupport": 1,
       "fallback": false
@@ -290,6 +300,8 @@
       "errBlind": 0.3495196347702755,
       "lazyVisits": 4047,
       "lazyPeak": 201,
+      "productError": 2.6645352591003757e-15,
+      "productNonzero": 41,
       "supportVisits": 638,
       "peakSupport": 68,
       "fallback": true
@@ -342,6 +354,8 @@
       "errBlind": 6.938893903907228e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 3.552713678800501e-15,
+      "productNonzero": 2,
       "supportVisits": 58,
       "peakSupport": 1,
       "fallback": false
@@ -394,6 +408,8 @@
       "errBlind": 0.11659213690930918,
       "lazyVisits": 5783,
       "lazyPeak": 252,
+      "productError": 3.552713678800501e-15,
+      "productNonzero": 47,
       "supportVisits": 788,
       "peakSupport": 67,
       "fallback": true
@@ -446,6 +462,8 @@
       "errBlind": 4.163336342344337e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 2.886579864025407e-15,
+      "productNonzero": 2,
       "supportVisits": 60,
       "peakSupport": 1,
       "fallback": false
@@ -498,6 +516,8 @@
       "errBlind": 0.16972113109630135,
       "lazyVisits": 11586,
       "lazyPeak": 255,
+      "productError": 2.886579864025407e-15,
+      "productNonzero": 75,
       "supportVisits": 441,
       "peakSupport": 80,
       "fallback": true
@@ -550,6 +570,8 @@
       "errBlind": 4.996003610813204e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 2,
       "supportVisits": 59,
       "peakSupport": 1,
       "fallback": false
@@ -602,6 +624,8 @@
       "errBlind": 0.29104657578673554,
       "lazyVisits": 4575,
       "lazyPeak": 121,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 33,
       "supportVisits": 624,
       "peakSupport": 84,
       "fallback": true
@@ -654,6 +678,8 @@
       "errBlind": 2.7755575615628914e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 2.220446049250313e-15,
+      "productNonzero": 2,
       "supportVisits": 58,
       "peakSupport": 1,
       "fallback": false
@@ -706,6 +732,8 @@
       "errBlind": 0.2113888548953415,
       "lazyVisits": 5453,
       "lazyPeak": 160,
+      "productError": 2.220446049250313e-15,
+      "productNonzero": 45,
       "supportVisits": 813,
       "peakSupport": 91,
       "fallback": true
@@ -758,6 +786,8 @@
       "errBlind": 7.771561172376096e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 2,
       "supportVisits": 55,
       "peakSupport": 1,
       "fallback": false
@@ -810,6 +840,8 @@
       "errBlind": 0.4505689608419735,
       "lazyVisits": 5932,
       "lazyPeak": 192,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 46,
       "supportVisits": 547,
       "peakSupport": 73,
       "fallback": true
@@ -862,6 +894,8 @@
       "errBlind": 3.7470027081099033e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 2,
       "supportVisits": 60,
       "peakSupport": 1,
       "fallback": false
@@ -914,6 +948,8 @@
       "errBlind": 0.3665218383935909,
       "lazyVisits": 5886,
       "lazyPeak": 216,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 62,
       "supportVisits": 340,
       "peakSupport": 73,
       "fallback": true
@@ -966,6 +1002,8 @@
       "errBlind": 5.273559366969494e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 2.6645352591003757e-15,
+      "productNonzero": 2,
       "supportVisits": 59,
       "peakSupport": 1,
       "fallback": false
@@ -1018,6 +1056,8 @@
       "errBlind": 0.5433453190256657,
       "lazyVisits": 6310,
       "lazyPeak": 126,
+      "productError": 2.6645352591003757e-15,
+      "productNonzero": 60,
       "supportVisits": 338,
       "peakSupport": 70,
       "fallback": true
@@ -1070,6 +1110,8 @@
       "errBlind": 6.938893903907228e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 2,
       "supportVisits": 57,
       "peakSupport": 1,
       "fallback": false
@@ -1122,6 +1164,8 @@
       "errBlind": 0.31190032999517536,
       "lazyVisits": 11554,
       "lazyPeak": 255,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 74,
       "supportVisits": 739,
       "peakSupport": 92,
       "fallback": true
@@ -1174,6 +1218,8 @@
       "errBlind": 4.891920202254596e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 2.6645352591003757e-15,
+      "productNonzero": 2,
       "supportVisits": 57,
       "peakSupport": 1,
       "fallback": false
@@ -1226,6 +1272,8 @@
       "errBlind": 0.4266712348556601,
       "lazyVisits": 6259,
       "lazyPeak": 186,
+      "productError": 2.6645352591003757e-15,
+      "productNonzero": 56,
       "supportVisits": 333,
       "peakSupport": 66,
       "fallback": true
@@ -1278,6 +1326,8 @@
       "errBlind": 2.7755575615628914e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 2,
       "supportVisits": 57,
       "peakSupport": 1,
       "fallback": false
@@ -1330,6 +1380,8 @@
       "errBlind": 0.7304589237262381,
       "lazyVisits": 10350,
       "lazyPeak": 254,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 77,
       "supportVisits": 516,
       "peakSupport": 65,
       "fallback": true
@@ -1382,6 +1434,8 @@
       "errBlind": 9.497611030973019e-17,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 2,
       "supportVisits": 57,
       "peakSupport": 1,
       "fallback": false
@@ -1434,6 +1488,8 @@
       "errBlind": 0.32734317790954015,
       "lazyVisits": 6007,
       "lazyPeak": 184,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 36,
       "supportVisits": 487,
       "peakSupport": 65,
       "fallback": true
@@ -1486,6 +1542,8 @@
       "errBlind": 2.7755575615628914e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 2.886579864025407e-15,
+      "productNonzero": 2,
       "supportVisits": 57,
       "peakSupport": 1,
       "fallback": false
@@ -1538,6 +1596,8 @@
       "errBlind": 0.31008565608948024,
       "lazyVisits": 3565,
       "lazyPeak": 124,
+      "productError": 2.886579864025407e-15,
+      "productNonzero": 33,
       "supportVisits": 897,
       "peakSupport": 110,
       "fallback": true
@@ -1590,6 +1650,8 @@
       "errBlind": 2.7755575615628914e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 2,
       "supportVisits": 57,
       "peakSupport": 1,
       "fallback": false
@@ -1642,6 +1704,8 @@
       "errBlind": 2.220446049250313e-16,
       "lazyVisits": 11941,
       "lazyPeak": 255,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 77,
       "supportVisits": 418,
       "peakSupport": 91,
       "fallback": true
@@ -1694,6 +1758,8 @@
       "errBlind": 4.579669976578771e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 3.552713678800501e-15,
+      "productNonzero": 2,
       "supportVisits": 55,
       "peakSupport": 1,
       "fallback": false
@@ -1746,6 +1812,8 @@
       "errBlind": 0.6263610067889791,
       "lazyVisits": 7869,
       "lazyPeak": 249,
+      "productError": 3.552713678800501e-15,
+      "productNonzero": 57,
       "supportVisits": 282,
       "peakSupport": 73,
       "fallback": true
@@ -1798,6 +1866,8 @@
       "errBlind": 3.972516759986888e-16,
       "lazyVisits": 0,
       "lazyPeak": 1,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 2,
       "supportVisits": 59,
       "peakSupport": 1,
       "fallback": false
@@ -1850,6 +1920,8 @@
       "errBlind": 0.15836724013109596,
       "lazyVisits": 6457,
       "lazyPeak": 254,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 72,
       "supportVisits": 737,
       "peakSupport": 71,
       "fallback": true
@@ -1902,6 +1974,8 @@
       "errBlind": 0.15434139428247035,
       "lazyVisits": 44,
       "lazyPeak": 4,
+      "productError": 2.3592239273284576e-16,
+      "productNonzero": 3,
       "supportVisits": 140,
       "peakSupport": 4,
       "fallback": false
@@ -1954,6 +2028,8 @@
       "errBlind": 0.7530810899653416,
       "lazyVisits": 2223,
       "lazyPeak": 62,
+      "productError": 2.886579864025407e-15,
+      "productNonzero": 26,
       "supportVisits": 1356,
       "peakSupport": 67,
       "fallback": true
@@ -2006,6 +2082,8 @@
       "errBlind": 0.07556489177158676,
       "lazyVisits": 62,
       "lazyPeak": 4,
+      "productError": 2.4424906541753444e-15,
+      "productNonzero": 3,
       "supportVisits": 183,
       "peakSupport": 4,
       "fallback": false
@@ -2058,6 +2136,8 @@
       "errBlind": 0.5726670434463412,
       "lazyVisits": 1675,
       "lazyPeak": 60,
+      "productError": 2.4424906541753444e-15,
+      "productNonzero": 26,
       "supportVisits": 776,
       "peakSupport": 66,
       "fallback": true
@@ -2110,6 +2190,8 @@
       "errBlind": 0.6813844702448163,
       "lazyVisits": 39,
       "lazyPeak": 4,
+      "productError": 2.1094237467877974e-15,
+      "productNonzero": 3,
       "supportVisits": 127,
       "peakSupport": 4,
       "fallback": false
@@ -2162,6 +2244,8 @@
       "errBlind": 1.3884458049710762,
       "lazyVisits": 1966,
       "lazyPeak": 63,
+      "productError": 2.55351295663786e-15,
+      "productNonzero": 27,
       "supportVisits": 918,
       "peakSupport": 65,
       "fallback": true
@@ -2214,6 +2298,8 @@
       "errBlind": 1.5071485837541956,
       "lazyVisits": 60,
       "lazyPeak": 4,
+      "productError": 1.4432899320127035e-15,
+      "productNonzero": 3,
       "supportVisits": 174,
       "peakSupport": 4,
       "fallback": false
@@ -2266,6 +2352,8 @@
       "errBlind": 0.352204364590063,
       "lazyVisits": 2088,
       "lazyPeak": 63,
+      "productError": 1.5543122344752192e-15,
+      "productNonzero": 27,
       "supportVisits": 871,
       "peakSupport": 65,
       "fallback": true
@@ -2318,6 +2406,8 @@
       "errBlind": 0.5749599736795421,
       "lazyVisits": 68,
       "lazyPeak": 4,
+      "productError": 3.608224830031759e-16,
+      "productNonzero": 3,
       "supportVisits": 198,
       "peakSupport": 4,
       "fallback": false
@@ -2370,6 +2460,8 @@
       "errBlind": 0.06141368476763928,
       "lazyVisits": 2228,
       "lazyPeak": 62,
+      "productError": 2.275957200481571e-15,
+      "productNonzero": 27,
       "supportVisits": 1496,
       "peakSupport": 67,
       "fallback": true
@@ -2422,6 +2514,8 @@
       "errBlind": 0.30508514368726425,
       "lazyVisits": 52,
       "lazyPeak": 4,
+      "productError": 1.9984014443252818e-15,
+      "productNonzero": 3,
       "supportVisits": 150,
       "peakSupport": 4,
       "fallback": false
@@ -2474,6 +2568,8 @@
       "errBlind": 0.691829622472262,
       "lazyVisits": 1240,
       "lazyPeak": 39,
+      "productError": 2.1094237467877974e-15,
+      "productNonzero": 20,
       "supportVisits": 1264,
       "peakSupport": 47,
       "fallback": false
@@ -2526,6 +2622,8 @@
       "errBlind": 1.1717965116082736,
       "lazyVisits": 38,
       "lazyPeak": 4,
+      "productError": 1.887379141862766e-15,
+      "productNonzero": 3,
       "supportVisits": 115,
       "peakSupport": 4,
       "fallback": false
@@ -2578,6 +2676,8 @@
       "errBlind": 2.498001805406602e-16,
       "lazyVisits": 1795,
       "lazyPeak": 58,
+      "productError": 2.886579864025407e-15,
+      "productNonzero": 22,
       "supportVisits": 1795,
       "peakSupport": 65,
       "fallback": true
@@ -2630,6 +2730,8 @@
       "errBlind": 0.5470392166003493,
       "lazyVisits": 68,
       "lazyPeak": 4,
+      "productError": 1.7763568394002505e-15,
+      "productNonzero": 3,
       "supportVisits": 196,
       "peakSupport": 4,
       "fallback": false
@@ -2682,6 +2784,8 @@
       "errBlind": 0.09541710468380842,
       "lazyVisits": 1519,
       "lazyPeak": 32,
+      "productError": 2.55351295663786e-15,
+      "productNonzero": 18,
       "supportVisits": 1544,
       "peakSupport": 40,
       "fallback": false
@@ -2734,6 +2838,8 @@
       "errBlind": 0.42795635994963177,
       "lazyVisits": 46,
       "lazyPeak": 4,
+      "productError": 2.4424906541753444e-15,
+      "productNonzero": 3,
       "supportVisits": 148,
       "peakSupport": 4,
       "fallback": false
@@ -2786,6 +2892,8 @@
       "errBlind": 0.6160828602795236,
       "lazyVisits": 909,
       "lazyPeak": 36,
+      "productError": 2.4424906541753444e-15,
+      "productNonzero": 17,
       "supportVisits": 947,
       "peakSupport": 44,
       "fallback": false
@@ -2838,6 +2946,8 @@
       "errBlind": 0.23567569507720865,
       "lazyVisits": 58,
       "lazyPeak": 4,
+      "productError": 4.163336342344337e-16,
+      "productNonzero": 3,
       "supportVisits": 170,
       "peakSupport": 4,
       "fallback": false
@@ -2890,6 +3000,8 @@
       "errBlind": 0.17426634857296452,
       "lazyVisits": 1510,
       "lazyPeak": 30,
+      "productError": 2.220446049250313e-15,
+      "productNonzero": 15,
       "supportVisits": 1525,
       "peakSupport": 38,
       "fallback": false
@@ -2942,6 +3054,8 @@
       "errBlind": 0.598716382531768,
       "lazyVisits": 48,
       "lazyPeak": 3,
+      "productError": 1.0547118733938987e-15,
+      "productNonzero": 2,
       "supportVisits": 146,
       "peakSupport": 3,
       "fallback": false
@@ -2994,6 +3108,8 @@
       "errBlind": 0.283382667674309,
       "lazyVisits": 973,
       "lazyPeak": 42,
+      "productError": 3.774758283725532e-15,
+      "productNonzero": 16,
       "supportVisits": 1030,
       "peakSupport": 46,
       "fallback": false
@@ -3046,6 +3162,8 @@
       "errBlind": 0.24596177107195152,
       "lazyVisits": 42,
       "lazyPeak": 4,
+      "productError": 1.6653345369377348e-15,
+      "productNonzero": 3,
       "supportVisits": 126,
       "peakSupport": 4,
       "fallback": false
@@ -3098,6 +3216,8 @@
       "errBlind": 0.5753450553120406,
       "lazyVisits": 1382,
       "lazyPeak": 30,
+      "productError": 2.4424906541753444e-15,
+      "productNonzero": 21,
       "supportVisits": 1498,
       "peakSupport": 38,
       "fallback": false
@@ -3150,6 +3270,8 @@
       "errBlind": 0.8692018395367679,
       "lazyVisits": 68,
       "lazyPeak": 4,
+      "productError": 2.7755575615628914e-15,
+      "productNonzero": 3,
       "supportVisits": 200,
       "peakSupport": 4,
       "fallback": false
@@ -3202,6 +3324,8 @@
       "errBlind": 0.4964888097613504,
       "lazyVisits": 1620,
       "lazyPeak": 57,
+      "productError": 2.7755575615628914e-15,
+      "productNonzero": 24,
       "supportVisits": 1560,
       "peakSupport": 65,
       "fallback": true
@@ -3254,6 +3378,8 @@
       "errBlind": 1.5465124797810237,
       "lazyVisits": 50,
       "lazyPeak": 4,
+      "productError": 2.220446049250313e-15,
+      "productNonzero": 3,
       "supportVisits": 155,
       "peakSupport": 4,
       "fallback": false
@@ -3306,6 +3432,8 @@
       "errBlind": 0.30157128454506926,
       "lazyVisits": 1402,
       "lazyPeak": 57,
+      "productError": 2.220446049250313e-15,
+      "productNonzero": 22,
       "supportVisits": 1219,
       "peakSupport": 65,
       "fallback": true
@@ -3358,6 +3486,8 @@
       "errBlind": 0.23956506040536824,
       "lazyVisits": 61,
       "lazyPeak": 4,
+      "productError": 5.273559366969494e-16,
+      "productNonzero": 3,
       "supportVisits": 182,
       "peakSupport": 4,
       "fallback": false
@@ -3410,6 +3540,8 @@
       "errBlind": 0.15057817815115898,
       "lazyVisits": 1679,
       "lazyPeak": 51,
+      "productError": 9.992007221626409e-16,
+      "productNonzero": 23,
       "supportVisits": 1685,
       "peakSupport": 59,
       "fallback": false
@@ -3462,6 +3594,8 @@
       "errBlind": 0.36619171329217437,
       "lazyVisits": 68,
       "lazyPeak": 4,
+      "productError": 2.4424906541753444e-15,
+      "productNonzero": 3,
       "supportVisits": 200,
       "peakSupport": 4,
       "fallback": false
@@ -3514,6 +3648,8 @@
       "errBlind": 2.7755575615628914e-16,
       "lazyVisits": 1716,
       "lazyPeak": 32,
+      "productError": 2.4424906541753444e-15,
+      "productNonzero": 18,
       "supportVisits": 1716,
       "peakSupport": 40,
       "fallback": false
@@ -3566,6 +3702,8 @@
       "errBlind": 0.15365202778973652,
       "lazyVisits": 493,
       "lazyPeak": 53,
+      "productError": 1.942890293094024e-16,
+      "productNonzero": 7,
       "supportVisits": 545,
       "peakSupport": 53,
       "fallback": false
@@ -3618,6 +3756,8 @@
       "errBlind": 0.589437683240086,
       "lazyVisits": 21796,
       "lazyPeak": 497,
+      "productError": 9.992007221626409e-16,
+      "productNonzero": 89,
       "supportVisits": 279,
       "peakSupport": 65,
       "fallback": true
@@ -3670,6 +3810,8 @@
       "errBlind": 0.3551225384428447,
       "lazyVisits": 10028,
       "lazyPeak": 509,
+      "productError": 7.216449660063518e-16,
+      "productNonzero": 48,
       "supportVisits": 300,
       "peakSupport": 73,
       "fallback": true
@@ -3722,6 +3864,8 @@
       "errBlind": 0.6676986912946762,
       "lazyVisits": 39921,
       "lazyPeak": 512,
+      "productError": 1.2212453270876722e-15,
+      "productNonzero": 141,
       "supportVisits": 396,
       "peakSupport": 91,
       "fallback": true
@@ -3774,6 +3918,8 @@
       "errBlind": 0.19090703755267865,
       "lazyVisits": 5919,
       "lazyPeak": 355,
+      "productError": 8.049116928532385e-16,
+      "productNonzero": 38,
       "supportVisits": 702,
       "peakSupport": 70,
       "fallback": true
@@ -3826,6 +3972,8 @@
       "errBlind": 0.4657640065172734,
       "lazyVisits": 17149,
       "lazyPeak": 447,
+      "productError": 1.27675647831893e-15,
+      "productNonzero": 111,
       "supportVisits": 701,
       "peakSupport": 77,
       "fallback": true
@@ -3878,6 +4026,8 @@
       "errBlind": 0.3326540116366553,
       "lazyVisits": 800,
       "lazyPeak": 58,
+      "productError": 1.6653345369377348e-15,
+      "productNonzero": 9,
       "supportVisits": 929,
       "peakSupport": 58,
       "fallback": false
@@ -3930,6 +4080,8 @@
       "errBlind": 0.7162392964175531,
       "lazyVisits": 10738,
       "lazyPeak": 406,
+      "productError": 1.6653345369377348e-15,
+      "productNonzero": 54,
       "supportVisits": 612,
       "peakSupport": 87,
       "fallback": true
@@ -3982,6 +4134,8 @@
       "errBlind": 0.44265945327303824,
       "lazyVisits": 3634,
       "lazyPeak": 217,
+      "productError": 1.9984014443252818e-15,
+      "productNonzero": 9,
       "supportVisits": 652,
       "peakSupport": 85,
       "fallback": true
@@ -4034,6 +4188,8 @@
       "errBlind": 0.5393574357230545,
       "lazyVisits": 13822,
       "lazyPeak": 402,
+      "productError": 1.9984014443252818e-15,
+      "productNonzero": 50,
       "supportVisits": 460,
       "peakSupport": 91,
       "fallback": true
@@ -4086,6 +4242,8 @@
       "errBlind": 0.3227294788203056,
       "lazyVisits": 11282,
       "lazyPeak": 505,
+      "productError": 7.771561172376096e-16,
+      "productNonzero": 46,
       "supportVisits": 399,
       "peakSupport": 72,
       "fallback": true
@@ -4138,6 +4296,8 @@
       "errBlind": 0.0008748270847930839,
       "lazyVisits": 37343,
       "lazyPeak": 511,
+      "productError": 7.771561172376096e-16,
+      "productNonzero": 138,
       "supportVisits": 267,
       "peakSupport": 86,
       "fallback": true
@@ -4190,6 +4350,8 @@
       "errBlind": 0.35389801169679413,
       "lazyVisits": 6644,
       "lazyPeak": 464,
+      "productError": 4.3298697960381105e-15,
+      "productNonzero": 44,
       "supportVisits": 625,
       "peakSupport": 80,
       "fallback": true
@@ -4242,6 +4404,8 @@
       "errBlind": 0.16433713367683755,
       "lazyVisits": 30641,
       "lazyPeak": 508,
+      "productError": 4.3298697960381105e-15,
+      "productNonzero": 136,
       "supportVisits": 623,
       "peakSupport": 91,
       "fallback": true
@@ -4294,6 +4458,8 @@
       "errBlind": 0.6315292921889071,
       "lazyVisits": 14743,
       "lazyPeak": 510,
+      "productError": 7.355227538141662e-16,
+      "productNonzero": 48,
       "supportVisits": 317,
       "peakSupport": 72,
       "fallback": true
@@ -4346,6 +4512,8 @@
       "errBlind": 0,
       "lazyVisits": 37618,
       "lazyPeak": 510,
+      "productError": 7.355227538141662e-16,
+      "productNonzero": 135,
       "supportVisits": 293,
       "peakSupport": 78,
       "fallback": true
@@ -4398,6 +4566,8 @@
       "errBlind": 0.5870666635303865,
       "lazyVisits": 8530,
       "lazyPeak": 478,
+      "productError": 7.216449660063518e-16,
+      "productNonzero": 48,
       "supportVisits": 267,
       "peakSupport": 66,
       "fallback": true
@@ -4450,6 +4620,8 @@
       "errBlind": 0.34770888533501754,
       "lazyVisits": 13378,
       "lazyPeak": 478,
+      "productError": 1.0824674490095276e-15,
+      "productNonzero": 86,
       "supportVisits": 315,
       "peakSupport": 66,
       "fallback": true
@@ -4502,6 +4674,8 @@
       "errBlind": 0.41756351320992074,
       "lazyVisits": 11889,
       "lazyPeak": 501,
+      "productError": 6.938893903907228e-16,
+      "productNonzero": 48,
       "supportVisits": 491,
       "peakSupport": 81,
       "fallback": true
@@ -4554,6 +4728,8 @@
       "errBlind": 0.37034384461982406,
       "lazyVisits": 34826,
       "lazyPeak": 501,
+      "productError": 1.609823385706477e-15,
+      "productNonzero": 126,
       "supportVisits": 523,
       "peakSupport": 84,
       "fallback": true
@@ -4606,6 +4782,8 @@
       "errBlind": 0.41725337233223503,
       "lazyVisits": 1184,
       "lazyPeak": 116,
+      "productError": 2.275957200481571e-15,
+      "productNonzero": 13,
       "supportVisits": 622,
       "peakSupport": 78,
       "fallback": true
@@ -4658,6 +4836,8 @@
       "errBlind": 0.8367858027798561,
       "lazyVisits": 16588,
       "lazyPeak": 482,
+      "productError": 3.1086244689504383e-15,
+      "productNonzero": 99,
       "supportVisits": 497,
       "peakSupport": 66,
       "fallback": true
@@ -4710,6 +4890,8 @@
       "errBlind": 0.36008139685658797,
       "lazyVisits": 11319,
       "lazyPeak": 506,
+      "productError": 6.38378239159465e-16,
+      "productNonzero": 46,
       "supportVisits": 575,
       "peakSupport": 92,
       "fallback": true
@@ -4762,6 +4944,8 @@
       "errBlind": 0.6898718252858161,
       "lazyVisits": 37636,
       "lazyPeak": 509,
+      "productError": 1.9984014443252818e-15,
+      "productNonzero": 137,
       "supportVisits": 529,
       "peakSupport": 84,
       "fallback": true
@@ -4814,6 +4998,8 @@
       "errBlind": 0.5545519793311409,
       "lazyVisits": 7578,
       "lazyPeak": 461,
+      "productError": 1.5543122344752192e-15,
+      "productNonzero": 35,
       "supportVisits": 594,
       "peakSupport": 87,
       "fallback": true
@@ -4866,6 +5052,8 @@
       "errBlind": 0.44919786233324815,
       "lazyVisits": 30008,
       "lazyPeak": 506,
+      "productError": 2.220446049250313e-15,
+      "productNonzero": 113,
       "supportVisits": 525,
       "peakSupport": 73,
       "fallback": true
@@ -4918,6 +5106,8 @@
       "errBlind": 0.4546986553510284,
       "lazyVisits": 2088,
       "lazyPeak": 236,
+      "productError": 5.551115123125783e-16,
+      "productNonzero": 20,
       "supportVisits": 595,
       "peakSupport": 68,
       "fallback": true
@@ -4970,6 +5160,8 @@
       "errBlind": 2.220446049250313e-16,
       "lazyVisits": 17977,
       "lazyPeak": 477,
+      "productError": 5.551115123125783e-16,
+      "productNonzero": 96,
       "supportVisits": 343,
       "peakSupport": 74,
       "fallback": true
@@ -5022,6 +5214,8 @@
       "errBlind": 0.048787517416116866,
       "lazyVisits": 2726,
       "lazyPeak": 274,
+      "productError": 2.55351295663786e-15,
+      "productNonzero": 27,
       "supportVisits": 474,
       "peakSupport": 81,
       "fallback": true
@@ -5074,6 +5268,8 @@
       "errBlind": 3.3306690738754696e-16,
       "lazyVisits": 19135,
       "lazyPeak": 498,
+      "productError": 2.55351295663786e-15,
+      "productNonzero": 114,
       "supportVisits": 489,
       "peakSupport": 65,
       "fallback": true
@@ -5126,6 +5322,8 @@
       "errBlind": 0.2718824084226234,
       "lazyVisits": 335,
       "lazyPeak": 81,
+      "productError": 2.9976021664879227e-15,
+      "productNonzero": 7,
       "supportVisits": 381,
       "peakSupport": 81,
       "fallback": true
@@ -5178,6 +5376,8 @@
       "errBlind": 0.569432725445479,
       "lazyVisits": 9560,
       "lazyPeak": 423,
+      "productError": 2.9976021664879227e-15,
+      "productNonzero": 79,
       "supportVisits": 525,
       "peakSupport": 68,
       "fallback": true
@@ -5230,6 +5430,8 @@
       "errBlind": 0.3770552758552616,
       "lazyVisits": 54793,
       "lazyPeak": 1023,
+      "productError": 3.191891195797325e-15,
+      "productNonzero": 93,
       "supportVisits": 244,
       "peakSupport": 66,
       "fallback": true
@@ -5282,6 +5484,8 @@
       "errBlind": 0.41149844718740686,
       "lazyVisits": 166355,
       "lazyPeak": 1023,
+      "productError": 3.191891195797325e-15,
+      "productNonzero": 279,
       "supportVisits": 433,
       "peakSupport": 73,
       "fallback": true
@@ -5334,6 +5538,8 @@
       "errBlind": 0.3757645227235398,
       "lazyVisits": 58052,
       "lazyPeak": 1023,
+      "productError": 4.218847493575595e-15,
+      "productNonzero": 93,
       "supportVisits": 483,
       "peakSupport": 67,
       "fallback": true
@@ -5386,6 +5592,8 @@
       "errBlind": 0.4408560293849153,
       "lazyVisits": 168562,
       "lazyPeak": 1023,
+      "productError": 4.218847493575595e-15,
+      "productNonzero": 279,
       "supportVisits": 476,
       "peakSupport": 95,
       "fallback": true
@@ -5438,6 +5646,8 @@
       "errBlind": 0.21536016304608863,
       "lazyVisits": 50068,
       "lazyPeak": 1023,
+      "productError": 4.496403249731884e-15,
+      "productNonzero": 93,
       "supportVisits": 559,
       "peakSupport": 72,
       "fallback": true
@@ -5490,6 +5700,8 @@
       "errBlind": 0.176566052147117,
       "lazyVisits": 117921,
       "lazyPeak": 1023,
+      "productError": 4.496403249731884e-15,
+      "productNonzero": 279,
       "supportVisits": 553,
       "peakSupport": 69,
       "fallback": true
@@ -5542,6 +5754,8 @@
       "errBlind": 0.1028173767549239,
       "lazyVisits": 51006,
       "lazyPeak": 1023,
+      "productError": 2.7755575615628914e-15,
+      "productNonzero": 93,
       "supportVisits": 399,
       "peakSupport": 93,
       "fallback": true
@@ -5594,6 +5808,8 @@
       "errBlind": 0.4688408973840919,
       "lazyVisits": 180921,
       "lazyPeak": 1023,
+      "productError": 9.43689570931383e-15,
+      "productNonzero": 279,
       "supportVisits": 429,
       "peakSupport": 68,
       "fallback": true
@@ -5646,6 +5862,8 @@
       "errBlind": 0.148531965191889,
       "lazyVisits": 63676,
       "lazyPeak": 1023,
+      "productError": 2.275957200481571e-15,
+      "productNonzero": 93,
       "supportVisits": 504,
       "peakSupport": 67,
       "fallback": true
@@ -5698,6 +5916,8 @@
       "errBlind": 0.020918547971023393,
       "lazyVisits": 155296,
       "lazyPeak": 1023,
+      "productError": 4.9960036108132044e-15,
+      "productNonzero": 279,
       "supportVisits": 477,
       "peakSupport": 65,
       "fallback": true
@@ -5750,6 +5970,8 @@
       "errBlind": 0.5138056523858758,
       "lazyVisits": 58090,
       "lazyPeak": 1023,
+      "productError": 4.440892098500626e-15,
+      "productNonzero": 93,
       "supportVisits": 425,
       "peakSupport": 67,
       "fallback": true
@@ -5802,6 +6024,8 @@
       "errBlind": 0.4952648146293067,
       "lazyVisits": 193989,
       "lazyPeak": 1023,
+      "productError": 7.105427357601002e-15,
+      "productNonzero": 279,
       "supportVisits": 415,
       "peakSupport": 80,
       "fallback": true
@@ -5854,6 +6078,8 @@
       "errBlind": 0.2186407638510025,
       "lazyVisits": 59110,
       "lazyPeak": 1023,
+      "productError": 3.191891195797325e-15,
+      "productNonzero": 93,
       "supportVisits": 450,
       "peakSupport": 76,
       "fallback": true
@@ -5906,6 +6132,8 @@
       "errBlind": 1.0547118733938987e-15,
       "lazyVisits": 189067,
       "lazyPeak": 1023,
+      "productError": 3.83026943495679e-15,
+      "productNonzero": 279,
       "supportVisits": 553,
       "peakSupport": 88,
       "fallback": true
@@ -5958,6 +6186,8 @@
       "errBlind": 0.3047468563786767,
       "lazyVisits": 29221,
       "lazyPeak": 1022,
+      "productError": 4.385380947269368e-15,
+      "productNonzero": 93,
       "supportVisits": 332,
       "peakSupport": 67,
       "fallback": true
@@ -6010,6 +6240,8 @@
       "errBlind": 0.432805614557332,
       "lazyVisits": 132057,
       "lazyPeak": 1023,
+      "productError": 5.329070518200751e-15,
+      "productNonzero": 279,
       "supportVisits": 373,
       "peakSupport": 72,
       "fallback": true
@@ -6062,6 +6294,8 @@
       "errBlind": 0.7527732380904721,
       "lazyVisits": 55950,
       "lazyPeak": 1023,
+      "productError": 8.43769498715119e-15,
+      "productNonzero": 93,
       "supportVisits": 317,
       "peakSupport": 73,
       "fallback": true
@@ -6114,6 +6348,8 @@
       "errBlind": 0.337756367968904,
       "lazyVisits": 171466,
       "lazyPeak": 1023,
+      "productError": 8.43769498715119e-15,
+      "productNonzero": 279,
       "supportVisits": 182,
       "peakSupport": 71,
       "fallback": true
@@ -6166,6 +6402,8 @@
       "errBlind": 0.4560476093919093,
       "lazyVisits": 54130,
       "lazyPeak": 1023,
+      "productError": 5.329070518200751e-15,
+      "productNonzero": 93,
       "supportVisits": 582,
       "peakSupport": 90,
       "fallback": true
@@ -6218,6 +6456,8 @@
       "errBlind": 0.14708446190263963,
       "lazyVisits": 157184,
       "lazyPeak": 1023,
+      "productError": 5.495603971894525e-15,
+      "productNonzero": 279,
       "supportVisits": 486,
       "peakSupport": 73,
       "fallback": true
@@ -6270,6 +6510,8 @@
       "errBlind": 0.4987261863264763,
       "lazyVisits": 59391,
       "lazyPeak": 1023,
+      "productError": 4.107825191113079e-15,
+      "productNonzero": 93,
       "supportVisits": 527,
       "peakSupport": 84,
       "fallback": true
@@ -6322,6 +6564,8 @@
       "errBlind": 0.20287907985145792,
       "lazyVisits": 161098,
       "lazyPeak": 1023,
+      "productError": 7.327471962526033e-15,
+      "productNonzero": 279,
       "supportVisits": 517,
       "peakSupport": 70,
       "fallback": true
@@ -6374,6 +6618,8 @@
       "errBlind": 0.33117922887178164,
       "lazyVisits": 44904,
       "lazyPeak": 1023,
+      "productError": 2.0539125955565396e-15,
+      "productNonzero": 93,
       "supportVisits": 503,
       "peakSupport": 91,
       "fallback": true
@@ -6426,6 +6672,8 @@
       "errBlind": 0.5841485902100205,
       "lazyVisits": 161808,
       "lazyPeak": 1023,
+      "productError": 5.051514762044462e-15,
+      "productNonzero": 279,
       "supportVisits": 386,
       "peakSupport": 67,
       "fallback": true
@@ -6478,6 +6726,8 @@
       "errBlind": 0.3342816319781115,
       "lazyVisits": 42393,
       "lazyPeak": 1023,
+      "productError": 2.6367796834847468e-15,
+      "productNonzero": 93,
       "supportVisits": 399,
       "peakSupport": 68,
       "fallback": true
@@ -6530,6 +6780,8 @@
       "errBlind": 0.769702116141353,
       "lazyVisits": 154909,
       "lazyPeak": 1023,
+      "productError": 5.995204332975845e-15,
+      "productNonzero": 279,
       "supportVisits": 460,
       "peakSupport": 79,
       "fallback": true
@@ -6582,6 +6834,8 @@
       "errBlind": 0.5998734573062496,
       "lazyVisits": 58875,
       "lazyPeak": 1023,
+      "productError": 4.440892098500626e-15,
+      "productNonzero": 93,
       "supportVisits": 520,
       "peakSupport": 79,
       "fallback": true
@@ -6634,6 +6888,8 @@
       "errBlind": 0.15706845539173972,
       "lazyVisits": 177410,
       "lazyPeak": 1023,
+      "productError": 4.440892098500626e-15,
+      "productNonzero": 279,
       "supportVisits": 377,
       "peakSupport": 69,
       "fallback": true
@@ -6686,6 +6942,8 @@
       "errBlind": 0.45989732779316594,
       "lazyVisits": 53160,
       "lazyPeak": 1023,
+      "productError": 3.3306690738754696e-15,
+      "productNonzero": 93,
       "supportVisits": 443,
       "peakSupport": 80,
       "fallback": true
@@ -6738,6 +6996,8 @@
       "errBlind": 1.6653345369377348e-15,
       "lazyVisits": 151966,
       "lazyPeak": 1023,
+      "productError": 5.773159728050814e-15,
+      "productNonzero": 279,
       "supportVisits": 314,
       "peakSupport": 71,
       "fallback": true
@@ -6790,6 +7050,8 @@
       "errBlind": 0.22775692208384168,
       "lazyVisits": 55152,
       "lazyPeak": 1023,
+      "productError": 2.9976021664879227e-15,
+      "productNonzero": 93,
       "supportVisits": 269,
       "peakSupport": 72,
       "fallback": true
@@ -6842,6 +7104,8 @@
       "errBlind": 6.38378239159465e-16,
       "lazyVisits": 167146,
       "lazyPeak": 1023,
+      "productError": 2.9976021664879227e-15,
+      "productNonzero": 279,
       "supportVisits": 321,
       "peakSupport": 71,
       "fallback": true
@@ -6851,9 +7115,11 @@
     {
       "family": "commuting_readout",
       "root": 93000,
+      "pattern": "+++++",
       "observable": "Z0",
       "mask": 1,
-      "expected": 2.636779683484747e-16,
+      "expected": -4.371503159461554e-16,
+      "blindExpected": 0,
       "variants": {
         "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[1];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[4];\nrz(-146*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[1],q[4];\nrz(426*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[1];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[1];\nrz(-146*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[2],q[3];\nrz(-512*pi/1024) q[3];\ncx q[2],q[3];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[2];\ncx q[0],q[3];\nrz(426*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\nh q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[3],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-256*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[4];\nrz(-148*pi/1024) q[4];\ncx q[0],q[4];\nh q[1];\ncx q[1],q[3];\nrz(-146*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[0],q[4];\nrz(-34*pi/1024) q[4];\ncx q[0],q[4];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\ncx q[0],q[4];\nrz(58*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[1];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nmeasure q[0] -> c[0];\n",
         "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[1];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[4];\nrz(-146*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[1],q[4];\nrz(426*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[1];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[1];\nrz(-146*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[2],q[3];\nrz(-512*pi/1024) q[3];\ncx q[2],q[3];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[2];\ncx q[0],q[3];\nrz(426*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\nh q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[3],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-256*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[4];\nrz(-148*pi/1024) q[4];\ncx q[0],q[4];\nh q[1];\ncx q[1],q[3];\nrz(-146*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[0],q[4];\nrz(-34*pi/1024) q[4];\ncx q[0],q[4];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\ncx q[0],q[4];\nrz(58*pi/1024) q[4];\ncx q[0],q[4];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nmeasure q[0] -> c[0];\n",
@@ -6862,11 +7128,28 @@
       }
     },
     {
-      "family": "localized",
+      "family": "commuting_readout",
       "root": 93000,
+      "pattern": "0+i1+",
       "observable": "Z0",
       "mask": 1,
-      "expected": -0.05686697889032265,
+      "expected": 1.0000000000000027,
+      "blindExpected": 1.0000000000000002,
+      "variants": {
+        "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[1];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[4];\nrz(-146*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[1],q[4];\nrz(426*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[1];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[1];\nrz(-146*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[2],q[3];\nrz(-512*pi/1024) q[3];\ncx q[2],q[3];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[2];\ncx q[0],q[3];\nrz(426*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\nh q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[3],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-256*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[4];\nrz(-148*pi/1024) q[4];\ncx q[0],q[4];\nh q[1];\ncx q[1],q[3];\nrz(-146*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[0],q[4];\nrz(-34*pi/1024) q[4];\ncx q[0],q[4];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\ncx q[0],q[4];\nrz(58*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[1];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nmeasure q[0] -> c[0];\n",
+        "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[1];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[4];\nrz(-146*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[1],q[4];\nrz(426*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[1];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[1];\nrz(-146*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[2],q[3];\nrz(-512*pi/1024) q[3];\ncx q[2],q[3];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[2];\ncx q[0],q[3];\nrz(426*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\nh q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[3],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-256*pi/1024) q[3];\ncx q[0],q[3];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[0],q[4];\nrz(-148*pi/1024) q[4];\ncx q[0],q[4];\nh q[1];\ncx q[1],q[3];\nrz(-146*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[0],q[4];\nrz(-34*pi/1024) q[4];\ncx q[0],q[4];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[4];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\ncx q[0],q[4];\nrz(58*pi/1024) q[4];\ncx q[0],q[4];\ncx q[1],q[3];\nrz(-2*pi/1024) q[3];\ncx q[1],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-256*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nmeasure q[0] -> c[0];\n",
+        "sieve": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\nmeasure q[0] -> c[0];\n",
+        "blind": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\nmeasure q[0] -> c[0];\n"
+      }
+    },
+    {
+      "family": "localized",
+      "root": 93000,
+      "pattern": "+++++",
+      "observable": "Z0",
+      "mask": 1,
+      "expected": -0.05686697889032245,
+      "blindExpected": 0,
       "variants": {
         "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nrz(-2*pi/1024) q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\nrz(-146*pi/1024) q[4];\ncx q[0],q[1];\nrz(-2*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nrz(116*pi/1024) q[3];\nh q[4];\ncx q[2],q[3];\nrz(-1024*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nrz(-1024*pi/1024) q[4];\nh q[2];\nrz(-512*pi/1024) q[2];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[2],q[4];\nrz(-512*pi/1024) q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[2];\nh q[4];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[3],q[4];\nrz(58*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[2];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\nrz(58*pi/1024) q[3];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[2];\nh q[3];\nrz(-1024*pi/1024) q[2];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[3],q[4];\nrz(-966*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[2],q[4];\nrz(-2*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\nrz(-2*pi/1024) q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nmeasure q[0] -> c[0];\n",
         "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-2*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nmeasure q[0] -> c[0];\n",
@@ -6875,11 +7158,28 @@
       }
     },
     {
-      "family": "generic",
+      "family": "localized",
       "root": 93000,
+      "pattern": "0+i1+",
       "observable": "Z0",
       "mask": 1,
-      "expected": -0.01777991785658991,
+      "expected": 0.003047077140010606,
+      "blindExpected": 1.0000000000000013,
+      "variants": {
+        "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nrz(-2*pi/1024) q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\nrz(-146*pi/1024) q[4];\ncx q[0],q[1];\nrz(-2*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nrz(116*pi/1024) q[3];\nh q[4];\ncx q[2],q[3];\nrz(-1024*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nrz(-1024*pi/1024) q[4];\nh q[2];\nrz(-512*pi/1024) q[2];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[2],q[4];\nrz(-512*pi/1024) q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[2];\nh q[4];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[3],q[4];\nrz(58*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[2];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\nrz(58*pi/1024) q[3];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[2];\nh q[3];\nrz(-1024*pi/1024) q[2];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[3],q[4];\nrz(-966*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[2],q[4];\nrz(-2*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\nrz(-2*pi/1024) q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[2],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nmeasure q[0] -> c[0];\n",
+        "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-2*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nmeasure q[0] -> c[0];\n",
+        "sieve": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-2*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nrz(426*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nmeasure q[0] -> c[0];\n",
+        "blind": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\ncx q[0],q[1];\nrz(-2*pi/1024) q[1];\ncx q[0],q[1];\nrz(116*pi/1024) q[3];\nh q[2];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[2];\nh q[4];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\ncx q[3],q[4];\nrz(58*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[1];\nrz(58*pi/1024) q[3];\nh q[3];\nrz(-1024*pi/1024) q[2];\ncx q[3],q[4];\nrz(-966*pi/1024) q[4];\ncx q[3],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nmeasure q[0] -> c[0];\n"
+      }
+    },
+    {
+      "family": "generic",
+      "root": 93000,
+      "pattern": "+++++",
+      "observable": "Z0",
+      "mask": 1,
+      "expected": -0.017779917856589937,
+      "blindExpected": 8.326672684688674e-17,
       "variants": {
         "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[3];\ncx q[2],q[3];\nrz(58*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[1],q[3];\nrz(-1026*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[2];\nrz(-1024*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[3],q[4];\nrz(-180*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[2];\nrz(-1536*pi/1024) q[2];\ncx q[1],q[2];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-146*pi/1024) q[3];\ncx q[0],q[3];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[4];\ncx q[0],q[2];\nrz(-34*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[0],q[4];\nrz(-2*pi/1024) q[4];\ncx q[0],q[4];\ncx q[0],q[2];\nrz(-2*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-512*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[0];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\nh q[1];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[3];\nrz(-1536*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[1],q[4];\nrz(-2*pi/1024) q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[3];\ncx q[1],q[2];\nrz(-2*pi/1024) q[2];\ncx q[1],q[2];\ncx q[1],q[3];\nrz(-1024*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\nmeasure q[0] -> c[0];\n",
         "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[3];\ncx q[2],q[3];\nrz(58*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[1],q[3];\nrz(-1026*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[2];\nrz(-1024*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[3],q[4];\nrz(-180*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[2];\nrz(-1536*pi/1024) q[2];\ncx q[1],q[2];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-146*pi/1024) q[3];\ncx q[0],q[3];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[4];\ncx q[0],q[2];\nrz(-34*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[0],q[4];\nrz(-2*pi/1024) q[4];\ncx q[0],q[4];\ncx q[0],q[2];\nrz(-2*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-512*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[0];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\nh q[1];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[3];\nrz(-1536*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[1],q[4];\nrz(-2*pi/1024) q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[0],q[4];\nmeasure q[0] -> c[0];\n",
@@ -6888,16 +7188,48 @@
       }
     },
     {
-      "family": "dense_mixing",
+      "family": "generic",
       "root": 93000,
+      "pattern": "0+i1+",
       "observable": "Z0",
       "mask": 1,
-      "expected": -0.06660305760912463,
+      "expected": -0.04352485188739086,
+      "blindExpected": 1.6653345369377348e-16,
+      "variants": {
+        "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[3];\ncx q[2],q[3];\nrz(58*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[1],q[3];\nrz(-1026*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[2];\nrz(-1024*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[3],q[4];\nrz(-180*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[2];\nrz(-1536*pi/1024) q[2];\ncx q[1],q[2];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-146*pi/1024) q[3];\ncx q[0],q[3];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[4];\ncx q[0],q[2];\nrz(-34*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[0],q[4];\nrz(-2*pi/1024) q[4];\ncx q[0],q[4];\ncx q[0],q[2];\nrz(-2*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-512*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[0];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\nh q[1];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[3];\nrz(-1536*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[1],q[4];\nrz(-2*pi/1024) q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[3];\ncx q[1],q[2];\nrz(-2*pi/1024) q[2];\ncx q[1],q[2];\ncx q[1],q[3];\nrz(-1024*pi/1024) q[3];\ncx q[1],q[3];\nh q[4];\nmeasure q[0] -> c[0];\n",
+        "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[3];\ncx q[2],q[3];\nrz(58*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[1],q[3];\nrz(-1026*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[2];\nrz(-1024*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[3],q[4];\nrz(-180*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[2];\nrz(-1536*pi/1024) q[2];\ncx q[1],q[2];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-146*pi/1024) q[3];\ncx q[0],q[3];\nh q[2];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[4];\ncx q[0],q[2];\nrz(-34*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[0],q[4];\nrz(-2*pi/1024) q[4];\ncx q[0],q[4];\ncx q[0],q[2];\nrz(-2*pi/1024) q[2];\ncx q[0],q[2];\nh q[2];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[2],q[4];\nrz(58*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[2],q[4];\nrz(-512*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[0];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\nh q[1];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\nh q[3];\ncx q[3],q[4];\nrz(426*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[3];\nrz(-1536*pi/1024) q[3];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(58*pi/1024) q[3];\ncx q[1],q[3];\ncx q[1],q[4];\nrz(-2*pi/1024) q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[0],q[4];\nmeasure q[0] -> c[0];\n",
+        "sieve": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[3];\ncx q[2],q[3];\nrz(58*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[1],q[3];\nrz(-1026*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[2];\nrz(-1024*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[3],q[4];\nrz(-180*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\ncx q[1],q[2];\nrz(-1536*pi/1024) q[2];\ncx q[1],q[2];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-146*pi/1024) q[3];\ncx q[0],q[3];\nh q[2];\nh q[4];\nh q[1];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\ncx q[0],q[4];\nrz(-2*pi/1024) q[4];\ncx q[0],q[4];\nh q[2];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[2];\nrz(-146*pi/1024) q[2];\ncx q[0],q[2];\nh q[0];\nmeasure q[0] -> c[0];\n",
+        "blind": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[1],q[4];\nrz(-1024*pi/1024) q[4];\ncx q[1],q[4];\nh q[3];\ncx q[2],q[3];\nrz(58*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nrz(-1026*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nrz(-512*pi/1024) q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[2];\nrz(-1024*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\ncx q[3],q[4];\nrz(-180*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\nh q[1];\ncx q[0],q[3];\nrz(-146*pi/1024) q[3];\ncx q[0],q[3];\nh q[2];\ncx q[0],q[2];\nrz(-34*pi/1024) q[2];\ncx q[0],q[2];\nh q[1];\ncx q[1],q[2];\nrz(58*pi/1024) q[2];\ncx q[1],q[2];\ncx q[2],q[4];\nrz(426*pi/1024) q[4];\ncx q[2],q[4];\nh q[3];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\nh q[4];\nh q[2];\ncx q[0],q[1];\nrz(-1024*pi/1024) q[1];\ncx q[0],q[1];\ncx q[2],q[3];\nrz(426*pi/1024) q[3];\ncx q[2],q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[3];\ncx q[0],q[3];\nrz(-2*pi/1024) q[3];\ncx q[0],q[3];\nh q[1];\ncx q[0],q[1];\nrz(-34*pi/1024) q[1];\ncx q[0],q[1];\ncx q[1],q[2];\nrz(-512*pi/1024) q[2];\ncx q[1],q[2];\ncx q[1],q[4];\nrz(-2*pi/1024) q[4];\ncx q[1],q[4];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nmeasure q[0] -> c[0];\n"
+      }
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93000,
+      "pattern": "+++++",
+      "observable": "Z0",
+      "mask": 1,
+      "expected": -0.06660305760912492,
+      "blindExpected": 0.04848284121380428,
       "variants": {
         "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[0];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\nh q[2];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\nh q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nrz(-256*pi/1024) q[4];\nh q[3];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[1];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[4];\ncx q[0],q[2];\ncx q[1],q[2];\nrz(-146*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[2];\nh q[4];\nh q[0];\nrz(-34*pi/1024) q[2];\nh q[2];\nh q[0];\nmeasure q[0] -> c[0];\n",
         "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[0];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\nh q[2];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\nh q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nrz(-256*pi/1024) q[4];\nh q[3];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[1];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[4];\ncx q[0],q[2];\ncx q[1],q[2];\nrz(-146*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[2];\nh q[0];\nh q[0];\nmeasure q[0] -> c[0];\n",
         "sieve": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[0];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\nh q[2];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\nh q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nrz(-256*pi/1024) q[4];\nh q[3];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nh q[0];\nh q[0];\nmeasure q[0] -> c[0];\n",
         "blind": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nh q[3];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[1];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[4];\ncx q[0],q[2];\ncx q[1],q[2];\nrz(-146*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[2];\nh q[4];\nh q[0];\nrz(-34*pi/1024) q[2];\nh q[2];\nh q[0];\nmeasure q[0] -> c[0];\n"
+      }
+    },
+    {
+      "family": "dense_mixing",
+      "root": 93000,
+      "pattern": "0+i1+",
+      "observable": "Z0",
+      "mask": 1,
+      "expected": 0.22445512644360288,
+      "blindExpected": 0.24041357824443935,
+      "variants": {
+        "fused": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[0];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\nh q[2];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\nh q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nrz(-256*pi/1024) q[4];\nh q[3];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[1];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[4];\ncx q[0],q[2];\ncx q[1],q[2];\nrz(-146*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[2];\nh q[4];\nh q[0];\nrz(-34*pi/1024) q[2];\nh q[2];\nh q[0];\nmeasure q[0] -> c[0];\n",
+        "cone": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[0];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\nh q[2];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\nh q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nrz(-256*pi/1024) q[4];\nh q[3];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[1];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[4];\ncx q[0],q[2];\ncx q[1],q[2];\nrz(-146*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[2];\nh q[0];\nh q[0];\nmeasure q[0] -> c[0];\n",
+        "sieve": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[0];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\nh q[2];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\nh q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nrz(-256*pi/1024) q[4];\nh q[3];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[1];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\nh q[0];\nh q[0];\nmeasure q[0] -> c[0];\n",
+        "blind": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\ncreg c[5];\nh q[1];\nh q[2];\ns q[2];\nx q[3];\nh q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\nrz(-34*pi/1024) q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[0];\nh q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\nh q[0];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[3];\nh q[1];\ncx q[0],q[4];\nrz(-256*pi/1024) q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[3];\ncx q[1],q[3];\nrz(-34*pi/1024) q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[0];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-34*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\nh q[2];\nh q[1];\ncx q[1],q[4];\nrz(-146*pi/1024) q[4];\ncx q[1],q[4];\nh q[0];\nh q[1];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[4];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\nh q[4];\nh q[0];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[0];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[2];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[1];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nh q[3];\ncx q[1],q[2];\nrz(-34*pi/1024) q[2];\ncx q[1],q[2];\nh q[3];\nh q[1];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-146*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\nh q[4];\nh q[0];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\nh q[4];\nh q[1];\ncx q[3],q[4];\nrz(-146*pi/1024) q[4];\ncx q[3],q[4];\nh q[4];\nh q[3];\ncx q[3],q[4];\nrz(-256*pi/1024) q[4];\ncx q[3],q[4];\nh q[2];\nh q[3];\ncx q[0],q[3];\nrz(-34*pi/1024) q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[2],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-256*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[1],q[4];\nh q[4];\nh q[3];\ncx q[0],q[3];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[3];\nh q[1];\nh q[0];\nh q[3];\nh q[0];\ncx q[0],q[4];\ncx q[2],q[4];\nrz(-146*pi/1024) q[4];\ncx q[2],q[4];\ncx q[0],q[4];\nh q[4];\nh q[2];\ncx q[0],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[0],q[3];\ncx q[0],q[4];\ncx q[1],q[4];\ncx q[2],q[4];\nrz(-34*pi/1024) q[4];\ncx q[2],q[4];\ncx q[1],q[4];\ncx q[0],q[4];\nh q[3];\nh q[1];\ncx q[1],q[3];\ncx q[2],q[3];\nrz(-256*pi/1024) q[3];\ncx q[2],q[3];\ncx q[1],q[3];\ncx q[0],q[1];\nrz(-256*pi/1024) q[1];\ncx q[0],q[1];\nh q[0];\ncx q[0],q[4];\ncx q[3],q[4];\nrz(-34*pi/1024) q[4];\ncx q[3],q[4];\ncx q[0],q[4];\ncx q[0],q[2];\ncx q[1],q[2];\nrz(-146*pi/1024) q[2];\ncx q[1],q[2];\ncx q[0],q[2];\nh q[4];\nh q[0];\nrz(-34*pi/1024) q[2];\nh q[2];\nh q[0];\nmeasure q[0] -> c[0];\n"
       }
     }
   ]

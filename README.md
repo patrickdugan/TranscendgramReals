@@ -26,3 +26,7 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 ## Context-conditioned spectral prediction
 
 [TGR-SPECTRAL-JEPA-01](research/TGR-SPECTRAL-JEPA-01/REPORT.md) tests a tied attention core on random pointer graphs. Fixed spectral shortcuts fail the risk gate; a 5.14M parameter run fails task qualification. A task-specific verified transition-table sieve matches 16,384 endpoint queries and measures 1.93x–7.37x CPU speed ratios versus recurrence. Direct symbolic composition is the much faster task oracle. Real model/QPU gates remain open.
+
+## Context-specific semigroups and quantum powers
+
+[TGR-CONTEXT-OPERATOR-02](research/TGR-CONTEXT-OPERATOR-02/REPORT.md) learns compact context-conditioned transitions on graph-identity-disjoint pools; all 98,304 endpoint records match task/core, with an exact rational-chain guard and measured CPU microbenchmarks. [TGR-QPOWER-01](research/TGR-QPOWER-01/REPORT.md) exhaustively certifies a weighted three-qubit reversible gate-family compiler and directly synthesizes learned permutation powers. Native transpilation and QPU validation remain open.

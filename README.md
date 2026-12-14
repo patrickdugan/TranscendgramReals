@@ -12,6 +12,6 @@ Computable reals, certified optimizer synthesis and tensor geometry.
 | Certified policy steps and exploration | ATG-13–18 |
 | Exponential and algebraic synthesis | ATG-19–20 |
 | Integer compilation and exact policy checks | ATG-21–26 |
-| Moving-reference control | ATG-27 |
+| Moving-reference control | [ATG-27 results](research/dg-atg-rl/ATG-27-results.md) |
 
-Schanuel-dependent prime-log equality is conditional. The other certificates use elementary algebra and concentration. No production optimizer or quantum acceleration is qualified. See [ATG-27 protocol](research/dg-atg-rl/ATG-27.md) for the next experiment.
+Schanuel-dependent prime-log equality is conditional. The other certificates use elementary algebra and concentration. No production optimizer or quantum acceleration is qualified. See [ATG-27 protocol](research/dg-atg-rl/ATG-27.md) and [executed results](research/dg-atg-rl/ATG-27-results.md). The moving-reference CPU reference has passed its targeted tests; archive-wide replay and accelerator qualification remain open.

@@ -1,0 +1,258 @@
+{
+  "experiment": "TGR-CREAL-INTERPRETER-01-INDEPENDENT",
+  "checks": 5361,
+  "models": [
+    {
+      "seed": 20261715,
+      "L": 5,
+      "permutation": [
+        3,
+        2,
+        0,
+        4,
+        1
+      ],
+      "marginDenominator": 8192,
+      "minimumPhaseSlack": 1024,
+      "perPhaseSlack": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "nuisanceRadiusNumerator": 7,
+      "nuisanceRadiusDenominator": 8,
+      "routed": 360
+    },
+    {
+      "seed": 20261716,
+      "L": 5,
+      "permutation": [
+        3,
+        0,
+        1,
+        4,
+        2
+      ],
+      "marginDenominator": 8192,
+      "minimumPhaseSlack": 1024,
+      "perPhaseSlack": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "nuisanceRadiusNumerator": 7,
+      "nuisanceRadiusDenominator": 8,
+      "routed": 360
+    },
+    {
+      "seed": 20261915,
+      "L": 7,
+      "permutation": [
+        3,
+        5,
+        6,
+        1,
+        0,
+        2,
+        4
+      ],
+      "marginDenominator": 8192,
+      "minimumPhaseSlack": 1024,
+      "perPhaseSlack": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "nuisanceRadiusNumerator": 7,
+      "nuisanceRadiusDenominator": 8,
+      "routed": 504
+    },
+    {
+      "seed": 20261916,
+      "L": 7,
+      "permutation": [
+        1,
+        2,
+        5,
+        6,
+        3,
+        4,
+        0
+      ],
+      "marginDenominator": 8192,
+      "minimumPhaseSlack": 1024,
+      "perPhaseSlack": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "nuisanceRadiusNumerator": 7,
+      "nuisanceRadiusDenominator": 8,
+      "routed": 504
+    },
+    {
+      "seed": 20262315,
+      "L": 11,
+      "permutation": [
+        3,
+        0,
+        6,
+        9,
+        5,
+        10,
+        8,
+        4,
+        7,
+        2,
+        1
+      ],
+      "marginDenominator": 8192,
+      "minimumPhaseSlack": 1024,
+      "perPhaseSlack": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "nuisanceRadiusNumerator": 7,
+      "nuisanceRadiusDenominator": 8,
+      "routed": 792
+    },
+    {
+      "seed": 20262316,
+      "L": 11,
+      "permutation": [
+        8,
+        6,
+        7,
+        5,
+        9,
+        0,
+        10,
+        1,
+        4,
+        2,
+        3
+      ],
+      "marginDenominator": 8192,
+      "minimumPhaseSlack": 1024,
+      "perPhaseSlack": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "nuisanceRadiusNumerator": 7,
+      "nuisanceRadiusDenominator": 8,
+      "routed": 792
+    },
+    {
+      "seed": 20262515,
+      "L": 13,
+      "permutation": [
+        12,
+        10,
+        11,
+        5,
+        2,
+        8,
+        4,
+        6,
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "marginDenominator": 8192,
+      "minimumPhaseSlack": 1024,
+      "perPhaseSlack": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "nuisanceRadiusNumerator": 7,
+      "nuisanceRadiusDenominator": 8,
+      "routed": 936
+    },
+    {
+      "seed": 20262516,
+      "L": 13,
+      "permutation": [
+        10,
+        9,
+        6,
+        1,
+        7,
+        3,
+        4,
+        12,
+        2,
+        0,
+        11,
+        8,
+        5
+      ],
+      "marginDenominator": 8192,
+      "minimumPhaseSlack": 1024,
+      "perPhaseSlack": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "nuisanceRadiusNumerator": 7,
+      "nuisanceRadiusDenominator": 8,
+      "routed": 936
+    }
+  ],
+  "phaseBoxes": 72,
+  "routed": 5184,
+  "minimumPhaseSlackNumerator": 1024,
+  "denominator": 8192
+}

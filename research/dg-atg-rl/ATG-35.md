@@ -27,3 +27,9 @@ Use a single CPU BLAS thread for replay. Preflight is read-only, does not import
 4. Freeze any threshold tuning on a separate development panel, never on these 64 cases. For timed qualification, keep inputs resident; charge synchronization, casts, dispatch, certificates, emissions and fallback, including actual host-side work. Record cold/warm medians and p95, peak allocated and peak reserved memory, and speed versus checked Gram. Keep numerical failures separate from qualified-but-too-expensive. No 5080 work unless separately requested.
 
 Prime v0.12 remains the incumbent. The current bundle is a CPU-tested setup and resource-blocked handoff, not a CUDA kernel or benchmark result.
+
+## Offline final-output norm oracle
+
+Use `atg35/norm_oracle.mjs` on the final little-endian FP32, BF16 or FP64 bytes, after the last cast or shrink. Each finite IEEE word is a signed integer significand times a power of two; squaring and accumulating in units of the squared minimum subnormal gives an exact integer comparison. Nonfinite outputs reject. Run `node test_norm_oracle.mjs` in the atg35 folder. All 18 control cases passed in a JavaScript runtime: equality, just-above, below, infinity, NaN and minimum subnormal, each in three formats. In particular, 128 ones plus 2^-27 has exact norm squared 128+2^-54 although a normal FP64 accumulation yields 128.
+
+This independent check belongs outside the timed device path. The deployed certificate and any norm correction still count in timing, and the full direction certificate must apply to the final emitted output. The stored CPU floating norm estimates are not exact norm verdicts. Hardware status and production settings are unchanged.

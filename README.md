@@ -38,3 +38,7 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 ## Uncertain-transition reversible sieve
 
 [TGR-RELATION-SIEVE-01](research/TGR-RELATION-SIEVE-01/REPORT.md) proves the universal reversible congruence and minimal eventual observable factor for total finite relations, checks every two-/three-state relation, and tests long-period rational interval fixtures and learned tied-attention transition supports. Safe finite task factors pass every true-edge check; continuous neural recurrence diverges at longer horizons. Native/QPU and sound continuous neural abstraction remain open.
+
+## Computable-real continuous invariant interpreter
+
+[TGR-CREAL-INTERPRETER-01](research/TGR-CREAL-INTERPRETER-01/REPORT.md) implements outward-rounded dyadic interval arithmetic and a bounded exponential/attention reference. Eight small quantized learned clipped cores have 72/72 phase regions verified by two independent proof paths; coupled attention reasoning reduces box work to one per phase. Exact routing is limited to the declared ideal real network and certified regions. [Agent continuation](research/TGR-CREAL-INTERPRETER-01/AGENT_HANDOFF.md) targets actual tied-attention model abstraction and offline native compilation.

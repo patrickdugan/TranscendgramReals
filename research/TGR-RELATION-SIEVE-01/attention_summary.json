@@ -1,0 +1,516 @@
+{
+  "experiment": "TGR-ATTENTION-RELATION-01",
+  "sourceBlob": "d8930b04255923abf47cee374fea17679838e9a8",
+  "trainingSteps": 480,
+  "roots": 2,
+  "parameters": 25989,
+  "periods": [
+    5,
+    7,
+    11
+  ],
+  "nuisance": 3,
+  "states": 69,
+  "horizons": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "ruleNames": [
+    "top1",
+    "top3",
+    "top6",
+    "rel0.25",
+    "rel0.5",
+    "rel0.75"
+  ],
+  "rawReceiptSHA256": "d919ad9c140a0d6a42c074b18ec31fb7ce191d968dea108656f18e52bbdc4838",
+  "replayReceiptSHA256": "2facd07bcb30b577a222f678ee509907da2d49170eb4285cf4643c98bf7db7ab",
+  "replay": "all values equal except output filename",
+  "pyCompile": "pass",
+  "rows": [
+    {
+      "seed": 5900,
+      "loss": 1.1466795206069946,
+      "ops": [
+        {
+          "allowed": [
+            69,
+            69,
+            69,
+            61,
+            34,
+            21
+          ],
+          "correct": [
+            69,
+            69,
+            69,
+            69,
+            59,
+            55
+          ],
+          "invalid": 143,
+          "op": 0,
+          "unanimous": [
+            69,
+            69,
+            69,
+            69,
+            69,
+            69
+          ],
+          "rules": {
+            "top1": {
+              "edges": 69,
+              "missing": 138,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "top3": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "top6": {
+              "edges": 414,
+              "missing": 0,
+              "extra": 207,
+              "factor": null,
+              "verified": false,
+              "true_edges": 207
+            },
+            "rel0.25": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "rel0.5": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "rel0.75": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            }
+          }
+        },
+        {
+          "allowed": [
+            69,
+            69,
+            69,
+            50,
+            21,
+            16
+          ],
+          "correct": [
+            69,
+            69,
+            69,
+            63,
+            56,
+            49
+          ],
+          "invalid": 309,
+          "op": 1,
+          "unanimous": [
+            69,
+            69,
+            69,
+            69,
+            69,
+            69
+          ],
+          "rules": {
+            "top1": {
+              "edges": 69,
+              "missing": 138,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "top3": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "top6": {
+              "edges": 414,
+              "missing": 0,
+              "extra": 207,
+              "factor": null,
+              "verified": false,
+              "true_edges": 207
+            },
+            "rel0.25": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "rel0.5": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "rel0.75": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            }
+          }
+        },
+        {
+          "allowed": [
+            69,
+            69,
+            69,
+            68,
+            37,
+            15
+          ],
+          "correct": [
+            69,
+            69,
+            66,
+            59,
+            44,
+            46
+          ],
+          "invalid": 153,
+          "op": 2,
+          "unanimous": [
+            69,
+            69,
+            66,
+            60,
+            54,
+            54
+          ],
+          "rules": {
+            "top1": {
+              "edges": 69,
+              "missing": 147,
+              "extra": 0,
+              "factor": 22,
+              "verified": false,
+              "true_edges": 216
+            },
+            "top3": {
+              "edges": 207,
+              "missing": 9,
+              "extra": 0,
+              "factor": 22,
+              "verified": false,
+              "true_edges": 216
+            },
+            "top6": {
+              "edges": 414,
+              "missing": 0,
+              "extra": 198,
+              "factor": null,
+              "verified": false,
+              "true_edges": 216
+            },
+            "rel0.25": {
+              "edges": 213,
+              "missing": 3,
+              "extra": 0,
+              "factor": null,
+              "verified": false,
+              "true_edges": 216
+            },
+            "rel0.5": {
+              "edges": 213,
+              "missing": 3,
+              "extra": 0,
+              "factor": null,
+              "verified": false,
+              "true_edges": 216
+            },
+            "rel0.75": {
+              "edges": 210,
+              "missing": 6,
+              "extra": 0,
+              "factor": null,
+              "verified": false,
+              "true_edges": 216
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 5901,
+      "loss": 1.1326435804367065,
+      "ops": [
+        {
+          "allowed": [
+            69,
+            69,
+            69,
+            69,
+            27,
+            15
+          ],
+          "correct": [
+            69,
+            69,
+            69,
+            69,
+            61,
+            53
+          ],
+          "invalid": 290,
+          "op": 0,
+          "unanimous": [
+            69,
+            69,
+            69,
+            69,
+            69,
+            69
+          ],
+          "rules": {
+            "top1": {
+              "edges": 69,
+              "missing": 138,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "top3": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "top6": {
+              "edges": 414,
+              "missing": 0,
+              "extra": 207,
+              "factor": null,
+              "verified": false,
+              "true_edges": 207
+            },
+            "rel0.25": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "rel0.5": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "rel0.75": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            }
+          }
+        },
+        {
+          "allowed": [
+            69,
+            69,
+            69,
+            60,
+            46,
+            46
+          ],
+          "correct": [
+            69,
+            69,
+            69,
+            64,
+            64,
+            68
+          ],
+          "invalid": 71,
+          "op": 1,
+          "unanimous": [
+            69,
+            69,
+            69,
+            69,
+            69,
+            69
+          ],
+          "rules": {
+            "top1": {
+              "edges": 69,
+              "missing": 138,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "top3": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "top6": {
+              "edges": 414,
+              "missing": 0,
+              "extra": 207,
+              "factor": null,
+              "verified": false,
+              "true_edges": 207
+            },
+            "rel0.25": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "rel0.5": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            },
+            "rel0.75": {
+              "edges": 207,
+              "missing": 0,
+              "extra": 0,
+              "factor": 23,
+              "verified": true,
+              "true_edges": 207
+            }
+          }
+        },
+        {
+          "allowed": [
+            69,
+            69,
+            69,
+            69,
+            45,
+            15
+          ],
+          "correct": [
+            69,
+            69,
+            66,
+            60,
+            48,
+            34
+          ],
+          "invalid": 253,
+          "op": 2,
+          "unanimous": [
+            69,
+            69,
+            66,
+            60,
+            54,
+            54
+          ],
+          "rules": {
+            "top1": {
+              "edges": 69,
+              "missing": 147,
+              "extra": 0,
+              "factor": 23,
+              "verified": false,
+              "true_edges": 216
+            },
+            "top3": {
+              "edges": 207,
+              "missing": 9,
+              "extra": 0,
+              "factor": null,
+              "verified": false,
+              "true_edges": 216
+            },
+            "top6": {
+              "edges": 414,
+              "missing": 0,
+              "extra": 198,
+              "factor": null,
+              "verified": false,
+              "true_edges": 216
+            },
+            "rel0.25": {
+              "edges": 216,
+              "missing": 0,
+              "extra": 0,
+              "factor": null,
+              "verified": false,
+              "true_edges": 216
+            },
+            "rel0.5": {
+              "edges": 216,
+              "missing": 0,
+              "extra": 0,
+              "factor": null,
+              "verified": false,
+              "true_edges": 216
+            },
+            "rel0.75": {
+              "edges": 213,
+              "missing": 3,
+              "extra": 0,
+              "factor": null,
+              "verified": false,
+              "true_edges": 216
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

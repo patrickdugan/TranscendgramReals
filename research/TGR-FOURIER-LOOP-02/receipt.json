@@ -1,0 +1,782 @@
+{
+  "experiment": "TGR-FOURIER-LOOP-02",
+  "checks": 46136,
+  "summary": {
+    "periodic": {
+      "meanOmega": 0.760854470791278,
+      "omega": [
+        0.760854470791278,
+        0.7485826244881929,
+        0.760854470791278,
+        0.7731263170943632
+      ],
+      "meanNorm2": 1.6685918667492718,
+      "arms": {
+        "full": {
+          "mse": 0.01127313325896007,
+          "taskAcc": 0.9807942708333334,
+          "disagreement": 0,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9713541666666666
+        },
+        "persist": {
+          "mse": 0.8373676772776162,
+          "taskAcc": 0.5,
+          "disagreement": 0.5107421875,
+          "guarded": 0.0013020833333333333,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9869791666666667
+        },
+        "periodic": {
+          "mse": 0.07984730185236753,
+          "taskAcc": 0.9524739583333333,
+          "disagreement": 0.052408854166666664,
+          "guarded": 0.005208333333333334,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9635416666666667
+        },
+        "causal": {
+          "mse": 0.07178345422015661,
+          "taskAcc": 0.95703125,
+          "disagreement": 0.049153645833333336,
+          "guarded": 0.005208333333333334,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9739583333333333
+        },
+        "phase": {
+          "mse": 0.06585109799686255,
+          "taskAcc": 0.9619140625,
+          "disagreement": 0.027994791666666668,
+          "guarded": 0.005208333333333334,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9114583333333333
+        },
+        "ar2": {
+          "mse": 0.029124173400496202,
+          "taskAcc": 0.9755859375,
+          "disagreement": 0.016276041666666664,
+          "guarded": 0.005208333333333334,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9661458333333334
+        },
+        "linear_map": {
+          "mse": 0.020669279839392218,
+          "taskAcc": 0.982421875,
+          "disagreement": 0.004231770833333334,
+          "guarded": 0.005208333333333334,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9739583333333334
+        }
+      }
+    },
+    "detuned": {
+      "meanOmega": 0.5706408530934586,
+      "omega": [
+        0.5767767762450011,
+        0.5645049299419159,
+        0.5767767762450011,
+        0.5645049299419159
+      ],
+      "meanNorm2": 1.4469979652825273,
+      "arms": {
+        "full": {
+          "mse": 0.009788123962495907,
+          "taskAcc": 0.9759114583333334,
+          "disagreement": 0,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        },
+        "persist": {
+          "mse": 1.1472865785124822,
+          "taskAcc": 0.3974609375,
+          "disagreement": 0.6090494791666666,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.4453125
+        },
+        "periodic": {
+          "mse": 0.8428737998647463,
+          "taskAcc": 0.42350260416666663,
+          "disagreement": 0.5751953125,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.0234375
+        },
+        "causal": {
+          "mse": 0.7946134011527806,
+          "taskAcc": 0.4384765625,
+          "disagreement": 0.5615234375000001,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.20052083333333331
+        },
+        "phase": {
+          "mse": 0.0723673394033311,
+          "taskAcc": 0.9361979166666666,
+          "disagreement": 0.05989583333333333,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9296875
+        },
+        "ar2": {
+          "mse": 0.017305777753668712,
+          "taskAcc": 0.9772135416666666,
+          "disagreement": 0.020833333333333336,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9791666666666667
+        },
+        "linear_map": {
+          "mse": 0.01324100995870548,
+          "taskAcc": 0.9749348958333333,
+          "disagreement": 0.004231770833333333,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9921875000000001
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "kind": "periodic",
+      "seed": 81000,
+      "omega": 0.760854470791278,
+      "ar": [
+        0.002865240405447715,
+        1.5469235883843173,
+        -1.142724192219959
+      ],
+      "L": 2.721050733309833,
+      "norm2": 1.690284030752883,
+      "maxBoundRatio": 0.6006179432766472,
+      "stats": {
+        "full": {
+          "mse": 0.010002610932728175,
+          "taskAcc": 0.9817708333333334,
+          "disagreement": 0,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9791666666666666
+        },
+        "persist": {
+          "mse": 0.843997228074013,
+          "taskAcc": 0.5,
+          "disagreement": 0.5052083333333334,
+          "guarded": 0.0013020833333333333,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        },
+        "periodic": {
+          "mse": 0.09132765089916024,
+          "taskAcc": 0.953125,
+          "disagreement": 0.046875,
+          "guarded": 0.005208333333333333,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9583333333333334
+        },
+        "causal": {
+          "mse": 0.08330970295745198,
+          "taskAcc": 0.9557291666666666,
+          "disagreement": 0.044270833333333336,
+          "guarded": 0.005208333333333333,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9791666666666666
+        },
+        "phase": {
+          "mse": 0.07165349682918776,
+          "taskAcc": 0.9713541666666666,
+          "disagreement": 0.026041666666666668,
+          "guarded": 0.005208333333333333,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9479166666666666
+        },
+        "ar2": {
+          "mse": 0.03385551952477651,
+          "taskAcc": 0.9778645833333334,
+          "disagreement": 0.016927083333333332,
+          "guarded": 0.005208333333333333,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.96875
+        },
+        "linear_map": {
+          "mse": 0.01382927910916098,
+          "taskAcc": 0.9869791666666666,
+          "disagreement": 0.005208333333333333,
+          "guarded": 0.005208333333333333,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9791666666666666
+        }
+      }
+    },
+    {
+      "kind": "periodic",
+      "seed": 81001,
+      "omega": 0.7485826244881929,
+      "ar": [
+        0.0014150741406225055,
+        1.5459403742017837,
+        -1.1411235308816818
+      ],
+      "L": 3.6063579904965515,
+      "norm2": 1.9185031693749242,
+      "maxBoundRatio": 0.3505488739379094,
+      "stats": {
+        "full": {
+          "mse": 0.014795236012313652,
+          "taskAcc": 0.9869791666666666,
+          "disagreement": 0,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 1
+        },
+        "persist": {
+          "mse": 0.8949820212758239,
+          "taskAcc": 0.5,
+          "disagreement": 0.5052083333333334,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 1
+        },
+        "periodic": {
+          "mse": 0.09487938184500028,
+          "taskAcc": 0.9518229166666666,
+          "disagreement": 0.053385416666666664,
+          "guarded": 0.0026041666666666665,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.96875
+        },
+        "causal": {
+          "mse": 0.08372104052383257,
+          "taskAcc": 0.9609375,
+          "disagreement": 0.046875,
+          "guarded": 0.0026041666666666665,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9791666666666666
+        },
+        "phase": {
+          "mse": 0.08900853321581698,
+          "taskAcc": 0.9466145833333334,
+          "disagreement": 0.04296875,
+          "guarded": 0.0026041666666666665,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.8541666666666666
+        },
+        "ar2": {
+          "mse": 0.044911138283842085,
+          "taskAcc": 0.9739583333333334,
+          "disagreement": 0.0234375,
+          "guarded": 0.0026041666666666665,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.96875
+        },
+        "linear_map": {
+          "mse": 0.03678382263743978,
+          "taskAcc": 0.984375,
+          "disagreement": 0.0026041666666666665,
+          "guarded": 0.0026041666666666665,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 1
+        }
+      }
+    },
+    {
+      "kind": "periodic",
+      "seed": 81002,
+      "omega": 0.760854470791278,
+      "ar": [
+        0.005002085280121123,
+        1.5368175676519658,
+        -1.1334151121136702
+      ],
+      "L": 2.6464249795442605,
+      "norm2": 1.561915318267882,
+      "maxBoundRatio": 0.7133702172192256,
+      "stats": {
+        "full": {
+          "mse": 0.012572352705273217,
+          "taskAcc": 0.98046875,
+          "disagreement": 0,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9583333333333334
+        },
+        "persist": {
+          "mse": 0.81804876894833,
+          "taskAcc": 0.5,
+          "disagreement": 0.5143229166666666,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.96875
+        },
+        "periodic": {
+          "mse": 0.08387666457857558,
+          "taskAcc": 0.9361979166666666,
+          "disagreement": 0.07291666666666667,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9375
+        },
+        "causal": {
+          "mse": 0.07573375549329663,
+          "taskAcc": 0.9427083333333334,
+          "disagreement": 0.06640625,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9375
+        },
+        "phase": {
+          "mse": 0.06333067039433626,
+          "taskAcc": 0.9622395833333334,
+          "disagreement": 0.033854166666666664,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.90625
+        },
+        "ar2": {
+          "mse": 0.027013220914773876,
+          "taskAcc": 0.9817708333333334,
+          "disagreement": 0.009114583333333334,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9583333333333334
+        },
+        "linear_map": {
+          "mse": 0.023283508045587608,
+          "taskAcc": 0.9817708333333334,
+          "disagreement": 0.006510416666666667,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9583333333333334
+        }
+      }
+    },
+    {
+      "kind": "periodic",
+      "seed": 81003,
+      "omega": 0.7731263170943632,
+      "ar": [
+        0.003462743391487027,
+        1.4939987946833653,
+        -1.0906899088706488
+      ],
+      "L": 2.829482998454371,
+      "norm2": 1.5036649486013978,
+      "maxBoundRatio": 0.7944764474934847,
+      "stats": {
+        "full": {
+          "mse": 0.0077223333855252355,
+          "taskAcc": 0.9739583333333334,
+          "disagreement": 0,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9479166666666666
+        },
+        "persist": {
+          "mse": 0.7924426908122979,
+          "taskAcc": 0.5,
+          "disagreement": 0.5182291666666666,
+          "guarded": 0.00390625,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        },
+        "periodic": {
+          "mse": 0.04930551008673407,
+          "taskAcc": 0.96875,
+          "disagreement": 0.036458333333333336,
+          "guarded": 0.013020833333333334,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        },
+        "causal": {
+          "mse": 0.04436931790604523,
+          "taskAcc": 0.96875,
+          "disagreement": 0.0390625,
+          "guarded": 0.013020833333333334,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 1
+        },
+        "phase": {
+          "mse": 0.039411691548109216,
+          "taskAcc": 0.9674479166666666,
+          "disagreement": 0.009114583333333334,
+          "guarded": 0.013020833333333334,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9375
+        },
+        "ar2": {
+          "mse": 0.010716814878592338,
+          "taskAcc": 0.96875,
+          "disagreement": 0.015625,
+          "guarded": 0.013020833333333334,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.96875
+        },
+        "linear_map": {
+          "mse": 0.0087805095653805,
+          "taskAcc": 0.9765625,
+          "disagreement": 0.0026041666666666665,
+          "guarded": 0.013020833333333334,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9583333333333334
+        }
+      }
+    },
+    {
+      "kind": "detuned",
+      "seed": 81100,
+      "omega": 0.5767767762450011,
+      "ar": [
+        0.0013326648009180618,
+        1.7698385395991976,
+        -1.1247477502046088
+      ],
+      "L": 2.687627025778672,
+      "norm2": 1.467598158015833,
+      "maxBoundRatio": 0.4973488854958651,
+      "stats": {
+        "full": {
+          "mse": 0.011316968155067065,
+          "taskAcc": 0.984375,
+          "disagreement": 0,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        },
+        "persist": {
+          "mse": 1.0069297534942345,
+          "taskAcc": 0.4140625,
+          "disagreement": 0.59375,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.3645833333333333
+        },
+        "periodic": {
+          "mse": 0.7922651465438216,
+          "taskAcc": 0.4231770833333333,
+          "disagreement": 0.57421875,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0
+        },
+        "causal": {
+          "mse": 0.7411676471487946,
+          "taskAcc": 0.4401041666666667,
+          "disagreement": 0.5598958333333334,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.125
+        },
+        "phase": {
+          "mse": 0.07548207809289727,
+          "taskAcc": 0.96875,
+          "disagreement": 0.028645833333333332,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.96875
+        },
+        "ar2": {
+          "mse": 0.016872024028969607,
+          "taskAcc": 0.9869791666666666,
+          "disagreement": 0.0078125,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        },
+        "linear_map": {
+          "mse": 0.016198571652654793,
+          "taskAcc": 0.984375,
+          "disagreement": 0.0026041666666666665,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        }
+      }
+    },
+    {
+      "kind": "detuned",
+      "seed": 81101,
+      "omega": 0.5645049299419159,
+      "ar": [
+        0.00007492844581296829,
+        1.7482936622063483,
+        -1.0882615923716283
+      ],
+      "L": 2.5696783474128657,
+      "norm2": 1.401432233718957,
+      "maxBoundRatio": 0.4883324874896542,
+      "stats": {
+        "full": {
+          "mse": 0.008216441331706325,
+          "taskAcc": 0.9765625,
+          "disagreement": 0,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 1
+        },
+        "persist": {
+          "mse": 1.234004725969865,
+          "taskAcc": 0.3932291666666667,
+          "disagreement": 0.6067708333333334,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.4895833333333333
+        },
+        "periodic": {
+          "mse": 0.8948591859324821,
+          "taskAcc": 0.4296875,
+          "disagreement": 0.5833333333333334,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.041666666666666664
+        },
+        "causal": {
+          "mse": 0.8396729933740151,
+          "taskAcc": 0.4505208333333333,
+          "disagreement": 0.5625,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.22916666666666666
+        },
+        "phase": {
+          "mse": 0.06369267782693049,
+          "taskAcc": 0.921875,
+          "disagreement": 0.06770833333333333,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9166666666666666
+        },
+        "ar2": {
+          "mse": 0.016281473200886323,
+          "taskAcc": 0.9713541666666666,
+          "disagreement": 0.026041666666666668,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9583333333333334
+        },
+        "linear_map": {
+          "mse": 0.010105297084493309,
+          "taskAcc": 0.9752604166666666,
+          "disagreement": 0.00390625,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 1
+        }
+      }
+    },
+    {
+      "kind": "detuned",
+      "seed": 81102,
+      "omega": 0.5767767762450011,
+      "ar": [
+        0.00043752857342032464,
+        1.7641433147608863,
+        -1.1093610287671383
+      ],
+      "L": 2.8102183403467476,
+      "norm2": 1.4167732590633033,
+      "maxBoundRatio": 0.4642522975515423,
+      "stats": {
+        "full": {
+          "mse": 0.009616475045456058,
+          "taskAcc": 0.9739583333333334,
+          "disagreement": 0,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        },
+        "persist": {
+          "mse": 1.169615016626364,
+          "taskAcc": 0.3919270833333333,
+          "disagreement": 0.6158854166666666,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.4583333333333333
+        },
+        "periodic": {
+          "mse": 0.8550770435189645,
+          "taskAcc": 0.41015625,
+          "disagreement": 0.5846354166666666,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.041666666666666664
+        },
+        "causal": {
+          "mse": 0.8074903359580311,
+          "taskAcc": 0.4153645833333333,
+          "disagreement": 0.5794270833333334,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.19791666666666666
+        },
+        "phase": {
+          "mse": 0.06448803001401722,
+          "taskAcc": 0.9453125,
+          "disagreement": 0.044270833333333336,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9583333333333334
+        },
+        "ar2": {
+          "mse": 0.01908594283708164,
+          "taskAcc": 0.9765625,
+          "disagreement": 0.03125,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9791666666666666
+        },
+        "linear_map": {
+          "mse": 0.014107189668952186,
+          "taskAcc": 0.96875,
+          "disagreement": 0.0078125,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        }
+      }
+    },
+    {
+      "kind": "detuned",
+      "seed": 81103,
+      "omega": 0.5645049299419159,
+      "ar": [
+        0.0006728639099877858,
+        1.7547171598715292,
+        -1.113109699351023
+      ],
+      "L": 2.838250160857455,
+      "norm2": 1.5021882103320159,
+      "maxBoundRatio": 0.452057718185659,
+      "stats": {
+        "full": {
+          "mse": 0.010002611317754179,
+          "taskAcc": 0.96875,
+          "disagreement": 0,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9791666666666666
+        },
+        "persist": {
+          "mse": 1.1785968179594655,
+          "taskAcc": 0.390625,
+          "disagreement": 0.6197916666666666,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.46875
+        },
+        "periodic": {
+          "mse": 0.8292938234637169,
+          "taskAcc": 0.4309895833333333,
+          "disagreement": 0.55859375,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.010416666666666666
+        },
+        "causal": {
+          "mse": 0.7901226281302814,
+          "taskAcc": 0.4479166666666667,
+          "disagreement": 0.5442708333333334,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.25
+        },
+        "phase": {
+          "mse": 0.08580657167947942,
+          "taskAcc": 0.9088541666666666,
+          "disagreement": 0.09895833333333333,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.875
+        },
+        "ar2": {
+          "mse": 0.01698367094773728,
+          "taskAcc": 0.9739583333333334,
+          "disagreement": 0.018229166666666668,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        },
+        "linear_map": {
+          "mse": 0.012552981428721632,
+          "taskAcc": 0.9713541666666666,
+          "disagreement": 0.0026041666666666665,
+          "guarded": 0,
+          "guardedErrors": 0,
+          "endpointGuarded": 0,
+          "endpointTaskAcc": 0.9895833333333334
+        }
+      }
+    }
+  ]
+}

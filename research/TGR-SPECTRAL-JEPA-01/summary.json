@@ -1,0 +1,341 @@
+{
+  "environment": {
+    "torch": "2.10.0+cpu",
+    "cpu_threads_small": 2,
+    "cpu_threads_scale": 4
+  },
+  "layout": "Each row: root, spectral flag, family, full correct/512, early correct and mismatch count, linear correct and mismatch count, spectral correct and mismatch count or null, causal and energy mode, accepted test count and mismatch count.",
+  "small": {
+    "width": 64,
+    "parameters": 34312,
+    "steps": 240,
+    "batch": 64,
+    "dev": 256,
+    "cal": 2048,
+    "test": 512,
+    "rows": [
+      [
+        1700,
+        0,
+        "perm",
+        512,
+        [
+          189,
+          323
+        ],
+        [
+          153,
+          359
+        ],
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1700,
+        0,
+        "map",
+        512,
+        [
+          414,
+          98
+        ],
+        [
+          414,
+          98
+        ],
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1700,
+        1,
+        "perm",
+        512,
+        [
+          189,
+          323
+        ],
+        [
+          154,
+          358
+        ],
+        [
+          189,
+          323
+        ],
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1700,
+        1,
+        "map",
+        511,
+        [
+          414,
+          99
+        ],
+        [
+          394,
+          119
+        ],
+        [
+          414,
+          99
+        ],
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1701,
+        0,
+        "perm",
+        512,
+        [
+          191,
+          321
+        ],
+        [
+          195,
+          317
+        ],
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1701,
+        0,
+        "map",
+        512,
+        [
+          394,
+          118
+        ],
+        [
+          394,
+          118
+        ],
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1701,
+        1,
+        "perm",
+        512,
+        [
+          191,
+          321
+        ],
+        [
+          182,
+          330
+        ],
+        [
+          191,
+          321
+        ],
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1701,
+        1,
+        "map",
+        511,
+        [
+          394,
+          119
+        ],
+        [
+          377,
+          136
+        ],
+        [
+          394,
+          119
+        ],
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "training_seconds": [
+      2.411641581999902,
+      3.0379593610000484,
+      2.6043451830000777,
+      2.6388046540000687
+    ]
+  },
+  "scale": {
+    "width": 800,
+    "parameters": 5139208,
+    "steps": 120,
+    "batch": 16,
+    "dev": 256,
+    "cal": 2048,
+    "test": 512,
+    "rows": [
+      [
+        1700,
+        0,
+        "perm",
+        66,
+        [
+          66,
+          1
+        ],
+        [
+          66,
+          2
+        ],
+        null,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        1700,
+        0,
+        "map",
+        139,
+        [
+          139,
+          0
+        ],
+        [
+          138,
+          1
+        ],
+        null,
+        0,
+        0,
+        512,
+        0
+      ],
+      [
+        1700,
+        1,
+        "perm",
+        62,
+        [
+          63,
+          2
+        ],
+        [
+          63,
+          3
+        ],
+        [
+          71,
+          259
+        ],
+        3,
+        0,
+        512,
+        2
+      ],
+      [
+        1700,
+        1,
+        "map",
+        159,
+        [
+          159,
+          0
+        ],
+        [
+          159,
+          1
+        ],
+        [
+          121,
+          265
+        ],
+        0,
+        0,
+        512,
+        0
+      ]
+    ],
+    "training_seconds": [
+      7.540667797999959,
+      7.574488395999879
+    ],
+    "qualification": "TASK_ACCURACY_FAIL; apparent coverage is not meaningful learning"
+  },
+  "graph": {
+    "graphs": 2048,
+    "queries": 16384,
+    "certified_graphs": 2048,
+    "correct_transition_entries": 16384,
+    "correct_endpoint_queries": 16384,
+    "model_disagreement": 0,
+    "checks": 142,
+    "mean_of_case_median_ms": [
+      [
+        1,
+        2.758797500007404,
+        1.4259749999609994,
+        0.01109174996827278
+      ],
+      [
+        2,
+        3.2948919999853388,
+        1.4323547499657252,
+        0.011344249969624798
+      ],
+      [
+        4,
+        5.360456500000055,
+        1.4370190000363436,
+        0.01131700003043079
+      ],
+      [
+        8,
+        9.47867400003588,
+        1.2867962499854002,
+        0.0098372499337529
+      ]
+    ],
+    "timing_layout": [
+      "queries_per_graph",
+      "full",
+      "probe_route",
+      "symbolic"
+    ],
+    "graphs_per_timing_batch": 64,
+    "repeats": 9
+  },
+  "local_replay": {
+    "small": "exact equality excluding output path and seconds",
+    "graph": "exact equality excluding timing_ms",
+    "scale": "one completed panel; 600-step extension timed out without complete receipt"
+  },
+  "raw_receipts_sha256": {
+    "receipt.json": "c23db706e9d04f35394e763a9832e1bf6a4ef2536ea7145d303d3a29684afaa8",
+    "scale.json": "b91eb14d65c141ad151d1ca4f0950717e7919a51610b129f22708383661d8c46",
+    "graph.json": "b9bed47808b77da65ba347d3ffc9e2fd162f2c08aee3f84b35341bb930b52f25",
+    "smoke.json": "4d5ccb71231e230906d562788d9144c48e10d24a8483328fec9e9c533080d122"
+  }
+}

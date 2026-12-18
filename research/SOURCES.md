@@ -1,0 +1,37 @@
+# Source ledger (2026-12-14)
+
+Read-only integration; pin sources rather than copying upstream code or private material.
+
+## DataGoblin: DG-ATG-RL-01, draft PR #334
+
+[Source tree](https://github.com/MoralityLabAI/DataGoblin/tree/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl) at 5c67117a38bbc30d52acf577b5ac9695578a03e2. GitHub reports failed CI on this head. Targeted tests in individual reports passed; this is not a qualified production branch.
+
+| Studies | Transfer into TranscendgramReals |
+|---|---|
+| [01–04](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/README.md) | Spectral uncertainty duality, damped polar, Gaussian mean width, measured prefix KL; raw direction beat polar on recurrent toy. |
+| [05–06](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-05-06.md) | Convex Tensor Trust, certified damped-polar polynomials. |
+| [07–08](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-07-08.md), [09](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-09.md) | SVD-free uncertainty, precision-aware damping; BF16 retry rejected, TPU unqualified. |
+| [10](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-10.md), [11](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-11.md), [12](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-12.md) | Matrix-free, bilateral activation spans, residual bypass and rank routing; preserve discarded-gradient residuals. |
+| [13](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-13.md), [14](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-14.md), [15](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-15.md) | Rational interval affine line search, coefficient synthesis, Fisher controller. |
+| [16](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-16.md), [17](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-17.md), [18](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-18.md) | Independent reward selection, candidate-aware evidence collection, cost-constrained minimax behavior. Raw is strongest observed recurrent tournament baseline; all 72 ATG-18 variance bounds improved but only 50 confidence margins improved. |
+| [19](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-19.md), [20](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-20.md) | Bounded quantified exponential policy feasibility, equality cases and conditional Schanuel zero-test specification. General exponential solver absent. |
+| [21](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-21.md), [22](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-22.md), [23](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-23.md) | Integer rule compilation, native checked execution, exact separable transforms; FP64 speed advantage unestablished. |
+| [24](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-24.md), [25](https://github.com/MoralityLabAI/DataGoblin/blob/5c67117a38bbc30d52acf577b5ac9695578a03e2/research/dg-atg-rl/ATG-25.md) | Continuum-certified fixed policy tables, exact Bernstein/Sturm verification. 24 verified/12 refuted in constructed ATG-25 panel; all 12 equality contacts and 12 between-grid violations detected. |
+
+No Schanuel-dependent training gain has been shown. A conditional decidability result for an exponential-field fragment would be a route to offline synthesis, not a practical complexity guarantee. Independently check the theorem and the implemented fragment before relying on it.
+
+## Looped models and hybrid tensor work
+
+- [LoopedTransformers LMT-02](https://github.com/MoralityLabAI/LoopedTransformers/tree/10f7e09b6e1978c5d86745e272a4611f88de1d2f), [PR #489](https://github.com/MoralityLabAI/LoopedTransformers/pull/489): depth-aware direction geometry and Theta tangent preflight. Use per-depth gradients and independent noise estimates; establish native Theta parity separately.
+- [Hybrid Notebook ATD](https://github.com/patrickdugan/hybrid-notebook/tree/6f58f1f2a2ed4dc70f72f4a7c21648ec178a3c02), [PR #103](https://github.com/patrickdugan/hybrid-notebook/pull/103): arithmetic spectral geometry; candidate transfer is local spectral/trace summaries with a declared approximation error.
+- Earlier quantum field and tensor discussions motivate Hamiltonian commutator dynamics, channel geometry, and paying for quantum evidence only when it changes a decision. Exact expansion or primary source of the user's QTF acronym could not be recovered; the quantum tangent model in this repo is a new explicit working interpretation, not a verified implementation of a prior QTF theory.
+
+## Registered next steps
+
+TGR-02: retain momentum from actual DataGoblin Prime Muon; use a matrix-free tangent metric J^T F J, spectral trust cap and residual-preserving low-rank sketch. Compare raw, AdamW, vanilla/Prime Muon, exact polar, hybrid polar, and matched-step controls. Use disjoint public roots, matched tokens, measured time, actual KL, depth transfer, and an independent selection set. Do not tune on TGR-01 roots.
+
+TGR-03: implement bounded computable-real interval evaluator for a fixed rational coefficient library. Verify polynomial and rational weights first with exact signs. For softmax and quantum rotations use rational enclosures of exp and sin/cos on bounded arguments; refine only until strict inequalities separate, with a finite budget and UNKNOWN exit at unresolved equality. A general real field with unrestricted trigonometric functions is outside this scope. Preserve zero-update fallback. Bind each certificate to the executed payload and its domain.
+
+TGR-04: quantum-inspired classical fallback, then small statevector channel tests; use parameter-shift or analytic JVPs and compare to exact state geometry. Hardware optional, separately authorized, charge shots, latency and discarded samples. No speedup claim without the strongest classical comparison. Model noise and quantum state estimation errors independently of gradient noise. A measurement-specific Fisher metric may omit coherent state change.
+
+TGR-05: offline 5–20M tied-core gym, then separately authorized DataGoblin integration following its AGENTS.md/GDK recipe. Fit curvature/uncertainty on independent samples; evaluate same number of positions and wall-time. Promote only on a predeclared useful effect on held-out loss/reward and guard coverage, with negative results preserved.

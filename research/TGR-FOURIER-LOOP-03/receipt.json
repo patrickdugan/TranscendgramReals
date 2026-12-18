@@ -1,0 +1,3862 @@
+{
+  "experiment": "TGR-FOURIER-LOOP-03",
+  "calibrationPerModel": 4096,
+  "testPerModel": 2048,
+  "shift": 1.6,
+  "targetConditionalRisk": 0.01,
+  "familywiseAlpha": 0.05,
+  "perRuleAlpha": 0.0002314814814814815,
+  "checks": 216,
+  "summary": {
+    "periodic": {
+      "selected": [
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "coverage": 1,
+          "upper": 0.00995568385081956,
+          "errors": 20
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.1
+          },
+          "coverage": 0.959228515625,
+          "upper": 0.006723063346504646,
+          "errors": 10
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0
+          },
+          "coverage": 0.959228515625,
+          "upper": 0.005530669485691351,
+          "errors": 7
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "coverage": 1,
+          "upper": 0.006817869847339623,
+          "errors": 11
+        }
+      ],
+      "normal": {
+        "accepted": 7978,
+        "errors": 26,
+        "coverage": 0.973876953125,
+        "conditionalError": 0.0032589621459012284,
+        "overallError": 0.003173828125,
+        "meanLoops": 8.208984375,
+        "skippedFutureLoops": 63824
+      },
+      "shifted": {
+        "accepted": 8020,
+        "errors": 33,
+        "coverage": 0.97900390625,
+        "conditionalError": 0.004114713216957606,
+        "overallError": 0.0040283203125,
+        "meanLoops": 8.16796875,
+        "skippedFutureLoops": 64160
+      },
+      "unguarded": {
+        "accepted": 8192,
+        "errors": 75,
+        "coverage": 1,
+        "conditionalError": 0.0091552734375,
+        "overallError": 0.0091552734375,
+        "meanLoops": 8,
+        "skippedFutureLoops": 65536
+      },
+      "shiftUnguarded": {
+        "accepted": 8192,
+        "errors": 86,
+        "coverage": 1,
+        "conditionalError": 0.010498046875,
+        "overallError": 0.010498046875,
+        "meanLoops": 8,
+        "skippedFutureLoops": 65536
+      }
+    },
+    "detuned": {
+      "selected": [
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "coverage": 0.993408203125,
+          "upper": 0.006863015602509556,
+          "errors": 11
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "coverage": 0.972900390625,
+          "upper": 0.007749371785195976,
+          "errors": 13
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "coverage": 0.977783203125,
+          "upper": 0.00459961597116296,
+          "errors": 5
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "coverage": 1,
+          "upper": 0.006449505488548118,
+          "errors": 10
+        }
+      ],
+      "normal": {
+        "accepted": 8063,
+        "errors": 15,
+        "coverage": 0.9842529296875,
+        "conditionalError": 0.0018603497457522014,
+        "overallError": 0.0018310546875,
+        "meanLoops": 8.1259765625,
+        "skippedFutureLoops": 64504
+      },
+      "shifted": {
+        "accepted": 8090,
+        "errors": 43,
+        "coverage": 0.987548828125,
+        "conditionalError": 0.005315203955500618,
+        "overallError": 0.0052490234375,
+        "meanLoops": 8.099609375,
+        "skippedFutureLoops": 64720
+      },
+      "unguarded": {
+        "accepted": 8192,
+        "errors": 56,
+        "coverage": 1,
+        "conditionalError": 0.0068359375,
+        "overallError": 0.0068359375,
+        "meanLoops": 8,
+        "skippedFutureLoops": 65536
+      },
+      "shiftUnguarded": {
+        "accepted": 8192,
+        "errors": 84,
+        "coverage": 1,
+        "conditionalError": 0.01025390625,
+        "overallError": 0.01025390625,
+        "meanLoops": 8,
+        "skippedFutureLoops": 65536
+      }
+    }
+  },
+  "cases": [
+    {
+      "kind": "periodic",
+      "seed": 81000,
+      "selected": {
+        "rule": {
+          "type": "linear",
+          "threshold": 0
+        },
+        "accepted": 4096,
+        "errors": 20,
+        "coverage": 1,
+        "conditionalError": 0.0048828125,
+        "overallError": 0.0048828125,
+        "skippedFutureLoops": 32768,
+        "meanLoops": 8,
+        "valid": true,
+        "upper": 0.00995568385081956
+      },
+      "normal": {
+        "accepted": 2048,
+        "errors": 12,
+        "coverage": 1,
+        "conditionalError": 0.005859375,
+        "overallError": 0.005859375,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shifted": {
+        "accepted": 2048,
+        "errors": 24,
+        "coverage": 1,
+        "conditionalError": 0.01171875,
+        "overallError": 0.01171875,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "unguarded": {
+        "accepted": 2048,
+        "errors": 12,
+        "coverage": 1,
+        "conditionalError": 0.005859375,
+        "overallError": 0.005859375,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shiftUnguarded": {
+        "accepted": 2048,
+        "errors": 24,
+        "coverage": 1,
+        "conditionalError": 0.01171875,
+        "overallError": 0.01171875,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "candidates": [
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "accepted": 4096,
+          "errors": 20,
+          "coverage": 1,
+          "conditionalError": 0.0048828125,
+          "overallError": 0.0048828125,
+          "skippedFutureLoops": 32768,
+          "meanLoops": 8,
+          "valid": true,
+          "upper": 0.00995568385081956
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.1
+          },
+          "accepted": 3901,
+          "errors": 0,
+          "coverage": 0.952392578125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 31208,
+          "meanLoops": 8.380859375,
+          "valid": true,
+          "upper": 0.0021435620564118074
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.2
+          },
+          "accepted": 3668,
+          "errors": 0,
+          "coverage": 0.8955078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29344,
+          "meanLoops": 8.8359375,
+          "valid": true,
+          "upper": 0.002279570855004298
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.3
+          },
+          "accepted": 3454,
+          "errors": 0,
+          "coverage": 0.84326171875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27632,
+          "meanLoops": 9.25390625,
+          "valid": true,
+          "upper": 0.0024206354968169252
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.4
+          },
+          "accepted": 3248,
+          "errors": 0,
+          "coverage": 0.79296875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25984,
+          "meanLoops": 9.65625,
+          "valid": true,
+          "upper": 0.0025739632748003616
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.5
+          },
+          "accepted": 3016,
+          "errors": 0,
+          "coverage": 0.736328125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24128,
+          "meanLoops": 10.109375,
+          "valid": true,
+          "upper": 0.0027716858120088728
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.6
+          },
+          "accepted": 2744,
+          "errors": 0,
+          "coverage": 0.669921875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21952,
+          "meanLoops": 10.640625,
+          "valid": true,
+          "upper": 0.0030460113346710838
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.75
+          },
+          "accepted": 2335,
+          "errors": 0,
+          "coverage": 0.570068359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 18680,
+          "meanLoops": 11.439453125,
+          "valid": true,
+          "upper": 0.0035785967861864942
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 1
+          },
+          "accepted": 1406,
+          "errors": 0,
+          "coverage": 0.34326171875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 11248,
+          "meanLoops": 13.25390625,
+          "valid": true,
+          "upper": 0.005936088546808382
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "accepted": 3951,
+          "errors": 9,
+          "coverage": 0.964599609375,
+          "conditionalError": 0.002277904328018223,
+          "overallError": 0.002197265625,
+          "skippedFutureLoops": 31608,
+          "meanLoops": 8.283203125,
+          "valid": true,
+          "upper": 0.00629782278992322
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.1
+          },
+          "accepted": 3852,
+          "errors": 0,
+          "coverage": 0.9404296875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30816,
+          "meanLoops": 8.4765625,
+          "valid": true,
+          "upper": 0.002170799972873505
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.2
+          },
+          "accepted": 3668,
+          "errors": 0,
+          "coverage": 0.8955078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29344,
+          "meanLoops": 8.8359375,
+          "valid": true,
+          "upper": 0.002279570855004298
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.3
+          },
+          "accepted": 3454,
+          "errors": 0,
+          "coverage": 0.84326171875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27632,
+          "meanLoops": 9.25390625,
+          "valid": true,
+          "upper": 0.0024206354968169252
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.4
+          },
+          "accepted": 3248,
+          "errors": 0,
+          "coverage": 0.79296875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25984,
+          "meanLoops": 9.65625,
+          "valid": true,
+          "upper": 0.0025739632748003616
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.5
+          },
+          "accepted": 3016,
+          "errors": 0,
+          "coverage": 0.736328125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24128,
+          "meanLoops": 10.109375,
+          "valid": true,
+          "upper": 0.0027716858120088728
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.6
+          },
+          "accepted": 2744,
+          "errors": 0,
+          "coverage": 0.669921875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21952,
+          "meanLoops": 10.640625,
+          "valid": true,
+          "upper": 0.0030460113346710838
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.75
+          },
+          "accepted": 2335,
+          "errors": 0,
+          "coverage": 0.570068359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 18680,
+          "meanLoops": 11.439453125,
+          "valid": true,
+          "upper": 0.0035785967861864942
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 1
+          },
+          "accepted": 1406,
+          "errors": 0,
+          "coverage": 0.34326171875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 11248,
+          "meanLoops": 13.25390625,
+          "valid": true,
+          "upper": 0.005936088546808382
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0
+          },
+          "accepted": 3781,
+          "errors": 9,
+          "coverage": 0.923095703125,
+          "conditionalError": 0.0023803226659613857,
+          "overallError": 0.002197265625,
+          "skippedFutureLoops": 30248,
+          "meanLoops": 8.615234375,
+          "valid": true,
+          "upper": 0.006580386455463643
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.1
+          },
+          "accepted": 3682,
+          "errors": 0,
+          "coverage": 0.89892578125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29456,
+          "meanLoops": 8.80859375,
+          "valid": true,
+          "upper": 0.0022709131343350286
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.2
+          },
+          "accepted": 3560,
+          "errors": 0,
+          "coverage": 0.869140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28480,
+          "meanLoops": 9.046875,
+          "valid": true,
+          "upper": 0.002348645101721447
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.3
+          },
+          "accepted": 3442,
+          "errors": 0,
+          "coverage": 0.84033203125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27536,
+          "meanLoops": 9.27734375,
+          "valid": true,
+          "upper": 0.002429064409697368
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.4
+          },
+          "accepted": 3248,
+          "errors": 0,
+          "coverage": 0.79296875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25984,
+          "meanLoops": 9.65625,
+          "valid": true,
+          "upper": 0.0025739632748003616
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.5
+          },
+          "accepted": 3016,
+          "errors": 0,
+          "coverage": 0.736328125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24128,
+          "meanLoops": 10.109375,
+          "valid": true,
+          "upper": 0.0027716858120088728
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.6
+          },
+          "accepted": 2744,
+          "errors": 0,
+          "coverage": 0.669921875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21952,
+          "meanLoops": 10.640625,
+          "valid": true,
+          "upper": 0.0030460113346710838
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.75
+          },
+          "accepted": 2335,
+          "errors": 0,
+          "coverage": 0.570068359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 18680,
+          "meanLoops": 11.439453125,
+          "valid": true,
+          "upper": 0.0035785967861864942
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 1
+          },
+          "accepted": 1406,
+          "errors": 0,
+          "coverage": 0.34326171875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 11248,
+          "meanLoops": 13.25390625,
+          "valid": true,
+          "upper": 0.005936088546808382
+        }
+      ]
+    },
+    {
+      "kind": "periodic",
+      "seed": 81001,
+      "selected": {
+        "rule": {
+          "type": "linear",
+          "threshold": 0.1
+        },
+        "accepted": 3929,
+        "errors": 10,
+        "coverage": 0.959228515625,
+        "conditionalError": 0.0025451768897938407,
+        "overallError": 0.00244140625,
+        "skippedFutureLoops": 31432,
+        "meanLoops": 8.326171875,
+        "valid": true,
+        "upper": 0.006723063346504646
+      },
+      "normal": {
+        "accepted": 1937,
+        "errors": 7,
+        "coverage": 0.94580078125,
+        "conditionalError": 0.0036138358286009293,
+        "overallError": 0.00341796875,
+        "skippedFutureLoops": 15496,
+        "meanLoops": 8.43359375
+      },
+      "shifted": {
+        "accepted": 1976,
+        "errors": 1,
+        "coverage": 0.96484375,
+        "conditionalError": 0.0005060728744939271,
+        "overallError": 0.00048828125,
+        "skippedFutureLoops": 15808,
+        "meanLoops": 8.28125
+      },
+      "unguarded": {
+        "accepted": 2048,
+        "errors": 42,
+        "coverage": 1,
+        "conditionalError": 0.0205078125,
+        "overallError": 0.0205078125,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shiftUnguarded": {
+        "accepted": 2048,
+        "errors": 21,
+        "coverage": 1,
+        "conditionalError": 0.01025390625,
+        "overallError": 0.01025390625,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "candidates": [
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "accepted": 4096,
+          "errors": 53,
+          "coverage": 1,
+          "conditionalError": 0.012939453125,
+          "overallError": 0.012939453125,
+          "skippedFutureLoops": 32768,
+          "meanLoops": 8,
+          "valid": false,
+          "upper": 0.020319657459952428
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.1
+          },
+          "accepted": 3929,
+          "errors": 10,
+          "coverage": 0.959228515625,
+          "conditionalError": 0.0025451768897938407,
+          "overallError": 0.00244140625,
+          "skippedFutureLoops": 31432,
+          "meanLoops": 8.326171875,
+          "valid": true,
+          "upper": 0.006723063346504646
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.2
+          },
+          "accepted": 3774,
+          "errors": 0,
+          "coverage": 0.92138671875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30192,
+          "meanLoops": 8.62890625,
+          "valid": true,
+          "upper": 0.002215615734377896
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.3
+          },
+          "accepted": 3597,
+          "errors": 0,
+          "coverage": 0.878173828125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28776,
+          "meanLoops": 8.974609375,
+          "valid": true,
+          "upper": 0.0023245142176467892
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.4
+          },
+          "accepted": 3416,
+          "errors": 0,
+          "coverage": 0.833984375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27328,
+          "meanLoops": 9.328125,
+          "valid": true,
+          "upper": 0.0024475299612358725
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.5
+          },
+          "accepted": 3231,
+          "errors": 0,
+          "coverage": 0.788818359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25848,
+          "meanLoops": 9.689453125,
+          "valid": true,
+          "upper": 0.0025874887208083286
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.6
+          },
+          "accepted": 3033,
+          "errors": 0,
+          "coverage": 0.740478515625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24264,
+          "meanLoops": 10.076171875,
+          "valid": true,
+          "upper": 0.0027561719098210813
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.75
+          },
+          "accepted": 2710,
+          "errors": 0,
+          "coverage": 0.66162109375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21680,
+          "meanLoops": 10.70703125,
+          "valid": true,
+          "upper": 0.0030841679830022617
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 1
+          },
+          "accepted": 2132,
+          "errors": 0,
+          "coverage": 0.5205078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 17056,
+          "meanLoops": 11.8359375,
+          "valid": true,
+          "upper": 0.003918667141593946
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "accepted": 4035,
+          "errors": 52,
+          "coverage": 0.985107421875,
+          "conditionalError": 0.01288723667905824,
+          "overallError": 0.0126953125,
+          "skippedFutureLoops": 32280,
+          "meanLoops": 8.119140625,
+          "valid": false,
+          "upper": 0.020320409051721465
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.1
+          },
+          "accepted": 3926,
+          "errors": 10,
+          "coverage": 0.95849609375,
+          "conditionalError": 0.0025471217524197657,
+          "overallError": 0.00244140625,
+          "skippedFutureLoops": 31408,
+          "meanLoops": 8.33203125,
+          "valid": true,
+          "upper": 0.00672818990305688
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.2
+          },
+          "accepted": 3774,
+          "errors": 0,
+          "coverage": 0.92138671875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30192,
+          "meanLoops": 8.62890625,
+          "valid": true,
+          "upper": 0.002215615734377896
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.3
+          },
+          "accepted": 3597,
+          "errors": 0,
+          "coverage": 0.878173828125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28776,
+          "meanLoops": 8.974609375,
+          "valid": true,
+          "upper": 0.0023245142176467892
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.4
+          },
+          "accepted": 3416,
+          "errors": 0,
+          "coverage": 0.833984375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27328,
+          "meanLoops": 9.328125,
+          "valid": true,
+          "upper": 0.0024475299612358725
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.5
+          },
+          "accepted": 3231,
+          "errors": 0,
+          "coverage": 0.788818359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25848,
+          "meanLoops": 9.689453125,
+          "valid": true,
+          "upper": 0.0025874887208083286
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.6
+          },
+          "accepted": 3033,
+          "errors": 0,
+          "coverage": 0.740478515625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24264,
+          "meanLoops": 10.076171875,
+          "valid": true,
+          "upper": 0.0027561719098210813
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.75
+          },
+          "accepted": 2710,
+          "errors": 0,
+          "coverage": 0.66162109375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21680,
+          "meanLoops": 10.70703125,
+          "valid": true,
+          "upper": 0.0030841679830022617
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 1
+          },
+          "accepted": 2132,
+          "errors": 0,
+          "coverage": 0.5205078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 17056,
+          "meanLoops": 11.8359375,
+          "valid": true,
+          "upper": 0.003918667141593946
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0
+          },
+          "accepted": 3786,
+          "errors": 52,
+          "coverage": 0.92431640625,
+          "conditionalError": 0.013734812466983624,
+          "overallError": 0.0126953125,
+          "skippedFutureLoops": 30288,
+          "meanLoops": 8.60546875,
+          "valid": false,
+          "upper": 0.02165147855283106
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.1
+          },
+          "accepted": 3700,
+          "errors": 10,
+          "coverage": 0.9033203125,
+          "conditionalError": 0.002702702702702703,
+          "overallError": 0.00244140625,
+          "skippedFutureLoops": 29600,
+          "meanLoops": 8.7734375,
+          "valid": true,
+          "upper": 0.007138239886044565
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.2
+          },
+          "accepted": 3618,
+          "errors": 0,
+          "coverage": 0.88330078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28944,
+          "meanLoops": 8.93359375,
+          "valid": true,
+          "upper": 0.002311037614959377
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.3
+          },
+          "accepted": 3520,
+          "errors": 0,
+          "coverage": 0.859375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28160,
+          "meanLoops": 9.125,
+          "valid": true,
+          "upper": 0.0023753025282176043
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.4
+          },
+          "accepted": 3398,
+          "errors": 0,
+          "coverage": 0.82958984375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27184,
+          "meanLoops": 9.36328125,
+          "valid": true,
+          "upper": 0.002460479136057958
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.5
+          },
+          "accepted": 3231,
+          "errors": 0,
+          "coverage": 0.788818359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25848,
+          "meanLoops": 9.689453125,
+          "valid": true,
+          "upper": 0.0025874887208083286
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.6
+          },
+          "accepted": 3033,
+          "errors": 0,
+          "coverage": 0.740478515625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24264,
+          "meanLoops": 10.076171875,
+          "valid": true,
+          "upper": 0.0027561719098210813
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.75
+          },
+          "accepted": 2710,
+          "errors": 0,
+          "coverage": 0.66162109375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21680,
+          "meanLoops": 10.70703125,
+          "valid": true,
+          "upper": 0.0030841679830022617
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 1
+          },
+          "accepted": 2132,
+          "errors": 0,
+          "coverage": 0.5205078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 17056,
+          "meanLoops": 11.8359375,
+          "valid": true,
+          "upper": 0.003918667141593946
+        }
+      ]
+    },
+    {
+      "kind": "periodic",
+      "seed": 81002,
+      "selected": {
+        "rule": {
+          "type": "linear_phase",
+          "threshold": 0
+        },
+        "accepted": 3929,
+        "errors": 7,
+        "coverage": 0.959228515625,
+        "conditionalError": 0.0017816238228556885,
+        "overallError": 0.001708984375,
+        "skippedFutureLoops": 31432,
+        "meanLoops": 8.326171875,
+        "valid": true,
+        "upper": 0.005530669485691351
+      },
+      "normal": {
+        "accepted": 1945,
+        "errors": 3,
+        "coverage": 0.94970703125,
+        "conditionalError": 0.0015424164524421595,
+        "overallError": 0.00146484375,
+        "skippedFutureLoops": 15560,
+        "meanLoops": 8.40234375
+      },
+      "shifted": {
+        "accepted": 1948,
+        "errors": 3,
+        "coverage": 0.951171875,
+        "conditionalError": 0.001540041067761807,
+        "overallError": 0.00146484375,
+        "skippedFutureLoops": 15584,
+        "meanLoops": 8.390625
+      },
+      "unguarded": {
+        "accepted": 2048,
+        "errors": 17,
+        "coverage": 1,
+        "conditionalError": 0.00830078125,
+        "overallError": 0.00830078125,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shiftUnguarded": {
+        "accepted": 2048,
+        "errors": 36,
+        "coverage": 1,
+        "conditionalError": 0.017578125,
+        "overallError": 0.017578125,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "candidates": [
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "accepted": 4096,
+          "errors": 34,
+          "coverage": 1,
+          "conditionalError": 0.00830078125,
+          "overallError": 0.00830078125,
+          "skippedFutureLoops": 32768,
+          "meanLoops": 8,
+          "valid": false,
+          "upper": 0.014490069031408197
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.1
+          },
+          "accepted": 3900,
+          "errors": 0,
+          "coverage": 0.9521484375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 31200,
+          "meanLoops": 8.3828125,
+          "valid": true,
+          "upper": 0.0021441110980515155
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.2
+          },
+          "accepted": 3728,
+          "errors": 0,
+          "coverage": 0.91015625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29824,
+          "meanLoops": 8.71875,
+          "valid": true,
+          "upper": 0.002242923658531182
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.3
+          },
+          "accepted": 3528,
+          "errors": 0,
+          "coverage": 0.861328125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28224,
+          "meanLoops": 9.109375,
+          "valid": true,
+          "upper": 0.002369922742145425
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.4
+          },
+          "accepted": 3302,
+          "errors": 0,
+          "coverage": 0.80615234375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 26416,
+          "meanLoops": 9.55078125,
+          "valid": true,
+          "upper": 0.0025319227218465468
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.5
+          },
+          "accepted": 3084,
+          "errors": 0,
+          "coverage": 0.7529296875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24672,
+          "meanLoops": 9.9765625,
+          "valid": true,
+          "upper": 0.0027106550219206937
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.6
+          },
+          "accepted": 2889,
+          "errors": 0,
+          "coverage": 0.705322265625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 23112,
+          "meanLoops": 10.357421875,
+          "valid": true,
+          "upper": 0.0028933522643136977
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.75
+          },
+          "accepted": 2541,
+          "errors": 0,
+          "coverage": 0.620361328125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20328,
+          "meanLoops": 11.037109375,
+          "valid": true,
+          "upper": 0.003288955993701881
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 1
+          },
+          "accepted": 1899,
+          "errors": 0,
+          "coverage": 0.463623046875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 15192,
+          "meanLoops": 12.291015625,
+          "valid": true,
+          "upper": 0.004398413676696966
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "accepted": 4088,
+          "errors": 33,
+          "coverage": 0.998046875,
+          "conditionalError": 0.008072407045009784,
+          "overallError": 0.008056640625,
+          "skippedFutureLoops": 32704,
+          "meanLoops": 8.015625,
+          "valid": false,
+          "upper": 0.01420251210745916
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.1
+          },
+          "accepted": 3900,
+          "errors": 0,
+          "coverage": 0.9521484375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 31200,
+          "meanLoops": 8.3828125,
+          "valid": true,
+          "upper": 0.0021441110980515155
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.2
+          },
+          "accepted": 3728,
+          "errors": 0,
+          "coverage": 0.91015625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29824,
+          "meanLoops": 8.71875,
+          "valid": true,
+          "upper": 0.002242923658531182
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.3
+          },
+          "accepted": 3528,
+          "errors": 0,
+          "coverage": 0.861328125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28224,
+          "meanLoops": 9.109375,
+          "valid": true,
+          "upper": 0.002369922742145425
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.4
+          },
+          "accepted": 3302,
+          "errors": 0,
+          "coverage": 0.80615234375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 26416,
+          "meanLoops": 9.55078125,
+          "valid": true,
+          "upper": 0.0025319227218465468
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.5
+          },
+          "accepted": 3084,
+          "errors": 0,
+          "coverage": 0.7529296875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24672,
+          "meanLoops": 9.9765625,
+          "valid": true,
+          "upper": 0.0027106550219206937
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.6
+          },
+          "accepted": 2889,
+          "errors": 0,
+          "coverage": 0.705322265625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 23112,
+          "meanLoops": 10.357421875,
+          "valid": true,
+          "upper": 0.0028933522643136977
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.75
+          },
+          "accepted": 2541,
+          "errors": 0,
+          "coverage": 0.620361328125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20328,
+          "meanLoops": 11.037109375,
+          "valid": true,
+          "upper": 0.003288955993701881
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 1
+          },
+          "accepted": 1899,
+          "errors": 0,
+          "coverage": 0.463623046875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 15192,
+          "meanLoops": 12.291015625,
+          "valid": true,
+          "upper": 0.004398413676696966
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0
+          },
+          "accepted": 3929,
+          "errors": 7,
+          "coverage": 0.959228515625,
+          "conditionalError": 0.0017816238228556885,
+          "overallError": 0.001708984375,
+          "skippedFutureLoops": 31432,
+          "meanLoops": 8.326171875,
+          "valid": true,
+          "upper": 0.005530669485691351
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.1
+          },
+          "accepted": 3839,
+          "errors": 0,
+          "coverage": 0.937255859375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30712,
+          "meanLoops": 8.501953125,
+          "valid": true,
+          "upper": 0.002178142938050409
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.2
+          },
+          "accepted": 3723,
+          "errors": 0,
+          "coverage": 0.908935546875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29784,
+          "meanLoops": 8.728515625,
+          "valid": true,
+          "upper": 0.0022459325264393426
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.3
+          },
+          "accepted": 3528,
+          "errors": 0,
+          "coverage": 0.861328125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28224,
+          "meanLoops": 9.109375,
+          "valid": true,
+          "upper": 0.002369922742145425
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.4
+          },
+          "accepted": 3302,
+          "errors": 0,
+          "coverage": 0.80615234375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 26416,
+          "meanLoops": 9.55078125,
+          "valid": true,
+          "upper": 0.0025319227218465468
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.5
+          },
+          "accepted": 3084,
+          "errors": 0,
+          "coverage": 0.7529296875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24672,
+          "meanLoops": 9.9765625,
+          "valid": true,
+          "upper": 0.0027106550219206937
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.6
+          },
+          "accepted": 2889,
+          "errors": 0,
+          "coverage": 0.705322265625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 23112,
+          "meanLoops": 10.357421875,
+          "valid": true,
+          "upper": 0.0028933522643136977
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.75
+          },
+          "accepted": 2541,
+          "errors": 0,
+          "coverage": 0.620361328125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20328,
+          "meanLoops": 11.037109375,
+          "valid": true,
+          "upper": 0.003288955993701881
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 1
+          },
+          "accepted": 1899,
+          "errors": 0,
+          "coverage": 0.463623046875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 15192,
+          "meanLoops": 12.291015625,
+          "valid": true,
+          "upper": 0.004398413676696966
+        }
+      ]
+    },
+    {
+      "kind": "periodic",
+      "seed": 81003,
+      "selected": {
+        "rule": {
+          "type": "linear",
+          "threshold": 0
+        },
+        "accepted": 4096,
+        "errors": 11,
+        "coverage": 1,
+        "conditionalError": 0.002685546875,
+        "overallError": 0.002685546875,
+        "skippedFutureLoops": 32768,
+        "meanLoops": 8,
+        "valid": true,
+        "upper": 0.006817869847339623
+      },
+      "normal": {
+        "accepted": 2048,
+        "errors": 4,
+        "coverage": 1,
+        "conditionalError": 0.001953125,
+        "overallError": 0.001953125,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shifted": {
+        "accepted": 2048,
+        "errors": 5,
+        "coverage": 1,
+        "conditionalError": 0.00244140625,
+        "overallError": 0.00244140625,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "unguarded": {
+        "accepted": 2048,
+        "errors": 4,
+        "coverage": 1,
+        "conditionalError": 0.001953125,
+        "overallError": 0.001953125,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shiftUnguarded": {
+        "accepted": 2048,
+        "errors": 5,
+        "coverage": 1,
+        "conditionalError": 0.00244140625,
+        "overallError": 0.00244140625,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "candidates": [
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "accepted": 4096,
+          "errors": 11,
+          "coverage": 1,
+          "conditionalError": 0.002685546875,
+          "overallError": 0.002685546875,
+          "skippedFutureLoops": 32768,
+          "meanLoops": 8,
+          "valid": true,
+          "upper": 0.006817869847339623
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.1
+          },
+          "accepted": 3893,
+          "errors": 0,
+          "coverage": 0.950439453125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 31144,
+          "meanLoops": 8.396484375,
+          "valid": true,
+          "upper": 0.002147962278888693
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.2
+          },
+          "accepted": 3665,
+          "errors": 0,
+          "coverage": 0.894775390625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29320,
+          "meanLoops": 8.841796875,
+          "valid": true,
+          "upper": 0.0022814346764477578
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.3
+          },
+          "accepted": 3411,
+          "errors": 0,
+          "coverage": 0.832763671875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27288,
+          "meanLoops": 9.337890625,
+          "valid": true,
+          "upper": 0.0024511132622072607
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.4
+          },
+          "accepted": 3159,
+          "errors": 0,
+          "coverage": 0.771240234375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25272,
+          "meanLoops": 9.830078125,
+          "valid": true,
+          "upper": 0.002646384720466688
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.5
+          },
+          "accepted": 2911,
+          "errors": 0,
+          "coverage": 0.710693359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 23288,
+          "meanLoops": 10.314453125,
+          "valid": true,
+          "upper": 0.002871517063192497
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.6
+          },
+          "accepted": 2647,
+          "errors": 0,
+          "coverage": 0.646240234375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21176,
+          "meanLoops": 10.830078125,
+          "valid": true,
+          "upper": 0.0031574568051857543
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.75
+          },
+          "accepted": 2172,
+          "errors": 0,
+          "coverage": 0.5302734375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 17376,
+          "meanLoops": 11.7578125,
+          "valid": true,
+          "upper": 0.0038466391394008093
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 1
+          },
+          "accepted": 1101,
+          "errors": 0,
+          "coverage": 0.268798828125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 8808,
+          "meanLoops": 13.849609375,
+          "valid": true,
+          "upper": 0.007574267368164134
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "accepted": 4062,
+          "errors": 5,
+          "coverage": 0.99169921875,
+          "conditionalError": 0.0012309207287050715,
+          "overallError": 0.001220703125,
+          "skippedFutureLoops": 32496,
+          "meanLoops": 8.06640625,
+          "valid": true,
+          "upper": 0.004535178759585949
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.1
+          },
+          "accepted": 3893,
+          "errors": 0,
+          "coverage": 0.950439453125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 31144,
+          "meanLoops": 8.396484375,
+          "valid": true,
+          "upper": 0.002147962278888693
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.2
+          },
+          "accepted": 3665,
+          "errors": 0,
+          "coverage": 0.894775390625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29320,
+          "meanLoops": 8.841796875,
+          "valid": true,
+          "upper": 0.0022814346764477578
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.3
+          },
+          "accepted": 3411,
+          "errors": 0,
+          "coverage": 0.832763671875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27288,
+          "meanLoops": 9.337890625,
+          "valid": true,
+          "upper": 0.0024511132622072607
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.4
+          },
+          "accepted": 3159,
+          "errors": 0,
+          "coverage": 0.771240234375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25272,
+          "meanLoops": 9.830078125,
+          "valid": true,
+          "upper": 0.002646384720466688
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.5
+          },
+          "accepted": 2911,
+          "errors": 0,
+          "coverage": 0.710693359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 23288,
+          "meanLoops": 10.314453125,
+          "valid": true,
+          "upper": 0.002871517063192497
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.6
+          },
+          "accepted": 2647,
+          "errors": 0,
+          "coverage": 0.646240234375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21176,
+          "meanLoops": 10.830078125,
+          "valid": true,
+          "upper": 0.0031574568051857543
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.75
+          },
+          "accepted": 2172,
+          "errors": 0,
+          "coverage": 0.5302734375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 17376,
+          "meanLoops": 11.7578125,
+          "valid": true,
+          "upper": 0.0038466391394008093
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 1
+          },
+          "accepted": 1101,
+          "errors": 0,
+          "coverage": 0.268798828125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 8808,
+          "meanLoops": 13.849609375,
+          "valid": true,
+          "upper": 0.007574267368164134
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0
+          },
+          "accepted": 3976,
+          "errors": 0,
+          "coverage": 0.970703125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 31808,
+          "meanLoops": 8.234375,
+          "valid": true,
+          "upper": 0.0021031702118193274
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.1
+          },
+          "accepted": 3871,
+          "errors": 0,
+          "coverage": 0.945068359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30968,
+          "meanLoops": 8.439453125,
+          "valid": true,
+          "upper": 0.0021601565682624058
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.2
+          },
+          "accepted": 3665,
+          "errors": 0,
+          "coverage": 0.894775390625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29320,
+          "meanLoops": 8.841796875,
+          "valid": true,
+          "upper": 0.0022814346764477578
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.3
+          },
+          "accepted": 3411,
+          "errors": 0,
+          "coverage": 0.832763671875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27288,
+          "meanLoops": 9.337890625,
+          "valid": true,
+          "upper": 0.0024511132622072607
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.4
+          },
+          "accepted": 3159,
+          "errors": 0,
+          "coverage": 0.771240234375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25272,
+          "meanLoops": 9.830078125,
+          "valid": true,
+          "upper": 0.002646384720466688
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.5
+          },
+          "accepted": 2911,
+          "errors": 0,
+          "coverage": 0.710693359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 23288,
+          "meanLoops": 10.314453125,
+          "valid": true,
+          "upper": 0.002871517063192497
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.6
+          },
+          "accepted": 2647,
+          "errors": 0,
+          "coverage": 0.646240234375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21176,
+          "meanLoops": 10.830078125,
+          "valid": true,
+          "upper": 0.0031574568051857543
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.75
+          },
+          "accepted": 2172,
+          "errors": 0,
+          "coverage": 0.5302734375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 17376,
+          "meanLoops": 11.7578125,
+          "valid": true,
+          "upper": 0.0038466391394008093
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 1
+          },
+          "accepted": 1101,
+          "errors": 0,
+          "coverage": 0.268798828125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 8808,
+          "meanLoops": 13.849609375,
+          "valid": true,
+          "upper": 0.007574267368164134
+        }
+      ]
+    },
+    {
+      "kind": "detuned",
+      "seed": 81100,
+      "selected": {
+        "rule": {
+          "type": "linear_ar2",
+          "threshold": 0
+        },
+        "accepted": 4069,
+        "errors": 11,
+        "coverage": 0.993408203125,
+        "conditionalError": 0.002703366920619317,
+        "overallError": 0.002685546875,
+        "skippedFutureLoops": 32552,
+        "meanLoops": 8.052734375,
+        "valid": true,
+        "upper": 0.006863015602509556
+      },
+      "normal": {
+        "accepted": 2033,
+        "errors": 5,
+        "coverage": 0.99267578125,
+        "conditionalError": 0.002459419576979833,
+        "overallError": 0.00244140625,
+        "skippedFutureLoops": 16264,
+        "meanLoops": 8.05859375
+      },
+      "shifted": {
+        "accepted": 2013,
+        "errors": 4,
+        "coverage": 0.98291015625,
+        "conditionalError": 0.001987083954297069,
+        "overallError": 0.001953125,
+        "skippedFutureLoops": 16104,
+        "meanLoops": 8.13671875
+      },
+      "unguarded": {
+        "accepted": 2048,
+        "errors": 16,
+        "coverage": 1,
+        "conditionalError": 0.0078125,
+        "overallError": 0.0078125,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shiftUnguarded": {
+        "accepted": 2048,
+        "errors": 18,
+        "coverage": 1,
+        "conditionalError": 0.0087890625,
+        "overallError": 0.0087890625,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "candidates": [
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "accepted": 4096,
+          "errors": 27,
+          "coverage": 1,
+          "conditionalError": 0.006591796875,
+          "overallError": 0.006591796875,
+          "skippedFutureLoops": 32768,
+          "meanLoops": 8,
+          "valid": false,
+          "upper": 0.012258982038156695
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.1
+          },
+          "accepted": 3850,
+          "errors": 0,
+          "coverage": 0.93994140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30800,
+          "meanLoops": 8.48046875,
+          "valid": true,
+          "upper": 0.00217192643565578
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.2
+          },
+          "accepted": 3635,
+          "errors": 0,
+          "coverage": 0.887451171875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29080,
+          "meanLoops": 8.900390625,
+          "valid": true,
+          "upper": 0.0023002419013005704
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.3
+          },
+          "accepted": 3429,
+          "errors": 0,
+          "coverage": 0.837158203125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27432,
+          "meanLoops": 9.302734375,
+          "valid": true,
+          "upper": 0.00243826222495952
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.4
+          },
+          "accepted": 3227,
+          "errors": 0,
+          "coverage": 0.787841796875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25816,
+          "meanLoops": 9.697265625,
+          "valid": true,
+          "upper": 0.0025906918619690855
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.5
+          },
+          "accepted": 3002,
+          "errors": 0,
+          "coverage": 0.73291015625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24016,
+          "meanLoops": 10.13671875,
+          "valid": true,
+          "upper": 0.002784593715118633
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.6
+          },
+          "accepted": 2709,
+          "errors": 0,
+          "coverage": 0.661376953125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21672,
+          "meanLoops": 10.708984375,
+          "valid": true,
+          "upper": 0.003085304714373349
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.75
+          },
+          "accepted": 2325,
+          "errors": 0,
+          "coverage": 0.567626953125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 18600,
+          "meanLoops": 11.458984375,
+          "valid": true,
+          "upper": 0.0035939609084080226
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 1
+          },
+          "accepted": 1502,
+          "errors": 0,
+          "coverage": 0.36669921875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 12016,
+          "meanLoops": 13.06640625,
+          "valid": true,
+          "upper": 0.005557741091085422
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "accepted": 4069,
+          "errors": 11,
+          "coverage": 0.993408203125,
+          "conditionalError": 0.002703366920619317,
+          "overallError": 0.002685546875,
+          "skippedFutureLoops": 32552,
+          "meanLoops": 8.052734375,
+          "valid": true,
+          "upper": 0.006863015602509556
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.1
+          },
+          "accepted": 3850,
+          "errors": 0,
+          "coverage": 0.93994140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30800,
+          "meanLoops": 8.48046875,
+          "valid": true,
+          "upper": 0.00217192643565578
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.2
+          },
+          "accepted": 3635,
+          "errors": 0,
+          "coverage": 0.887451171875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29080,
+          "meanLoops": 8.900390625,
+          "valid": true,
+          "upper": 0.0023002419013005704
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.3
+          },
+          "accepted": 3429,
+          "errors": 0,
+          "coverage": 0.837158203125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27432,
+          "meanLoops": 9.302734375,
+          "valid": true,
+          "upper": 0.00243826222495952
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.4
+          },
+          "accepted": 3227,
+          "errors": 0,
+          "coverage": 0.787841796875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25816,
+          "meanLoops": 9.697265625,
+          "valid": true,
+          "upper": 0.0025906918619690855
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.5
+          },
+          "accepted": 3002,
+          "errors": 0,
+          "coverage": 0.73291015625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24016,
+          "meanLoops": 10.13671875,
+          "valid": true,
+          "upper": 0.002784593715118633
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.6
+          },
+          "accepted": 2709,
+          "errors": 0,
+          "coverage": 0.661376953125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21672,
+          "meanLoops": 10.708984375,
+          "valid": true,
+          "upper": 0.003085304714373349
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.75
+          },
+          "accepted": 2325,
+          "errors": 0,
+          "coverage": 0.567626953125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 18600,
+          "meanLoops": 11.458984375,
+          "valid": true,
+          "upper": 0.0035939609084080226
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 1
+          },
+          "accepted": 1502,
+          "errors": 0,
+          "coverage": 0.36669921875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 12016,
+          "meanLoops": 13.06640625,
+          "valid": true,
+          "upper": 0.005557741091085422
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0
+          },
+          "accepted": 4054,
+          "errors": 26,
+          "coverage": 0.98974609375,
+          "conditionalError": 0.006413418845584608,
+          "overallError": 0.00634765625,
+          "skippedFutureLoops": 32432,
+          "meanLoops": 8.08203125,
+          "valid": false,
+          "upper": 0.012058301979559797
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.1
+          },
+          "accepted": 3850,
+          "errors": 0,
+          "coverage": 0.93994140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30800,
+          "meanLoops": 8.48046875,
+          "valid": true,
+          "upper": 0.00217192643565578
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.2
+          },
+          "accepted": 3635,
+          "errors": 0,
+          "coverage": 0.887451171875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29080,
+          "meanLoops": 8.900390625,
+          "valid": true,
+          "upper": 0.0023002419013005704
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.3
+          },
+          "accepted": 3429,
+          "errors": 0,
+          "coverage": 0.837158203125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27432,
+          "meanLoops": 9.302734375,
+          "valid": true,
+          "upper": 0.00243826222495952
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.4
+          },
+          "accepted": 3227,
+          "errors": 0,
+          "coverage": 0.787841796875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25816,
+          "meanLoops": 9.697265625,
+          "valid": true,
+          "upper": 0.0025906918619690855
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.5
+          },
+          "accepted": 3002,
+          "errors": 0,
+          "coverage": 0.73291015625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24016,
+          "meanLoops": 10.13671875,
+          "valid": true,
+          "upper": 0.002784593715118633
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.6
+          },
+          "accepted": 2709,
+          "errors": 0,
+          "coverage": 0.661376953125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 21672,
+          "meanLoops": 10.708984375,
+          "valid": true,
+          "upper": 0.003085304714373349
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.75
+          },
+          "accepted": 2325,
+          "errors": 0,
+          "coverage": 0.567626953125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 18600,
+          "meanLoops": 11.458984375,
+          "valid": true,
+          "upper": 0.0035939609084080226
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 1
+          },
+          "accepted": 1502,
+          "errors": 0,
+          "coverage": 0.36669921875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 12016,
+          "meanLoops": 13.06640625,
+          "valid": true,
+          "upper": 0.005557741091085422
+        }
+      ]
+    },
+    {
+      "kind": "detuned",
+      "seed": 81101,
+      "selected": {
+        "rule": {
+          "type": "linear_ar2",
+          "threshold": 0
+        },
+        "accepted": 3985,
+        "errors": 13,
+        "coverage": 0.972900390625,
+        "conditionalError": 0.003262233375156838,
+        "overallError": 0.003173828125,
+        "skippedFutureLoops": 31880,
+        "meanLoops": 8.216796875,
+        "valid": true,
+        "upper": 0.007749371785195976
+      },
+      "normal": {
+        "accepted": 1978,
+        "errors": 5,
+        "coverage": 0.9658203125,
+        "conditionalError": 0.0025278058645096056,
+        "overallError": 0.00244140625,
+        "skippedFutureLoops": 15824,
+        "meanLoops": 8.2734375
+      },
+      "shifted": {
+        "accepted": 2000,
+        "errors": 12,
+        "coverage": 0.9765625,
+        "conditionalError": 0.006,
+        "overallError": 0.005859375,
+        "skippedFutureLoops": 16000,
+        "meanLoops": 8.1875
+      },
+      "unguarded": {
+        "accepted": 2048,
+        "errors": 11,
+        "coverage": 1,
+        "conditionalError": 0.00537109375,
+        "overallError": 0.00537109375,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shiftUnguarded": {
+        "accepted": 2048,
+        "errors": 21,
+        "coverage": 1,
+        "conditionalError": 0.01025390625,
+        "overallError": 0.01025390625,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "candidates": [
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "accepted": 4096,
+          "errors": 23,
+          "coverage": 1,
+          "conditionalError": 0.005615234375,
+          "overallError": 0.005615234375,
+          "skippedFutureLoops": 32768,
+          "meanLoops": 8,
+          "valid": false,
+          "upper": 0.010953560474471574
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.1
+          },
+          "accepted": 3863,
+          "errors": 0,
+          "coverage": 0.943115234375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30904,
+          "meanLoops": 8.455078125,
+          "valid": true,
+          "upper": 0.0021646252546025924
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.2
+          },
+          "accepted": 3648,
+          "errors": 0,
+          "coverage": 0.890625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29184,
+          "meanLoops": 8.875,
+          "valid": true,
+          "upper": 0.002292054168668012
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.3
+          },
+          "accepted": 3376,
+          "errors": 0,
+          "coverage": 0.82421875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27008,
+          "meanLoops": 9.40625,
+          "valid": true,
+          "upper": 0.0024764931937638623
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.4
+          },
+          "accepted": 3112,
+          "errors": 0,
+          "coverage": 0.759765625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24896,
+          "meanLoops": 9.921875,
+          "valid": true,
+          "upper": 0.0026862988824671863
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.5
+          },
+          "accepted": 2832,
+          "errors": 0,
+          "coverage": 0.69140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 22656,
+          "meanLoops": 10.46875,
+          "valid": true,
+          "upper": 0.002951501084673125
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.6
+          },
+          "accepted": 2548,
+          "errors": 0,
+          "coverage": 0.6220703125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20384,
+          "meanLoops": 11.0234375,
+          "valid": true,
+          "upper": 0.0032799352346428723
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.75
+          },
+          "accepted": 2082,
+          "errors": 0,
+          "coverage": 0.50830078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 16656,
+          "meanLoops": 11.93359375,
+          "valid": true,
+          "upper": 0.0040125863234687364
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 1
+          },
+          "accepted": 969,
+          "errors": 0,
+          "coverage": 0.236572265625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 7752,
+          "meanLoops": 14.107421875,
+          "valid": true,
+          "upper": 0.008601606579116183
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "accepted": 3985,
+          "errors": 13,
+          "coverage": 0.972900390625,
+          "conditionalError": 0.003262233375156838,
+          "overallError": 0.003173828125,
+          "skippedFutureLoops": 31880,
+          "meanLoops": 8.216796875,
+          "valid": true,
+          "upper": 0.007749371785195976
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.1
+          },
+          "accepted": 3855,
+          "errors": 0,
+          "coverage": 0.941162109375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30840,
+          "meanLoops": 8.470703125,
+          "valid": true,
+          "upper": 0.0021691124678824836
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.2
+          },
+          "accepted": 3648,
+          "errors": 0,
+          "coverage": 0.890625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29184,
+          "meanLoops": 8.875,
+          "valid": true,
+          "upper": 0.002292054168668012
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.3
+          },
+          "accepted": 3376,
+          "errors": 0,
+          "coverage": 0.82421875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27008,
+          "meanLoops": 9.40625,
+          "valid": true,
+          "upper": 0.0024764931937638623
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.4
+          },
+          "accepted": 3112,
+          "errors": 0,
+          "coverage": 0.759765625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24896,
+          "meanLoops": 9.921875,
+          "valid": true,
+          "upper": 0.0026862988824671863
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.5
+          },
+          "accepted": 2832,
+          "errors": 0,
+          "coverage": 0.69140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 22656,
+          "meanLoops": 10.46875,
+          "valid": true,
+          "upper": 0.002951501084673125
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.6
+          },
+          "accepted": 2548,
+          "errors": 0,
+          "coverage": 0.6220703125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20384,
+          "meanLoops": 11.0234375,
+          "valid": true,
+          "upper": 0.0032799352346428723
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.75
+          },
+          "accepted": 2082,
+          "errors": 0,
+          "coverage": 0.50830078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 16656,
+          "meanLoops": 11.93359375,
+          "valid": true,
+          "upper": 0.0040125863234687364
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 1
+          },
+          "accepted": 969,
+          "errors": 0,
+          "coverage": 0.236572265625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 7752,
+          "meanLoops": 14.107421875,
+          "valid": true,
+          "upper": 0.008601606579116183
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0
+          },
+          "accepted": 3767,
+          "errors": 13,
+          "coverage": 0.919677734375,
+          "conditionalError": 0.0034510220334483675,
+          "overallError": 0.003173828125,
+          "skippedFutureLoops": 30136,
+          "meanLoops": 8.642578125,
+          "valid": true,
+          "upper": 0.0081967661949011
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.1
+          },
+          "accepted": 3642,
+          "errors": 0,
+          "coverage": 0.88916015625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 29136,
+          "meanLoops": 8.88671875,
+          "valid": true,
+          "upper": 0.0022958258673103638
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.2
+          },
+          "accepted": 3533,
+          "errors": 0,
+          "coverage": 0.862548828125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28264,
+          "meanLoops": 9.099609375,
+          "valid": true,
+          "upper": 0.002366572733330685
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.3
+          },
+          "accepted": 3355,
+          "errors": 0,
+          "coverage": 0.819091796875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 26840,
+          "meanLoops": 9.447265625,
+          "valid": true,
+          "upper": 0.0024919750131595086
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.4
+          },
+          "accepted": 3112,
+          "errors": 0,
+          "coverage": 0.759765625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24896,
+          "meanLoops": 9.921875,
+          "valid": true,
+          "upper": 0.0026862988824671863
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.5
+          },
+          "accepted": 2832,
+          "errors": 0,
+          "coverage": 0.69140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 22656,
+          "meanLoops": 10.46875,
+          "valid": true,
+          "upper": 0.002951501084673125
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.6
+          },
+          "accepted": 2548,
+          "errors": 0,
+          "coverage": 0.6220703125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20384,
+          "meanLoops": 11.0234375,
+          "valid": true,
+          "upper": 0.0032799352346428723
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.75
+          },
+          "accepted": 2082,
+          "errors": 0,
+          "coverage": 0.50830078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 16656,
+          "meanLoops": 11.93359375,
+          "valid": true,
+          "upper": 0.0040125863234687364
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 1
+          },
+          "accepted": 969,
+          "errors": 0,
+          "coverage": 0.236572265625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 7752,
+          "meanLoops": 14.107421875,
+          "valid": true,
+          "upper": 0.008601606579116183
+        }
+      ]
+    },
+    {
+      "kind": "detuned",
+      "seed": 81102,
+      "selected": {
+        "rule": {
+          "type": "linear_ar2",
+          "threshold": 0
+        },
+        "accepted": 4005,
+        "errors": 5,
+        "coverage": 0.977783203125,
+        "conditionalError": 0.0012484394506866417,
+        "overallError": 0.001220703125,
+        "skippedFutureLoops": 32040,
+        "meanLoops": 8.177734375,
+        "valid": true,
+        "upper": 0.00459961597116296
+      },
+      "normal": {
+        "accepted": 2004,
+        "errors": 3,
+        "coverage": 0.978515625,
+        "conditionalError": 0.0014970059880239522,
+        "overallError": 0.00146484375,
+        "skippedFutureLoops": 16032,
+        "meanLoops": 8.171875
+      },
+      "shifted": {
+        "accepted": 2029,
+        "errors": 15,
+        "coverage": 0.99072265625,
+        "conditionalError": 0.007392804337111878,
+        "overallError": 0.00732421875,
+        "skippedFutureLoops": 16232,
+        "meanLoops": 8.07421875
+      },
+      "unguarded": {
+        "accepted": 2048,
+        "errors": 27,
+        "coverage": 1,
+        "conditionalError": 0.01318359375,
+        "overallError": 0.01318359375,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shiftUnguarded": {
+        "accepted": 2048,
+        "errors": 33,
+        "coverage": 1,
+        "conditionalError": 0.01611328125,
+        "overallError": 0.01611328125,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "candidates": [
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "accepted": 4096,
+          "errors": 55,
+          "coverage": 1,
+          "conditionalError": 0.013427734375,
+          "overallError": 0.013427734375,
+          "skippedFutureLoops": 32768,
+          "meanLoops": 8,
+          "valid": false,
+          "upper": 0.020919526635602738
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.1
+          },
+          "accepted": 3868,
+          "errors": 0,
+          "coverage": 0.9443359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30944,
+          "meanLoops": 8.4453125,
+          "valid": true,
+          "upper": 0.0021618301618032687
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.2
+          },
+          "accepted": 3611,
+          "errors": 0,
+          "coverage": 0.881591796875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28888,
+          "meanLoops": 8.947265625,
+          "valid": true,
+          "upper": 0.002315512419589383
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.3
+          },
+          "accepted": 3370,
+          "errors": 0,
+          "coverage": 0.82275390625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 26960,
+          "meanLoops": 9.41796875,
+          "valid": true,
+          "upper": 0.0024808969065656106
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.4
+          },
+          "accepted": 3114,
+          "errors": 0,
+          "coverage": 0.76025390625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24912,
+          "meanLoops": 9.91796875,
+          "valid": true,
+          "upper": 0.0026845758960421517
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.5
+          },
+          "accepted": 2876,
+          "errors": 0,
+          "coverage": 0.7021484375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 23008,
+          "meanLoops": 10.3828125,
+          "valid": true,
+          "upper": 0.002906411675388132
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.6
+          },
+          "accepted": 2594,
+          "errors": 0,
+          "coverage": 0.63330078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20752,
+          "meanLoops": 10.93359375,
+          "valid": true,
+          "upper": 0.0032218651867345627
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.75
+          },
+          "accepted": 2177,
+          "errors": 0,
+          "coverage": 0.531494140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 17416,
+          "meanLoops": 11.748046875,
+          "valid": true,
+          "upper": 0.0038378213894912916
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 1
+          },
+          "accepted": 1212,
+          "errors": 0,
+          "coverage": 0.2958984375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 9696,
+          "meanLoops": 13.6328125,
+          "valid": true,
+          "upper": 0.006882977540784374
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "accepted": 4005,
+          "errors": 5,
+          "coverage": 0.977783203125,
+          "conditionalError": 0.0012484394506866417,
+          "overallError": 0.001220703125,
+          "skippedFutureLoops": 32040,
+          "meanLoops": 8.177734375,
+          "valid": true,
+          "upper": 0.00459961597116296
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.1
+          },
+          "accepted": 3862,
+          "errors": 0,
+          "coverage": 0.94287109375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30896,
+          "meanLoops": 8.45703125,
+          "valid": true,
+          "upper": 0.002165185140711956
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.2
+          },
+          "accepted": 3611,
+          "errors": 0,
+          "coverage": 0.881591796875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28888,
+          "meanLoops": 8.947265625,
+          "valid": true,
+          "upper": 0.002315512419589383
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.3
+          },
+          "accepted": 3370,
+          "errors": 0,
+          "coverage": 0.82275390625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 26960,
+          "meanLoops": 9.41796875,
+          "valid": true,
+          "upper": 0.0024808969065656106
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.4
+          },
+          "accepted": 3114,
+          "errors": 0,
+          "coverage": 0.76025390625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24912,
+          "meanLoops": 9.91796875,
+          "valid": true,
+          "upper": 0.0026845758960421517
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.5
+          },
+          "accepted": 2876,
+          "errors": 0,
+          "coverage": 0.7021484375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 23008,
+          "meanLoops": 10.3828125,
+          "valid": true,
+          "upper": 0.002906411675388132
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.6
+          },
+          "accepted": 2594,
+          "errors": 0,
+          "coverage": 0.63330078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20752,
+          "meanLoops": 10.93359375,
+          "valid": true,
+          "upper": 0.0032218651867345627
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.75
+          },
+          "accepted": 2177,
+          "errors": 0,
+          "coverage": 0.531494140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 17416,
+          "meanLoops": 11.748046875,
+          "valid": true,
+          "upper": 0.0038378213894912916
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 1
+          },
+          "accepted": 1212,
+          "errors": 0,
+          "coverage": 0.2958984375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 9696,
+          "meanLoops": 13.6328125,
+          "valid": true,
+          "upper": 0.006882977540784374
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0
+          },
+          "accepted": 3968,
+          "errors": 10,
+          "coverage": 0.96875,
+          "conditionalError": 0.0025201612903225806,
+          "overallError": 0.00244140625,
+          "skippedFutureLoops": 31744,
+          "meanLoops": 8.25,
+          "valid": true,
+          "upper": 0.006657122062914923
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.1
+          },
+          "accepted": 3822,
+          "errors": 0,
+          "coverage": 0.93310546875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30576,
+          "meanLoops": 8.53515625,
+          "valid": true,
+          "upper": 0.002187820566166565
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.2
+          },
+          "accepted": 3611,
+          "errors": 0,
+          "coverage": 0.881591796875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28888,
+          "meanLoops": 8.947265625,
+          "valid": true,
+          "upper": 0.002315512419589383
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.3
+          },
+          "accepted": 3370,
+          "errors": 0,
+          "coverage": 0.82275390625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 26960,
+          "meanLoops": 9.41796875,
+          "valid": true,
+          "upper": 0.0024808969065656106
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.4
+          },
+          "accepted": 3114,
+          "errors": 0,
+          "coverage": 0.76025390625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24912,
+          "meanLoops": 9.91796875,
+          "valid": true,
+          "upper": 0.0026845758960421517
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.5
+          },
+          "accepted": 2876,
+          "errors": 0,
+          "coverage": 0.7021484375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 23008,
+          "meanLoops": 10.3828125,
+          "valid": true,
+          "upper": 0.002906411675388132
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.6
+          },
+          "accepted": 2594,
+          "errors": 0,
+          "coverage": 0.63330078125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20752,
+          "meanLoops": 10.93359375,
+          "valid": true,
+          "upper": 0.0032218651867345627
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.75
+          },
+          "accepted": 2177,
+          "errors": 0,
+          "coverage": 0.531494140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 17416,
+          "meanLoops": 11.748046875,
+          "valid": true,
+          "upper": 0.0038378213894912916
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 1
+          },
+          "accepted": 1212,
+          "errors": 0,
+          "coverage": 0.2958984375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 9696,
+          "meanLoops": 13.6328125,
+          "valid": true,
+          "upper": 0.006882977540784374
+        }
+      ]
+    },
+    {
+      "kind": "detuned",
+      "seed": 81103,
+      "selected": {
+        "rule": {
+          "type": "linear",
+          "threshold": 0
+        },
+        "accepted": 4096,
+        "errors": 10,
+        "coverage": 1,
+        "conditionalError": 0.00244140625,
+        "overallError": 0.00244140625,
+        "skippedFutureLoops": 32768,
+        "meanLoops": 8,
+        "valid": true,
+        "upper": 0.006449505488548118
+      },
+      "normal": {
+        "accepted": 2048,
+        "errors": 2,
+        "coverage": 1,
+        "conditionalError": 0.0009765625,
+        "overallError": 0.0009765625,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shifted": {
+        "accepted": 2048,
+        "errors": 12,
+        "coverage": 1,
+        "conditionalError": 0.005859375,
+        "overallError": 0.005859375,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "unguarded": {
+        "accepted": 2048,
+        "errors": 2,
+        "coverage": 1,
+        "conditionalError": 0.0009765625,
+        "overallError": 0.0009765625,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "shiftUnguarded": {
+        "accepted": 2048,
+        "errors": 12,
+        "coverage": 1,
+        "conditionalError": 0.005859375,
+        "overallError": 0.005859375,
+        "skippedFutureLoops": 16384,
+        "meanLoops": 8
+      },
+      "candidates": [
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0
+          },
+          "accepted": 4096,
+          "errors": 10,
+          "coverage": 1,
+          "conditionalError": 0.00244140625,
+          "overallError": 0.00244140625,
+          "skippedFutureLoops": 32768,
+          "meanLoops": 8,
+          "valid": true,
+          "upper": 0.006449505488548118
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.1
+          },
+          "accepted": 3832,
+          "errors": 0,
+          "coverage": 0.935546875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30656,
+          "meanLoops": 8.515625,
+          "valid": true,
+          "upper": 0.0021821174560804346
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.2
+          },
+          "accepted": 3577,
+          "errors": 0,
+          "coverage": 0.873291015625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28616,
+          "meanLoops": 9.013671875,
+          "valid": true,
+          "upper": 0.00233749601989941
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.3
+          },
+          "accepted": 3334,
+          "errors": 0,
+          "coverage": 0.81396484375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 26672,
+          "meanLoops": 9.48828125,
+          "valid": true,
+          "upper": 0.0025076516196318455
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.4
+          },
+          "accepted": 3082,
+          "errors": 0,
+          "coverage": 0.75244140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24656,
+          "meanLoops": 9.98046875,
+          "valid": true,
+          "upper": 0.002712411657539493
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.5
+          },
+          "accepted": 2808,
+          "errors": 0,
+          "coverage": 0.685546875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 22464,
+          "meanLoops": 10.515625,
+          "valid": true,
+          "upper": 0.0029766900067761948
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.6
+          },
+          "accepted": 2514,
+          "errors": 0,
+          "coverage": 0.61376953125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20112,
+          "meanLoops": 11.08984375,
+          "valid": true,
+          "upper": 0.003324220134709288
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 0.75
+          },
+          "accepted": 2015,
+          "errors": 0,
+          "coverage": 0.491943359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 16120,
+          "meanLoops": 12.064453125,
+          "valid": true,
+          "upper": 0.004145730367389966
+        },
+        {
+          "rule": {
+            "type": "linear",
+            "threshold": 1
+          },
+          "accepted": 900,
+          "errors": 0,
+          "coverage": 0.2197265625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 7200,
+          "meanLoops": 14.2421875,
+          "valid": true,
+          "upper": 0.009258001331626242
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0
+          },
+          "accepted": 3992,
+          "errors": 7,
+          "coverage": 0.974609375,
+          "conditionalError": 0.0017535070140280561,
+          "overallError": 0.001708984375,
+          "skippedFutureLoops": 31936,
+          "meanLoops": 8.203125,
+          "valid": true,
+          "upper": 0.0054435483926081035
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.1
+          },
+          "accepted": 3829,
+          "errors": 0,
+          "coverage": 0.934814453125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 30632,
+          "meanLoops": 8.521484375,
+          "valid": true,
+          "upper": 0.0021838252646770306
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.2
+          },
+          "accepted": 3577,
+          "errors": 0,
+          "coverage": 0.873291015625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 28616,
+          "meanLoops": 9.013671875,
+          "valid": true,
+          "upper": 0.00233749601989941
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.3
+          },
+          "accepted": 3334,
+          "errors": 0,
+          "coverage": 0.81396484375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 26672,
+          "meanLoops": 9.48828125,
+          "valid": true,
+          "upper": 0.0025076516196318455
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.4
+          },
+          "accepted": 3082,
+          "errors": 0,
+          "coverage": 0.75244140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24656,
+          "meanLoops": 9.98046875,
+          "valid": true,
+          "upper": 0.002712411657539493
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.5
+          },
+          "accepted": 2808,
+          "errors": 0,
+          "coverage": 0.685546875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 22464,
+          "meanLoops": 10.515625,
+          "valid": true,
+          "upper": 0.0029766900067761948
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.6
+          },
+          "accepted": 2514,
+          "errors": 0,
+          "coverage": 0.61376953125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20112,
+          "meanLoops": 11.08984375,
+          "valid": true,
+          "upper": 0.003324220134709288
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 0.75
+          },
+          "accepted": 2015,
+          "errors": 0,
+          "coverage": 0.491943359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 16120,
+          "meanLoops": 12.064453125,
+          "valid": true,
+          "upper": 0.004145730367389966
+        },
+        {
+          "rule": {
+            "type": "linear_ar2",
+            "threshold": 1
+          },
+          "accepted": 900,
+          "errors": 0,
+          "coverage": 0.2197265625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 7200,
+          "meanLoops": 14.2421875,
+          "valid": true,
+          "upper": 0.009258001331626242
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0
+          },
+          "accepted": 3589,
+          "errors": 7,
+          "coverage": 0.876220703125,
+          "conditionalError": 0.0019504040122596824,
+          "overallError": 0.001708984375,
+          "skippedFutureLoops": 28712,
+          "meanLoops": 8.990234375,
+          "valid": true,
+          "upper": 0.006053533101111574
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.1
+          },
+          "accepted": 3464,
+          "errors": 0,
+          "coverage": 0.845703125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 27712,
+          "meanLoops": 9.234375,
+          "valid": true,
+          "upper": 0.002413655959144889
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.2
+          },
+          "accepted": 3338,
+          "errors": 0,
+          "coverage": 0.81494140625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 26704,
+          "meanLoops": 9.48046875,
+          "valid": true,
+          "upper": 0.002504650411006837
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.3
+          },
+          "accepted": 3209,
+          "errors": 0,
+          "coverage": 0.783447265625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 25672,
+          "meanLoops": 9.732421875,
+          "valid": true,
+          "upper": 0.0026052046875536528
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.4
+          },
+          "accepted": 3059,
+          "errors": 0,
+          "coverage": 0.746826171875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 24472,
+          "meanLoops": 10.025390625,
+          "valid": true,
+          "upper": 0.0027327778385937695
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.5
+          },
+          "accepted": 2808,
+          "errors": 0,
+          "coverage": 0.685546875,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 22464,
+          "meanLoops": 10.515625,
+          "valid": true,
+          "upper": 0.0029766900067761948
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.6
+          },
+          "accepted": 2514,
+          "errors": 0,
+          "coverage": 0.61376953125,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 20112,
+          "meanLoops": 11.08984375,
+          "valid": true,
+          "upper": 0.003324220134709288
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 0.75
+          },
+          "accepted": 2015,
+          "errors": 0,
+          "coverage": 0.491943359375,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 16120,
+          "meanLoops": 12.064453125,
+          "valid": true,
+          "upper": 0.004145730367389966
+        },
+        {
+          "rule": {
+            "type": "linear_phase",
+            "threshold": 1
+          },
+          "accepted": 900,
+          "errors": 0,
+          "coverage": 0.2197265625,
+          "conditionalError": 0,
+          "overallError": 0,
+          "skippedFutureLoops": 7200,
+          "meanLoops": 14.2421875,
+          "valid": true,
+          "upper": 0.009258001331626242
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "torch": "2.10.0+cpu",
+  "numpy": "2.3.5",
+  "steps": 600,
+  "roots": 2,
+  "parameters": 16000,
+  "hashes": {
+    "receipt.json": "9fe2b57a2ce2276c1a30b537d3b54c4f3c94b6cc59daad0b175786c02689f5b9",
+    "receipt_replay.json": "c2e2b98eecda3abae16d36b2a6a03bfa14c6ebd093cda438a49432032e0e3204",
+    "quotient.json": "49c001f5b0c15f53f06abe21abe3a5c44776b700713761f316d2fad75f21e2bd"
+  },
+  "losses": [
+    0.0010601987596601248,
+    0.0011068466119468212
+  ],
+  "dev_min_accuracy": 0.99375,
+  "families": {
+    "rev": {
+      "words": 400,
+      "verified": 400,
+      "patch_mismatch": 0,
+      "checks": 44800,
+      "stable": {
+        "16": 400
+      },
+      "quotient": {
+        "2": 224,
+        "4": 176
+      },
+      "max_T": 0,
+      "mean_T": 0,
+      "eligible": {
+        "0": 6400,
+        "1": 6400,
+        "2": 6400,
+        "4": 6400,
+        "8": 6400,
+        "16": 6400
+      },
+      "horizons": {
+        "1": {
+          "full_correct": 6400,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 0,
+          "total": 6400
+        },
+        "2": {
+          "full_correct": 6400,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 0,
+          "total": 6400
+        },
+        "4": {
+          "full_correct": 6400,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 0,
+          "total": 6400
+        },
+        "8": {
+          "full_correct": 6400,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 0,
+          "total": 6400
+        },
+        "16": {
+          "full_correct": 6389,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 11,
+          "total": 6400
+        },
+        "32": {
+          "full_correct": 6388,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 12,
+          "total": 6400
+        }
+      }
+    },
+    "mixed": {
+      "words": 400,
+      "verified": 400,
+      "patch_mismatch": 0,
+      "checks": 44584,
+      "stable": {
+        "1": 50,
+        "2": 49,
+        "4": 193,
+        "8": 108
+      },
+      "quotient": {
+        "1": 51,
+        "2": 273,
+        "4": 76
+      },
+      "max_T": 2,
+      "mean_T": 0.114375,
+      "eligible": {
+        "0": 5884,
+        "1": 6184,
+        "2": 6400,
+        "4": 6400,
+        "8": 6400,
+        "16": 6400
+      },
+      "horizons": {
+        "1": {
+          "full_correct": 6400,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 0,
+          "total": 6400
+        },
+        "2": {
+          "full_correct": 6400,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 0,
+          "total": 6400
+        },
+        "4": {
+          "full_correct": 6400,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 0,
+          "total": 6400
+        },
+        "8": {
+          "full_correct": 6398,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 2,
+          "total": 6400
+        },
+        "16": {
+          "full_correct": 6396,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 4,
+          "total": 6400
+        },
+        "32": {
+          "full_correct": 6394,
+          "compiled_correct": 6400,
+          "compiled_mismatch": 6,
+          "total": 6400
+        }
+      }
+    }
+  },
+  "quantum": {
+    "universal_partition_checks": 592,
+    "observable_cases": 4096,
+    "library_permutations": [
+      1,
+      2,
+      24
+    ],
+    "summary": {
+      "rev": {
+        "1": {
+          "cases": 400,
+          "mean_bits": 1.44,
+          "mean_gates": 1.0025,
+          "mean_cx": 0.44,
+          "identity": 116
+        },
+        "2": {
+          "cases": 400,
+          "mean_bits": 1.44,
+          "mean_gates": 0.215,
+          "mean_cx": 0,
+          "identity": 314
+        },
+        "4": {
+          "cases": 400,
+          "mean_bits": 1.44,
+          "mean_gates": 0,
+          "mean_cx": 0,
+          "identity": 400
+        },
+        "8": {
+          "cases": 400,
+          "mean_bits": 1.44,
+          "mean_gates": 0,
+          "mean_cx": 0,
+          "identity": 400
+        },
+        "16": {
+          "cases": 400,
+          "mean_bits": 1.44,
+          "mean_gates": 0,
+          "mean_cx": 0,
+          "identity": 400
+        },
+        "32": {
+          "cases": 400,
+          "mean_bits": 1.44,
+          "mean_gates": 0,
+          "mean_cx": 0,
+          "identity": 400
+        }
+      },
+      "mixed": {
+        "1": {
+          "cases": 400,
+          "mean_bits": 1.0625,
+          "mean_gates": 0.6625,
+          "mean_cx": 0.285,
+          "identity": 235
+        },
+        "2": {
+          "cases": 400,
+          "mean_bits": 1.0625,
+          "mean_gates": 0.12,
+          "mean_cx": 0,
+          "identity": 365
+        },
+        "4": {
+          "cases": 400,
+          "mean_bits": 1.0625,
+          "mean_gates": 0,
+          "mean_cx": 0,
+          "identity": 400
+        },
+        "8": {
+          "cases": 400,
+          "mean_bits": 1.0625,
+          "mean_gates": 0,
+          "mean_cx": 0,
+          "identity": 400
+        },
+        "16": {
+          "cases": 400,
+          "mean_bits": 1.0625,
+          "mean_gates": 0,
+          "mean_cx": 0,
+          "identity": 400
+        },
+        "32": {
+          "cases": 400,
+          "mean_bits": 1.0625,
+          "mean_gates": 0,
+          "mean_cx": 0,
+          "identity": 400
+        }
+      }
+    },
+    "programs": {
+      "2/1,2,3,0": {
+        "bits": 2,
+        "target": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "gates": [
+          "cx q[0],q[1];",
+          "x q[0];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\ncx q[0],q[1];\nx q[0];\n"
+      },
+      "2/2,3,0,1": {
+        "bits": 2,
+        "target": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "gates": [
+          "x q[1];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\nx q[1];\n"
+      },
+      "2/0,1,2,3": {
+        "bits": 2,
+        "target": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "gates": [],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\n"
+      },
+      "2/2,1,0,3": {
+        "bits": 2,
+        "target": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "gates": [
+          "x q[1];",
+          "cx q[0],q[1];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\nx q[1];\ncx q[0],q[1];\n"
+      },
+      "2/3,0,1,2": {
+        "bits": 2,
+        "target": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "gates": [
+          "x q[0];",
+          "cx q[0],q[1];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\nx q[0];\ncx q[0],q[1];\n"
+      },
+      "2/0,3,2,1": {
+        "bits": 2,
+        "target": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "gates": [
+          "cx q[0],q[1];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\ncx q[0],q[1];\n"
+      },
+      "1/0,1": {
+        "bits": 1,
+        "target": [
+          0,
+          1
+        ],
+        "gates": [],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[1];\n"
+      },
+      "1/1,0": {
+        "bits": 1,
+        "target": [
+          1,
+          0
+        ],
+        "gates": [
+          "x q[0];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[1];\nx q[0];\n"
+      },
+      "0/0": {
+        "bits": 0,
+        "target": [
+          0
+        ],
+        "gates": [],
+        "qasm": null
+      },
+      "2/2,0,3,1": {
+        "bits": 2,
+        "target": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "gates": [
+          "x q[0];",
+          "cx q[0],q[1];",
+          "cx q[1],q[0];",
+          "cx q[0],q[1];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\nx q[0];\ncx q[0],q[1];\ncx q[1],q[0];\ncx q[0],q[1];\n"
+      },
+      "2/3,2,1,0": {
+        "bits": 2,
+        "target": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "gates": [
+          "x q[0];",
+          "x q[1];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\nx q[0];\nx q[1];\n"
+      },
+      "2/0,1,3,2": {
+        "bits": 2,
+        "target": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "gates": [
+          "cx q[1],q[0];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\ncx q[1],q[0];\n"
+      },
+      "2/0,2,1,3": {
+        "bits": 2,
+        "target": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "gates": [
+          "cx q[0],q[1];",
+          "cx q[1],q[0];",
+          "cx q[0],q[1];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\ncx q[0],q[1];\ncx q[1],q[0];\ncx q[0],q[1];\n"
+      },
+      "2/3,2,0,1": {
+        "bits": 2,
+        "target": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "gates": [
+          "x q[1];",
+          "cx q[1],q[0];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\nx q[1];\ncx q[1],q[0];\n"
+      },
+      "2/1,0,3,2": {
+        "bits": 2,
+        "target": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "gates": [
+          "x q[0];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\nx q[0];\n"
+      },
+      "2/1,0,2,3": {
+        "bits": 2,
+        "target": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "gates": [
+          "x q[0];",
+          "cx q[1],q[0];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\nx q[0];\ncx q[1],q[0];\n"
+      },
+      "2/2,3,1,0": {
+        "bits": 2,
+        "target": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "gates": [
+          "cx q[1],q[0];",
+          "x q[1];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\ncx q[1],q[0];\nx q[1];\n"
+      },
+      "2/1,3,0,2": {
+        "bits": 2,
+        "target": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "gates": [
+          "x q[1];",
+          "cx q[1],q[0];",
+          "cx q[0],q[1];",
+          "cx q[1],q[0];"
+        ],
+        "qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\nx q[1];\ncx q[1],q[0];\ncx q[0],q[1];\ncx q[1],q[0];\n"
+      }
+    }
+  },
+  "tests": {
+    "pytest": 3,
+    "py_compile": "pass",
+    "replay": "all shared result fields match"
+  }
+}

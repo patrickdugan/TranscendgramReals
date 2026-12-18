@@ -1,0 +1,649 @@
+{
+  "schema": "atg35.frozen-fixture-recipes.v1",
+  "source": "6b2c88af77fcff872c323feb3ee07326026220f2",
+  "seed_rule": "351000 + 1000*orientation + 20*family_index + replicate",
+  "generator": "NumPy PCG64; canonical QR diagonal sign; record SHA256 of generated little-endian FP64 row-major bytes. BLAS-specific bytes may differ; share one generated array per case across arms.",
+  "target_squared_frobenius_norm": 128,
+  "cases": [
+    {
+      "id": "o0-isotropic-0",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "isotropic",
+      "seed": 351000,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-isotropic-1",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "isotropic",
+      "seed": 351001,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-isotropic-2",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "isotropic",
+      "seed": 351002,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-isotropic-3",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "isotropic",
+      "seed": 351003,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-iid-0",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "iid",
+      "seed": 351020,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-iid-1",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "iid",
+      "seed": 351021,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-iid-2",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "iid",
+      "seed": 351022,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-iid-3",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "iid",
+      "seed": 351023,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-moderate-0",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "moderate",
+      "seed": 351040,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-moderate-1",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "moderate",
+      "seed": 351041,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-moderate-2",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "moderate",
+      "seed": 351042,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-moderate-3",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "moderate",
+      "seed": 351043,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-extreme-0",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "extreme",
+      "seed": 351060,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-extreme-1",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "extreme",
+      "seed": 351061,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-extreme-2",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "extreme",
+      "seed": 351062,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-extreme-3",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "extreme",
+      "seed": 351063,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-rough-0",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "rough",
+      "seed": 351080,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-rough-1",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "rough",
+      "seed": 351081,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-rough-2",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "rough",
+      "seed": 351082,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-rough-3",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "rough",
+      "seed": 351083,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-geometric-0",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "geometric",
+      "seed": 351100,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-geometric-1",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "geometric",
+      "seed": 351101,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-geometric-2",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "geometric",
+      "seed": 351102,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-geometric-3",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "geometric",
+      "seed": 351103,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-multispike-0",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "multispike",
+      "seed": 351120,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-multispike-1",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "multispike",
+      "seed": 351121,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-multispike-2",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "multispike",
+      "seed": 351122,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-multispike-3",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "multispike",
+      "seed": 351123,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o0-rank_deficient-0",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "rank_deficient",
+      "seed": 351140,
+      "expected": "infeasible"
+    },
+    {
+      "id": "o0-rank_deficient-1",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "rank_deficient",
+      "seed": 351141,
+      "expected": "infeasible"
+    },
+    {
+      "id": "o0-rank_deficient-2",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "rank_deficient",
+      "seed": 351142,
+      "expected": "infeasible"
+    },
+    {
+      "id": "o0-rank_deficient-3",
+      "shape": [
+        512,
+        2048
+      ],
+      "family": "rank_deficient",
+      "seed": 351143,
+      "expected": "infeasible"
+    },
+    {
+      "id": "o1-isotropic-0",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "isotropic",
+      "seed": 352000,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-isotropic-1",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "isotropic",
+      "seed": 352001,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-isotropic-2",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "isotropic",
+      "seed": 352002,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-isotropic-3",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "isotropic",
+      "seed": 352003,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-iid-0",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "iid",
+      "seed": 352020,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-iid-1",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "iid",
+      "seed": 352021,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-iid-2",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "iid",
+      "seed": 352022,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-iid-3",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "iid",
+      "seed": 352023,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-moderate-0",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "moderate",
+      "seed": 352040,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-moderate-1",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "moderate",
+      "seed": 352041,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-moderate-2",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "moderate",
+      "seed": 352042,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-moderate-3",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "moderate",
+      "seed": 352043,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-extreme-0",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "extreme",
+      "seed": 352060,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-extreme-1",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "extreme",
+      "seed": 352061,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-extreme-2",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "extreme",
+      "seed": 352062,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-extreme-3",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "extreme",
+      "seed": 352063,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-rough-0",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "rough",
+      "seed": 352080,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-rough-1",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "rough",
+      "seed": 352081,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-rough-2",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "rough",
+      "seed": 352082,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-rough-3",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "rough",
+      "seed": 352083,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-geometric-0",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "geometric",
+      "seed": 352100,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-geometric-1",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "geometric",
+      "seed": 352101,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-geometric-2",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "geometric",
+      "seed": 352102,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-geometric-3",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "geometric",
+      "seed": 352103,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-multispike-0",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "multispike",
+      "seed": 352120,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-multispike-1",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "multispike",
+      "seed": 352121,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-multispike-2",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "multispike",
+      "seed": 352122,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-multispike-3",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "multispike",
+      "seed": 352123,
+      "expected": "positive_root"
+    },
+    {
+      "id": "o1-rank_deficient-0",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "rank_deficient",
+      "seed": 352140,
+      "expected": "infeasible"
+    },
+    {
+      "id": "o1-rank_deficient-1",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "rank_deficient",
+      "seed": 352141,
+      "expected": "infeasible"
+    },
+    {
+      "id": "o1-rank_deficient-2",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "rank_deficient",
+      "seed": 352142,
+      "expected": "infeasible"
+    },
+    {
+      "id": "o1-rank_deficient-3",
+      "shape": [
+        2048,
+        512
+      ],
+      "family": "rank_deficient",
+      "seed": 352143,
+      "expected": "infeasible"
+    }
+  ]
+}

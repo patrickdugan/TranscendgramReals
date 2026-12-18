@@ -1,0 +1,65 @@
+{
+  "verdict": "CUDA_RESOURCE_BLOCKED",
+  "gpu_work_executed": false,
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "sympy": "1.14.0",
+    "torch_package": "2.15.0+cpu",
+    "visible_device": {
+      "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "vram_total_mib": 16303,
+      "vram_free_mib": 340,
+      "utilization_percent": 100,
+      "driver": "621.47",
+      "compute_capability": "12.0"
+    },
+    "target": "RTX 3050 4 GiB"
+  },
+  "atg34": {
+    "verified_manifest": [
+      {
+        "n": "hybrid34.py",
+        "want": "677b7f3e480a5ddec48b354a80447a918ddb7b7b277c0cf7f41c8ebbe50905ca",
+        "actual": "677b7f3e480a5ddec48b354a80447a918ddb7b7b277c0cf7f41c8ebbe50905ca"
+      },
+      {
+        "n": "probe34.py",
+        "want": "7984971e08635ec63ab5b9e379b1ba0e50df307556893e2b6b008aceccfb59bd",
+        "actual": "7984971e08635ec63ab5b9e379b1ba0e50df307556893e2b6b008aceccfb59bd"
+      },
+      {
+        "n": "atg34_receipt.json",
+        "want": "a515df38606ae6c022f757bc29d48db9b3c2dc99bd7d800249acb194966276e8",
+        "actual": "a515df38606ae6c022f757bc29d48db9b3c2dc99bd7d800249acb194966276e8"
+      },
+      {
+        "n": "atg34_large.json",
+        "want": "b7017b52aacc58b034525f9ef369d3bac046e4d7ea7890c0171617afb0463257",
+        "actual": "b7017b52aacc58b034525f9ef369d3bac046e4d7ea7890c0171617afb0463257"
+      },
+      {
+        "n": "atg34_misc.json",
+        "want": "871caa9757b5969f618df0eb261f46208d5e1405eef6b498e58a9d5e0d75707b",
+        "actual": "871caa9757b5969f618df0eb261f46208d5e1405eef6b498e58a9d5e0d75707b"
+      },
+      {
+        "n": "../ATG-34.md",
+        "want": "ea219a120a5adce954321b5aa7fd5281216bd6ee0e964d9b88bf2cb38acd1761",
+        "actual": "ea219a120a5adce954321b5aa7fd5281216bd6ee0e964d9b88bf2cb38acd1761"
+      }
+    ],
+    "cpu_tests": {
+      "pass": 5,
+      "failed": 0,
+      "method": "Unmodified hash-verified test functions, in-memory imports with unused Unix RSS module stub on Windows"
+    }
+  },
+  "cpu_panel": {
+    "fixtures": 64,
+    "oracle_directions": 56,
+    "exact_rank_deficient": 8
+  },
+  "cuda_implementation_status": "not implemented or qualified"
+}

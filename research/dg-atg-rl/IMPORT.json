@@ -1,0 +1,257 @@
+{
+  "source": "MoralityLabAI/DataGoblin",
+  "source_pr": 334,
+  "source_commit": "b9920527c7a4ec60559d5aa9088520792f326c0b",
+  "verified_import_commit": "6e03d3cc1de50fa9e0c7696d6305764f5557f75c",
+  "files": [
+    {
+      "path": "research/dg-atg-rl/activation_audit.py",
+      "sha": "3e2da745e8c01ada3579464268800df4bc6c7766"
+    },
+    {
+      "path": "research/dg-atg-rl/adaptive.py",
+      "sha": "fc4e3324130fffc809098db11d16722075cbf0fe"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-05-06.md",
+      "sha": "dfef0a370c58a1fbbca028050833d6d2f9ac9331"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-07-08.md",
+      "sha": "000144127da13f3536c47359a7eaddcdcf2bf7d4"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-09.md",
+      "sha": "89f1d47a97f7b499441c33afd5fab04d0d7a78c2"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-10.md",
+      "sha": "d5145307a2b21dc36b61af7c7379a9eb990201dd"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-11.md",
+      "sha": "86177379ddaf72612a3d5554d7757127aee35624"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-12.md",
+      "sha": "b2d7fe1b66b8a0a16624b73f399024d8e3f4c844"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-13.md",
+      "sha": "42dc4eddd07df59436686ff5adf9ef11f5989aef"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-14.md",
+      "sha": "f961ca0501d86c9d0a4c0ae7aa1539a7be771443"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-15.md",
+      "sha": "a17f26cc0da568adae7e585cf9e66e28112dfde0"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-16.md",
+      "sha": "b9395f6b44b93310f2d629d8e849c1399c7d706e"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-17.md",
+      "sha": "8885c5b0a6ace1aff5fbbfa9fc6e01ca541aef14"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-18.md",
+      "sha": "ab3e680b74cdc357c802138b135d44549f30b286"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-19.md",
+      "sha": "74baf351f9b06ea9801527fb40300aa78d920fe9"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-20.md",
+      "sha": "48e4d7b92a50d54b809067de48b5e91820fd4cb6"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-21.md",
+      "sha": "eddc6f3e13a4e482ba60464322de5eb59b2f8729"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-22.md",
+      "sha": "0e99537620a2e9cae414d97dfb59fcc9190496b9"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-23.md",
+      "sha": "2f1bcae14a2bba9e0c287b362882e29f4c3bf3b6"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-24.md",
+      "sha": "0eb1a994a122110fdd20bd01b8f219f9589359af"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-25.md",
+      "sha": "fa1df72fbbb8caee2742c4a90fc214dcf65f1cc8"
+    },
+    {
+      "path": "research/dg-atg-rl/ATG-26.md",
+      "sha": "35a290fa5004d33a5242ad5d7d386f7523f4b140"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/algebraic20.py",
+      "sha": "34dd8a734779e4c1f2d2c2ee21920dce6109aad3"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/bandit24.py",
+      "sha": "bde0051361f1c26c1e060700307c112e7e207746"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/batch23.c",
+      "sha": "5a22d966db56f664966017754b07285be11ba4cf"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/batch23.py",
+      "sha": "accc21a0d8b460105fd9ff8138b6337ce8b981d6"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/bind26.py",
+      "sha": "4409920724e96dd8c8d5b018654959af6ca85705"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/cell24.py",
+      "sha": "1305de3d44b27b828688037b131e2e566913ca1a"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/cell25.py",
+      "sha": "5932a3c920a1247787495e3397c7690748a22f28"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/compile21.py",
+      "sha": "a3c8c0e5ed5d4d5d1f4a0ea517d3944e3bdfc19e"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/controller15.py",
+      "sha": "9cdb8f0f899e53e8f246ea595aafcb05ef7199b4"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/log_sign20.py",
+      "sha": "0a51edb409194954bd46e54eec82627a4b603180"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/minimax18.py",
+      "sha": "d04a630263064a4c273952cdc9bb78b60bb5a033"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/mixture_cert.py",
+      "sha": "b4024808a111e3c50edfd54c8f46b54a6787b47c"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/panel.py",
+      "sha": "9526aed61c53edd51d26ffedec423b4b40a5ca9b"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/panel14.py",
+      "sha": "2a368eb6590cffde3af48c4c07ee87de8a010651"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/panel25.py",
+      "sha": "d8e8084b2b8841a9fa589ec23d20a879143ea1eb"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/policy_cert.py",
+      "sha": "bd314403dde8fd8297bc5dac6a8c4a2c2c7f92e1"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/robust19.py",
+      "sha": "ffd3bbd08828e3501d764e5ec42bb66f3e65aa33"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/runtime21.py",
+      "sha": "98ee3ab6c6351eb8adcd59f8c7df2b651af86a01"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/runtime22.c",
+      "sha": "09439bb514d2f9014983fccf924925172717400a"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/sampled16.py",
+      "sha": "958b4a4a0f1c95a38d498fb41f8cb0dfba435887"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/scale23.py",
+      "sha": "eb38a7f9c85d3c389e0cd9754407d6a9a74d1c1d"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/test_algebraic20.py",
+      "sha": "89874274651195f60e4a0b1d19389fb169e7e2b1"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/test_compile21.py",
+      "sha": "57b7d433002adcfeeefbb67fd426a3ce22ec5954"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/test_mixture_cert.py",
+      "sha": "8eb19cd589768d12a2fd70721f185318a29398cb"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/test_policy_cert.py",
+      "sha": "f65063fb47f1cfa28a6d4c45a9bb06c6fc510223"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/test_robust19.py",
+      "sha": "3a2349ade491db8684ae02ce8f25f4962013c8be"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/test_two_odds22.py",
+      "sha": "ccef07030e6935f15d22c427073dd40ee8d3413f"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/tournament17.py",
+      "sha": "f524ddd23cc9c11302b1daf6585973a0c4cd75f1"
+    },
+    {
+      "path": "research/dg-atg-rl/atg13/two_odds22.py",
+      "sha": "b43432c0f79c257fefc6252ba561cad91ff5bc0c"
+    },
+    {
+      "path": "research/dg-atg-rl/matrix_free.py",
+      "sha": "9e756a482281090c11d0f7832cb6150af9a142ab"
+    },
+    {
+      "path": "research/dg-atg-rl/pilot.py",
+      "sha": "71d050275b03ccd60be2d2682f90cb9ae03de710"
+    },
+    {
+      "path": "research/dg-atg-rl/poly_damp.py",
+      "sha": "2ad7a6de7eb929ae07f3027922e3271425a12fd1"
+    },
+    {
+      "path": "research/dg-atg-rl/README.md",
+      "sha": "ae6cc6bf380ca57605329ca5b4c261be9905d4a6"
+    },
+    {
+      "path": "research/dg-atg-rl/recurrent.py",
+      "sha": "31c6b8094c0ae093fb574f09497a32302731c743"
+    },
+    {
+      "path": "research/dg-atg-rl/residual_whiten.py",
+      "sha": "542baaeab397a106d9532f7de7a3cab0383ef9b6"
+    },
+    {
+      "path": "research/dg-atg-rl/spanmuon.py",
+      "sha": "d4c8e4dd8d39003f062022f2ec9f05252ba4fd32"
+    },
+    {
+      "path": "research/dg-atg-rl/subspace.py",
+      "sha": "85d5d7ae93941164733007e5f55f5fb2fc2ca55f"
+    },
+    {
+      "path": "research/dg-atg-rl/tensor_trust.py",
+      "sha": "f281bf906042bc6186c6b3fff74d97b13e032fae"
+    },
+    {
+      "path": "research/dg-atg-rl/uncertainty.py",
+      "sha": "a067877a47c2ea17f2bd1005de1ee0a0d031bb29"
+    },
+    {
+      "path": "research/dg-atg-rl/xla_damp.py",
+      "sha": "8c46b3f33399b900c26dd75942d07b6e9323f203"
+    }
+  ],
+  "verification": "All 62 source and destination blob IDs matched. Historical experiment claims preserved; fresh test replay pending."
+}

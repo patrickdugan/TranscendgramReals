@@ -1,0 +1,74 @@
+{
+  "timestamp_utc": "2026-12-18T13:20:54Z",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.5",
+  "numpy_version": "2.4.3",
+  "sympy_version": "1.14.0",
+  "torch_version": "2.10.0+cu126",
+  "cuda_version": "12.6",
+  "cudnn_version": 91002,
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "compute_capability": "8.6",
+  "multi_processor_count": 16,
+  "total_vram_mib": 4095.5,
+  "free_vram_mib": 3305.7,
+  "bf16_supported": true,
+  "allow_tf32_matmul_default": false,
+  "allow_tf32_cudnn_default": true,
+  "allow_tf32_enforced_initial": false,
+  "nvidia_smi_start": {
+    "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "driver_version": "610.62",
+    "memory_total_mib": 4096,
+    "memory_used_mib": 73,
+    "memory_free_mib": 3890,
+    "temperature_c": 71,
+    "clock_gr_mhz": 210,
+    "clock_mem_mhz": 405
+  },
+  "workspace_footprint": {
+    "fp32_fp64red_mib": 20.016,
+    "mixed_deflated_mib": 24.016,
+    "fp64_mib": 40.031
+  },
+  "atg34_sha256_verified": 6,
+  "atg34_sha256_all_match": true,
+  "atg34_5_tests_pass": true,
+  "atg34_5_tests_ms": 245.74,
+  "fixture_manifest_sha256": "5b98ffd74eb733161b7547cfcb33a36ac25c976fcc751fe0207c7e241f29cec5",
+  "nvidia_smi_end": {
+    "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "driver_version": "610.62",
+    "memory_total_mib": 4096,
+    "memory_used_mib": 149,
+    "memory_free_mib": 3814,
+    "temperature_c": 86,
+    "clock_gr_mhz": 1515,
+    "clock_mem_mhz": 6001
+  },
+  "phase_e_numerical_gates": {
+    "all_feasible_certified_le_5pct": true,
+    "represented_norm2_le_r": true,
+    "zero_false_acceptances_vs_fp64": true,
+    "all_infeasible_controls_rejected": true,
+    "tf32_disabled_in_primary": true
+  },
+  "phase_e_performance_gates": {
+    "warm_median_all_below_checked_gram_fp64": true,
+    "warm_p95_all_below_checked_gram_fp64": true,
+    "warm_mean_all_below_checked_gram_fp64": true,
+    "warm_median_feasible_below_checked_gram_fp64": true,
+    "cold_median_all_below_checked_gram_fp64": true,
+    "within_rtx3050_4gb_vram_budget": true
+  },
+  "phase_f_verdict": "CUDA_CERTIFIED_CANDIDATE",
+  "speedup_vs_checked_gram_fp64": {
+    "warm_median_all_x": 10.22,
+    "warm_mean_all_x": 5.57,
+    "warm_median_feasible_x": 11.52,
+    "warm_p95_feasible_x": 6.73,
+    "cold_median_all_x": 8.74,
+    "vs_atg34_cpu_median_x": 22.81,
+    "checked_gram_fp32_note": "checked_gram_cuda_fp32 certified only 0/56 feasible cases due to cuSOLVER FP32 syevd orthogonality defect"
+  }
+}

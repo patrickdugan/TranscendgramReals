@@ -1,0 +1,144 @@
+{
+  "base_commit": "6cb1be8aea40753de4fce61f719badb4e25fd581",
+  "branch": "research/atg-jepa-post-01",
+  "evalmath_preflight_git_blob": "bc45006d675378ab963aae42dd3270939e25e150",
+  "experiment_id": "ATG-JEPA-POST-01",
+  "file_count": 26,
+  "files": [
+    {
+      "bytes": 90,
+      "path": "research/ATG-JEPA-POST-01/.gitattributes",
+      "sha256": "b2f916488dc62d839f3758f780173cec90c07d4136f8bff3cb87dc0f106216ab"
+    },
+    {
+      "bytes": 6318,
+      "path": "research/ATG-JEPA-POST-01/PROTOCOL.md",
+      "sha256": "9730f1731e0a0127f1874730697b20a1712e946989aff873033702b2f34ef2ad"
+    },
+    {
+      "bytes": 24241,
+      "path": "research/ATG-JEPA-POST-01/qualify_step1.py",
+      "sha256": "83feaf40547cb0f58ea26a071d783f4bdc761f89348e9e0c278ed6dd619bc0e6"
+    },
+    {
+      "bytes": 1280,
+      "path": "research/ATG-JEPA-POST-01/README.md",
+      "sha256": "2edb81dfb38dc43bc0b3c8cd0940584d72dd14f56b9a4097f981d4fe742252df"
+    },
+    {
+      "bytes": 2258,
+      "path": "research/ATG-JEPA-POST-01/REGISTRATION.json",
+      "sha256": "59f60a13dfeb0352a1a964c9afcc9d1fc4152049a8cccb92414ed48aa7a5d422"
+    },
+    {
+      "bytes": 12065,
+      "path": "research/ATG-JEPA-POST-01/REPORT.md",
+      "sha256": "c30a1444fdcb30881b3ddf658f650ca0f1617be6f724956e63df2035f18f542b"
+    },
+    {
+      "bytes": 408,
+      "path": "research/ATG-JEPA-POST-01/results/step1/env_preflight.json",
+      "sha256": "5ccb15ca61f4bf5a3bc490efd5a6c441ff15cb3e4453d0d5cca0e7d3eb46ddcb"
+    },
+    {
+      "bytes": 2889,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/pilot_cross_raw_k1_real_vs_wc.json",
+      "sha256": "5b42a5ddc84182861ef8e7c2b835c90e84c2376100e676ca3f8c3827703b4dff"
+    },
+    {
+      "bytes": 2894,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/pilot_cross_raw_k1_rot_vs_wc.json",
+      "sha256": "d76569b324ce0e3f7f5f83a9fc04e99c62eda5badb6b592bfba0e934fac9ce30"
+    },
+    {
+      "bytes": 2904,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/pilot_within_k1_real_vs_wc.json",
+      "sha256": "2558df8ddb8fc8ce16e1192ee900d4c69be8d2be52e7527942e14aff3785f8a2"
+    },
+    {
+      "bytes": 2904,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/pilot_within_k1_rot_vs_wc.json",
+      "sha256": "05bd8626b381b21352f352d5e4e9218092a2ae7e899e084b9f64754c3324270a"
+    },
+    {
+      "bytes": 2,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/preflight_cross_raw_k1_real_vs_wc.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "bytes": 1622,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/preflight_cross_raw_k1_real_vs_wc.json",
+      "sha256": "1e28edde8d8e860a94c753ddf2379b4bd09a089781431d54b24e39ea57b1bc76"
+    },
+    {
+      "bytes": 2,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/preflight_cross_raw_k1_rot_vs_wc.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "bytes": 1580,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/preflight_cross_raw_k1_rot_vs_wc.json",
+      "sha256": "4e0b52aaa2db2c4921f2ed9903a346bceb6baa875b6105d21350b5628fc31d32"
+    },
+    {
+      "bytes": 2,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/preflight_within_k1_real_vs_wc.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "bytes": 1575,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/preflight_within_k1_real_vs_wc.json",
+      "sha256": "2c1429cdf447ff2cf7ed0c4d73061a73ee9ae17d699740b36c0f4fb187cd1534"
+    },
+    {
+      "bytes": 2,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/preflight_within_k1_rot_vs_wc.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "bytes": 1565,
+      "path": "research/ATG-JEPA-POST-01/results/step1/evalmath/preflight_within_k1_rot_vs_wc.json",
+      "sha256": "c51ab81b35aecca6126f4500a20cac2027b4f4348272fc531437ced6f2cd95b0"
+    },
+    {
+      "bytes": 36646,
+      "path": "research/ATG-JEPA-POST-01/results/step1/step1_qualification.json",
+      "sha256": "e8b840935e262166dca68bbfa7618c8a0762834e2ddb2c9822b2442f9b0428f1"
+    },
+    {
+      "bytes": 1,
+      "path": "research/ATG-JEPA-POST-01/results/step1.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "bytes": 192,
+      "path": "research/ATG-JEPA-POST-01/results/step1.log",
+      "sha256": "84345f7387cf7786d740879ee693a6ccc4984bb0be0b9d891fa17794ed15aab2"
+    },
+    {
+      "bytes": 1,
+      "path": "research/ATG-JEPA-POST-01/results/unit.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "bytes": 728,
+      "path": "research/ATG-JEPA-POST-01/results/unit.log",
+      "sha256": "94750093e309b41dd93d9ae00afb2eb04b7203b3ea3e0c4aec4bd936fdd714dc"
+    },
+    {
+      "bytes": 4727,
+      "path": "research/ATG-JEPA-POST-01/test_qualify_step1.py",
+      "sha256": "31c4e810972568f8f1c547e077fc38c148fb2b0561930e05881e04c90a3124a2"
+    },
+    {
+      "bytes": 13019,
+      "path": "research/ATG-JEPA-POST-01/vendor/evalmath_preflight.py",
+      "sha256": "9b6ce098facb1265b067866a8b9d42902f2f6f85993e23963db9d362016af602"
+    }
+  ],
+  "pinned_bpd_rot_jepa01_commit": "69e82f8b1de4ae4ab8c06fb5fe85e724c51cc5be",
+  "preregistration_commit": "5d47d5cd9d897a8e84a3bcf65dfb371b74de5b40",
+  "repo": "patrickdugan/TranscendgramReals",
+  "schema": "ATG-JEPA-POST-01/sha256-manifest/v1",
+  "total_bytes": 119915
+}

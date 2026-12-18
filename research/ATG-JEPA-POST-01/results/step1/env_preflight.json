@@ -1,0 +1,15 @@
+{
+  "existing_gpu_jobs_disturbed": false,
+  "gpu_allocations_made": 0,
+  "hardware_status": "NO_LOCAL_RTX3050_PRESENT",
+  "has_local_rtx3050_4gb": false,
+  "has_local_rtx5080_forbidden": true,
+  "numpy": "2.5.4",
+  "nvidia_smi_gpus": [
+    "NVIDIA GeForce RTX 5080 Laptop GPU, 16303 MiB, 11732 MiB"
+  ],
+  "os": "Windows 11",
+  "python": "3.12.10",
+  "torch": "2.15.0+cpu",
+  "torch_cuda_available": false
+}

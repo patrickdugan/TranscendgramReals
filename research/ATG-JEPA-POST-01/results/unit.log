@@ -1,0 +1,9 @@
+test_exact_sign_test_and_bootstrap_ci (research.ATG-JEPA-POST-01.test_qualify_step1.AtgJepaPost01Tests.test_exact_sign_test_and_bootstrap_ci) ... ok
+test_paired_contrast_from_hits (research.ATG-JEPA-POST-01.test_qualify_step1.AtgJepaPost01Tests.test_paired_contrast_from_hits) ... ok
+test_step1_gate_blocks_on_wrong_clock_and_excess_clean_corruption (research.ATG-JEPA-POST-01.test_qualify_step1.AtgJepaPost01Tests.test_step1_gate_blocks_on_wrong_clock_and_excess_clean_corruption) ... ok
+test_vendored_evalmath_exact_blob (research.ATG-JEPA-POST-01.test_qualify_step1.AtgJepaPost01Tests.test_vendored_evalmath_exact_blob) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.096s
+
+OK

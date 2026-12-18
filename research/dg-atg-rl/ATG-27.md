@@ -1,0 +1,9 @@
+# ATG-27: moving-reference control protocol
+
+Status: specification; execution pending. This is the continuation of ATG-26 in TranscendgramReals.
+
+Use a finite contextual bandit with fixed polynomial reward probabilities and a current two-action executed count table. On each nearest-grid cell, treat the current rational count row as the old policy. Propose positive dyadic odds tilts, normalize to the same count budget by exact largest remainder, and verify against that old row. Enforce per-update Rényi ratio <= 1+epsilon and a fixed cumulative total-variation budget. The latter is additive by the triangle inequality; a sum of KL budgets is not a bound on endpoint KL. For each cell the old and new probabilities are constant, so trust checking is exact rational arithmetic; known polynomial reward constraints still require exact continuum signs. Bind both tables and the parent receipt hash. Rebuild each candidate before acceptance. Identity is the explicit abstention option.
+
+Freeze candidate tables before independently sampling behavior rewards. Use the ATG-17 centered importance estimator and an episode-wide failure budget divided among rounds and candidates. Evaluate held-out expected reward only after selection. Compare exact checks, numerical guards, and raw gradient/odds updates at equal rollout budgets; account for native plan construction, table generation, oracle replay, certificates, selection and rejected proposals. Report actual total variation and endpoint divergence separately. No model jobs without operator resource caps.
+
+Separate research direction: investigate tensor/quantum hybrid optimizer geometry only after defining a classical matched-compute baseline and an explicit quantum resource model. No Schanuel or quantum advantage claim follows from this protocol.

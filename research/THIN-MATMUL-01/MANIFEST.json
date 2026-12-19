@@ -1,0 +1,41 @@
+{
+  "schema": "tgr-thin-matmul-research-lead-v1",
+  "status": "PROTOCOL_ONLY_NOT_EXECUTED",
+  "upstream": {
+    "repository": "https://github.com/izulin/thinmatmul",
+    "commit": "e922bf6c181bb0025560e58036aafc817cf1a327",
+    "author": "Przemysław Uznański",
+    "dated": "2026-12-16",
+    "paper": "main.pdf",
+    "theorem": "formalization/lean-real/Theorem11.lean"
+  },
+  "synthetic_panel": {
+    "square_dimensions": [
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "panel_widths": [
+      1,
+      8,
+      16,
+      32,
+      48,
+      64
+    ],
+    "matrix_families": [
+      "seeded_dense",
+      "structured_low_rank",
+      "cancellation_heavy"
+    ],
+    "seeds": [
+      1901,
+      1907,
+      1913
+    ],
+    "reference_dtype": "float64"
+  },
+  "no_training": true,
+  "execution": "not_run"
+}

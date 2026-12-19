@@ -1,5 +1,37 @@
 # TranscendgramReals
 
+## Phase 1: Mathematical Core & Calibration Utility (`transcendgram/`)
+
+A domain-agnostic Python 3.11+ mathematical utility library (`numpy`, `scipy`, `mpmath`) that profiles discrete streams, real-number expansions, trajectories, and operators across eight orthogonal regimes:
+
+| # | Regime | Symbol | Core Invariants |
+|---|---|---|---|
+| 1 | `unitary` | `{e, i, pi}` | Parseval identity, Fourier spectral concentration, unitary defect $\Vert U^*U - I\Vert_F$, norm drift |
+| 2 | `landauer` | `ln(2)` | Base-2 Shannon/Rényi entropy rates, conditional drop, preimage erasure, singular-value phase-space contraction |
+| 3 | `automaticity` | `tau` | Exact factor complexity $p(n)$, Adamczewski–Bugeaud prefix-stammering witnesses $(U, V, w)$, $k$-kernel minimal DFAO |
+| 4 | `diophantine` | `sqrt(2), phi` | Interval-certified continued fractions, convergents, Lagrange/Hurwitz rigidity, superlinear $p(n)/n$, carry depth |
+| 5 | `decoy` | `C_2` | Multi-order Borel normality discrepancy vs. LZ76/LZ78 and verified grammar/delta-MDL ratios |
+| 6 | `discretization` | `gamma` | Euler–Maclaurin remainder, continuous-vs-quantized overhang, threshold boundary-margin & $\epsilon$ support-flip sensitivity |
+| 7 | `bifurcation` | `delta` | Benettin QR FTLE spectrum, Jacobian spectral radius, period-doubling crossing at $-1$, Feigenbaum $\hat{\delta}$ estimation |
+| 8 | `incompressibility` | `Omega` | Multi-compressor prefix-free $K(x)$ upper bounds + NIST SP 800-22 battery (strictly `EMPIRICAL_PROXY`) |
+
+- **Mathematical specification:** [docs/MATH_SPEC.md](docs/MATH_SPEC.md)
+- **Canonical calibration receipt:** [docs/calibration_panel.json](docs/calibration_panel.json)
+- **Phase-2 extension protocols:** `transcendgram/adapters.py` (`BitStreamAdapter`, `RealSequenceAdapter`, `TrajectoryAdapter`, `OperatorAdapter`)
+- **Hard guardrails:** Euler–Mascheroni ($\gamma$) and Feigenbaum ($\delta$) are **not** proven irrational or transcendental; Chaitin's $\Omega$ and $K(x)$ are **uncomputable** (all $\Omega$-axis metrics carry `RigorTier.EMPIRICAL_PROXY`).
+
+```bash
+pip install -e ".[dev]"
+python -m transcendgram.cli list
+python -m transcendgram.cli profile tau
+python -m transcendgram.cli calibrate --json docs/calibration_panel.json
+pytest
+```
+
+---
+
+## Historical Research Campaigns & Archive
+
 Research into computable-real optimizer synthesis, tensor geometry, and hybrid classical/quantum learning dynamics. Initial campaign: **TGR-HYBRID-MUON-01**.
 
 The first candidate is a metric-aware spectral update with separate classical Fisher and quantum state geometry. It is an experimental reference, not an optimizer replacement. The initial seven-arm synthetic trial favors ordinary polar updates.

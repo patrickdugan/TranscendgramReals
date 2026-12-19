@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transcendgramreals"
+version = "0.1.0"
+description = "Domain-agnostic mathematical diagnostic utility profiling discrete streams, real expansions, trajectories, and operators across eight fundamental Transcendgram regimes."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "mpmath>=1.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+transcendgram = "transcendgram.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["transcendgram*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

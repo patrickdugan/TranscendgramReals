@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "transcendgramreals"
-version = "0.1.0"
+version = "0.1.5"
 description = "Domain-agnostic mathematical diagnostic utility profiling discrete streams, real expansions, trajectories, and operators across eight fundamental Transcendgram regimes."
 readme = "README.md"
 license = {text = "MIT"}

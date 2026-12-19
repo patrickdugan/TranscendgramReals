@@ -144,14 +144,14 @@ def test_phase2_protocols_plug_in_without_core_changes() -> None:
     assert rep_bs.regimes["automaticity"].metrics["dfao_state_count"].value == 2
 
     rep_op = profile(op)
-    assert rep_op.regimes["unitary"].metrics["unitary_defect_frobenius_max"].value == 0.0
-    assert rep_op.regimes["landauer"].metrics["negative_singular_contraction_bits"].value == 0.0
+    assert rep_op.regimes["unitary"].metrics["unitary_defect_frobenius_max"].value < 1e-12
+    assert rep_op.regimes["landauer"].metrics["negative_singular_contraction_bits"].value < 1e-12
 
     rep_rs = profile(rs)
     assert rep_rs.regimes["unitary"].metrics["parseval_residual"].value < 1e-12
 
     rep_tr = profile(tr)
-    assert rep_tr.regimes["unitary"].metrics["max_relative_norm_drift"].value == 0.0
+    assert rep_tr.regimes["unitary"].metrics["max_relative_norm_drift"].value < 1e-12
 
 
 def test_schema_json_roundtrip_and_determinism() -> None:

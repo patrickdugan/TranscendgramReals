@@ -1,13 +1,14 @@
 """Exact canonical generators for calibration across all eight Transcendgram regimes.
 
-All digit extractions for irrational constants use arbitrary-precision interval
-enclosures (mpmath.iv) so that every emitted base-b digit is certified against
-floating-point rounding contamination. Rational expansions use exact Fraction
-long division.
+All real constants are backed by lazy fuel-bounded ``ComputableReal`` outward-rounded
+interval enclosures (``mpmath.iv``), including a mathematically certified alternating
+Euler-Maclaurin bracket for Euler-Mascheroni (gamma). Rational expansions use exact
+``Fraction`` long division and strictly outward-rounded rational intervals.
 """
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import math
 from fractions import Fraction
@@ -16,7 +17,18 @@ from typing import Any, Callable
 import mpmath
 import numpy as np
 
-from transcendgram._precision import work_mp_and_iv_dps
+from transcendgram._precision import (
+    ComputableReal,
+    PrecisionBudget,
+    PrecisionExhaustedError,
+    certified_floor,
+    certified_fraction_interval,
+    dps_to_prec_bits,
+    iv_union,
+    iv_width_le_pow2,
+    refine_until,
+    work_iv_prec,
+)
 from transcendgram.adapters import (
     ArtifactBundle,
     ParameterSweepSpec,
@@ -31,78 +43,119 @@ FEIGENBAUM_MU_INF = 3.5699456718709449018420051513864989314
 
 
 def _certify_fractional_digits(
-    interval_factory: Callable[[int], Any],
+    creal: ComputableReal,
     *,
     base: int,
     n_digits: int,
-    min_dps: int,
-) -> tuple[tuple[int, ...], mpmath.mpf, int]:
-    """Extract n_digits base-b digits of the fractional part, interval-certified.
+    budget: PrecisionBudget,
+) -> tuple[tuple[int, ...], int]:
+    """Extract n_digits base-b digits of the fractional part strictly in mpmath.iv.
 
-    Guarantees that lower and upper interval endpoints map to the exact same
-    scaled integer floor(frac * base**n_digits), retrying with doubled precision
-    if an enclosure ever straddles a b-adic boundary.
+    Uses ``refine_until`` and exact dyadic ``certified_floor`` with zero midpoint or
+    endpoint-unpacking leakage. Raises ``PrecisionExhaustedError`` if fuel runs out.
     """
-    needed_dps = max(min_dps, int(math.ceil(n_digits * math.log10(base))) + 64)
-    for _ in range(4):
-        with work_mp_and_iv_dps(needed_dps):
-            iv_val = interval_factory(needed_dps)
-            lo = mpmath.mpf(iv_val.a)
-            hi = mpmath.mpf(iv_val.b)
-            int_lo = int(mpmath.floor(lo))
-            int_hi = int(mpmath.floor(hi))
-            if int_lo != int_hi:
-                needed_dps *= 2
-                continue
-            frac_lo = lo - int_lo
-            frac_hi = hi - int_hi
-            scale = mpmath.mpf(base) ** n_digits
-            m_lo = int(mpmath.floor(frac_lo * scale))
-            m_hi = int(mpmath.floor(frac_hi * scale))
-            if m_lo == m_hi:
-                # Convert exact integer m_lo into base-b digits (MSB first)
-                digits = [0] * n_digits
-                tmp = m_lo
-                for idx in range(n_digits - 1, -1, -1):
-                    digits[idx] = tmp % base
-                    tmp //= base
-                mid_val = (lo + hi) / 2
-                return tuple(digits), mid_val, needed_dps
-        needed_dps *= 2
-    raise RuntimeError(
-        f"Failed to interval-certify {n_digits} base-{base} digits (value may be a b-adic rational)."
+    needed_bits = max(
+        budget.initial_prec_bits,
+        int(math.ceil(n_digits * math.log2(base))) + 64,
+    )
+    local_budget = PrecisionBudget(
+        initial_prec_bits=needed_bits,
+        max_prec_bits=max(budget.max_prec_bits, needed_bits * 8),
+        max_refinements=max(budget.max_refinements, 6),
     )
 
+    def _resolve(iv_val: Any, _cur_bits: int) -> tuple[int, ...] | None:
+        int_part = certified_floor(iv_val)
+        if int_part is None:
+            return None
+        frac_iv = iv_val - int_part
+        scaled = frac_iv * (mpmath.iv.mpf(base) ** n_digits)
+        m = certified_floor(scaled)
+        if m is None:
+            return None
+        digits = [0] * n_digits
+        tmp = m
+        for idx in range(n_digits - 1, -1, -1):
+            digits[idx] = tmp % base
+            tmp //= base
+        return tuple(digits)
 
-def _real_from_digits(
-    digits: tuple[int, ...],
+    digits_out, used_bits, exhausted = refine_until(creal, _resolve, local_budget)
+    if exhausted or digits_out is None:
+        raise PrecisionExhaustedError(
+            f"Precision budget exhausted certifying {n_digits} base-{base} digits for "
+            f"{creal.label or 'ComputableReal'} at {used_bits} bits."
+        )
+    return digits_out, used_bits
+
+
+def _computable_real_from_digit_oracle(
+    digit_oracle: Callable[[int], tuple[int, ...]],
+    *,
     base: int,
-    dps: int,
     integer_part: int = 0,
-) -> tuple[mpmath.mpf, Callable[[int], Any]]:
-    """Construct exact high-precision real value and rigorous interval enclosure from digits."""
-    # Exact rational value of truncated prefix: sum d_k b^{-(k+1)}
-    prefix_len = min(len(digits), max(64, int(math.ceil((dps + 40) / math.log10(base)))))
-    num = 0
-    for d in digits[:prefix_len]:
-        num = num * base + d
-    denom = base**prefix_len
+    label: str = "",
+) -> ComputableReal:
+    """Build a lazy ComputableReal from an on-demand exact base-b digit generator."""
 
-    with mpmath.workdps(dps + 40):
-        val = mpmath.mpf(integer_part) + mpmath.mpf(num) / mpmath.mpf(denom)
-
-    def _iv_factory(req_dps: int) -> Any:
-        use_len = min(len(digits), max(64, int(math.ceil((req_dps + 40) / math.log10(base)))))
+    def _enclosure(prec_bits: int) -> Any:
+        use_len = max(64, int(math.ceil((prec_bits + 16) / math.log2(base))))
+        digits = digit_oracle(use_len)
         n_int = 0
         for d in digits[:use_len]:
             n_int = n_int * base + d
-        with work_mp_and_iv_dps(req_dps + 48):
-            d_mp = mpmath.mpf(base) ** use_len
-            lo = mpmath.mpf(integer_part) + mpmath.mpf(n_int) / d_mp
-            hi = mpmath.mpf(integer_part) + mpmath.mpf(n_int + 1) / d_mp
-            return mpmath.iv.mpf([lo, hi])
+        with work_iv_prec(prec_bits + 32):
+            denom_iv = mpmath.iv.mpf(base) ** use_len
+            lo_iv = mpmath.iv.mpf(integer_part) + mpmath.iv.mpf(n_int) / denom_iv
+            hi_iv = mpmath.iv.mpf(integer_part) + mpmath.iv.mpf(n_int + 1) / denom_iv
+            return mpmath.iv.make_mpf((lo_iv._mpi_[0], hi_iv._mpi_[1]))
 
-    return val, _iv_factory
+    return ComputableReal(enclosure_fn=_enclosure, is_certified=True, label=label)
+
+
+@functools.lru_cache(maxsize=None)
+def _bernfrac_cached(two_j: int) -> tuple[int, int]:
+    """Exact rational Bernoulli number B_{2j} = (numerator, denominator), cached."""
+    num, den = mpmath.bernfrac(two_j)
+    return int(num), int(den)
+
+
+@functools.lru_cache(maxsize=64)
+def _certified_gamma_enclosure_cached(prec_bits: int) -> Any:
+    """Certified alternating Euler-Maclaurin mpmath.iv enclosure for Euler-Mascheroni gamma.
+
+    Uses:
+        S_m(N) = sum_{k=1}^N 1/k - ln(N) - 1/(2N) + sum_{j=1}^m B_{2j} / (2j * N^{2j})
+    Because the remainder strictly alternates in sign with the first omitted term for
+    all N >= 1, m >= 1, gamma lies strictly between S_m(N) and S_{m+1}(N).
+    """
+    n_val = max(10, int(math.ceil(0.12 * prec_bits)) + 8)
+    for _attempt in range(2):
+        m_val = max(4, int(math.floor(math.pi * n_val)))
+        work_bits = prec_bits + 64
+        with work_iv_prec(work_bits):
+            one = mpmath.iv.mpf(1)
+            h_n = mpmath.iv.mpf(0)
+            for k in range(1, n_val + 1):
+                h_n += one / mpmath.iv.mpf(k)
+            base_iv = h_n - mpmath.iv.log(mpmath.iv.mpf(n_val)) - one / mpmath.iv.mpf(2 * n_val)
+            n_iv = mpmath.iv.mpf(n_val)
+            n2_iv = n_iv * n_iv
+            n_pow = n2_iv
+            s_m = base_iv
+            for j in range(1, m_val + 1):
+                num, den = _bernfrac_cached(2 * j)
+                b_iv = certified_fraction_interval(Fraction(num, den), work_bits)
+                s_m += b_iv / (mpmath.iv.mpf(2 * j) * n_pow)
+                n_pow = n_pow * n2_iv
+            num_next, den_next = _bernfrac_cached(2 * (m_val + 1))
+            b_next = certified_fraction_interval(Fraction(num_next, den_next), work_bits)
+            s_next = s_m + b_next / (mpmath.iv.mpf(2 * (m_val + 1)) * n_pow)
+            res = iv_union(s_m, s_next)
+        if iv_width_le_pow2(res, prec_bits):
+            return res
+        n_val = int(math.ceil(n_val * 1.35)) + 8
+    return res
 
 
 def generate_rational(
@@ -112,12 +165,12 @@ def generate_rational(
     base: int = 2,
     n_digits: int = 4096,
     dps: int = 120,
+    max_dps: int = 4096,
 ) -> ArtifactBundle:
-    """Exact periodic rational expansion via integer long division (zero floats)."""
+    """Exact periodic rational expansion via integer long division and outward-rounded interval."""
     if q == 0:
         raise ValueError("Denominator q must be nonzero")
     frac = Fraction(p, q)
-    # Fractional part in [0, 1)
     rem = abs(frac.numerator) % frac.denominator
     den = frac.denominator
     digits: list[int] = []
@@ -126,17 +179,18 @@ def generate_rational(
         d, rem = divmod(rem, den)
         digits.append(int(d))
 
-    def _iv_factory(req_dps: int) -> Any:
-        with work_mp_and_iv_dps(req_dps + 32):
-            v = mpmath.mpf(frac.numerator) / mpmath.mpf(frac.denominator)
-            return mpmath.iv.mpf([v, v])
-
+    creal = ComputableReal(
+        enclosure_fn=lambda prec_bits: certified_fraction_interval(frac, prec_bits),
+        exact_fraction=frac,
+        is_certified=True,
+        label=f"{frac.numerator}/{frac.denominator}",
+    )
     stream = SimpleBitStream(
         _name=f"rational_{frac.numerator}_{frac.denominator}",
         _digits=tuple(digits),
         _base=base,
         _exact_real=frac,
-        _interval_factory=_iv_factory,
+        _computable_real=creal,
         _metadata={"exact_fraction": f"{frac.numerator}/{frac.denominator}", "base": base},
     )
     return ArtifactBundle(
@@ -144,124 +198,176 @@ def generate_rational(
         kind="rational_constant",
         bit_stream=stream,
         dps=dps,
+        max_dps=max(max_dps, dps),
         metadata={"numerator": frac.numerator, "denominator": frac.denominator, "base": base},
     )
 
 
 def _generate_analytic_constant(
     name: str,
-    interval_factory: Callable[[int], Any],
+    creal: ComputableReal,
     *,
     base: int = 2,
     n_digits: int = 4096,
     dps: int = 160,
+    max_dps: int = 4096,
     status_note: str = "",
 ) -> ArtifactBundle:
-    digits, mid_val, used_dps = _certify_fractional_digits(
-        interval_factory, base=base, n_digits=n_digits, min_dps=dps
+    budget = PrecisionBudget.from_dps(dps, max(max_dps, dps))
+    digits, used_bits = _certify_fractional_digits(
+        creal, base=base, n_digits=n_digits, budget=budget
     )
     stream = SimpleBitStream(
         _name=name,
         _digits=digits,
         _base=base,
-        _exact_real=mid_val,
-        _interval_factory=interval_factory,
-        _metadata={"certified_dps": used_dps, "status": status_note},
+        _computable_real=creal,
+        _metadata={"certified_digit_prec_bits": used_bits, "status": status_note},
     )
     return ArtifactBundle(
         name=name,
         kind="analytic_constant",
         bit_stream=stream,
-        dps=used_dps,
-        metadata={"certified_dps": used_dps, "status": status_note},
+        dps=dps,
+        max_dps=max(max_dps, dps),
+        metadata={"certified_digit_prec_bits": used_bits, "status": status_note},
     )
 
 
-def generate_e(*, base: int = 2, n_digits: int = 4096, dps: int = 160) -> ArtifactBundle:
-    def _iv(req_dps: int) -> Any:
-        with work_mp_and_iv_dps(req_dps + 32):
+def generate_e(
+    *,
+    base: int = 2,
+    n_digits: int = 4096,
+    dps: int = 160,
+    max_dps: int = 4096,
+) -> ArtifactBundle:
+    def _enc(prec_bits: int) -> Any:
+        with work_iv_prec(prec_bits + 32):
             return mpmath.iv.exp(1)
 
     return _generate_analytic_constant(
         "e",
-        _iv,
+        ComputableReal(enclosure_fn=_enc, is_certified=True, label="e"),
         base=base,
         n_digits=n_digits,
         dps=dps,
+        max_dps=max_dps,
         status_note="Proven transcendental (Hermite 1873).",
     )
 
 
-def generate_pi(*, base: int = 2, n_digits: int = 4096, dps: int = 160) -> ArtifactBundle:
-    def _iv(req_dps: int) -> Any:
-        with work_mp_and_iv_dps(req_dps + 32):
+def generate_pi(
+    *,
+    base: int = 2,
+    n_digits: int = 4096,
+    dps: int = 160,
+    max_dps: int = 4096,
+) -> ArtifactBundle:
+    def _enc(prec_bits: int) -> Any:
+        with work_iv_prec(prec_bits + 32):
             return mpmath.iv.pi
 
     return _generate_analytic_constant(
         "pi",
-        _iv,
+        ComputableReal(enclosure_fn=_enc, is_certified=True, label="pi"),
         base=base,
         n_digits=n_digits,
         dps=dps,
+        max_dps=max_dps,
         status_note="Proven transcendental (Lindemann 1882).",
     )
 
 
-def generate_ln2(*, base: int = 2, n_digits: int = 4096, dps: int = 160) -> ArtifactBundle:
-    def _iv(req_dps: int) -> Any:
-        with work_mp_and_iv_dps(req_dps + 32):
+def generate_ln2(
+    *,
+    base: int = 2,
+    n_digits: int = 4096,
+    dps: int = 160,
+    max_dps: int = 4096,
+) -> ArtifactBundle:
+    def _enc(prec_bits: int) -> Any:
+        with work_iv_prec(prec_bits + 32):
             return mpmath.iv.log(2)
 
     return _generate_analytic_constant(
         "ln2",
-        _iv,
+        ComputableReal(enclosure_fn=_enc, is_certified=True, label="ln2"),
         base=base,
         n_digits=n_digits,
         dps=dps,
+        max_dps=max_dps,
         status_note="Proven transcendental (Lindemann-Weierstrass 1882); Landauer bit-to-nat factor.",
     )
 
 
-def generate_sqrt2(*, base: int = 2, n_digits: int = 4096, dps: int = 160) -> ArtifactBundle:
-    def _iv(req_dps: int) -> Any:
-        with work_mp_and_iv_dps(req_dps + 32):
+def generate_sqrt2(
+    *,
+    base: int = 2,
+    n_digits: int = 4096,
+    dps: int = 160,
+    max_dps: int = 4096,
+) -> ArtifactBundle:
+    def _enc(prec_bits: int) -> Any:
+        with work_iv_prec(prec_bits + 32):
             return mpmath.iv.sqrt(2)
 
     return _generate_analytic_constant(
         "sqrt2",
-        _iv,
+        ComputableReal(enclosure_fn=_enc, is_certified=True, label="sqrt2"),
         base=base,
         n_digits=n_digits,
         dps=dps,
+        max_dps=max_dps,
         status_note="Quadratic algebraic irrational (CF = [1; 2, 2, ...]); superlinear p(n)/n (Adamczewski-Bugeaud 2007).",
     )
 
 
-def generate_phi(*, base: int = 2, n_digits: int = 4096, dps: int = 160) -> ArtifactBundle:
-    def _iv(req_dps: int) -> Any:
-        with work_mp_and_iv_dps(req_dps + 32):
+def generate_phi(
+    *,
+    base: int = 2,
+    n_digits: int = 4096,
+    dps: int = 160,
+    max_dps: int = 4096,
+) -> ArtifactBundle:
+    def _enc(prec_bits: int) -> Any:
+        with work_iv_prec(prec_bits + 32):
             return (1 + mpmath.iv.sqrt(5)) / 2
 
     return _generate_analytic_constant(
         "phi",
-        _iv,
+        ComputableReal(enclosure_fn=_enc, is_certified=True, label="phi"),
         base=base,
         n_digits=n_digits,
         dps=dps,
+        max_dps=max_dps,
         status_note="Golden ratio (CF = [1; 1, 1, ...]); maximally badly approximable Hurwitz/Lagrange baseline.",
     )
 
 
-def generate_thue_morse(*, n_digits: int = 4096, dps: int = 160) -> ArtifactBundle:
-    """Exact Prouhet-Thue-Morse binary sequence t_n = popcount(n) mod 2."""
-    digits = tuple(i.bit_count() & 1 for i in range(n_digits))
-    val, iv_factory = _real_from_digits(digits, base=2, dps=dps)
+def _thue_morse_digits(n_digits: int) -> tuple[int, ...]:
+    return tuple(i.bit_count() & 1 for i in range(n_digits))
+
+
+def generate_thue_morse(
+    *,
+    n_digits: int = 4096,
+    dps: int = 160,
+    max_dps: int = 4096,
+) -> ArtifactBundle:
+    """Exact Prouhet-Thue-Morse binary sequence t_n = popcount(n) mod 2 with lazy digit oracle."""
+    digits = _thue_morse_digits(n_digits)
+
+    def _oracle(needed_len: int) -> tuple[int, ...]:
+        if needed_len <= len(digits):
+            return digits[:needed_len]
+        return _thue_morse_digits(needed_len)
+
+    creal = _computable_real_from_digit_oracle(_oracle, base=2, integer_part=0, label="tau")
     stream = SimpleBitStream(
         _name="tau",
         _digits=digits,
         _base=2,
-        _exact_real=val,
-        _interval_factory=iv_factory,
+        _computable_real=creal,
         _metadata={
             "definition": "t_n = popcount(n) mod 2; Prouhet-Thue-Morse constant sum t_n 2^{-(n+1)}",
             "status": "2-automatic, 2-state minimal DFAO, proven transcendental (Mahler 1929; Adamczewski-Bugeaud 2007).",
@@ -272,19 +378,12 @@ def generate_thue_morse(*, n_digits: int = 4096, dps: int = 160) -> ArtifactBund
         kind="automatic_constant",
         bit_stream=stream,
         dps=dps,
+        max_dps=max(max_dps, dps),
         metadata={"automatic_base": 2, "expected_dfao_states": 2},
     )
 
 
-def generate_champernowne(
-    *,
-    base: int = 2,
-    n_digits: int = 8192,
-    dps: int = 160,
-) -> ArtifactBundle:
-    """Exact base-b Champernowne constant C_b = 0.(1)(2)(3)..._b."""
-    if base < 2:
-        raise ValueError(f"base must be >= 2, got {base}")
+def _champernowne_digits(base: int, n_digits: int) -> tuple[int, ...]:
     digits: list[int] = []
     k = 1
     while len(digits) < n_digits:
@@ -296,14 +395,32 @@ def generate_champernowne(
         rep.reverse()
         digits.extend(rep)
         k += 1
-    exact_digits = tuple(digits[:n_digits])
-    val, iv_factory = _real_from_digits(exact_digits, base=base, dps=dps)
+    return tuple(digits[:n_digits])
+
+
+def generate_champernowne(
+    *,
+    base: int = 2,
+    n_digits: int = 8192,
+    dps: int = 160,
+    max_dps: int = 4096,
+) -> ArtifactBundle:
+    """Exact base-b Champernowne constant C_b = 0.(1)(2)(3)..._b with lazy digit oracle."""
+    if base < 2:
+        raise ValueError(f"base must be >= 2, got {base}")
+    exact_digits = _champernowne_digits(base, n_digits)
+
+    def _oracle(needed_len: int) -> tuple[int, ...]:
+        if needed_len <= len(exact_digits):
+            return exact_digits[:needed_len]
+        return _champernowne_digits(base, needed_len)
+
+    creal = _computable_real_from_digit_oracle(_oracle, base=base, integer_part=0, label=f"C_{base}")
     stream = SimpleBitStream(
         _name=f"C_{base}",
         _digits=exact_digits,
         _base=base,
-        _exact_real=val,
-        _interval_factory=iv_factory,
+        _computable_real=creal,
         _metadata={
             "definition": f"Concatenation of positive integers in base {base}",
             "status": f"Proven Borel normal in base {base} (Champernowne 1933) and transcendental (Mahler 1937); trivial counter generator.",
@@ -314,6 +431,7 @@ def generate_champernowne(
         kind="normal_decoy",
         bit_stream=stream,
         dps=dps,
+        max_dps=max(max_dps, dps),
         metadata={"base": base},
     )
 
@@ -323,40 +441,37 @@ def generate_euler_mascheroni(
     base: int = 2,
     n_digits: int = 4096,
     dps: int = 160,
+    max_dps: int = 4096,
     harmonic_n: int = 2048,
 ) -> ArtifactBundle:
-    """Euler-Mascheroni constant gamma paired with harmonic-minus-log discretization witness.
+    """Euler-Mascheroni constant gamma via certified alternating Euler-Maclaurin bracket.
 
     Explicitly records that irrationality/transcendence of gamma is OPEN.
     """
-
-    def _iv(req_dps: int) -> Any:
-        # Compute gamma at req_dps + 48 and form a certified enclosure +/- 10^{-(req_dps+30)}
-        with work_mp_and_iv_dps(req_dps + 48):
-            g = mpmath.euler
-            eps = mpmath.mpf(10) ** (-(req_dps + 30))
-            return mpmath.iv.mpf([g - eps, g + eps])
-
-    digits, mid_val, used_dps = _certify_fractional_digits(
-        _iv, base=base, n_digits=n_digits, min_dps=dps
+    creal = ComputableReal(
+        enclosure_fn=_certified_gamma_enclosure_cached,
+        is_certified=True,
+        label="gamma",
+    )
+    budget = PrecisionBudget.from_dps(dps, max(max_dps, dps))
+    digits, used_bits = _certify_fractional_digits(
+        creal, base=base, n_digits=n_digits, budget=budget
     )
     stream = SimpleBitStream(
         _name="gamma",
         _digits=digits,
         _base=base,
-        _exact_real=mid_val,
-        _interval_factory=_iv,
+        _computable_real=creal,
         _metadata={
-            "certified_dps": used_dps,
+            "certified_digit_prec_bits": used_bits,
+            "enclosure_method": "alternating_euler_maclaurin_bracket",
             "open_conjecture_guardrail": "Irrationality and transcendence of gamma are OPEN problems.",
         },
     )
-    # Harmonic series f(k) = 1/k vs exact integral int_1^N (1/t) dt = ln(N)
     k_vals = np.arange(1, harmonic_n + 1, dtype=np.float64)
     f_vals = 1.0 / k_vals
     exact_integral = float(math.log(harmonic_n))
-    # Quantized twin on uniform step q = 2^-8 to exhibit discrete overhang
-    q_step = 2.0 ** -8
+    q_step = 2.0**-8
     quantized = np.round(f_vals / q_step) * q_step
     seq = SimpleRealSequence(
         _name="gamma_harmonic_series",
@@ -365,8 +480,7 @@ def generate_euler_mascheroni(
         _quantized_values=quantized,
         _quantization_step=q_step,
         _thresholds=(0.5, 0.25, 0.125, 0.0625, 0.03125),
-        _exact_real=mid_val,
-        _interval_factory=_iv,
+        _computable_real=creal,
         _metadata={
             "harmonic_n": harmonic_n,
             "exact_integral": "ln(N)",
@@ -379,28 +493,18 @@ def generate_euler_mascheroni(
         kind="discretization_constant",
         bit_stream=stream,
         real_sequence=seq,
-        dps=used_dps,
+        dps=dps,
+        max_dps=max(max_dps, dps),
         metadata={
             "harmonic_n": harmonic_n,
+            "certified_digit_prec_bits": used_bits,
+            "enclosure_method": "alternating_euler_maclaurin_bracket",
             "open_conjecture_guardrail": "Irrationality and transcendence of gamma are OPEN problems.",
         },
     )
 
 
-def generate_omega_proxy(
-    *,
-    base: int = 2,
-    n_digits: int = 8192,
-    seed: int | str = 0,
-    dps: int = 160,
-) -> ArtifactBundle:
-    """Deterministic SHA-256 CTR CSPRNG stream explicitly labeled as an EMPIRICAL_PROXY.
-
-    Chaitin's Omega is uncomputable; this generator provides a reproducible
-    cryptographically pseudorandom calibration stream for Regime 8.
-    """
-    if base < 2 or base > 256:
-        raise ValueError(f"base must be in [2, 256], got {base}")
+def _omega_proxy_digits(base: int, n_digits: int, seed: int | str) -> tuple[int, ...]:
     seed_bytes = f"transcendgram-omega-proxy-v1|{seed}|base={base}".encode("utf-8")
     digits: list[int] = []
     counter = 0
@@ -417,7 +521,6 @@ def generate_omega_proxy(
                     break
             counter += 1
     else:
-        # Unbiased rejection sampling over 0..255
         limit = (256 // base) * base
         while len(digits) < n_digits:
             digest = hashlib.sha256(seed_bytes + counter.to_bytes(8, "big")).digest()
@@ -427,15 +530,33 @@ def generate_omega_proxy(
                     if len(digits) == n_digits:
                         break
             counter += 1
+    return tuple(digits[:n_digits])
 
-    exact_digits = tuple(digits[:n_digits])
-    val, iv_factory = _real_from_digits(exact_digits, base=base, dps=dps)
+
+def generate_omega_proxy(
+    *,
+    base: int = 2,
+    n_digits: int = 8192,
+    seed: int | str = 0,
+    dps: int = 160,
+    max_dps: int = 4096,
+) -> ArtifactBundle:
+    """Deterministic SHA-256 CTR CSPRNG stream explicitly labeled as an EMPIRICAL_PROXY."""
+    if base < 2 or base > 256:
+        raise ValueError(f"base must be in [2, 256], got {base}")
+    exact_digits = _omega_proxy_digits(base, n_digits, seed)
+
+    def _oracle(needed_len: int) -> tuple[int, ...]:
+        if needed_len <= len(exact_digits):
+            return exact_digits[:needed_len]
+        return _omega_proxy_digits(base, needed_len, seed)
+
+    creal = _computable_real_from_digit_oracle(_oracle, base=base, integer_part=0, label="omega_proxy")
     stream = SimpleBitStream(
         _name="omega_proxy",
         _digits=exact_digits,
         _base=base,
-        _exact_real=val,
-        _interval_factory=iv_factory,
+        _computable_real=creal,
         _metadata={
             "rigor_warning": "EMPIRICAL_PROXY ONLY: SHA-256 CTR DRBG; Chaitin's Omega is uncomputable.",
             "seed": seed,
@@ -448,6 +569,7 @@ def generate_omega_proxy(
         bit_stream=stream,
         seed=seed,
         dps=dps,
+        max_dps=max(max_dps, dps),
         metadata={
             "rigor_warning": "EMPIRICAL_PROXY ONLY: Chaitin's Omega is uncomputable.",
             "seed": seed,
@@ -462,10 +584,10 @@ def generate_unitary_rotation(
     steps: int = 1024,
     dim: int = 2,
     dps: int = 120,
+    max_dps: int = 4096,
 ) -> ArtifactBundle:
     """Pure lossless phase rotation e^{i theta t} with exact unitary/orthogonal operator."""
     if theta is None:
-        # Golden angle 2*pi / phi^2 (irrational rotation, non-resonant)
         phi = (1.0 + math.sqrt(5.0)) / 2.0
         theta = 2.0 * math.pi / (phi * phi)
     if dim == 1:
@@ -508,6 +630,7 @@ def generate_unitary_rotation(
         trajectory=trajectory,
         operator=operator,
         dps=dps,
+        max_dps=max(max_dps, dps),
         metadata={"theta": theta, "steps": steps, "dim": dim},
     )
 
@@ -519,6 +642,7 @@ def generate_dissipative_contraction(
     steps: int = 512,
     dim: int = 2,
     dps: int = 120,
+    max_dps: int = 4096,
 ) -> ArtifactBundle:
     """Dissipative contracting linear system v_{t+1} = scale * R(theta) v_t (0 < scale < 1)."""
     if not (0.0 < scale < 1.0):
@@ -569,6 +693,7 @@ def generate_dissipative_contraction(
         trajectory=trajectory,
         operator=operator,
         dps=dps,
+        max_dps=max(max_dps, dps),
         metadata={"scale": scale, "theta": theta, "steps": steps, "dim": dim},
     )
 
@@ -592,6 +717,7 @@ def generate_logistic(
     sweep_points: int = 140,
     name: str | None = None,
     dps: int = 120,
+    max_dps: int = 4096,
 ) -> ArtifactBundle:
     """Logistic map x_{t+1} = mu x_t (1 - x_t) with exact analytic Jacobian and symbolic stream."""
     x = float(x0)
@@ -605,9 +731,8 @@ def generate_logistic(
             jacs[t, 0, 0] = mu * (1.0 - 2.0 * x)
             x = mu * x * (1.0 - x)
 
-    # Symbolic kneading/itinerary bit stream (partition at critical point x = 0.5)
     sym_bits = tuple(1 if float(v) >= 0.5 else 0 for v in xs)
-    q_step = 2.0 ** -8
+    q_step = 2.0**-8
     q_xs = np.round(xs / q_step) * q_step
 
     sweep_spec: ParameterSweepSpec | None = None
@@ -660,6 +785,7 @@ def generate_logistic(
         real_sequence=real_seq,
         trajectory=trajectory,
         dps=dps,
+        max_dps=max(max_dps, dps),
         metadata={"mu": mu, "x0": x0, "burn_in": burn_in, "include_sweep": include_sweep},
     )
 

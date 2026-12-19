@@ -1,5 +1,16 @@
 """TranscendgramReals — Domain-agnostic mathematical diagnostic utility (Phase 1)."""
 
+from transcendgram._precision import (
+    ComputableReal,
+    PrecisionBudget,
+    PrecisionExhaustedError,
+    RefineHint,
+    certified_floor,
+    certified_fraction_interval,
+    refine_until,
+    work_iv_prec,
+    work_mp_and_iv_dps,
+)
 from transcendgram.adapters import (
     ArtifactBundle,
     BitStreamAdapter,
@@ -13,6 +24,7 @@ from transcendgram.adapters import (
     TrajectoryAdapter,
     coerce_to_bundle,
     digits_from_sequence,
+    upcast_numeric_array,
 )
 from transcendgram.generators import (
     BUILTIN_GENERATORS,
@@ -45,6 +57,15 @@ __all__ = [
     "CANONICAL_REGIME_KEYS",
     "FEIGENBAUM_MU_INF",
     "BUILTIN_GENERATORS",
+    "ComputableReal",
+    "PrecisionBudget",
+    "PrecisionExhaustedError",
+    "RefineHint",
+    "work_iv_prec",
+    "work_mp_and_iv_dps",
+    "certified_floor",
+    "certified_fraction_interval",
+    "refine_until",
     "RigorTier",
     "MetricValue",
     "RegimeResult",
@@ -62,6 +83,7 @@ __all__ = [
     "ArtifactBundle",
     "coerce_to_bundle",
     "digits_from_sequence",
+    "upcast_numeric_array",
     "list_builtins",
     "get_builtin",
     "profile",

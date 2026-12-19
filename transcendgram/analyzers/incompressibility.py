@@ -4,7 +4,7 @@ Guardrail: Chaitin's halting probability Omega and exact Kolmogorov complexity
 K(x) are mathematically UNCOMPUTABLE. Every metric emitted by this module is
 strictly tagged RigorTier.EMPIRICAL_PROXY: round-trip-verified prefix-free
 multi-compressor upper bounds on K(x) combined with NIST SP 800-22 statistical
-randomness tests.
+randomness tests (including both Forward and Backward Cumulative Sums).
 """
 
 from __future__ import annotations
@@ -95,7 +95,6 @@ def _nist_approximate_entropy(bits: np.ndarray, m: int = 2) -> float:
 
     def _phi(block_len: int) -> float:
         padded = np.concatenate([bits, bits[: block_len - 1]])
-        # Pack block_len bits into integer codes
         codes = np.zeros(n, dtype=np.int64)
         for j in range(block_len):
             codes = (codes << 1) | padded[j : j + n]
@@ -108,13 +107,12 @@ def _nist_approximate_entropy(bits: np.ndarray, m: int = 2) -> float:
     return float(gammaincc(float(1 << (m - 1)), max(0.0, chi2_stat) / 2.0))
 
 
-def _nist_cumulative_sums(bits: np.ndarray) -> float:
-    """NIST SP 800-22 Section 2.13 Cumulative Sums (Forward) Test."""
-    n = len(bits)
+def _cusum_pvalue(signed_seq: np.ndarray) -> float:
+    """Compute NIST SP 800-22 Section 2.13.4 Cumulative Sums p-value for a +-1 sequence."""
+    n = len(signed_seq)
     if n < 16:
         return 1.0
-    x = 2.0 * bits.astype(np.float64) - 1.0
-    z = float(np.max(np.abs(np.cumsum(x))))
+    z = float(np.max(np.abs(np.cumsum(signed_seq))))
     if z <= 0.0:
         return 1.0
     sqrt_n = math.sqrt(n)
@@ -122,7 +120,6 @@ def _nist_cumulative_sums(bits: np.ndarray) -> float:
     def _phi_std(u: float) -> float:
         return 0.5 * float(erfc(-u / math.sqrt(2.0)))
 
-    # Series per NIST SP 800-22 Section 2.13.4
     k_lo1 = int(math.floor((-n / z + 1.0) / 4.0))
     k_hi1 = int(math.floor((n / z - 1.0) / 4.0))
     sum1 = 0.0
@@ -139,22 +136,39 @@ def _nist_cumulative_sums(bits: np.ndarray) -> float:
     return float(max(0.0, min(1.0, p_val)))
 
 
+def _nist_cumulative_sums(bits: np.ndarray) -> tuple[float, float, float]:
+    """NIST SP 800-22 Section 2.13 Cumulative Sums (Forward & Backward).
+
+    Returns ``(min(p_forward, p_backward), p_forward, p_backward)``.
+    """
+    n = len(bits)
+    if n < 16:
+        return 1.0, 1.0, 1.0
+    x = 2.0 * bits.astype(np.float64) - 1.0
+    p_fwd = _cusum_pvalue(x)
+    p_bwd = _cusum_pvalue(x[::-1])
+    return min(p_fwd, p_bwd), p_fwd, p_bwd
+
+
 def run_nist_battery(digits: tuple[int, ...], base: int = 2, alpha: float = 0.01) -> dict[str, Any]:
     """Run deterministic 6-test NIST SP 800-22 statistical randomness battery."""
     bits = _digits_to_bits(digits, base)
+    cusum_min, cusum_fwd, cusum_bwd = _nist_cumulative_sums(bits)
     pvals = {
         "monobit": _nist_monobit(bits),
         "block_frequency": _nist_block_frequency(bits),
         "runs": _nist_runs(bits),
         "dft_spectral": _nist_dft_spectral(bits),
         "approximate_entropy": _nist_approximate_entropy(bits),
-        "cumulative_sums": _nist_cumulative_sums(bits),
+        "cumulative_sums": cusum_min,
     }
     passed = {k: (v >= alpha) for k, v in pvals.items()}
     pass_fraction = sum(1 for ok in passed.values() if ok) / float(len(passed))
     return {
         "alpha": alpha,
         "p_values": pvals,
+        "cumulative_sums_forward": cusum_fwd,
+        "cumulative_sums_backward": cusum_bwd,
         "passed": passed,
         "pass_fraction": float(pass_fraction),
         "min_p_value": float(min(pvals.values())),
@@ -188,7 +202,6 @@ def analyze_incompressibility(bundle: ArtifactBundle) -> RegimeResult:
 
     clamped_min = float(comp["clamped_min_ratio"])
     nist_pass = float(nist["pass_fraction"])
-    # Gate by minimum lossless description ratio so statistical decoys (C_2) stay low
     score = clamped_min * (0.70 + 0.30 * nist_pass)
 
     notes: list[str] = [
@@ -244,7 +257,7 @@ def analyze_incompressibility(bundle: ArtifactBundle) -> RegimeResult:
             name="nist_pass_fraction",
             value=nist_pass,
             rigor_tier=RigorTier.EMPIRICAL_PROXY,
-            description="Fraction of 6 NIST SP 800-22 statistical tests passing at alpha=0.01.",
+            description="Fraction of 6 NIST SP 800-22 statistical tests passing at alpha=0.01 (including Forward & Backward Cumulative Sums).",
         ),
         "nist_min_p_value": MetricValue(
             name="nist_min_p_value",

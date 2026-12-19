@@ -15,6 +15,18 @@ from typing import Any, Callable, Protocol, Sequence, runtime_checkable
 import mpmath
 import numpy as np
 
+from transcendgram._precision import ComputableReal, dps_to_prec_bits
+
+
+def upcast_numeric_array(arr: Any) -> np.ndarray:
+    """Seal float32/complex64 passthrough by upcasting floats to float64 and complex to complex128."""
+    out = np.asarray(arr)
+    if np.issubdtype(out.dtype, np.complexfloating):
+        return out.astype(np.complex128, copy=False)
+    if np.issubdtype(out.dtype, np.floating):
+        return out.astype(np.float64, copy=False)
+    return out
+
 
 @runtime_checkable
 class BitStreamAdapter(Protocol):
@@ -72,6 +84,9 @@ class ParameterSweepSpec:
     measure_steps: int = 256
     max_period: int = 64
 
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "x0", upcast_numeric_array(self.x0))
+
 
 @runtime_checkable
 class TrajectoryAdapter(Protocol):
@@ -109,6 +124,16 @@ class OperatorAdapter(Protocol):
     def metadata(self) -> dict[str, Any]: ...
 
 
+def extract_computable_real(adapter: Any) -> ComputableReal | None:
+    """Extract a ComputableReal from any BitStreamAdapter or RealSequenceAdapter if available."""
+    fn = getattr(adapter, "computable_real", None)
+    if callable(fn):
+        res = fn()
+        if isinstance(res, ComputableReal):
+            return res
+    return None
+
+
 @dataclass
 class SimpleBitStream:
     """Reference implementation of BitStreamAdapter."""
@@ -118,6 +143,7 @@ class SimpleBitStream:
     _base: int = 2
     _exact_real: Fraction | mpmath.mpf | None = None
     _interval_factory: Callable[[int], Any] | None = None
+    _computable_real: ComputableReal | None = None
     _metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -127,6 +153,9 @@ class SimpleBitStream:
         for d in self._digits:
             if d < 0 or d >= self._base:
                 raise ValueError(f"Digit {d} out of range for base {self._base}")
+        if self._exact_real is None and self._computable_real is not None:
+            if self._computable_real.exact_fraction is not None:
+                self._exact_real = self._computable_real.exact_fraction
 
     @property
     def name(self) -> str:
@@ -142,10 +171,15 @@ class SimpleBitStream:
     def exact_real(self) -> Fraction | mpmath.mpf | None:
         return self._exact_real
 
+    def computable_real(self) -> ComputableReal | None:
+        return self._computable_real
+
     def exact_interval(self, dps: int) -> Any | None:
-        if self._interval_factory is None:
-            return None
-        return self._interval_factory(dps)
+        if self._computable_real is not None:
+            return self._computable_real.enclosure(dps_to_prec_bits(dps))
+        if self._interval_factory is not None:
+            return self._interval_factory(dps)
+        return None
 
     def metadata(self) -> dict[str, Any]:
         return dict(self._metadata)
@@ -163,16 +197,20 @@ class SimpleRealSequence:
     _quantization_step: float | None = None
     _exact_real: Fraction | mpmath.mpf | None = None
     _interval_factory: Callable[[int], Any] | None = None
+    _computable_real: ComputableReal | None = None
     _metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
-        self._values = np.asarray(self._values)
+        self._values = upcast_numeric_array(self._values)
         if self._values.ndim != 1:
             self._values = self._values.reshape(-1)
         if self._quantized_values is not None:
-            self._quantized_values = np.asarray(self._quantized_values).reshape(-1)
+            self._quantized_values = upcast_numeric_array(self._quantized_values).reshape(-1)
         if self._thresholds is not None:
             self._thresholds = tuple(float(t) for t in self._thresholds)
+        if self._exact_real is None and self._computable_real is not None:
+            if self._computable_real.exact_fraction is not None:
+                self._exact_real = self._computable_real.exact_fraction
 
     @property
     def name(self) -> str:
@@ -196,10 +234,15 @@ class SimpleRealSequence:
     def exact_real(self) -> Fraction | mpmath.mpf | None:
         return self._exact_real
 
+    def computable_real(self) -> ComputableReal | None:
+        return self._computable_real
+
     def exact_interval(self, dps: int) -> Any | None:
-        if self._interval_factory is None:
-            return None
-        return self._interval_factory(dps)
+        if self._computable_real is not None:
+            return self._computable_real.enclosure(dps_to_prec_bits(dps))
+        if self._interval_factory is not None:
+            return self._interval_factory(dps)
+        return None
 
     def metadata(self) -> dict[str, Any]:
         return dict(self._metadata)
@@ -218,19 +261,19 @@ class SimpleTrajectory:
     _metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
-        arr = np.asarray(self._states)
+        arr = upcast_numeric_array(self._states)
         if arr.ndim == 1:
             arr = arr[:, None]
         self._states = arr
         if self._jacobians is not None:
-            jac = np.asarray(self._jacobians)
+            jac = upcast_numeric_array(self._jacobians)
             if jac.ndim == 1:
                 jac = jac[:, None, None]
             elif jac.ndim == 2:
                 jac = jac[None, :, :]
             self._jacobians = jac
         if self._quantized_states is not None:
-            qarr = np.asarray(self._quantized_states)
+            qarr = upcast_numeric_array(self._quantized_states)
             if qarr.ndim == 1:
                 qarr = qarr[:, None]
             self._quantized_states = qarr
@@ -273,7 +316,7 @@ class SimpleOperator:
     def __post_init__(self) -> None:
         mats: list[np.ndarray] = []
         for m in self._matrices:
-            arr = np.asarray(m)
+            arr = upcast_numeric_array(m)
             if arr.ndim == 0:
                 arr = arr.reshape(1, 1)
             elif arr.ndim != 2 or arr.shape[0] != arr.shape[1]:
@@ -283,9 +326,11 @@ class SimpleOperator:
             raise ValueError("OperatorAdapter requires at least one matrix")
         self._matrices = tuple(mats)
         if self._initial_state is not None:
-            self._initial_state = np.asarray(self._initial_state).reshape(-1)
+            self._initial_state = upcast_numeric_array(self._initial_state).reshape(-1)
         if self._quantized_matrices is not None:
-            self._quantized_matrices = tuple(np.asarray(m) for m in self._quantized_matrices)
+            self._quantized_matrices = tuple(
+                upcast_numeric_array(m) for m in self._quantized_matrices
+            )
 
     @property
     def name(self) -> str:
@@ -316,6 +361,7 @@ class ArtifactBundle:
     operator: OperatorAdapter | None = None
     seed: int | str | None = None
     dps: int = 120
+    max_dps: int = 4096
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
@@ -327,6 +373,7 @@ def coerce_to_bundle(
     | OperatorAdapter,
     *,
     dps: int = 120,
+    max_dps: int = 4096,
     seed: int | str | None = None,
 ) -> ArtifactBundle:
     """Wrap any single Phase-2 adapter protocol into an ArtifactBundle."""
@@ -339,6 +386,7 @@ def coerce_to_bundle(
             bit_stream=artifact,
             seed=seed,
             dps=dps,
+            max_dps=max_dps,
             metadata=artifact.metadata(),
         )
     if isinstance(artifact, RealSequenceAdapter):
@@ -348,6 +396,7 @@ def coerce_to_bundle(
             real_sequence=artifact,
             seed=seed,
             dps=dps,
+            max_dps=max_dps,
             metadata=artifact.metadata(),
         )
     if isinstance(artifact, TrajectoryAdapter):
@@ -357,6 +406,7 @@ def coerce_to_bundle(
             trajectory=artifact,
             seed=seed,
             dps=dps,
+            max_dps=max_dps,
             metadata=artifact.metadata(),
         )
     if isinstance(artifact, OperatorAdapter):
@@ -366,6 +416,7 @@ def coerce_to_bundle(
             operator=artifact,
             seed=seed,
             dps=dps,
+            max_dps=max_dps,
             metadata=artifact.metadata(),
         )
     raise TypeError(

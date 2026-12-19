@@ -11,8 +11,10 @@ from typing import Any
 import mpmath
 import numpy as np
 
+from transcendgram._precision import iv_to_full_dict, mpf_to_full_str
 
-SCHEMA_VERSION = "1.0.0"
+
+SCHEMA_VERSION = "1.1.0"
 
 CANONICAL_REGIMES: tuple[tuple[str, str], ...] = (
     ("unitary", "{e, i, pi}"),
@@ -30,14 +32,16 @@ CANONICAL_REGIME_KEYS: tuple[str, ...] = tuple(k for k, _ in CANONICAL_REGIMES)
 DEFAULT_GUARDRAILS: tuple[str, ...] = (
     "Open conjectures: Euler-Mascheroni (gamma) and Feigenbaum (delta) are NOT proven irrational or transcendental; they are used strictly as asymptotic/dynamical constants.",
     "Uncomputability boundary: Chaitin's Omega and Kolmogorov complexity K(x) are uncomputable; every Omega-axis metric is an EMPIRICAL_PROXY (prefix-free upper bound on K(x) or statistical test).",
+    "Strict RigorTier contract: EXACT is reserved exclusively for zero-rounding-ambiguity int/Fraction invariants or end-to-end outward-rounded mpmath.iv bounds; IEEE-754 float64 linear algebra and scalar summaries carry NUMERICAL_FLOAT64.",
     "Finite-window scope: Exact invariants hold strictly on the supplied finite object/certified interval; infinite-horizon properties are tagged ASYMPTOTIC or EMPIRICAL_PROXY.",
 )
 
 
 class RigorTier(str, Enum):
-    """Explicit epistemological rigor classification for every emitted metric."""
+    """Explicit 4-tier epistemological rigor classification for every emitted metric."""
 
     EXACT = "EXACT"
+    NUMERICAL_FLOAT64 = "NUMERICAL_FLOAT64"
     ASYMPTOTIC = "ASYMPTOTIC"
     EMPIRICAL_PROXY = "EMPIRICAL_PROXY"
 
@@ -60,8 +64,16 @@ def _to_json_safe(obj: Any) -> Any:
             "denominator": int(obj.denominator),
             "float": float(obj),
         }
-    if isinstance(obj, (mpmath.mpf, mpmath.mpc)):
-        return str(obj)
+    # Check interval ivmpf before mpf so endpoints preserve full precision
+    if hasattr(obj, "_mpi_"):
+        return iv_to_full_dict(obj)
+    if isinstance(obj, mpmath.mpf) or hasattr(obj, "_mpf_"):
+        return mpf_to_full_str(obj)
+    if isinstance(obj, mpmath.mpc):
+        return {
+            "real": mpf_to_full_str(obj.real),
+            "imag": mpf_to_full_str(obj.imag),
+        }
     if isinstance(obj, np.bool_):
         return bool(obj)
     if isinstance(obj, np.integer):
@@ -173,6 +185,7 @@ class RunMetadata:
     dps: int
     base: int
     window_length: int
+    max_dps: int = 4096
     extra: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -182,6 +195,7 @@ class RunMetadata:
             "artifact_kind": self.artifact_kind,
             "seed": self.seed,
             "dps": int(self.dps),
+            "max_dps": int(self.max_dps),
             "base": int(self.base),
             "window_length": int(self.window_length),
             "extra": _to_json_safe(self.extra),
@@ -195,6 +209,7 @@ class RunMetadata:
             artifact_kind=str(data["artifact_kind"]),
             seed=data.get("seed"),
             dps=int(data["dps"]),
+            max_dps=int(data.get("max_dps", 4096)),
             base=int(data["base"]),
             window_length=int(data["window_length"]),
             extra=dict(data.get("extra", {})),

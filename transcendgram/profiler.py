@@ -31,7 +31,7 @@ from transcendgram.schema import (
     TranscendgramReport,
 )
 
-LIBRARY_VERSION = "0.1.0"
+LIBRARY_VERSION = "0.1.5"
 
 
 def _infer_window_length(bundle: ArtifactBundle) -> int:
@@ -71,6 +71,8 @@ def _collect_top_witnesses(regimes: dict[str, RegimeResult]) -> dict[str, Any]:
         witnesses["continued_fraction_terms"] = dio.witnesses["continued_fraction_terms"]
         if "badly_approximable_index" in dio.metrics:
             witnesses["badly_approximable_index"] = dio.metrics["badly_approximable_index"].value
+        if "cf_used_prec_bits" in dio.metrics:
+            witnesses["cf_used_prec_bits"] = dio.metrics["cf_used_prec_bits"].value
 
     dec = regimes["decoy"]
     if dec.applicable:
@@ -109,12 +111,22 @@ def profile(
     | OperatorAdapter,
     *,
     dps: int | None = None,
+    max_dps: int | None = None,
     seed: int | str | None = None,
 ) -> TranscendgramReport:
     """Profile any Phase-1 bundle or Phase-2 adapter across all eight Transcendgram regimes."""
-    bundle = coerce_to_bundle(artifact, dps=dps or 120, seed=seed)
+    bundle = coerce_to_bundle(
+        artifact,
+        dps=dps if dps is not None else 120,
+        max_dps=max_dps if max_dps is not None else 4096,
+        seed=seed,
+    )
     if dps is not None:
-        bundle.dps = max(bundle.dps, dps)
+        bundle.dps = dps
+    if max_dps is not None:
+        bundle.max_dps = max(max_dps, bundle.dps)
+    else:
+        bundle.max_dps = max(bundle.max_dps, bundle.dps)
     if seed is not None and bundle.seed is None:
         bundle.seed = seed
 
@@ -137,6 +149,7 @@ def profile(
         artifact_kind=bundle.kind,
         seed=bundle.seed,
         dps=bundle.dps,
+        max_dps=bundle.max_dps,
         base=base,
         window_length=_infer_window_length(bundle),
         extra=dict(bundle.metadata),
@@ -220,17 +233,17 @@ def format_report_table(report: TranscendgramReport) -> str:
     meta = report.metadata
     lines = [
         f"Transcendgram Profile :: {meta.artifact_name} ({meta.artifact_kind})",
-        f"  dps={meta.dps}  base={meta.base}  window={meta.window_length}  seed={meta.seed}",
-        "-" * 96,
-        f"{'Regime':<18} {'Symbol':<12} {'Score':>7}  {'RigorTier':<16} {'Key Structural Witness'}",
-        "-" * 96,
+        f"  dps={meta.dps}  max_dps={meta.max_dps}  base={meta.base}  window={meta.window_length}  seed={meta.seed}",
+        "-" * 98,
+        f"{'Regime':<18} {'Symbol':<12} {'Score':>7}  {'RigorTier':<18} {'Key Structural Witness'}",
+        "-" * 98,
     ]
     for key in CANONICAL_REGIME_KEYS:
         res = report.regimes[key]
         score_str = f"{res.score:7.4f}" if res.score is not None else "    n/a"
         lines.append(
             f"{res.regime:<18} {res.canonical_symbol:<12} {score_str}  "
-            f"{res.rigor_tier.value:<16} {_witness_oneliner(res)}"
+            f"{res.rigor_tier.value:<18} {_witness_oneliner(res)}"
         )
-    lines.append("-" * 96)
+    lines.append("-" * 98)
     return "\n".join(lines)

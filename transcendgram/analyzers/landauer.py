@@ -3,6 +3,8 @@
 Evaluates base-2 Shannon and Renyi-2 block entropy rates, conditional entropy
 drops across transitions, preimage bit erasure H(S_t | S_{t+1}), and Jacobian
 phase-space volume contraction -sum_{sigma_i < 1} log2(sigma_i).
+All float64 SVD metrics carry ``RigorTier.NUMERICAL_FLOAT64`` or ``ASYMPTOTIC``,
+with explicit rank-deficiency tracking and no silent zero-snapping.
 """
 
 from __future__ import annotations
@@ -13,8 +15,10 @@ from typing import Any
 
 import numpy as np
 
-from transcendgram.adapters import ArtifactBundle
+from transcendgram.adapters import ArtifactBundle, upcast_numeric_array
 from transcendgram.schema import MetricValue, RegimeResult, RigorTier
+
+ZERO_SV_THRESHOLD = 1e-15
 
 
 def _block_entropies(digits: tuple[int, ...], base: int) -> dict[str, Any]:
@@ -35,7 +39,6 @@ def _block_entropies(digits: tuple[int, ...], base: int) -> dict[str, Any]:
         counts = Counter(digits[i : i + k] for i in range(num_windows))
         probs = np.fromiter(counts.values(), dtype=np.float64) / float(num_windows)
         h_k = float(-np.sum(probs * np.log2(probs)))
-        # Miller-Madow finite-sample bias correction
         h_mm = h_k + (len(counts) - 1) / (2.0 * num_windows * math.log(2.0))
         r2_k = float(-math.log2(float(np.sum(probs * probs))))
         shannon_total[k] = h_k
@@ -64,7 +67,7 @@ def _block_entropies(digits: tuple[int, ...], base: int) -> dict[str, Any]:
 
 def _trajectory_preimage_erasure(states: np.ndarray, n_bins: int = 16) -> float:
     """Estimate discrete transition preimage erasure H(S_t | S_{t+1}) in bits/step."""
-    arr = np.asarray(states)
+    arr = upcast_numeric_array(states)
     if np.iscomplexobj(arr):
         arr = np.concatenate([arr.real, arr.imag], axis=1)
     if arr.ndim == 1:
@@ -103,30 +106,40 @@ def analyze_landauer(bundle: ArtifactBundle) -> RegimeResult:
     preimage_bits: float | None = None
     stream_drop_norm: float | None = None
 
-    # 1. Exact Jacobian / operator singular-value phase-space volume contraction
+    # 1. Float64 Jacobian / operator singular-value phase-space volume contraction
     jac_list: list[np.ndarray] | None = None
-    jac_tier = RigorTier.EXACT
+    jac_tier = RigorTier.NUMERICAL_FLOAT64
     if bundle.trajectory is not None and bundle.trajectory.jacobians() is not None:
-        jacs = bundle.trajectory.jacobians()
-        if jacs is not None and len(jacs) > 0:
+        raw_jacs = bundle.trajectory.jacobians()
+        if raw_jacs is not None and len(raw_jacs) > 0:
+            jacs = upcast_numeric_array(raw_jacs)
             jac_list = [jacs[i] for i in range(len(jacs))]
-            jac_tier = RigorTier.ASYMPTOTIC if len(jacs) > 1 else RigorTier.EXACT
+            jac_tier = RigorTier.ASYMPTOTIC if len(jacs) > 1 else RigorTier.NUMERICAL_FLOAT64
     elif bundle.operator is not None:
-        jac_list = list(bundle.operator.matrices())
-        jac_tier = RigorTier.EXACT
+        jac_list = [upcast_numeric_array(m) for m in bundle.operator.matrices()]
+        jac_tier = RigorTier.NUMERICAL_FLOAT64
 
     if jac_list is not None:
         eps = 1e-300
         step_log_vols: list[float] = []
         step_neg_contractions: list[float] = []
+        zero_sv_count = 0
+
         for mat in jac_list:
             svs = np.linalg.svd(mat, compute_uv=False)
+            zero_sv_count += int(np.sum(svs <= ZERO_SV_THRESHOLD))
             log2_sv = np.log2(np.maximum(svs, eps))
-            # Snap numerical unitary roundoff within 1e-12 to exact 0
-            log2_sv = np.where(np.abs(log2_sv) < 1e-12, 0.0, log2_sv)
+            # Preserve raw float64 values without hidden zero-snapping
             step_log_vols.append(float(np.sum(log2_sv)))
             neg = -log2_sv[log2_sv < 0.0]
             step_neg_contractions.append(float(np.sum(neg)) if len(neg) > 0 else 0.0)
+
+        rank_deficient = zero_sv_count > 0
+        if rank_deficient:
+            notes.append(
+                f"Detected {zero_sv_count} singular value(s) <= {ZERO_SV_THRESHOLD:.0e} "
+                "(rank-deficient operator/Jacobian; log2 clamped at 1e-300 floor)."
+            )
 
         mean_log_vol = float(np.mean(step_log_vols))
         mean_neg_contraction = float(np.mean(step_neg_contractions))
@@ -138,21 +151,21 @@ def analyze_landauer(bundle: ArtifactBundle) -> RegimeResult:
             value=mean_log_vol,
             rigor_tier=jac_tier,
             unit="bits/step",
-            description="Mean sum_i log2(sigma_i(J_t)); negative values indicate phase-space volume contraction.",
+            description="Mean sum_i log2(sigma_i(J_t)) in float64 SVD; negative values indicate phase-space volume contraction.",
         )
         metrics["negative_singular_contraction_bits"] = MetricValue(
             name="negative_singular_contraction_bits",
             value=mean_neg_contraction,
             rigor_tier=jac_tier,
             unit="bits/step",
-            description="Mean bit contraction along contractive singular directions -sum_{sigma_i < 1} log2(sigma_i).",
+            description="Mean bit contraction along contractive singular directions -sum_{sigma_i < 1} log2(sigma_i) (raw float64).",
         )
         metrics["net_volume_contraction_bits"] = MetricValue(
             name="net_volume_contraction_bits",
             value=net_contraction,
             rigor_tier=jac_tier,
             unit="bits/step",
-            description="Net phase-space volume bit erasure max(0, -mean log2 |det(J_t)|).",
+            description="Net phase-space volume bit erasure max(0, -mean log2 |det(J_t)|) (raw float64).",
         )
         metrics["landauer_erasure_nats_per_step"] = MetricValue(
             name="landauer_erasure_nats_per_step",
@@ -161,13 +174,17 @@ def analyze_landauer(bundle: ArtifactBundle) -> RegimeResult:
             unit="nats/step (k_B T units)",
             description="Lower bound factor ln(2) * contraction_bits per step (Landauer 1961).",
         )
+        witnesses["rank_deficient"] = rank_deficient
+        witnesses["zero_singular_value_count"] = zero_sv_count
         witnesses["max_step_contraction_bits"] = float(max(step_neg_contractions))
         witnesses["min_step_log2_volume"] = float(min(step_log_vols))
         contraction_bits = mean_neg_contraction
 
     # 2. Trajectory preimage erasure & empirical norm contraction
     if bundle.trajectory is not None and len(bundle.trajectory.states()) >= 4:
-        states = bundle.trajectory.states()
+        states = upcast_numeric_array(bundle.trajectory.states())
+        if states.ndim == 1:
+            states = states[:, None]
         preimage_bits = _trajectory_preimage_erasure(states)
         metrics["trajectory_preimage_erasure_bits"] = MetricValue(
             name="trajectory_preimage_erasure_bits",
@@ -238,7 +255,6 @@ def analyze_landauer(bundle: ArtifactBundle) -> RegimeResult:
 
     # Axis score selection
     if contraction_bits is not None:
-        # Driven directly by Jacobian / phase-space contraction (exact 0.0 for unitary operators)
         score = 1.0 - math.exp(-contraction_bits)
         summary_tier = jac_tier
     elif preimage_bits is not None:

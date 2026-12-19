@@ -1,9 +1,12 @@
 """Regime 7: Bifurcation & Chaos (delta — Feigenbaum).
 
-Evaluates finite-time Lyapunov exponents (FTLE) via exact Benettin QR
-orthonormalization, per-step and cycle Jacobian spectral radii, negative real
-eigenvalue proximity to -1 (period-doubling onset), and parameterized
-period-doubling cascade detection with Feigenbaum scaling ratio estimation.
+Evaluates finite-time Lyapunov exponents (FTLE) via Benettin QR orthonormalization,
+per-step and cycle Jacobian spectral radii, negative real eigenvalue proximity to
+-1 (period-doubling onset), and parameterized period-doubling cascade detection
+with Feigenbaum scaling ratio estimation.
+
+All float64 linear algebra metrics are tagged ``NUMERICAL_FLOAT64`` (or ``ASYMPTOTIC``
+when subsampled/asymptotic) with zero silent Jacobian skipping or hidden zero-snapping.
 
 Guardrail: Feigenbaum's constant (delta ~ 4.6692016) is NOT proven irrational
 or transcendental; it is used strictly as a universal dynamical scaling constant.
@@ -16,23 +19,25 @@ from typing import Any
 
 import numpy as np
 
-from transcendgram.adapters import ArtifactBundle, ParameterSweepSpec
+from transcendgram.adapters import (
+    ArtifactBundle,
+    ParameterSweepSpec,
+    upcast_numeric_array,
+)
 from transcendgram.schema import MetricValue, RegimeResult, RigorTier
 
 FEIGENBAUM_DELTA_REF = 4.669201609102990671853203820466
 
 
 def compute_ftle_spectrum(jacobians: np.ndarray) -> dict[str, Any]:
-    """Compute full finite-time Lyapunov exponent spectrum via Benettin QR."""
-    jacs = np.asarray(jacobians)
+    """Compute full finite-time Lyapunov exponent spectrum via Benettin QR (raw float64)."""
+    jacs = upcast_numeric_array(jacobians)
     t_len, d, _ = jacs.shape
     eps = 1e-300
 
     if d == 1:
         mags = np.abs(jacs[:, 0, 0])
         logs = np.log(np.maximum(mags, eps))
-        # Snap exact unit-magnitude roundoff to 0
-        logs = np.where(np.abs(logs) < 1e-12, 0.0, logs)
         ftle = np.array([float(np.mean(logs))], dtype=np.float64)
         local_std = float(np.std(logs))
     else:
@@ -42,11 +47,9 @@ def compute_ftle_spectrum(jacobians: np.ndarray) -> dict[str, Any]:
         for t in range(t_len):
             q_new, r_mat = np.linalg.qr(jacs[t] @ q_mat)
             diag_r = np.abs(np.diag(r_mat))
-            # Keep diagonal of R non-negative by absorbing phases into Q
             signs = np.where(np.diag(r_mat) == 0, 1.0, np.diag(r_mat) / np.maximum(diag_r, eps))
             q_mat = q_new * signs[None, :]
             step_logs = np.log(np.maximum(diag_r, eps))
-            step_logs = np.where(np.abs(step_logs) < 1e-12, 0.0, step_logs)
             log_sums += step_logs
             local_top.append(float(np.max(step_logs)))
         ftle = np.sort(log_sums / float(t_len))[::-1]
@@ -62,11 +65,14 @@ def compute_ftle_spectrum(jacobians: np.ndarray) -> dict[str, Any]:
 
 
 def _detect_orbit_period(states: np.ndarray, max_period: int = 64, tol: float = 1e-6) -> int | None:
-    """Detect smallest exact periodic closure period p <= max_period on tail of trajectory."""
-    n = len(states)
+    """Detect smallest float64 periodic closure period p <= max_period on tail of trajectory."""
+    arr = upcast_numeric_array(states)
+    if arr.ndim == 1:
+        arr = arr[:, None]
+    n = len(arr)
     if n < 4:
         return None
-    tail = states[-min(n, max(2 * max_period + 8, 64)) :]
+    tail = arr[-min(n, max(2 * max_period + 8, 64)) :]
     t_len = len(tail)
     for p in range(1, min(max_period, t_len // 2) + 1):
         diffs = np.linalg.norm(tail[p:] - tail[:-p], axis=1)
@@ -78,15 +84,19 @@ def _detect_orbit_period(states: np.ndarray, max_period: int = 64, tol: float = 
 def _cycle_monodromy_diagnostics(
     jacobians: np.ndarray,
     period: int | None,
+    *,
+    max_exact_steps: int = 2048,
 ) -> dict[str, Any]:
-    """Inspect per-step spectral radii and (when periodic) cycle monodromy eigenvalue proximity to -1."""
-    t_len, d, _ = jacobians.shape
+    """Inspect per-step spectral radii and (when periodic) cycle monodromy proximity to -1."""
+    jacs = upcast_numeric_array(jacobians)
+    t_len, d, _ = jacs.shape
     step_radii: list[float] = []
     step_dist_m1: list[float] = []
 
-    sample_stride = max(1, t_len // 256)
+    subsampled = t_len > max_exact_steps
+    sample_stride = math.ceil(t_len / max_exact_steps) if subsampled else 1
     for idx in range(0, t_len, sample_stride):
-        eigs = np.linalg.eigvals(jacobians[idx])
+        eigs = np.linalg.eigvals(jacs[idx])
         step_radii.append(float(np.max(np.abs(eigs))))
         step_dist_m1.append(float(np.min(np.abs(eigs + 1.0))))
 
@@ -94,10 +104,10 @@ def _cycle_monodromy_diagnostics(
     cycle_dist_m1: float | None = None
     cycle_radius: float | None = None
     if period is not None and period <= t_len:
-        m_mat = np.eye(d, dtype=jacobians.dtype)
+        m_mat = np.eye(d, dtype=jacs.dtype)
         start = t_len - period
         for k in range(period):
-            m_mat = jacobians[start + k] @ m_mat
+            m_mat = jacs[start + k] @ m_mat
         eigs = np.linalg.eigvals(m_mat)
         cycle_eigs = [complex(e) for e in eigs]
         cycle_dist_m1 = float(np.min(np.abs(eigs + 1.0)))
@@ -111,6 +121,10 @@ def _cycle_monodromy_diagnostics(
         "cycle_spectral_radius": cycle_radius,
         "cycle_dist_to_minus_one": cycle_dist_m1,
         "cycle_eigenvalues": cycle_eigs,
+        "subsampled": subsampled,
+        "sample_stride": int(sample_stride),
+        "evaluated_step_count": len(step_radii),
+        "total_step_count": int(t_len),
     }
 
 
@@ -145,7 +159,6 @@ def _eval_sweep_point(
         for k in range(period):
             m_mat = jacs[start + k] @ m_mat
         eigs = np.linalg.eigvals(m_mat)
-        # Pick eigenvalue closest to -1 on the real axis
         idx = int(np.argmin(np.abs(eigs + 1.0)))
         cycle_mult = float(eigs[idx].real)
     return period, ftle_info["ftle_max_nats"], cycle_mult, states
@@ -205,7 +218,6 @@ def _refine_period_doubling_1d(
     if sol_lo is None:
         return None
     x_lo, m_lo = sol_lo
-    # Track x*(mu) smoothly from mu_lo to mu_hi in small steps to stay on the period-p branch
     x_cur = x_lo
     for alpha in np.linspace(0.2, 1.0, 5):
         mu_step = mu_lo + float(alpha) * (mu_hi - mu_lo)
@@ -270,7 +282,6 @@ def analyze_parameter_sweep(spec: ParameterSweepSpec) -> dict[str, Any]:
     mu_grid = sorted(float(m) for m in spec.mu_values)
     d = int(np.asarray(spec.x0).shape[0])
 
-    # 1. Coarse scan over supplied parameter sweep
     records: list[dict[str, Any]] = []
     for mu in mu_grid:
         period, ftle, cmult, states = _eval_sweep_point(spec, mu)
@@ -284,7 +295,6 @@ def analyze_parameter_sweep(spec: ParameterSweepSpec) -> dict[str, Any]:
             }
         )
 
-    # Bridge critical-slowing-down None gaps by tracking the most recent settled periodic point
     crossings_by_from_p: dict[int, dict[str, Any]] = {}
     last_periodic: dict[str, Any] | None = None
     for cur in records:
@@ -314,11 +324,9 @@ def analyze_parameter_sweep(spec: ParameterSweepSpec) -> dict[str, Any]:
                     }
         last_periodic = cur
 
-    # 2. Adaptive local geometric continuation along the primary 2^k doubling cascade (1->2->4->8->16->32)
     def _extract_primary_chain(cmap: dict[int, dict[str, Any]]) -> list[int]:
         if not cmap:
             return []
-        # Prefer power-of-two cascade starting from smallest power of 2 present
         p2_keys = sorted(p for p in cmap if (p & (p - 1)) == 0)
         if not p2_keys:
             return sorted(cmap.keys())
@@ -375,7 +383,6 @@ def analyze_parameter_sweep(spec: ParameterSweepSpec) -> dict[str, Any]:
             crossings_by_from_p[next_p] = found_next
             chain.append(next_p)
 
-    # Extract primary power-of-two doubling chain for Feigenbaum ratio estimation, while preserving all crossings
     primary_chain_keys = _extract_primary_chain(crossings_by_from_p)
     primary_crossings = [crossings_by_from_p[p] for p in primary_chain_keys]
     ordered_crossings = sorted(crossings_by_from_p.values(), key=lambda c: c["mu"])
@@ -413,20 +420,20 @@ def analyze_parameter_sweep(spec: ParameterSweepSpec) -> dict[str, Any]:
 
 def _rosenstein_proxy_ftle(states: np.ndarray) -> float:
     """Fallback trajectory-only nearest-neighbor divergence proxy when Jacobians are absent."""
-    arr = np.asarray(states, dtype=np.float64)
+    arr = upcast_numeric_array(states)
+    if np.iscomplexobj(arr):
+        arr = np.concatenate([arr.real, arr.imag], axis=-1)
     if arr.ndim == 1:
         arr = arr[:, None]
     n = min(len(arr), 512)
     if n < 24:
         return 0.0
     pts = arr[:n]
-    # Compute pairwise distances excluding temporal neighbors |i - j| <= 4
     diffs = pts[:, None, :] - pts[None, :, :]
     dists = np.linalg.norm(diffs, axis=2)
     idx = np.arange(n)
     mask = np.abs(idx[:, None] - idx[None, :]) <= 4
     dists[mask] = np.inf
-    # Avoid pairs at the very end that cannot step forward
     valid_n = n - 6
     dists = dists[:valid_n, :valid_n]
     nn_idx = np.argmin(dists, axis=1)
@@ -438,7 +445,11 @@ def _rosenstein_proxy_ftle(states: np.ndarray) -> float:
     return float(np.mean(np.log(d_step[good] / d0[good])))
 
 
-def analyze_bifurcation(bundle: ArtifactBundle) -> RegimeResult:
+def analyze_bifurcation(
+    bundle: ArtifactBundle,
+    *,
+    max_exact_steps: int = 2048,
+) -> RegimeResult:
     """Evaluate Regime 7 (Bifurcation & Chaos) on an ArtifactBundle."""
     metrics: dict[str, MetricValue] = {}
     witnesses: dict[str, Any] = {}
@@ -451,11 +462,15 @@ def analyze_bifurcation(bundle: ArtifactBundle) -> RegimeResult:
     sweep_spec: ParameterSweepSpec | None = None
 
     if bundle.trajectory is not None:
-        states = bundle.trajectory.states()
-        jacs = bundle.trajectory.jacobians()
+        states = upcast_numeric_array(bundle.trajectory.states())
+        if states.ndim == 1:
+            states = states[:, None]
+        raw_jacs = bundle.trajectory.jacobians()
+        if raw_jacs is not None:
+            jacs = upcast_numeric_array(raw_jacs)
         sweep_spec = bundle.trajectory.parameter_sweep()
     elif bundle.operator is not None:
-        mats = bundle.operator.matrices()
+        mats = tuple(upcast_numeric_array(m) for m in bundle.operator.matrices())
         jacs = np.stack(mats, axis=0)
 
     if jacs is None and states is None and sweep_spec is None:
@@ -478,19 +493,26 @@ def analyze_bifurcation(bundle: ArtifactBundle) -> RegimeResult:
         ftle_max = ftle["ftle_max_nats"]
         local_std = ftle["local_log_expansion_std"]
         period = _detect_orbit_period(states) if (states is not None and len(states) >= 8) else None
-        mono = _cycle_monodromy_diagnostics(jacs, period)
+        mono = _cycle_monodromy_diagnostics(jacs, period, max_exact_steps=max_exact_steps)
         dist_m1 = (
             mono["cycle_dist_to_minus_one"]
             if mono["cycle_dist_to_minus_one"] is not None
             else mono["min_step_dist_to_minus_one"]
         )
+        mono_tier = RigorTier.ASYMPTOTIC if mono["subsampled"] else RigorTier.NUMERICAL_FLOAT64
+        if mono["subsampled"]:
+            notes.append(
+                f"Jacobian spectral scan subsampled with stride {mono['sample_stride']} "
+                f"(total_steps={mono['total_step_count']} > max_exact_steps={max_exact_steps}); "
+                "spectral radius metrics downgraded to ASYMPTOTIC."
+            )
 
         metrics["ftle_max_nats"] = MetricValue(
             name="ftle_max_nats",
             value=ftle["ftle_max_nats"],
             rigor_tier=RigorTier.ASYMPTOTIC,
             unit="nats/step",
-            description="Largest finite-time Lyapunov exponent via Benettin QR orthonormalization.",
+            description="Largest finite-time Lyapunov exponent via Benettin QR orthonormalization (raw float64).",
         )
         metrics["ftle_max_bits"] = MetricValue(
             name="ftle_max_bits",
@@ -502,37 +524,39 @@ def analyze_bifurcation(bundle: ArtifactBundle) -> RegimeResult:
         metrics["ftle_local_expansion_std"] = MetricValue(
             name="ftle_local_expansion_std",
             value=local_std,
-            rigor_tier=RigorTier.EXACT,
+            rigor_tier=RigorTier.NUMERICAL_FLOAT64,
             unit="nats/step",
-            description="Standard deviation of per-step log Jacobian expansion (0 for constant unitary rotation; >0 at Feigenbaum edge of chaos).",
+            description="Float64 standard deviation of per-step log Jacobian expansion (0 for constant unitary rotation; >0 at Feigenbaum edge of chaos).",
         )
         metrics["jacobian_spectral_radius_mean"] = MetricValue(
             name="jacobian_spectral_radius_mean",
             value=mono["mean_step_spectral_radius"],
-            rigor_tier=RigorTier.EXACT,
-            description="Mean per-step Jacobian spectral radius rho(J_t).",
+            rigor_tier=mono_tier,
+            description="Mean per-step Jacobian spectral radius rho(J_t) (float64).",
         )
         metrics["jacobian_spectral_radius_max"] = MetricValue(
             name="jacobian_spectral_radius_max",
             value=mono["max_step_spectral_radius"],
-            rigor_tier=RigorTier.EXACT,
-            description="Maximum per-step Jacobian spectral radius max_t rho(J_t).",
+            rigor_tier=mono_tier,
+            description="Maximum per-step Jacobian spectral radius max_t rho(J_t) (float64).",
         )
         metrics["eigenvalue_dist_to_minus_one"] = MetricValue(
             name="eigenvalue_dist_to_minus_one",
             value=dist_m1,
-            rigor_tier=RigorTier.EXACT,
-            description="Minimum distance of Jacobian/cycle eigenvalue to -1 (period-doubling onset criterion).",
+            rigor_tier=mono_tier,
+            description="Minimum distance of Jacobian/cycle eigenvalue to -1 (period-doubling onset criterion, float64).",
         )
         if period is not None:
             metrics["detected_attractor_period"] = MetricValue(
                 name="detected_attractor_period",
                 value=int(period),
-                rigor_tier=RigorTier.EXACT,
-                description="Exact detected periodic orbit length on trajectory tail.",
+                rigor_tier=RigorTier.NUMERICAL_FLOAT64,
+                description="Float64 tolerance-detected periodic orbit length on trajectory tail.",
             )
         witnesses["ftle_spectrum"] = ftle["ftle_spectrum_nats"]
         witnesses["monodromy"] = mono
+        witnesses["subsampled"] = bool(mono["subsampled"])
+        witnesses["sample_stride"] = int(mono["sample_stride"])
     elif states is not None:
         ftle_max = _rosenstein_proxy_ftle(states)
         tier = RigorTier.EMPIRICAL_PROXY
@@ -564,11 +588,6 @@ def analyze_bifurcation(bundle: ArtifactBundle) -> RegimeResult:
         witnesses["period_doubling_crossings"] = sweep_info["crossings"]
         witnesses["feigenbaum_delta_estimates"] = sweep_info["delta_estimates"]
 
-    # Normalized axis score:
-    # - Chaotic (ftle > 0): scales smoothly toward 1.0 (at ln 2 ~ 0.693 -> ~0.95)
-    # - Feigenbaum edge of chaos (ftle ~ 0 with strong local expansion fluctuations / sweep cascade): ~0.6-0.85
-    # - Pure unitary rotation (ftle = 0, local_std = 0, eigenvalue away from -1): near 0.0
-    # - Dissipative contraction (ftle < 0, away from -1): near 0.0
     chaos_term = 0.0
     if ftle_max is not None and ftle_max > 0.0:
         chaos_term = 1.0 - math.exp(-3.0 * ftle_max)

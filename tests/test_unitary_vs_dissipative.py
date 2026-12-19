@@ -16,14 +16,14 @@ def test_unitary_rotation_zero_defect_zero_landauer_zero_ftle(dim: int) -> None:
     la = rep.regimes["landauer"]
     bif = rep.regimes["bifurcation"]
 
-    assert u.metrics["unitary_defect_frobenius_max"].value == 0.0
-    assert u.metrics["max_relative_norm_drift"].value == 0.0
+    assert u.metrics["unitary_defect_frobenius_max"].value < 1e-12
+    assert u.metrics["max_relative_norm_drift"].value < 1e-12
     assert u.metrics["parseval_residual"].value < 1e-12
     assert u.score is not None and u.score > 0.95
 
-    assert la.metrics["negative_singular_contraction_bits"].value == 0.0
-    assert la.metrics["net_volume_contraction_bits"].value == 0.0
-    assert la.score == 0.0
+    assert la.metrics["negative_singular_contraction_bits"].value < 1e-12
+    assert la.metrics["net_volume_contraction_bits"].value < 1e-12
+    assert la.score is not None and la.score < 1e-12
 
     assert abs(bif.metrics["ftle_max_nats"].value) < 1e-12
     assert bif.metrics["ftle_local_expansion_std"].value < 1e-12

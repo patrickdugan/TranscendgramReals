@@ -2,6 +2,8 @@
 
 Evaluates Parseval energy conservation, Fourier spectral energy concentration,
 unitary/orthogonal operator defect ||U*U - I||_F, and trajectory norm drift.
+All float64 linear algebra metrics are strictly tagged ``RigorTier.NUMERICAL_FLOAT64``
+(or ``ASYMPTOTIC`` when subsampled) with zero hidden zero-snapping.
 """
 
 from __future__ import annotations
@@ -11,7 +13,7 @@ from typing import Any
 
 import numpy as np
 
-from transcendgram.adapters import ArtifactBundle
+from transcendgram.adapters import ArtifactBundle, upcast_numeric_array
 from transcendgram.schema import MetricValue, RegimeResult, RigorTier
 
 
@@ -21,23 +23,24 @@ def _rollout_operator_orbit(
     steps: int = 256,
 ) -> np.ndarray:
     """Apply a constant or sequential operator to v0 to construct a state trajectory."""
-    v = np.asarray(v0).reshape(-1)
-    is_complex = np.iscomplexobj(v) or any(np.iscomplexobj(m) for m in matrices)
+    v = upcast_numeric_array(v0).reshape(-1)
+    mats = tuple(upcast_numeric_array(m) for m in matrices)
+    is_complex = np.iscomplexobj(v) or any(np.iscomplexobj(m) for m in mats)
     dtype = np.complex128 if is_complex else np.float64
-    v = v.astype(dtype)
-    n_steps = steps if len(matrices) == 1 else len(matrices) + 1
+    v = v.astype(dtype, copy=False)
+    n_steps = steps if len(mats) == 1 else len(mats) + 1
     out = np.empty((n_steps, v.shape[0]), dtype=dtype)
     out[0] = v
     for t in range(n_steps - 1):
-        mat = matrices[0] if len(matrices) == 1 else matrices[t]
+        mat = mats[0] if len(mats) == 1 else mats[t]
         v = mat @ v
         out[t + 1] = v
     return out
 
 
 def _spectral_diagnostics(signal: np.ndarray) -> dict[str, Any]:
-    """Compute exact Parseval residual and Fourier spectral energy concentration."""
-    arr = np.asarray(signal)
+    """Compute float64 Parseval residual and Fourier spectral energy concentration."""
+    arr = upcast_numeric_array(signal)
     if arr.ndim == 1:
         arr = arr[:, None]
     n_samples, _ = arr.shape
@@ -51,7 +54,7 @@ def _spectral_diagnostics(signal: np.ndarray) -> dict[str, Any]:
             "top_frequencies": [],
         }
 
-    # Exact Parseval check on raw array
+    # Float64 Parseval check on raw upcast array
     time_energy = float(np.sum(np.abs(arr) ** 2))
     raw_fft = np.fft.fft(arr, axis=0)
     freq_energy = float(np.sum(np.abs(raw_fft) ** 2) / n_samples)
@@ -92,7 +95,6 @@ def _spectral_diagnostics(signal: np.ndarray) -> dict[str, Any]:
     top_k = max(1, min(n_samples, math.ceil(0.02 * n_samples)))
     top_k_fraction = float(np.sum(probs[sorted_idx[:top_k]]))
 
-    # Also compute Hann-windowed top-K concentration to mitigate off-grid Dirichlet leakage
     hann = np.hanning(n_samples)[:, None]
     w_spec = np.fft.fft(centered * hann, axis=0)
     w_power = np.sum(np.abs(w_spec) ** 2, axis=1)
@@ -119,7 +121,11 @@ def _spectral_diagnostics(signal: np.ndarray) -> dict[str, Any]:
     }
 
 
-def analyze_unitary(bundle: ArtifactBundle) -> RegimeResult:
+def analyze_unitary(
+    bundle: ArtifactBundle,
+    *,
+    max_exact_steps: int = 2048,
+) -> RegimeResult:
     """Evaluate Regime 1 (Unitary / Harmonic Transport) on an ArtifactBundle."""
     metrics: dict[str, MetricValue] = {}
     witnesses: dict[str, Any] = {}
@@ -128,17 +134,31 @@ def analyze_unitary(bundle: ArtifactBundle) -> RegimeResult:
     op_score: float | None = None
     norm_score: float | None = None
     spec_score: float | None = None
+    subsampled = False
 
     # 1. Unitary / orthogonal operator defect ||U*U - I||_F
     matrices: tuple[np.ndarray, ...] | None = None
     if bundle.operator is not None:
-        matrices = bundle.operator.matrices()
+        matrices = tuple(upcast_numeric_array(m) for m in bundle.operator.matrices())
     elif bundle.trajectory is not None and bundle.trajectory.jacobians() is not None:
-        jacs = bundle.trajectory.jacobians()
-        if jacs is not None and len(jacs) > 0:
-            # Sample up to 512 Jacobians for operator unitarity diagnostic
-            step = max(1, len(jacs) // 512)
-            matrices = tuple(jacs[::step])
+        raw_jacs = bundle.trajectory.jacobians()
+        if raw_jacs is not None and len(raw_jacs) > 0:
+            jacs = upcast_numeric_array(raw_jacs)
+            if len(jacs) > max_exact_steps:
+                stride = math.ceil(len(jacs) / max_exact_steps)
+                matrices = tuple(jacs[::stride])
+                subsampled = True
+                witnesses["subsampled"] = True
+                witnesses["sample_stride"] = int(stride)
+                witnesses["evaluated_step_count"] = len(matrices)
+                witnesses["total_step_count"] = int(len(jacs))
+                notes.append(
+                    f"Jacobian sequence length {len(jacs)} exceeded max_exact_steps={max_exact_steps}; "
+                    f"subsampled with stride {stride} (operator metrics downgraded to ASYMPTOTIC)."
+                )
+            else:
+                matrices = tuple(jacs)
+                witnesses["subsampled"] = False
 
     if matrices is not None:
         defects: list[float] = []
@@ -156,34 +176,31 @@ def analyze_unitary(bundle: ArtifactBundle) -> RegimeResult:
             sv_devs.append(float(np.max(np.abs(svs - 1.0))))
             last_svs = [float(s) for s in svs]
 
+        # Preserve raw float64 values without hidden zero-snapping
         max_defect = float(max(defects))
         mean_norm_defect = float(np.mean(norm_defects))
         max_sv_dev = float(max(sv_devs))
-        if max_defect < 1e-13:
-            max_defect = 0.0
-            mean_norm_defect = 0.0
-        if max_sv_dev < 1e-13:
-            max_sv_dev = 0.0
+        op_tier = RigorTier.ASYMPTOTIC if subsampled else RigorTier.NUMERICAL_FLOAT64
 
         metrics["unitary_defect_frobenius_max"] = MetricValue(
             name="unitary_defect_frobenius_max",
             value=max_defect,
-            rigor_tier=RigorTier.EXACT,
+            rigor_tier=op_tier,
             unit="Frobenius",
-            description="Maximum ||U_t* U_t - I||_F across supplied operators/Jacobians.",
+            description="Maximum ||U_t* U_t - I||_F across supplied operators/Jacobians (raw float64).",
         )
         metrics["unitary_defect_normalized_mean"] = MetricValue(
             name="unitary_defect_normalized_mean",
             value=mean_norm_defect,
-            rigor_tier=RigorTier.EXACT,
+            rigor_tier=op_tier,
             unit="Frobenius/sqrt(d)",
-            description="Mean normalized unitary defect ||U_t* U_t - I||_F / sqrt(d).",
+            description="Mean normalized unitary defect ||U_t* U_t - I||_F / sqrt(d) (raw float64).",
         )
         metrics["singular_value_unit_deviation_max"] = MetricValue(
             name="singular_value_unit_deviation_max",
             value=max_sv_dev,
-            rigor_tier=RigorTier.EXACT,
-            description="Maximum deviation max_i |sigma_i(U_t) - 1| from the unit circle.",
+            rigor_tier=op_tier,
+            description="Maximum deviation max_i |sigma_i(U_t) - 1| from the unit circle (raw float64).",
         )
         witnesses["operator_singular_values_sample"] = last_svs
         op_score = math.exp(-4.0 * mean_norm_defect)
@@ -191,7 +208,9 @@ def analyze_unitary(bundle: ArtifactBundle) -> RegimeResult:
     # 2. Trajectory norm-preservation drift
     traj_states: np.ndarray | None = None
     if bundle.trajectory is not None:
-        traj_states = bundle.trajectory.states()
+        traj_states = upcast_numeric_array(bundle.trajectory.states())
+        if traj_states.ndim == 1:
+            traj_states = traj_states[:, None]
     elif bundle.operator is not None and bundle.operator.initial_state() is not None:
         traj_states = _rollout_operator_orbit(
             bundle.operator.matrices(), bundle.operator.initial_state()  # type: ignore[arg-type]
@@ -210,26 +229,22 @@ def analyze_unitary(bundle: ArtifactBundle) -> RegimeResult:
 
         denom = np.maximum(norms[:-1], 1e-30)
         step_rel = np.abs(norms[1:] - norms[:-1]) / denom
-        # Guard against zero-state tail where both norms are tiny
         valid_mask = norms[:-1] > 1e-15
-        rms_step_drift = float(np.sqrt(np.mean(step_rel[valid_mask] ** 2))) if np.any(valid_mask) else 0.0
-
-        if max_rel_drift < 1e-12:
-            max_rel_drift = 0.0
-        if rms_step_drift < 1e-12:
-            rms_step_drift = 0.0
+        rms_step_drift = (
+            float(np.sqrt(np.mean(step_rel[valid_mask] ** 2))) if np.any(valid_mask) else 0.0
+        )
 
         metrics["max_relative_norm_drift"] = MetricValue(
             name="max_relative_norm_drift",
             value=max_rel_drift,
-            rigor_tier=RigorTier.EXACT,
-            description="Maximum relative Euclidean norm deviation max_t | ||x_t|| / ||x_0|| - 1 |.",
+            rigor_tier=RigorTier.NUMERICAL_FLOAT64,
+            description="Maximum relative Euclidean norm deviation max_t | ||x_t|| / ||x_0|| - 1 | (raw float64).",
         )
         metrics["rms_step_norm_drift"] = MetricValue(
             name="rms_step_norm_drift",
             value=rms_step_drift,
-            rigor_tier=RigorTier.EXACT,
-            description="RMS per-step relative norm change.",
+            rigor_tier=RigorTier.NUMERICAL_FLOAT64,
+            description="RMS per-step relative norm change (raw float64).",
         )
         witnesses["max_norm_drift_step"] = max_drift_step
         norm_score = math.exp(-4.0 * rms_step_drift) * math.exp(-2.0 * min(max_rel_drift, 10.0))
@@ -238,7 +253,7 @@ def analyze_unitary(bundle: ArtifactBundle) -> RegimeResult:
     signal: np.ndarray | None = None
     signal_source = "none"
     if bundle.real_sequence is not None and len(bundle.real_sequence.values()) >= 2:
-        signal = bundle.real_sequence.values()
+        signal = upcast_numeric_array(bundle.real_sequence.values())
         signal_source = "real_sequence"
     elif traj_states is not None and len(traj_states) >= 2:
         signal = traj_states
@@ -247,7 +262,7 @@ def analyze_unitary(bundle: ArtifactBundle) -> RegimeResult:
         digits = np.asarray(bundle.bit_stream.digits(), dtype=np.float64)
         base = bundle.bit_stream.base
         if base == 2:
-            signal = 1.0 - 2.0 * digits  # exact bipolar {-1, +1}
+            signal = 1.0 - 2.0 * digits
         else:
             signal = np.exp(2j * math.pi * digits / float(base))
         signal_source = "bit_stream_phase_embedding"
@@ -260,8 +275,8 @@ def analyze_unitary(bundle: ArtifactBundle) -> RegimeResult:
         metrics["parseval_residual"] = MetricValue(
             name="parseval_residual",
             value=spec["parseval_residual"],
-            rigor_tier=RigorTier.EXACT,
-            description="Relative Parseval identity residual |E_time - E_freq| / E_time.",
+            rigor_tier=RigorTier.NUMERICAL_FLOAT64,
+            description="Relative Parseval identity residual |E_time - E_freq| / E_time (float64 FFT).",
         )
         metrics["spectral_entropy"] = MetricValue(
             name="spectral_entropy",
@@ -296,7 +311,6 @@ def analyze_unitary(bundle: ArtifactBundle) -> RegimeResult:
         else:
             spec_score = max(spec["spectral_concentration"], spec["top_k_energy_fraction"])
 
-    # Aggregate normalized axis score
     components: list[tuple[float, float]] = []
     if op_score is not None:
         components.append((0.45, op_score))
@@ -311,13 +325,17 @@ def analyze_unitary(bundle: ArtifactBundle) -> RegimeResult:
             canonical_symbol="{e, i, pi}",
             score=None,
             applicable=False,
-            rigor_tier=RigorTier.EXACT,
+            rigor_tier=RigorTier.NUMERICAL_FLOAT64,
             notes=["No operator, trajectory, sequence, or stream available for unitary analysis."],
         )
 
     total_w = sum(w for w, _ in components)
     score = sum(w * v for w, v in components) / total_w
-    summary_tier = RigorTier.EXACT if (op_score is not None and norm_score is not None) else RigorTier.ASYMPTOTIC
+    summary_tier = (
+        RigorTier.NUMERICAL_FLOAT64
+        if (op_score is not None and norm_score is not None and not subsampled)
+        else RigorTier.ASYMPTOTIC
+    )
 
     return RegimeResult(
         regime="unitary",

@@ -6,28 +6,32 @@ This document defines the pure mathematical foundation, exact invariants, asympt
 
 ## 1. Rigor Tiers and Hard Mathematical Guardrails
 
-Every metric emitted by `transcendgram` is annotated with an explicit `RigorTier`:
+Every metric emitted by `transcendgram` is annotated with an explicit 4-tier `RigorTier`. **Strict `EXACT` rule:** `RigorTier.EXACT` is permitted **only** for zero-rounding-ambiguity `int`/`Fraction`/`bool` combinatorial invariants or end-to-end outward-rounded `mpmath.iv` certified bounds. Heuristic composite axis `score` values and IEEE-754 `float64` linear algebra are **never** tagged `EXACT`.
 
 | `RigorTier` | Meaning | Examples |
 |---|---|---|
-| `EXACT` | Mathematically exact invariant on the supplied finite object (or interval-certified using arbitrary-precision arithmetic with zero rounding ambiguity). | Unitary defect $\Vert U^*U - I\Vert_F$, Parseval residual, exact finite-prefix factor complexity $p(n)$, exact prefix-stammering witness $(U, V, w)$, interval-certified continued-fraction partial quotients $[a_0; a_1, \dots]$, exact finite-prefix DFAO replay verification, exact boundary-flip count $S_{\text{flip}}(\epsilon)$. |
-| `ASYMPTOTIC` | Consistent finite-sample estimator of an asymptotic limit ($N \to \infty$ or $T \to \infty$), carrying finite-window or finite-horizon truncation error. | Block Shannon/Rényi entropy rates $h_2^{(k)}$, conditional entropy drop, finite-time Lyapunov exponents (FTLE) as estimators of asymptotic Lyapunov spectra, multi-order Borel normality discrepancy, Euler–Maclaurin asymptotic expansion, period-doubling Feigenbaum ratio $\hat{\delta}_k$. |
+| `EXACT` | Zero-rounding-ambiguity `int`/`Fraction`/`bool` invariant on the supplied finite object, or end-to-end outward-rounded `mpmath.iv` certified bound. | Exact finite-prefix factor complexity $p(n)$, exact `Fraction` Borel TV distance, exact prefix-stammering witness counts, interval-certified continued-fraction partial quotients $[a_0; a_1, \dots]$, exact finite-prefix DFAO replay state count, exact `Fraction` base-$b$ prime-factor termination test, exact LZ76/LZ78 phrase counts. |
+| `NUMERICAL_FLOAT64` | Deterministic IEEE-754 `float64` / `complex128` linear-algebra invariant, FFT residual, or float64 scalar summary of an exact/interval quantity (with defensive upcasting sealing `float32`/`complex64` passthrough and zero hidden zero-snapping). | Unitary defect $\Vert U^*U - I\Vert_F$, trajectory norm drift, Parseval FFT residual, operator SVD contraction bits, float64 Euler–Maclaurin and quantization residuals, threshold boundary margins, unsubsampled Jacobian spectral radii, float64 summaries of certified `Fraction`/interval witnesses. |
+| `ASYMPTOTIC` | Consistent finite-sample estimator of an asymptotic limit ($N \to \infty$ or $T \to \infty$), subsampled Jacobian diagnostics (with explicit `subsampled=True` and `sample_stride` disclosure), or uncertified bare-`mpf` fallbacks. | Block Shannon/Rényi entropy rates $h_2^{(k)}$, conditional entropy drop, FTLE spectra, multi-order Borel normality score, Euler–Maclaurin asymptotic offset, period-doubling Feigenbaum ratio $\hat{\delta}_k$, composite axis scores. |
 | `EMPIRICAL_PROXY` | Constructive, falsifiable finite-sample proxy or computable upper bound for an uncomputable, open, or model-relative quantity. | Multi-compressor minimum description ratio (upper bound on uncomputable Kolmogorov complexity $K(x)/N$), NIST SP 800-22 statistical randomness battery, carry-propagation communication-depth proxy, trajectory-only Rosenstein divergence estimate. |
 
 ### Hard Guardrails
 1. **Open conjectures are never conflated with theorems:**
-   - **Euler–Mascheroni constant** $\gamma = \lim_{n \to \infty}\left(\sum_{k=1}^n \frac{1}{k} - \ln n\right) \approx 0.5772156649\dots$ is **not proven irrational or transcendental**. It is used exclusively as an exact asymptotic continuous-to-discrete offset constant.
+   - **Euler–Mascheroni constant** $\gamma = \lim_{n \to \infty}\left(\sum_{k=1}^n \frac{1}{k} - \ln n\right) \approx 0.5772156649\dots$ is **not proven irrational or transcendental**. It is used exclusively as an exact asymptotic continuous-to-discrete offset constant, enclosed via a mathematically certified alternating Euler–Maclaurin bracket:
+     $$S_m(N) = \sum_{k=1}^{N} \frac{1}{k} - \ln N - \frac{1}{2N} + \sum_{j=1}^{m} \frac{B_{2j}}{2j \, N^{2j}}$$
+     Because the Euler–Maclaurin remainder strictly alternates in sign with the first omitted term for all $N \ge 1, m \ge 1$, $\gamma$ lies strictly between $S_m(N)$ and $S_{m+1}(N)$; evaluating both strictly in `mpmath.iv` with outward-rounded rational Bernoulli intervals $B_{2j}$ yields a certified outward hull `[min(S_m.a, S_{m+1}.a), max(S_m.b, S_{m+1}.b)]` verified to width $\le 2^{-\text{prec\_bits}}$.
    - **Feigenbaum's first constant** $\delta = \lim_{k \to \infty} \frac{\mu_k - \mu_{k-1}}{\mu_{k+1} - \mu_k} \approx 4.6692016091\dots$ is **not proven irrational or transcendental**. It is used exclusively as a universal period-doubling renormalization constant for unimodal maps with quadratic maxima.
    - **Borel normality of $\pi, e, \ln 2, \sqrt{2}, \phi$** is **open** (unproven in every base). Finite-prefix normality tests are strictly finite-sample discrepancy diagnostics.
 2. **Uncomputable quantities are never claimed computed:**
    - **Chaitin's halting probability $\Omega$** and **prefix-free Kolmogorov complexity $K(x)$** are **uncomputable** (Turing 1936; Chaitin 1975).
    - Every metric on the $\Omega$ axis is labeled `EMPIRICAL_PROXY`. Lossless multi-compressor description lengths are **round-trip verified** prefix-free upper bounds on $K(x)$, never lower bounds.
    - A computable constant such as $\sqrt{2}$ or $\pi$ has $K(x[0:N]) = O(\log N)$ asymptotically, yet general-purpose non-algebraic compressors cannot invert its generating formula and therefore yield empirical compression ratios near $1.0$. This illustrates why the eight regimes are orthogonal rather than redundant.
-3. **Exactness first:**
-   - Rational expansions use exact integer division (`fractions.Fraction`).
-   - Real-number digit extractions and continued fractions use arbitrary-precision interval arithmetic (`mpmath.iv`) so partial quotients and base-$b$ digits are emitted **only** when lower and upper interval endpoints agree identically.
+3. **Exactness & outward-rounded interval soundness first:**
+   - Rational expansions use exact integer division (`fractions.Fraction`) and strictly outward-rounded rational intervals `mpmath.iv.mpf(p) / mpmath.iv.mpf(q)` (never degenerate point intervals `[v, v]`).
+   - Canonical reals are backed by lazy fuel-bounded `ComputableReal` enclosures under synchronized `work_iv_prec(prec_bits)` (`mp.prec == iv.prec`), exact dyadic integer `certified_floor` on raw `_mpi_` tuples, and `PrecisionBudget(initial_prec_bits, max_prec_bits, max_refinements)`.
+   - Generative constants (`tau`, `C_b`, `omega_proxy`) provide lazy on-demand digit oracles so higher precision requests generate additional exact digits seamlessly.
 4. **Determinism and reproducibility:**
-   - Every report records pinned `dps`, `base`, `window_length`, `seed`, and `library_version` in `RunMetadata`.
+   - Every report records pinned `dps`, `max_dps`, `base`, `window_length`, `seed`, and `library_version` in `RunMetadata`, and serializes `mpf`/`ivmpf` at full bit precision independent of ambient `mp.dps`.
 
 ---
 
@@ -63,12 +67,12 @@ Each input artifact is presented through one or more typed adapters (`BitStreamA
 **Module:** `transcendgram/analyzers/unitary.py`
 
 #### Metrics & Formulas
-1. **Unitary / Orthogonal Defect** (`EXACT`, requires operator $U_t \in \mathbb{C}^{d \times d}$):
+1. **Unitary / Orthogonal Defect** (`NUMERICAL_FLOAT64`, or `ASYMPTOTIC` when Jacobian length exceeds `max_exact_steps=2048` with explicit `subsampled=True` and `sample_stride` disclosure; requires operator $U_t \in \mathbb{C}^{d \times d}$):
    $$\delta_U(U_t) = \Vert U_t^* U_t - I_d \Vert_F, \qquad \tilde{\delta}_U(U_t) = \frac{\Vert U_t^* U_t - I_d \Vert_F}{\sqrt{d}}$$
-   Across a sequence $(U_t)_{t=0}^{M-1}$, report $\max_t \delta_U(U_t)$, $\text{mean}_t \tilde{\delta}_U(U_t)$, and singular-value unit-circle deviation $\max_{t,i} |\sigma_i(U_t) - 1|$.
-2. **Norm-Preservation Drift** (`EXACT`, requires trajectory/sequence $(x_t)_{t=0}^{T-1}$):
+   Across a sequence $(U_t)_{t=0}^{M-1}$, report raw float64 $\max_t \delta_U(U_t)$, $\text{mean}_t \tilde{\delta}_U(U_t)$, and singular-value unit-circle deviation $\max_{t,i} |\sigma_i(U_t) - 1|$ with zero hidden zero-snapping.
+2. **Norm-Preservation Drift** (`NUMERICAL_FLOAT64`, requires trajectory/sequence $(x_t)_{t=0}^{T-1}$):
    $$\text{max\_rel\_norm\_drift} = \max_{0 \le t < T} \left| \frac{\Vert x_t \Vert_2}{\Vert x_0 \Vert_2} - 1 \right|, \qquad \text{rms\_step\_norm\_drift} = \sqrt{\frac{1}{T-1} \sum_{t=0}^{T-2} \left( \frac{\Vert x_{t+1} \Vert_2 - \Vert x_t \Vert_2}{\max(\Vert x_t \Vert_2, \varepsilon)} \right)^2}$$
-3. **Parseval Residual** (`EXACT`, for complex/real signal $x \in \mathbb{C}^N$, or bipolarized stream $s_t = e^{2\pi i d_t / b}$):
+3. **Parseval Residual** (`NUMERICAL_FLOAT64`, for complex/real signal $x \in \mathbb{C}^N$, or bipolarized stream $s_t = e^{2\pi i d_t / b}$):
    $$\varepsilon_{\text{Parseval}} = \frac{\left| \sum_{t=0}^{N-1} |x_t|^2 - \frac{1}{N} \sum_{k=0}^{N-1} |X_k|^2 \right|}{\max\!\left(\sum_{t=0}^{N-1} |x_t|^2,\; 10^{-30}\right)}, \qquad X = \text{DFT}(x)$$
 4. **Spectral Energy Concentration** (`ASYMPTOTIC`):
    Let $p_k = |X_k|^2 / \sum_{j=0}^{N-1} |X_j|^2$ (summed over coordinates if vector-valued; mean-centered for non-zero-mean real signals, raw for complex phase trajectories).
@@ -102,7 +106,7 @@ Each input artifact is presented through one or more typed adapters (`BitStreamA
    - Trajectory preimage erasure (on quantized trajectory states $s_t \to s_{t+1}$):
      $$E_{\text{preimage}} = H(S_t \mid S_{t+1}) = H(S_t, S_{t+1}) - H(S_{t+1}) \ge 0 \quad (\text{bits/step})$$
      Equals $0$ for injective/reversible orbits and $> 0$ for many-to-one state collapse.
-3. **Phase-Space Volume Contraction** (`EXACT` per step for supplied Jacobians/operators; `ASYMPTOTIC` along trajectory):
+3. **Phase-Space Volume Contraction** (`NUMERICAL_FLOAT64` for static operators; `ASYMPTOTIC` along multi-step trajectory Jacobians; explicitly tracks `rank_deficient` and `zero_singular_value_count` for $\sigma_i \le 10^{-15}$ with zero hidden zero-snapping):
    From singular values $\sigma_1(J_t) \ge \dots \ge \sigma_d(J_t) \ge 0$:
    $$\Delta V_t = \sum_{i=1}^d \log_2 \max(\sigma_i(J_t), \varepsilon) \quad (\text{bits/step})$$
    $$\mathcal{E}_{\text{contraction}} = \frac{1}{T} \sum_{t=0}^{T-1} \left( -\sum_{i:\, \sigma_i(J_t) < 1} \log_2 \max(\sigma_i(J_t), \varepsilon) \right) \ge 0$$
@@ -126,20 +130,20 @@ Each input artifact is presented through one or more typed adapters (`BitStreamA
 All computations operate strictly on exact integer digit sequences $w = (d_0, \dots, d_{N-1}) \in \{0, \dots, b-1\}^N$ with zero floating-point arithmetic.
 
 #### Metrics & Formulas
-1. **Exact Subword / Factor Complexity $p(n)$** (`EXACT` on prefix $[0, N)$; asymptotic growth classification `ASYMPTOTIC`):
+1. **Exact Subword / Factor Complexity $p(n)$** (`EXACT` integer counts $p(n)$ and exact `Fraction` ratios $p(n)/n$ in witnesses; float64 scalar summaries `NUMERICAL_FLOAT64`; asymptotic growth classification `ASYMPTOTIC`):
    $$p(n) = \left|\{ w[i : i+n] : 0 \le i \le N - n \}\right|, \qquad 1 \le n \le n_{\max}$$
-   Measure unsaturated growth ratio $R_p = \max_{1 \le n \le n_{\text{unsat}}} \frac{p(n)}{n}$ where $n_{\text{unsat}} = \min(20, \max(4, \lfloor 0.75 \log_b N \rfloor))$ (chosen well below the finite-window saturation ceiling $N - n + 1$, where $b^n \lesssim N^{0.75}$).
+   Measure unsaturated growth ratio $R_p = \max_{1 \le n \le n_{\text{unsat}}} \frac{p(n)}{n}$ where $n_{\text{unsat}} = \min(n_{\max}, \max(4, \lfloor \frac{3}{4} \lfloor \log_b N \rfloor_{\text{int}} \rfloor))$ computed via exact integer powers $b^k \le N$ (zero IEEE-754 log rounding).
    - For periodic rationals: $p(n)$ is bounded ($p(n) \le P$ for exact period $P$).
    - For Thue–Morse $\tau$: $p_\tau(n) / n \le 10/3 \approx 3.333$ for all $n \ge 1$ (Brlek 1989).
    - For algebraic irrationals ($\sqrt{2}, \phi$): $\liminf p(n)/n = \infty$ (Adamczewski–Bugeaud 2007), so $p(n)/n$ grows exponentially across the unsaturated window ($p(10)/10 \approx 80$–$102$ for $N = 4096$).
-2. **Exact Eventual-Periodicity Check** (`EXACT` on finite prefix):
-   Checks whether there exist preperiod $r \ge 0$ and period $P \ge 1$ ($r + 2P \le N$, $P \le N/4$) such that $w[i] = w[i + P]$ for all $r \le i < N - P$. Distinguishes rational/periodic words from non-periodic automatic words (crucial because the Adamczewski–Bugeaud transcendence hypothesis explicitly excludes eventually periodic words!).
-3. **Adamczewski–Bugeaud Prefix-Stammering Witness Detection** (`EXACT` witnesses on finite prefix):
+2. **Exact Eventual-Periodicity Check** (`EXACT` within search bound; explicitly discloses `period_search_capped` when `max_period=256` is reached):
+   Checks whether there exist preperiod $r \ge 0$ and period $P \ge 1$ ($r + 3P \le N$, $P \le \min(256, N/4)$) such that $w[i] = w[i + P]$ for all $r \le i < N - P$. Distinguishes rational/periodic words from non-periodic automatic words (crucial because the Adamczewski–Bugeaud transcendence hypothesis explicitly excludes eventually periodic words!).
+3. **Adamczewski–Bugeaud Prefix-Stammering Witness Detection** (`EXACT` integer/Fraction witnesses on finite prefix):
    For every period $v \in \{1, \dots, \lfloor N / w_{\min} \rfloor\}$, compute exact equality mask $e_v[i] = \mathbb{1}[w[i] = w[i + v]]$. Every maximal contiguous run of `True` starting at $u$ of length $m$ defines an **exact prefix-stammering triple** $(U, V, w_{\text{exp}})$ with:
    $$|U| = u, \qquad |V| = v, \qquad w_{\text{exp}} = 1 + \frac{m}{v} \in \mathbb{Q}_{>1}, \qquad \text{lead\_ratio} = \frac{u}{v} \in \mathbb{Q}_{\ge 0}$$
    such that $U V^{w_{\text{exp}}}$ is an **exact prefix** of $w$.
-   Filter for bounded lead-in ratio $u/v \le C_{\max}$ (default $C_{\max} = 4$) and exponent $w_{\text{exp}} \ge w_{\min}$ (default $w_{\min} = 1.5$), separating **statistically significant non-random stammering** (excess match $m = (w_{\text{exp}} - 1)v \ge \lceil \log_b N + 6 \rceil$, so random collision probability is $< b^{-6} \cdot \text{window}$). For Thue–Morse of length $N = 4096$, exact dyadic witnesses $(u, v, w) = (2^k, 2^k, 2)$ appear across all scales $k = 0, \dots, 10$ with `max_excess_match` $\ge 1024$.
-4. **Exact $k$-Kernel & Minimal DFAO Collapse** (`EXACT` replay verification on finite prefix $[0, N)$; infinite-sequence automaticity `ASYMPTOTIC`):
+   Filter for bounded lead-in ratio $u/v \le C_{\max}$ (default $C_{\max} = 4$) and exponent $w_{\text{exp}} \ge w_{\min}$ (default $w_{\min} = 1.5$), grouping dyadic scales via exact `v.bit_length() - 1` and separating **statistically significant non-random stammering** (excess match $m = (w_{\text{exp}} - 1)v \ge \lceil \log_b N \rceil_{\text{int}} + 6$, computed strictly with integer powers). For Thue–Morse of length $N = 4096$, exact dyadic witnesses $(u, v, w) = (2^k, 2^k, 2)$ appear across all scales with `max_excess_match` $\ge 1024$.
+4. **Exact $k$-Kernel & Minimal DFAO Collapse** (`EXACT` replay state count on finite prefix $[0, N)$; explicitly discloses `dfao_search_capped` when `max_states=32` is reached; infinite-sequence automaticity `ASYMPTOTIC`):
    Computes the finite-prefix $k$-kernel $\mathcal{K}_k(w) = \{ (w[k^e n + r]) : e \ge 0, 0 \le r < k^e \}$ (default $k = b$, plus optional search over small $k$) via BFS equivalence closure requiring overlap $\ge L_{\min}$ (default $L_{\min} = \min(32, \max(16, N // 64))$), then runs Moore/Hopcroft state minimization and **verifies 0 mismatches across all $N$ symbols** when replaying the LSD base-$k$ DFAO.
    - Thue–Morse $\tau$: exact 2-state minimal DFAO, 0/N mismatches.
    - $\sqrt{2}, \phi, C_2, \Omega$: fails closure (`dfao_collapsed = False`).
@@ -159,22 +163,24 @@ All computations operate strictly on exact integer digit sequences $w = (d_0, \d
 **Module:** `transcendgram/analyzers/diophantine.py`
 
 #### Metrics & Formulas
-1. **Interval-Certified Continued-Fraction Expansion** (`EXACT` for all emitted partial quotients):
-   - For exact `Fraction(p, q)`: exact terminating Euclidean continued fraction $[a_0; a_1, \dots, a_m]$.
-   - For real numbers enclosed in `mpmath.iv.mpf` at working precision `dps`: iteratively compute $a_{\text{lo}} = \lfloor \text{lo}(r_k) \rfloor$, $a_{\text{hi}} = \lfloor \text{hi}(r_k) \rfloor$; emit $a_k = a_{\text{lo}}$ **if and only if** $a_{\text{lo}} = a_{\text{hi}}$, then set $r_{k+1} = 1 / (r_k - a_k)$ in interval arithmetic. Halts strictly before precision exhaustion so zero corrupted partial quotients are emitted.
-   - Extract exact convergents $p_k / q_k$ via $p_k = a_k p_{k-1} + p_{k-2}$, $q_k = a_k q_{k-1} + q_{k-2}$ (`EXACT` integers).
-2. **Best Rational Approximation Gaps, Lagrange Margin & Irrationality Measure Proxy** (`EXACT` finite convergent invariants; asymptotic measure `ASYMPTOTIC`):
-   - Approximation gap: $\varepsilon_k = |x - p_k / q_k|$ (computed in arbitrary precision `mpmath`).
-   - Convergent effective exponent: $\mu_k = -\frac{\ln \varepsilon_k}{\ln q_k}$ ($q_k \ge 2$). Report $\mu_{\text{proxy}} = \max_{k \ge 1} \mu_k$ and tail mean. (By Roth's theorem, algebraic irrationals satisfy $\limsup \mu_k = 2$.)
-   - Lagrange/Markov approximation constant:
+1. **Lazy Adaptive Continued-Fraction Expansion with Möbius-Inverse Resumption** (`EXACT` for certified `ComputableReal` / `Fraction`; `ASYMPTOTIC` for bare uncertified `mpf`):
+   - For exact `Fraction(p, q)`: exact terminating Euclidean continued fraction $[a_0; a_1, \dots, a_m]$ (`cf_terminates_rational = True`).
+   - For a `ComputableReal` under `PrecisionBudget(initial_prec_bits, max_prec_bits, max_refinements)`: maintains exact integer convergents $(p_{k-2}, q_{k-2}), (p_{k-1}, q_{k-1})$ and interval remainder $r_k$. At step $k$, attempts exact dyadic `certified_floor(r_k)` and tests whether $r_k - a_k$ straddles $0$. On any boundary straddle, escalates precision to $\max(2 \cdot \text{cur\_bits},\; 2\,\text{bit\_length}(q_{k-1}) + 128)$ (clamped to `max_prec_bits`), fetches a fresh `x_iv`, and jumps directly to step $k$ via the exact Möbius inverse without replaying steps $0 \dots k-1$:
+     $$r_k = \frac{q_{k-2}\, x_{\text{iv}} - p_{k-2}}{p_{k-1} - q_{k-1}\, x_{\text{iv}}}$$
+   - Termination semantics: `cf_terminates_rational = True` **only** for exact `Fraction` or certified exact zero; `None` (undecidable) whenever precision fuel is exhausted (`cf_fuel_exhausted = True`) or only a bare uncertified `mpf` was supplied; `False` when all `max_terms` resolve with strictly nonzero certified remainders.
+   - Convergent gaps $|x - p_k/q_k|$, Lagrange constants $L_k = q_k^2 |x - p_k/q_k|$, and structured $b^r(b^s - 1)$ repulsion are evaluated directly in `mpmath.iv`, recording certified `[lo, hi]` interval witnesses while tagging float64 scalar summaries `NUMERICAL_FLOAT64`.
+2. **Best Rational Approximation Gaps, Lagrange Margin & Irrationality Measure Proxy** (certified `[lo, hi]` interval witnesses; float64 scalar summaries `NUMERICAL_FLOAT64`; asymptotic measure `ASYMPTOTIC`):
+   - Approximation gap: $\varepsilon_k = |x - p_k / q_k|$ evaluated strictly in `mpmath.iv` (or exact `Fraction`).
+   - Convergent effective exponent: $\mu_k = -\frac{\ln \varepsilon_k}{\ln q_k}$ ($q_k \ge 2$). Report $\mu_{\text{proxy}} = \max_{q_k \ge 2} \mu_k$ and median. (By Roth's theorem, algebraic irrationals satisfy $\limsup \mu_k = 2$.)
+   - Lagrange/Markov approximation constant (filtered strictly over non-integer convergents $q_k \ge 2$):
      $$L_k = q_k^2 \left|x - \frac{p_k}{q_k}\right| = q_k |q_k x - p_k|$$
-     Compare $\min_{k \ge 1} L_k$ against Hurwitz's supremum $L_\phi = 1 / \sqrt{5} \approx 0.4472136$:
-     $$B_{\text{rigid}} = \min\!\left(1.0,\; \frac{\min_{k \ge 1} L_k}{1/\sqrt{5}}\right) \in [0, 1]$$
-     For $\phi$: $B_{\text{rigid}} \approx 1.00$; for $\sqrt{2}$: $B_{\text{rigid}} \approx \sqrt{5}/(2\sqrt{2}) \approx 0.791$; for $\pi$: $B_{\text{rigid}} \approx 0.0076$ (due to $a_4 = 292$); for $C_2$: $B_{\text{rigid}} \to 0$; for rationals: $0.0$.
+     Compare $\min_{q_k \ge 2} L_k$ against Hurwitz's supremum $L_\phi = 1 / \sqrt{5} \approx 0.4472136$:
+     $$B_{\text{rigid}} = \min\!\left(1.0,\; \frac{\min_{q_k \ge 2} L_k}{1/\sqrt{5}}\right) \in [0, 1]$$
+     For $\phi$: $B_{\text{rigid}} \approx 0.979$; for $\sqrt{2}$: $B_{\text{rigid}} \approx \sqrt{5}/(2\sqrt{2}) \approx 0.791$; for $\pi$: $B_{\text{rigid}} \approx 0.0076$ (due to $a_4 = 292$, $355/113$); for $C_2$: $B_{\text{rigid}} \to 0$; for rationals: $0.0$.
    - Khinchin geometric mean $K_M = \left(\prod_{k=1}^M a_k\right)^{1/M}$ (for comparison to Khinchin's constant $K_0 \approx 2.685452$).
-3. **Structured $b^r(b^s - 1)$ Rational Repulsion** (`EXACT` over search box):
+3. **Structured $b^r(b^s - 1)$ Rational Repulsion** (certified `mpmath.iv` interval witness, refining if $q \cdot x_{\text{iv}}$ straddles a half-integer; float64 scalar summary `NUMERICAL_FLOAT64`):
    Measures $\min_{r, s} \left( q_{r,s}^2 \min_{p \in \mathbb{Z}} \left|x - \frac{p}{b^r(b^s - 1)}\right| \right)$ over bounded $(r, s)$ ($q_{r,s} = b^r(b^s - 1)$), quantifying resistance to low-state periodic rational approximations.
-4. **Superlinear Factor-Complexity Evidence** (`EXACT` finite ratio / `ASYMPTOTIC` divergence):
+4. **Superlinear Factor-Complexity Evidence** (`NUMERICAL_FLOAT64` summary / `ASYMPTOTIC` divergence):
    Normalized superlinearity index from unsaturated $p(n)/n$: confirms non-automatic growth ($p(n)/n \gg C_{\text{auto}}$).
 5. **Carry / Communication-Depth Proxy** (`EMPIRICAL_PROXY`):
    For the base-$b$ integer mantissa $M_K = \sum_{j=0}^{K-1} d_j b^{K-1-j}$ (with $K = \min(N, 512)$), computes exact carry-chain propagation statistics in base-$b$ squaring $M_K^2$ and low-to-high bit sensitivity (how many output positions change when toggling the least-significant mantissa digit, capturing global carry coupling across scales).
@@ -229,17 +235,17 @@ $s_{\text{decoy}} = S_{\text{norm}} \cdot \max(0.0, 1.0 - r_{\text{MDL}})$ (or $
 **Module:** `transcendgram/analyzers/discretization.py`
 
 #### Metrics & Formulas
-1. **Euler–Maclaurin Discretization Remainder** (`EXACT` finite sum minus integral; `ASYMPTOTIC` expansion):
+1. **Euler–Maclaurin Discretization Remainder** (`NUMERICAL_FLOAT64` finite sum minus integral; `ASYMPTOTIC` expansion):
    Given discrete series $f_1, \dots, f_N$ and continuous integral $I_N = \int_1^N f(t)\,dt$ (exact when supplied, trapezoidal baseline otherwise):
    $$\Delta_N = \sum_{k=1}^N f_k - I_N, \qquad R_N^{\text{trap}} = \Delta_N - \frac{f_1 + f_N}{2}$$
    For the canonical harmonic series $f(k) = 1/k$ with $I_N = \ln N$:
    $$\Delta_N = H_N - \ln N = \gamma + \frac{1}{2N} - \frac{1}{12 N^2} + O(N^{-4})$$
    and the Euler–Maclaurin extrapolated constant $\hat{\gamma}_N = H_N - \ln N - \frac{1}{2N} + \frac{1}{12 N^2}$ matches $\gamma$ to $O(N^{-4})$.
-2. **Continuous-vs-Quantized Residual Overhang** (`EXACT` on supplied pair or real truncation):
-   - For continuous sequence $(x_t)$ vs quantized $(\hat{x}_t)$ (or uniform grid $Q_q$ with step $q$):
-     $$r_t = x_t - \hat{x}_t, \qquad \eta_{\text{rms}} = \frac{\sqrt{\frac{1}{N}\sum r_t^2}}{q / \sqrt{12}}, \qquad \eta_{\text{rel}} = \frac{\Vert x - \hat{x}\Vert_2}{\max(\Vert x\Vert_2, 10^{-30})}$$
-   - For an exact real scalar $x$ at scale $b^{-k}$: exact fractional overhang $u_k = b^k x - \lfloor b^k x \rfloor \in [0, 1)$. Vanishes identically iff $x$ is a $b$-adic rational.
-3. **Threshold Boundary-Margin & Support-Flip Sensitivity** (`EXACT` on supplied sequence and thresholds $\Theta$):
+2. **Continuous-vs-Quantized Residual Overhang** (`NUMERICAL_FLOAT64` complex/real L2 residual; `EXACT` prime-factor base-$b$ grid termination for exact `Fraction`):
+   - For continuous sequence $(x_t)$ vs quantized $(\hat{x}_t)$ (preserving full complex phase error via $r_t = x_t - \hat{x}_t \in \mathbb{C}$, never $|x_t| - |\hat{x}_t|$):
+     $$r_t = x_t - \hat{x}_t, \qquad \eta_{\text{rms}} = \frac{\sqrt{\frac{1}{N}\sum |r_t|^2}}{q / \sqrt{12}}, \qquad \eta_{\text{rel}} = \frac{\Vert x - \hat{x}\Vert_2}{\max(\Vert x\Vert_2, 10^{-30})}$$
+   - For an exact `Fraction(p, q)`: exact prime-factor divisibility test dividing out $\gcd(q, b)$ until coprime certifies `terminates_on_base_grid` (`EXACT`) for arbitrary denominators (e.g. $2^{-65}$). For non-`Fraction` `ComputableReal`, mantissa overhang $b^k x - \lfloor b^k x \rfloor$ is evaluated in `mpmath.iv` and `terminates_on_base_grid` returns `None` (undecidable from finite scales).
+3. **Threshold Boundary-Margin & Support-Flip Sensitivity** (`NUMERICAL_FLOAT64` on supplied sequence and thresholds $\Theta$):
    $$m_t = \min_{\theta \in \Theta} |x_t - \theta|, \qquad m_{\min} = \min_t m_t, \qquad S_{\text{flip}}(\epsilon) = \frac{1}{N} \left|\{ t : m_t \le \epsilon \}\right|$$
    Evaluated across perturbation radii $\epsilon \in \{10^{-6}, 10^{-4}, 10^{-2}, 10^{-1}\} \cdot \sigma_{\text{scale}}$.
 
@@ -257,12 +263,12 @@ Combines Euler–Maclaurin normalized overhang (when integral pair present), qua
 **Module:** `transcendgram/analyzers/bifurcation.py`
 
 #### Metrics & Formulas
-1. **Finite-Time Lyapunov Exponent (FTLE) Spectrum** (`EXACT` finite QR product; `ASYMPTOTIC` Lyapunov estimator):
+1. **Finite-Time Lyapunov Exponent (FTLE) Spectrum** (`ASYMPTOTIC` Lyapunov estimator via raw float64 Benettin QR without hidden zero-snapping; local expansion std `NUMERICAL_FLOAT64`):
    For per-step Jacobians $(J_t)_{t=0}^{T-1} \in \mathbb{R}^{d \times d}$ (or $\mathbb{C}^{d \times d}$), via Benettin QR decomposition $Q_{t+1} R_{t+1} = J_t Q_t$ with $Q_0 = I_d$, $R_{t+1, ii} \ge 0$:
    $$\lambda_i^{(T)} = \frac{1}{T} \sum_{t=0}^{T-1} \ln \max(R_{t+1, ii}, \varepsilon), \qquad i = 1, \dots, d$$
    For 1D maps ($d = 1$): $\lambda^{(T)} = \frac{1}{T} \sum_{t=0}^{T-1} \ln \max(|J_t|, \varepsilon)$.
    Fallback when Jacobians are absent: Rosenstein nearest-neighbor divergence estimator (`EMPIRICAL_PROXY`).
-2. **Jacobian Spectral Radius & Period-Doubling Onset** (`EXACT` per step/cycle):
+2. **Jacobian Spectral Radius & Period-Doubling Onset** (`NUMERICAL_FLOAT64` up to `max_exact_steps=2048`; `ASYMPTOTIC` with explicit `subsampled=True` and `sample_stride` disclosure when exceeded):
    $$\rho(J_t) = \max_j |\nu_j(J_t)|, \qquad d_{-1}(M) = \min_j |\nu_j(M) + 1|$$
    For a periodic orbit of detected period $p$, evaluate the cycle monodromy matrix $M_p = J_{p-1} \cdots J_0$ and its eigenvalue proximity to $-1$ (flip / period-doubling bifurcation criterion: $\nu = -1$).
 3. **Parameterized Sweep & Feigenbaum Scaling Ratio Estimation** (`ASYMPTOTIC`):

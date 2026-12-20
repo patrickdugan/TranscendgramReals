@@ -1,0 +1,104 @@
+{
+  "55": {
+    "sha256": "cb25ea0003428dbc6f716f55f74cbad3abe70668cb83fe62122e318492b0965e",
+    "source": "qtp10/inputs/55.txt",
+    "tokens": 99817,
+    "encode_ns": 60318817
+  },
+  "35": {
+    "sha256": "fae1f4da78cf4331f86ff50b8545395461bd6b00e23d089e63b7745a0bb798d0",
+    "source": "qtp10/inputs/35.txt",
+    "tokens": 87596,
+    "encode_ns": 67912525
+  },
+  "236": {
+    "sha256": "9946ba64c4200b8a37cd066768d6fe9e534c57133a116c169c8b8c717a16d526",
+    "source": "qtp10/inputs/236.txt",
+    "tokens": 135858,
+    "encode_ns": 94031434
+  },
+  "74": {
+    "sha256": "f720449d9211bb0780e9b1b52a03158b452fdddadc1b3b5b4efd53be0b905108",
+    "source": "qtp10/inputs/74.txt",
+    "tokens": 192345,
+    "encode_ns": 146430338
+  },
+  "120": {
+    "sha256": "4b8b13eb70e01f6ec96dca418528d4930d6b7da6a138a7ad201155a54cf33944",
+    "source": "qtp10/inputs/120.txt",
+    "tokens": 178215,
+    "encode_ns": 94931665
+  },
+  "17396": {
+    "sha256": "9a86f56f7f1744a8559135bb818d1f66facead68ae120240517d2e0030ab06fb",
+    "source": "qtp10/inputs/17396.txt",
+    "tokens": 210310,
+    "encode_ns": 123574926
+  },
+  "289": {
+    "sha256": "8650b2ce0457138bc8d87d9dd0530171339e597af5a9dc8aebd41e2bbe5fff1e",
+    "source": "qtp10/inputs/289.txt",
+    "tokens": 160972,
+    "encode_ns": 100245232
+  },
+  "174": {
+    "sha256": "b3413aed33d396bf02e6b903b26e4ed17e0e225ab0759addb900f7ea049af0e1",
+    "source": "qtp10/inputs/174.txt",
+    "tokens": 214388,
+    "encode_ns": 116078038
+  },
+  "271": {
+    "sha256": "1b7a053b427548995ad5967a5694bf7f6a6bdf0b269c94271bc0ffe77efe6ad5",
+    "source": "qtp10/inputs/271.txt",
+    "tokens": 142193,
+    "encode_ns": 74234659
+  },
+  "215": {
+    "sha256": "c02fcdac71bd7aa3baccd9509ddc83412b5366d4147b22b0804df34d8bcc6a8b",
+    "source": "qtp10/inputs/215.txt",
+    "tokens": 85376,
+    "encode_ns": 60715527
+  },
+  "601": {
+    "sha256": "840897a66e23a47dd1fd56b864f421b2be0af074dc081244f7995bf26939eee9",
+    "source": "blake-poems",
+    "tokens": 20527,
+    "encode_ns": 14150802
+  },
+  "602": {
+    "sha256": "c87f2c50a00055010f02edb6bb643aabe2473465da7f62db43cb4cda1a1c768d",
+    "source": "bryant-stories",
+    "tokens": 123468,
+    "encode_ns": 66671632
+  },
+  "603": {
+    "sha256": "7d8b1648ffeaa7268819c62852e5653f2f295528411c8c895ce3941581146331",
+    "source": "burgess-busterbrown",
+    "tokens": 42290,
+    "encode_ns": 21294054
+  },
+  "604": {
+    "sha256": "5ce9042c0d8536b072b61d4c7c4e6d70c72d9dbb5f3d816261326d9280749266",
+    "source": "carroll-alice",
+    "tokens": 72313,
+    "encode_ns": 36646534
+  },
+  "605": {
+    "sha256": "67027976205b4b30e367c704807f56c8ffac3e8ea6037d993e57ab1fe28447ec",
+    "source": "chesterton-brown",
+    "tokens": 202478,
+    "encode_ns": 117726681
+  },
+  "606": {
+    "sha256": "dc2466ee3c2e6e2ea1f86233d142e4b5578fdc1d6f0ca657bee7572202a980c7",
+    "source": "melville-moby_dick",
+    "tokens": 637930,
+    "encode_ns": 432230001
+  },
+  "607": {
+    "sha256": "93ebaf1dccc8f1514b4b1c2f52e64e81829113fc58cff63fb51ada0c72f99c3e",
+    "source": "whitman-leaves",
+    "tokens": 369222,
+    "encode_ns": 230433121
+  }
+}

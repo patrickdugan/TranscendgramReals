@@ -175,6 +175,8 @@ def pilot(dec, inputs):
 
 def paired(records, arm, control):
     # Preserve both prompts and all repeated measurements within each book.
+    if arm == control:
+        return {"ratio": 1.0, "book_ci95": [1.0, 1.0], "wins": 0}
     t = np.zeros((2, len(FRESH)))
     for r in records:
         if r["arm"] in (arm, control):
@@ -189,7 +191,7 @@ def paired(records, arm, control):
     }
 
 
-def generate(dec, enc):
+def generate(dec, enc, repeat=False):
     entries = json.loads((OUT / "prompts.json").read_text())
     assert entries == prompts(enc, FRESH)
     checks = []
@@ -200,17 +202,19 @@ def generate(dec, enc):
         all_x.append(x)
         print("validated", i, len(x), audit["torch_id_changes"], flush=True)
     states = np.concatenate(all_x)
+    state_record = {
+        "prompts": checks,
+        "hidden_sha256": digest(states),
+        "exact_ids": len(states),
+        "oracle_disagreements": 0,
+    }
+    if repeat:
+        assert json.loads((OUT / "checks.json").read_text()) == state_record
+    else:
+        save("checks", state_record)
     np.save(T / "generated03.npy", states)
-    save(
-        "checks",
-        {
-            "prompts": checks,
-            "hidden_sha256": digest(states),
-            "exact_ids": len(states),
-            "oracle_disagreements": 0,
-        },
-    )
-    trial = np.random.default_rng(33119)
+    seed = 33120 if repeat else 33119
+    trial = np.random.default_rng(seed)
     records = []
     # Exclude model/index initialization and one short warmup per arm.
     for arm in ARMS:
@@ -285,7 +289,16 @@ def generate(dec, enc):
             ).tolist(),
         }
         print(arm, summary[arm], flush=True)
-    save("online", {"arms": ARMS, "rounds": ROUNDS, "summary": summary, "raw": records})
+    save(
+        "repeat" if repeat else "online",
+        {
+            "arms": ARMS,
+            "seed": seed,
+            "rounds": ROUNDS,
+            "summary": summary,
+            "raw": records,
+        },
+    )
 
 
 @torch.inference_mode()
@@ -303,7 +316,7 @@ def main():
     if cmd == "pilot":
         pilot(dec, prompts(enc, DEV)[:2])
     else:
-        generate(dec, enc)
+        generate(dec, enc, cmd == "repeat")
 
 
 if __name__ == "__main__":

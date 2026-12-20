@@ -1,5 +1,7 @@
 # Certified token readout
 
+[TGR-READOUT-03 verified generation](readout03/REPORT.md) · [03 reproduction](readout03/README.md) · [03 audit](readout03/AUDIT.md)
+
 [TGR-READOUT-02 results](readout02/REPORT.md) · [02 reproduction](readout02/README.md) · [02 audit](readout02/AUDIT.md)
 
 [TGR-READOUT-01 results](REPORT.md) · [Audit and cost definitions](AUDIT.md) · [Measured receipts](receipts/)

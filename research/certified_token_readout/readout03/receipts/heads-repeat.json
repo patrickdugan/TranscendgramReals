@@ -1,0 +1,249 @@
+{
+  "arms": {
+    "dense": {
+      "mean": {
+        "pruned": 0.0,
+        "coarse": 0.0,
+        "full": 10000.0,
+        "fallback": 0.0,
+        "survivors": 0.0,
+        "groups": 0.0,
+        "exact_rows": 0.0
+      },
+      "touched": 10000.0,
+      "logical_bytes": 20480000.0,
+      "oracle_errors": 0,
+      "fallback": 0,
+      "p50_ns": 326470.0,
+      "p95_ns": 455109.99999999994,
+      "round_p50_ns": [
+        323861.5,
+        319400.0,
+        328503.5,
+        332144.5,
+        326245.0,
+        332660.0,
+        328574.0
+      ],
+      "memory": {
+        "setup_ns": 1950952,
+        "before": {
+          "VmHWM_KiB": 49640,
+          "VmRSS_KiB": 49640
+        },
+        "after": {
+          "VmHWM_KiB": 49960,
+          "VmRSS_KiB": 49960
+        }
+      }
+    },
+    "bounded": {
+      "mean": {
+        "pruned": 0.0,
+        "coarse": 0.0,
+        "full": 10000.0,
+        "fallback": 0.0,
+        "survivors": 0.0,
+        "groups": 0.0,
+        "exact_rows": 0.0
+      },
+      "touched": 10000.0,
+      "logical_bytes": 20480000.0,
+      "oracle_errors": 0,
+      "fallback": 0,
+      "p50_ns": 978620.0,
+      "p95_ns": 1311777.0,
+      "round_p50_ns": [
+        961574.0,
+        968940.0,
+        992661.5,
+        968631.0,
+        979753.0,
+        984294.5,
+        1005495.5
+      ],
+      "memory": {
+        "setup_ns": 2112383,
+        "before": {
+          "VmHWM_KiB": 49640,
+          "VmRSS_KiB": 49640
+        },
+        "after": {
+          "VmHWM_KiB": 49896,
+          "VmRSS_KiB": 49896
+        }
+      }
+    },
+    "adaptive": {
+      "mean": {
+        "pruned": 0.0,
+        "coarse": 10000.0,
+        "full": 85.6811145510836,
+        "fallback": 0.0,
+        "survivors": 85.78637770897832,
+        "groups": 0.0,
+        "exact_rows": 0.0
+      },
+      "touched": 10000.0,
+      "logical_bytes": 5455474.9226006195,
+      "oracle_errors": 0,
+      "fallback": 0,
+      "p50_ns": 92302.0,
+      "p95_ns": 207773.9999999999,
+      "round_p50_ns": [
+        91816.5,
+        91105.5,
+        92287.0,
+        91611.0,
+        92893.0,
+        92798.0,
+        94295.5
+      ],
+      "memory": {
+        "setup_ns": 21351988,
+        "before": {
+          "VmHWM_KiB": 49492,
+          "VmRSS_KiB": 49492
+        },
+        "after": {
+          "VmHWM_KiB": 55076,
+          "VmRSS_KiB": 55076
+        }
+      }
+    },
+    "previous": {
+      "mean": {
+        "pruned": 97.4907120743034,
+        "coarse": 6896.297213622291,
+        "full": 7.821981424148607,
+        "fallback": 0.0,
+        "survivors": 7.1269349845201235,
+        "groups": 216.50928792569658,
+        "exact_rows": 0.0
+      },
+      "touched": 6896.297213622291,
+      "logical_bytes": 4278469.6099071205,
+      "oracle_errors": 0,
+      "fallback": 0,
+      "p50_ns": 72397.5,
+      "p95_ns": 110602.94999999995,
+      "round_p50_ns": [
+        71421.5,
+        73705.0,
+        72342.5,
+        72237.0,
+        72498.0,
+        72047.0,
+        72688.5
+      ],
+      "memory": {
+        "setup_ns": 957852172,
+        "before": {
+          "VmHWM_KiB": 49608,
+          "VmRSS_KiB": 49608
+        },
+        "after": {
+          "VmHWM_KiB": 211980,
+          "VmRSS_KiB": 147108
+        }
+      }
+    },
+    "all_tiles": {
+      "mean": {
+        "pruned": 0.0,
+        "coarse": 10000.0,
+        "full": 10.537151702786378,
+        "fallback": 0.0,
+        "survivors": 10.537151702786378,
+        "groups": 0.0,
+        "exact_rows": 0.0
+      },
+      "touched": 10000.0,
+      "logical_bytes": 5286774.235294118,
+      "oracle_errors": 0,
+      "fallback": 0,
+      "p50_ns": 64495.0,
+      "p95_ns": 103138.49999999994,
+      "round_p50_ns": [
+        63144.0,
+        63514.0,
+        64156.0,
+        65978.0,
+        64866.0,
+        64556.0,
+        65031.5
+      ],
+      "memory": {
+        "setup_ns": 919282992,
+        "before": {
+          "VmHWM_KiB": 49840,
+          "VmRSS_KiB": 49840
+        },
+        "after": {
+          "VmHWM_KiB": 211964,
+          "VmRSS_KiB": 147144
+        }
+      }
+    },
+    "tiles": {
+      "mean": {
+        "pruned": 48.696594427244584,
+        "coarse": 6931.417956656347,
+        "full": 7.102167182662539,
+        "fallback": 0.0,
+        "survivors": 7.102167182662539,
+        "groups": 5.9907120743034055,
+        "exact_rows": 0.0
+      },
+      "touched": 6931.417956656347,
+      "logical_bytes": 4238572.582043343,
+      "oracle_errors": 0,
+      "fallback": 0,
+      "p50_ns": 51437.0,
+      "p95_ns": 86614.44999999998,
+      "round_p50_ns": [
+        50840.0,
+        51386.5,
+        51782.0,
+        51722.0,
+        51331.0,
+        51121.0,
+        51912.0
+      ],
+      "memory": {
+        "setup_ns": 933365054,
+        "before": {
+          "VmHWM_KiB": 49844,
+          "VmRSS_KiB": 49844
+        },
+        "after": {
+          "VmHWM_KiB": 212028,
+          "VmRSS_KiB": 147084
+        }
+      }
+    }
+  },
+  "n": 646,
+  "rounds": 7,
+  "environment": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "affinity": [
+      0
+    ],
+    "threads": 1,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "numpy": "2.5.4",
+    "flags": "flags=(-std=c++17 -O3 -march=native -fno-fast-math -ffp-contract=off -fPIC -Wall -Wextra)",
+    "libraries": {
+      "torch": "2.9.1+cpu",
+      "regex": "2026.12.19",
+      "einops": "0.8.2",
+      "jaxtyping": "0.3.11",
+      "wadler-lindig": "0.1.8"
+    },
+    "readout_sha256": "fd0644bbd959e69035d7dd97d9ff9b21ab24d143f356a1044d62cbefbb67de86",
+    "tiles_sha256": "3d2fde49febec3cb9edbd520793299bf88d794f344d1b320e52080366c687c74"
+  }
+}

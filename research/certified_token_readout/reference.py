@@ -6,7 +6,9 @@ from pathlib import Path
 
 import numpy as np
 
-lib = c.CDLL(str(Path(os.environ["T"]) / "readout.so"))
+# Use one shared object for both native head types inside the 03 decoder.
+library = "tiles.so" if os.environ.get("TGR_TILES") == "1" else "readout.so"
+lib = c.CDLL(str(Path(os.environ["T"]) / library))
 P = c.c_void_p
 lib.oracle.argtypes = [c.c_int] * 3 + [P] * 5
 lib.oracle.restype = None

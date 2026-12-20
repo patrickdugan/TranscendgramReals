@@ -1,0 +1,33 @@
+{
+  "x": {
+    "shape": [
+      448,
+      512
+    ],
+    "dtype": "<f4",
+    "sha256": "a7365617682ca4f1aa62fbe49f6941920ca8dba24177815bb6a0bd37992d5d2b"
+  },
+  "book": {
+    "shape": [
+      448
+    ],
+    "dtype": "<i8",
+    "sha256": "de4077ea4648dcba7696c713a75a2ab4c9e5afcd3e5bd4658c2ca433b3da9e14"
+  },
+  "context": {
+    "shape": [
+      56,
+      256
+    ],
+    "dtype": "<i8",
+    "sha256": "0e9c7a979790b466cc1023815b8a08dcbcf0fb688061a04d1bcb7b9ff20f7f77"
+  },
+  "ab": {
+    "shape": [
+      448,
+      2
+    ],
+    "dtype": "<f4",
+    "sha256": "64995ae4b6b10d7cabc6683cf6de630c2f5d4d2eabc94ea869201f381183f8ec"
+  }
+}

@@ -106,6 +106,8 @@ inline int intdot(const int8_t *w, const int8_t *x, int d, int sum) {
 #endif
 }
 
+#include "readout02/metric.h"
+
 struct Interval {
   double upper;
   int row;
@@ -120,6 +122,7 @@ struct Head {
   std::vector<double> radius;
   std::vector<Interval> active;
   std::vector<int> ids;
+  Metric metric;
   int token(int i) const { return mode == Ordered ? ids[i] : i; }
   Head(const float *w, int v, int d, int mode, int block, bool log_prior)
       : w(w), v(v), d(d), mode(mode), block(block),
@@ -167,6 +170,21 @@ struct Head {
       }
       radius[g] = std::sqrt(r2) + 0x1p-32;
     }
+  }
+
+  bool configure(const float *c, const float *u, const float *beta, int size,
+                 int policy) {
+    if (mode != Adaptive || metric.enabled || size < 1 || size > v ||
+        policy < 1 || policy > 3)
+      return false;
+    if (!metric.prepare(v, d, w, c, u, beta, size, ids))
+      return false;
+    metric.bound = policy != 1;
+    metric.anchor = policy != 2;
+    block = size;
+    for (int j = 0; j < v; ++j)
+      meta[j] = quant(w + ids[j] * d, packed.data() + j * d, d);
+    return true;
   }
 
   // Rare full fallback. GMP constructs the exact rational of each binary32
@@ -222,6 +240,14 @@ struct Head {
       counts[2] = v;
       return id;
     }
+    if (metric.enabled)
+      return search<true>(x, q, a, b, prior, fuel, counts);
+    return search<false>(x, q, a, b, prior, fuel, counts);
+  }
+
+  template <bool shaped>
+  int search(const float *x, const float *q, float a, float b, double prior,
+             int fuel, int *counts) {
     int n = v;
     if (mode >= Adaptive) {
       int8_t hx[512];
@@ -229,8 +255,36 @@ struct Head {
       double norm = groups ? std::sqrt(dot(x, x, d)) + 0x1p-32 : 0;
       double lower = -INFINITY;
       int seen = 0;
+      int leader = -1;
+      double offset = 0, scale_bound = 0;
+      if constexpr (shaped) {
+        if (metric.bound) {
+          double xnorm = std::sqrt(dot(x, x, d)) + 0x1p-32;
+          offset = double(a) * dot(metric.center.data(), x, d) + prior +
+                   std::abs(double(a)) * metric.residual * xnorm + 0x1p-18;
+          scale_bound =
+              std::abs(double(a)) * metric.projected_norm(x, d, xnorm);
+        }
+      }
       for (int start = 0; start < v; start += block) {
-        if (groups) {
+        if constexpr (shaped) {
+          // One early fine dot tightens the incumbent. This is charged even
+          // when the row is scored again during final refinement.
+          if (metric.anchor && fuel >= 2 && start >= v / 2 &&
+              start - block < v / 2 && leader >= 0) {
+            double s = double(a) * dot(w + leader * d, x, d) +
+                       (q ? double(b) * q[leader] : 0.);
+            lower = std::max(lower, s - guard);
+            ++counts[2];
+          }
+          if (metric.bound) {
+            int g = counts[5]++;
+            if (offset + scale_bound * metric.radii[g] < lower) {
+              counts[0] = int(metric.radii.size()) - g;
+              break;
+            }
+          }
+        } else if (groups) {
           int g = counts[5]++;
           double ub = double(a) * dot(center.data() + g * d, x, d) +
                       std::abs(double(a)) * radius[g] * norm + prior + guard;
@@ -243,10 +297,14 @@ struct Head {
           auto e = meta[j];
           double scale = double(a) * h.delta * e.delta;
           int z = intdot(packed.data() + j * d, hx, d, e.sum);
-          int id = token(j);
+          int id = shaped ? ids[j] : token(j);
           double mid = scale * z + (q ? double(b) * q[id] : 0.);
           double r =
               std::abs(scale) * (.5 * (h.norm + e.norm) + .25 * d) + guard;
+          if constexpr (shaped) {
+            if (mid - r > lower)
+              leader = id;
+          }
           lower = std::max(lower, mid - r);
           active[seen++] = {mid + r, id};
         }
@@ -274,7 +332,7 @@ struct Head {
       } else
         runner = std::max(runner, s);
     }
-    counts[2] = n;
+    counts[2] += n;
     if (id >= 0 && top - runner > 2 * guard)
       return id;
     if (fuel < 3)
@@ -294,6 +352,10 @@ Head *create(const float *w, int v, int d, int mode, int block, int log_prior) {
       !valid(w, v * d, 2))
     return nullptr;
   return new Head(w, v, d, mode, mode < Ball ? v : block, log_prior != 0);
+}
+int configure(Head *p, const float *c, const float *u, const float *beta,
+              int block, int policy) {
+  return p->configure(c, u, beta, block, policy) ? 0 : -2;
 }
 void destroy(Head *p) { delete p; }
 int select_one(Head *p, const float *x, const float *q, const float *ab,

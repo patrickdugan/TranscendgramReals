@@ -20,14 +20,18 @@ clock = time.perf_counter_ns
 
 
 class Greedy(Stream):
-    def __init__(self):
+    def __init__(self, head_factory=None):
         super().__init__(Index(), "selective", seed=8101)
         self.idx.a.sum()  # fault in the entire shared suffix table
         self.weights = self.net.emb.weight.numpy()
-        self.heads = {
-            k: Head(self.weights, *args, log_prior=True, borrow=True)
-            for k, args in plans("tiny").items()
-        }
+        self.heads = (
+            head_factory(self.weights)
+            if head_factory
+            else {
+                k: Head(self.weights, *args, log_prior=True, borrow=True)
+                for k, args in plans("tiny").items()
+            }
+        )
         self.ab = np.empty(2, "f")
         self.stats = np.empty(7, "i")
         self.abp, self.sp = self.ab.ctypes.data, self.stats.ctypes.data
@@ -76,10 +80,10 @@ class Greedy(Stream):
 
 
 @torch.inference_mode()
-def run():
+def run(head_factory=None):
     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
     rng = np.random.default_rng(61303)
-    s = Greedy()
+    s = Greedy(head_factory)
     table = s.table
     records = []
     encoding = {}

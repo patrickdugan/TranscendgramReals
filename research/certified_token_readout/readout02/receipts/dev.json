@@ -1,0 +1,174 @@
+{
+  "tiny": {
+    "chosen": 0.5,
+    "block": 8,
+    "trials": [
+      {
+        "portion": 0.25,
+        "setup_ns": 4112959,
+        "mean": {
+          "pruned": 21.333333333333332,
+          "coarse": 341.3333333333333,
+          "full": 1.2760416666666667,
+          "fallback": 0.0,
+          "survivors": 1.140625,
+          "groups": 43.666666666666664,
+          "exact_rows": 0.0
+        },
+        "skip": 0.33333333333333337,
+        "p50_ns": 2404.0,
+        "proposal_sha256": [
+          "6ef438671ddbb58b153e34bf23f5d277c7d7a089f2cedc45f275a7783b8848e4",
+          "15d68548a487fe7d3f9fbcf075c3452529b72b9cb891139e3473ec61ffc4aa39",
+          "79580c91bd0b545a17e59c6d23f612a86ede2f5f8b38e16be68e54b775e89153"
+        ]
+      },
+      {
+        "portion": 0.35,
+        "setup_ns": 3230386,
+        "mean": {
+          "pruned": 22.223958333333332,
+          "coarse": 334.2083333333333,
+          "full": 1.265625,
+          "fallback": 0.0,
+          "survivors": 1.1354166666666667,
+          "groups": 42.776041666666664,
+          "exact_rows": 0.0
+        },
+        "skip": 0.34724934895833337,
+        "p50_ns": 2363.5,
+        "proposal_sha256": [
+          "f34c60032c3f651409a989b0c9ab2c75341fab1e7a8c5c80bcc17c940c89319c",
+          "51e340ff6231a911109fb218798ba7da8445183982427d643a3b09de6228ecaa",
+          "c33e318bae427ca5d7557a46485379012e58f3c1eb62c72a61e05991e7faaaf9"
+        ]
+      },
+      {
+        "portion": 0.4,
+        "setup_ns": 2859003,
+        "mean": {
+          "pruned": 23.567708333333332,
+          "coarse": 323.4583333333333,
+          "full": 1.2552083333333333,
+          "fallback": 0.0,
+          "survivors": 1.1302083333333333,
+          "groups": 41.427083333333336,
+          "exact_rows": 0.0
+        },
+        "skip": 0.36824544270833337,
+        "p50_ns": 2333.0,
+        "proposal_sha256": [
+          "f653456f4173428890237674c2f0593ec72779b52aa8404882ba490c4c9bf2ba",
+          "f87e4746c7bf5bf33add0162133cad7cfaa89ddd51d14fb5e8ca84f951d5c6d9",
+          "814b21f645386e463abf9abfccf14baf5fa070828bf5e8c4f34f76bc17f47ea9"
+        ]
+      },
+      {
+        "portion": 0.5,
+        "setup_ns": 2900826,
+        "mean": {
+          "pruned": 24.302083333333332,
+          "coarse": 317.5833333333333,
+          "full": 1.265625,
+          "fallback": 0.0,
+          "survivors": 1.140625,
+          "groups": 40.682291666666664,
+          "exact_rows": 0.0
+        },
+        "skip": 0.37972005208333337,
+        "p50_ns": 2294.0,
+        "proposal_sha256": [
+          "bcbd12bfc6c9cf848bcfffc704fb34afec5df8e7f4bfca6754a1f06485fb0c39",
+          "d4560350f78a83d14872499e430f2e54522b0dda547069a9a69e3169464b5016",
+          "12dca74c727b3087e0065063aaca7d0eb7373c7b7bfc969c831eed0449f978b2"
+        ]
+      }
+    ]
+  },
+  "story": {
+    "chosen": 0.4,
+    "block": 32,
+    "trials": [
+      {
+        "portion": 0.25,
+        "setup_ns": 945069028,
+        "mean": {
+          "pruned": 84.5,
+          "coarse": 7312.0,
+          "full": 7.270833333333333,
+          "fallback": 0.0,
+          "survivors": 6.447916666666667,
+          "groups": 229.5,
+          "exact_rows": 0.0
+        },
+        "skip": 0.26880000000000004,
+        "p50_ns": 75422.0,
+        "proposal_sha256": [
+          "3797df479a6c6d0fcb107083459941e9033288b5feeaa58a586d2f37bac2d9cf",
+          "681aa6ac4eacee1867bf210b4587486c2f0b06382b156ddb4a1a1e10c8ccaa19",
+          "97e187740b84f668430af799defb3b01e0ed2c448cfa8eeed412bc7ff9c67f2f"
+        ]
+      },
+      {
+        "portion": 0.35,
+        "setup_ns": 899015693,
+        "mean": {
+          "pruned": 90.46875,
+          "coarse": 7121.0,
+          "full": 7.28125,
+          "fallback": 0.0,
+          "survivors": 6.458333333333333,
+          "groups": 223.53125,
+          "exact_rows": 0.0
+        },
+        "skip": 0.28790000000000004,
+        "p50_ns": 70064.5,
+        "proposal_sha256": [
+          "aac5ffcd6b4052ee9c13ec965ceadd20c25d80dad08a4991a50462d66d93cb61",
+          "9b6194b5ba9f61180014e8b82dbf742a6d9f3ef1282122d74b36b21a7c840f80",
+          "2e3471c5bc52cb19f4b51fe35597cac144c954e203010b7d0013ecfdf9a4274f"
+        ]
+      },
+      {
+        "portion": 0.4,
+        "setup_ns": 877836597,
+        "mean": {
+          "pruned": 90.55208333333333,
+          "coarse": 7118.333333333333,
+          "full": 7.28125,
+          "fallback": 0.0,
+          "survivors": 6.458333333333333,
+          "groups": 223.44791666666666,
+          "exact_rows": 0.0
+        },
+        "skip": 0.2881666666666667,
+        "p50_ns": 75893.0,
+        "proposal_sha256": [
+          "cbaa65eb0592854314b354e29d380409416fb698b2606e9205e8863e12687847",
+          "3d88fe73b4e76a070f9b70f3960032612d01b4f2de0d13143370efe14a41332d",
+          "8a8b7f0b95cf98ec2cebf615c90c5a864ddea84f8b8b0ab2ebec8a778c895fdf"
+        ]
+      },
+      {
+        "portion": 0.5,
+        "setup_ns": 898958287,
+        "mean": {
+          "pruned": 87.17708333333333,
+          "coarse": 7226.333333333333,
+          "full": 7.302083333333333,
+          "fallback": 0.0,
+          "survivors": 6.479166666666667,
+          "groups": 226.82291666666666,
+          "exact_rows": 0.0
+        },
+        "skip": 0.27736666666666665,
+        "p50_ns": 70004.0,
+        "proposal_sha256": [
+          "9fafe141f01c7b7ac3dda0a4fe1dc8651259e2b022a3c41b710aa8ebca923d17",
+          "38b96bc5c4a1607a9a70c093013867a4d5d0bd0f858ad66bcb4618fce9245d99",
+          "727a567a68ea8eaceb1998f80766d135271f7f7ed3f363785d7abdf541d1ebc5"
+        ]
+      }
+    ]
+  }
+}

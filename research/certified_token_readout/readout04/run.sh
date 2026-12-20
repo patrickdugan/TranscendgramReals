@@ -10,7 +10,7 @@ py=${PY:-python3}
 case "$1" in
  build)
  g++ -O3 -std=c++17 -march=native -ffp-contract=off -fno-fast-math -fopenmp -fPIC -shared -Wall -Wextra head.cpp project.cpp -lgmpxx -lgmp -o "$W/head.so" ;;
- fetch|model|geometry|test|dev|bench|audit|heads|verify|drift)
+ fetch|model|geometry|test|dev|bench|audit|heads|verify|drift|stock|plot)
  shift_arg=$1
  shift
  taskset -c "${CORES:-0-3}" "$py" -u "$shift_arg.py" "$@" ;;

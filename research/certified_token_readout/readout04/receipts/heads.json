@@ -1,0 +1,44 @@
+{
+  "previous": {
+    "median_ms": 10.5084145,
+    "p95_ms": 40.74770399999999,
+    "mean_ms": 16.927905098958334,
+    "round_medians_ms": [
+      10.8470315,
+      10.561451,
+      10.274736
+    ],
+    "mean_coarse": 149012.2,
+    "mean_full": 18335.971875,
+    "oracle_errors": 0,
+    "fallbacks": 0
+  },
+  "tiles": {
+    "median_ms": 10.2463905,
+    "p95_ms": 37.54661385,
+    "mean_ms": 15.861011934375,
+    "round_medians_ms": [
+      10.698204,
+      9.660983000000002,
+      10.5519105
+    ],
+    "mean_coarse": 148956.6,
+    "mean_full": 15310.98125,
+    "oracle_errors": 0,
+    "fallbacks": 0
+  },
+  "dense": {
+    "median_ms": 17.3368595,
+    "p95_ms": 20.69574385,
+    "mean_ms": 17.97342764270833,
+    "round_medians_ms": [
+      16.9995375,
+      17.3223105,
+      17.945968999999998
+    ],
+    "mean_coarse": 0.0,
+    "mean_full": 151936.0,
+    "oracle_errors": 0,
+    "fallbacks": 0
+  }
+}

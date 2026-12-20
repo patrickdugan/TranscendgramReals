@@ -1,0 +1,393 @@
+{
+  "arms": {
+    "bounded": {
+      "oracle_errors": 0,
+      "float32_differences": 0,
+      "mean": {
+        "pruned": 0.0,
+        "coarse": 0.0,
+        "full": 512.0,
+        "fallback": 0.0,
+        "survivors": 0.0,
+        "groups": 0.0,
+        "exact_rows": 0.0
+      },
+      "rows": 512.0,
+      "skip": 0.0,
+      "skip_by_book": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "book_ci95": [
+        0.0,
+        0.0
+      ],
+      "fraction_skipping_quarter": 0.0,
+      "fallback_calls": 0,
+      "bytes": {
+        "rows": 131072.0,
+        "mapping": 0,
+        "summaries": 0,
+        "priors": 4096.0,
+        "total": 135168.0
+      },
+      "p50_ns": 8102.0,
+      "p95_ns": 9027.949999999997,
+      "round_p50_ns": [
+        8102.0,
+        8062.0,
+        8102.0,
+        7932.0,
+        8433.0,
+        8102.0,
+        8162.0
+      ]
+    },
+    "adaptive": {
+      "oracle_errors": 0,
+      "float32_differences": 0,
+      "mean": {
+        "pruned": 0.0,
+        "coarse": 512.0,
+        "full": 0.49888392857142855,
+        "fallback": 0.0,
+        "survivors": 1.2823660714285714,
+        "groups": 0.0,
+        "exact_rows": 0.0
+      },
+      "rows": 512.0,
+      "skip": 0.0,
+      "skip_by_book": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "book_ci95": [
+        0.0,
+        0.0
+      ],
+      "fraction_skipping_quarter": 0.0,
+      "fallback_calls": 0,
+      "bytes": {
+        "rows": 41087.71428571428,
+        "mapping": 0,
+        "summaries": 0,
+        "priors": 4097.995535714285,
+        "total": 45185.709821428565
+      },
+      "p50_ns": 2825.0,
+      "p95_ns": 3175.0,
+      "round_p50_ns": [
+        2904.0,
+        2844.0,
+        2844.0,
+        2804.0,
+        2805.0,
+        2864.0,
+        2774.0
+      ]
+    },
+    "bound": {
+      "oracle_errors": 0,
+      "float32_differences": 0,
+      "mean": {
+        "pruned": 23.045758928571427,
+        "coarse": 327.63392857142856,
+        "full": 0.49888392857142855,
+        "fallback": 0.0,
+        "survivors": 1.2823660714285714,
+        "groups": 41.92857142857143,
+        "exact_rows": 0.0
+      },
+      "rows": 327.63392857142856,
+      "skip": 0.36008998325892855,
+      "skip_by_book": [
+        0.33447265625,
+        0.3680419921875,
+        0.3702392578125,
+        0.36328125,
+        0.3631591796875,
+        0.3585205078125,
+        0.3629150390625
+      ],
+      "book_ci95": [
+        0.3508998325892857,
+        0.36647251674107145
+      ],
+      "fraction_skipping_quarter": 0.9743303571428571,
+      "fallback_calls": 0,
+      "bytes": {
+        "rows": 26338.42857142857,
+        "mapping": 1310.5357142857142,
+        "summaries": 16991.428571428572,
+        "priors": 3360.53125,
+        "total": 48000.92410714286
+      },
+      "p50_ns": 2333.0,
+      "p95_ns": 3175.0,
+      "round_p50_ns": [
+        2344.0,
+        2303.0,
+        2363.0,
+        2324.0,
+        2343.0,
+        2313.0,
+        2374.0
+      ]
+    },
+    "anchor": {
+      "oracle_errors": 0,
+      "float32_differences": 0,
+      "mean": {
+        "pruned": 0.0,
+        "coarse": 512.0,
+        "full": 1.2488839285714286,
+        "fallback": 0.0,
+        "survivors": 1.1350446428571428,
+        "groups": 0.0,
+        "exact_rows": 0.0
+      },
+      "rows": 512.0,
+      "skip": 0.0,
+      "skip_by_book": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "book_ci95": [
+        0.0,
+        0.0
+      ],
+      "fraction_skipping_quarter": 0.0,
+      "fallback_calls": 0,
+      "bytes": {
+        "rows": 41279.71428571428,
+        "mapping": 2048.0,
+        "summaries": 0,
+        "priors": 4100.995535714285,
+        "total": 47428.709821428565
+      },
+      "p50_ns": 2844.0,
+      "p95_ns": 3125.0,
+      "round_p50_ns": [
+        2835.0,
+        2824.0,
+        2854.0,
+        2845.0,
+        2875.0,
+        2854.0,
+        2834.0
+      ]
+    },
+    "both": {
+      "oracle_errors": 0,
+      "float32_differences": 0,
+      "mean": {
+        "pruned": 23.302455357142858,
+        "coarse": 325.58035714285717,
+        "full": 1.2466517857142858,
+        "fallback": 0.0,
+        "survivors": 1.1350446428571428,
+        "groups": 41.671875,
+        "exact_rows": 0.0
+      },
+      "rows": 325.58035714285717,
+      "skip": 0.36410086495535715,
+      "skip_by_book": [
+        0.3367919921875,
+        0.3731689453125,
+        0.3746337890625,
+        0.3668212890625,
+        0.3671875,
+        0.3623046875,
+        0.3677978515625
+      ],
+      "book_ci95": [
+        0.35435267857142855,
+        0.3709193638392857
+      ],
+      "fraction_skipping_quarter": 0.9743303571428571,
+      "fallback_calls": 0,
+      "bytes": {
+        "rows": 26365.57142857143,
+        "mapping": 1302.3214285714287,
+        "summaries": 16989.375,
+        "priors": 3355.308035714286,
+        "total": 48012.575892857145
+      },
+      "p50_ns": 2353.0,
+      "p95_ns": 2904.45,
+      "round_p50_ns": [
+        2353.0,
+        2344.0,
+        2344.0,
+        2343.0,
+        2384.0,
+        2358.5,
+        2333.0
+      ]
+    },
+    "dense": {
+      "oracle_errors": 0,
+      "float32_differences": 0,
+      "mean": {
+        "pruned": 0.0,
+        "coarse": 0.0,
+        "full": 512.0,
+        "fallback": 0.0,
+        "survivors": 0.0,
+        "groups": 0.0,
+        "exact_rows": 0.0
+      },
+      "rows": 512.0,
+      "skip": 0.0,
+      "skip_by_book": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "book_ci95": [
+        0.0,
+        0.0
+      ],
+      "fraction_skipping_quarter": 0.0,
+      "fallback_calls": 0,
+      "bytes": {
+        "rows": 131072.0,
+        "mapping": 0,
+        "summaries": 0,
+        "priors": 4096.0,
+        "total": 135168.0
+      },
+      "p50_ns": 2203.0,
+      "p95_ns": 2458.0499999999984,
+      "round_p50_ns": [
+        2193.0,
+        2193.0,
+        2223.0,
+        2173.0,
+        2213.0,
+        2223.0,
+        2228.5
+      ]
+    },
+    "previous": {
+      "oracle_errors": 0,
+      "float32_differences": 0,
+      "mean": {
+        "pruned": 0.9252232142857143,
+        "coarse": 393.57142857142856,
+        "full": 0.49888392857142855,
+        "fallback": 0.0,
+        "survivors": 1.2823660714285714,
+        "groups": 4.0,
+        "exact_rows": 0.0
+      },
+      "rows": 393.57142857142856,
+      "skip": 0.23130580357142858,
+      "skip_by_book": [
+        0.220703125,
+        0.23828125,
+        0.240234375,
+        0.2265625,
+        0.23046875,
+        0.234375,
+        0.228515625
+      ],
+      "book_ci95": [
+        0.2265625,
+        0.23577008928571427
+      ],
+      "fraction_skipping_quarter": 0.9252232142857143,
+      "fallback_calls": 0,
+      "bytes": {
+        "rows": 31613.42857142857,
+        "mapping": 0,
+        "summaries": 1056.0,
+        "priors": 3624.28125,
+        "total": 36293.709821428565
+      },
+      "p50_ns": 2314.0,
+      "p95_ns": 2949.0499999999984,
+      "round_p50_ns": [
+        2333.0,
+        2314.0,
+        2304.0,
+        2323.0,
+        2313.0,
+        2283.0,
+        2354.0
+      ]
+    }
+  },
+  "both_vs": {
+    "dense": {
+      "ratio_of_mean_round_medians": 1.0655811996245101,
+      "paired_round_ci95": [
+        1.0569236719958743,
+        1.0734043593001663
+      ],
+      "faster_rounds": 0
+    },
+    "bounded": {
+      "ratio_of_mean_round_medians": 0.28929607171104665,
+      "paired_round_ci95": [
+        0.2864344240996414,
+        0.2919985806794997
+      ],
+      "faster_rounds": 7
+    },
+    "adaptive": {
+      "ratio_of_mean_round_medians": 0.8296537123846967,
+      "paired_round_ci95": [
+        0.8203663040223574,
+        0.8390690827876757
+      ],
+      "faster_rounds": 7
+    },
+    "previous": {
+      "ratio_of_mean_round_medians": 1.0145155325443787,
+      "paired_round_ci95": [
+        1.00477210156011,
+        1.0240190913035392
+      ],
+      "faster_rounds": 1
+    },
+    "anchor": {
+      "ratio_of_mean_round_medians": 0.8262386426384217,
+      "paired_round_ci95": [
+        0.823754276073772,
+        0.8287333017691593
+      ],
+      "faster_rounds": 7
+    },
+    "bound": {
+      "ratio_of_mean_round_medians": 1.005835981422635,
+      "paired_round_ci95": [
+        0.9955718660263899,
+        1.0149355057705363
+      ],
+      "faster_rounds": 2
+    }
+  },
+  "states": 896,
+  "rounds": 7,
+  "warmup": 64
+}

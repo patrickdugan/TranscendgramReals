@@ -1,5 +1,7 @@
 # Certified token readout
 
+[TGR-READOUT-02 results](readout02/REPORT.md) · [02 reproduction](readout02/README.md) · [02 audit](readout02/AUDIT.md)
+
 [TGR-READOUT-01 results](REPORT.md) · [Audit and cost definitions](AUDIT.md) · [Measured receipts](receipts/)
 
 This directory contains an isolated C++17 greedy readout and Python CPU harness. Hybrid Notebook remains the system of record for the selective decoder. The five files under `upstream_qtp10/` remain byte-identical to the original. Nothing here trains a model or accesses a QPU.

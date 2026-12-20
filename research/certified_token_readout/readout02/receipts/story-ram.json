@@ -1,0 +1,135 @@
+{
+  "dense": {
+    "before": {
+      "VmHWM_KiB": 50212,
+      "VmRSS_KiB": 50212
+    },
+    "after": {
+      "VmHWM_KiB": 50520,
+      "VmRSS_KiB": 50520
+    },
+    "payload": {
+      "weights": 20480000,
+      "packed": 0,
+      "scratch": 0,
+      "map": 0,
+      "summary": 0
+    },
+    "native_setup_ns": 1778216,
+    "total_setup_ns": 1809181
+  },
+  "bounded": {
+    "before": {
+      "VmHWM_KiB": 50088,
+      "VmRSS_KiB": 50088
+    },
+    "after": {
+      "VmHWM_KiB": 50460,
+      "VmRSS_KiB": 50460
+    },
+    "payload": {
+      "weights": 20480000,
+      "packed": 0,
+      "scratch": 0,
+      "map": 0,
+      "summary": 0
+    },
+    "native_setup_ns": 2000266,
+    "total_setup_ns": 2035758
+  },
+  "adaptive": {
+    "before": {
+      "VmHWM_KiB": 50452,
+      "VmRSS_KiB": 50452
+    },
+    "after": {
+      "VmHWM_KiB": 55684,
+      "VmRSS_KiB": 55684
+    },
+    "payload": {
+      "weights": 20480000,
+      "packed": 5280000,
+      "scratch": 160000,
+      "map": 0,
+      "summary": 0
+    },
+    "native_setup_ns": 18789752,
+    "total_setup_ns": 18826778
+  },
+  "previous": {
+    "before": {
+      "VmHWM_KiB": 50424,
+      "VmRSS_KiB": 50424
+    },
+    "after": {
+      "VmHWM_KiB": 55812,
+      "VmRSS_KiB": 55812
+    },
+    "payload": {
+      "weights": 20480000,
+      "packed": 5280000,
+      "scratch": 160000,
+      "map": 40000,
+      "summary": 162424
+    },
+    "native_setup_ns": 24402462,
+    "total_setup_ns": 24440308
+  },
+  "anchor": {
+    "before": {
+      "VmHWM_KiB": 50208,
+      "VmRSS_KiB": 50208
+    },
+    "after": {
+      "VmHWM_KiB": 212208,
+      "VmRSS_KiB": 147260
+    },
+    "payload": {
+      "weights": 20480000,
+      "packed": 5280000,
+      "scratch": 160000,
+      "map": 40000,
+      "summary": 594392
+    },
+    "native_setup_ns": 280979005,
+    "total_setup_ns": 922629934
+  },
+  "bound": {
+    "before": {
+      "VmHWM_KiB": 50140,
+      "VmRSS_KiB": 50140
+    },
+    "after": {
+      "VmHWM_KiB": 212412,
+      "VmRSS_KiB": 147524
+    },
+    "payload": {
+      "weights": 20480000,
+      "packed": 5280000,
+      "scratch": 160000,
+      "map": 40000,
+      "summary": 594392
+    },
+    "native_setup_ns": 316326317,
+    "total_setup_ns": 943090567
+  },
+  "both": {
+    "before": {
+      "VmHWM_KiB": 50388,
+      "VmRSS_KiB": 50388
+    },
+    "after": {
+      "VmHWM_KiB": 212288,
+      "VmRSS_KiB": 147468
+    },
+    "payload": {
+      "weights": 20480000,
+      "packed": 5280000,
+      "scratch": 160000,
+      "map": 40000,
+      "summary": 594392
+    },
+    "native_setup_ns": 287965061,
+    "total_setup_ns": 902353285
+  }
+}

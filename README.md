@@ -60,3 +60,9 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 | RTX 3050 qualification preflight (CUDA blocked) | [ATG-35](research/dg-atg-rl/ATG-35.md) |
 
 Schanuel-dependent prime-log equality is conditional. The other certificates use elementary algebra and concentration. No production optimizer or quantum acceleration is qualified. See [ATG-27 protocol](research/dg-atg-rl/ATG-27.md) and [executed results](research/dg-atg-rl/ATG-27-results.md). The moving-reference CPU reference has passed its targeted tests; archive-wide replay and accelerator qualification remain open.
+
+## ATG-36 | Matrix updates and recurrent phase certificates
+
+ATG-36 measures a two-moment shortcut for damped polar updates and certifies phase-specific perturbation margins on eight archived models. It also tests limits on score packing and a token pruning rule.
+
+[Research notes and replay instructions](research/ATG-36/README.md) · [Offline bundle](research/ATG-36/ATG-36-moments.zip)

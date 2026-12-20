@@ -161,11 +161,13 @@ class Decoder:
                 return result
             return self._run(user, max_tokens, policy, audit, cancel)
 
-    def _run(self, user, limit, policy, audit, cancel):
+    def _run(self, user, limit, policy, audit, cancel, *, external=None):
         start = now()
         history = encode(self.tok, user)
         n = len(history)
         source = Transfer(user) if policy == "transfer" else None
+        if external is not None:
+            source = external(history)
         plan_ns = now() - start
         first = self.trunk(torch.tensor([history]), use_cache=True)
         cache = first.past_key_values
@@ -201,7 +203,9 @@ class Decoder:
             proposal = []
             if cap and source is not None:
                 proposal = source.predict(history[n:], self.tok, cap)
-            via = bool(proposal)
+            if external is not None and len(proposal) > cap:
+                raise RuntimeError("excess proposal width")
+            via = bool(proposal) and external is None
             if via:
                 transfers += 1
                 proposed += len(proposal)

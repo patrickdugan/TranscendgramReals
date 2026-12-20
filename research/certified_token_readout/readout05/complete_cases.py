@@ -71,7 +71,7 @@ jobs = [
 def generate():
     for name, header, example, pattern, rows in jobs:
 
-        def fmt(s):
+        def fmt(s, pattern=pattern):
             return pattern.format(*s.split("|"))
 
         prompt = (
@@ -79,7 +79,12 @@ def generate():
             f"Example input: {example}\nExample output: {fmt(example)}\n\nData:\n"
             + "\n".join([header, *rows])
         )
-        yield dict(name=name, user=prompt, expected="\n".join(map(fmt, rows)), limit=48)
+        yield {
+            "name": name,
+            "user": prompt,
+            "expected": "\n".join(map(fmt, rows)),
+            "limit": 48,
+        }
 
 
 if __name__ == "__main__":

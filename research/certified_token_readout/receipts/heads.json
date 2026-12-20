@@ -1,0 +1,672 @@
+{
+  "tiny": {
+    "states": 896,
+    "rounds": 7,
+    "warm": 64,
+    "shape": [
+      512,
+      64
+    ],
+    "arms": {
+      "dense": {
+        "mode": "dense",
+        "block": null,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 34676,
+            "VmRSS_KiB": 34396
+          },
+          "after": {
+            "VmHWM_KiB": 34676,
+            "VmRSS_KiB": 34504
+          },
+          "setup_ns": 46179,
+          "payload_bytes": {
+            "weights": 131072,
+            "packed": 0,
+            "map": 0,
+            "summaries": 0,
+            "scratch": 0
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 0.0,
+          "coarse": 0.0,
+          "full": 512.0,
+          "fallback": 0.0,
+          "survivors": 0.0,
+          "groups": 0.0,
+          "exact_rows": 0.0
+        },
+        "touched": 512.0,
+        "skip_fraction": 0.0,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 131072.0,
+          "summaries": 0.0,
+          "mapping": 0.0,
+          "priors": 4096.0,
+          "total": 135168.0
+        },
+        "p50_ns": 2413.0,
+        "p95_ns": 2578.0499999999984,
+        "round_p50_ns": [
+          2428.5,
+          2434.0,
+          2393.0,
+          2384.0,
+          2384.0,
+          2393.0,
+          2434.0
+        ]
+      },
+      "bounded": {
+        "mode": "bounded",
+        "block": null,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 33048,
+            "VmRSS_KiB": 32776
+          },
+          "after": {
+            "VmHWM_KiB": 33048,
+            "VmRSS_KiB": 33012
+          },
+          "setup_ns": 45838,
+          "payload_bytes": {
+            "weights": 131072,
+            "packed": 0,
+            "map": 0,
+            "summaries": 0,
+            "scratch": 0
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 0.0,
+          "coarse": 0.0,
+          "full": 512.0,
+          "fallback": 0.0,
+          "survivors": 0.0,
+          "groups": 0.0,
+          "exact_rows": 0.0
+        },
+        "touched": 512.0,
+        "skip_fraction": 0.0,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 131072.0,
+          "summaries": 0.0,
+          "mapping": 0.0,
+          "priors": 4096.0,
+          "total": 135168.0
+        },
+        "p50_ns": 7962.0,
+        "p95_ns": 8312.0,
+        "round_p50_ns": [
+          8036.5,
+          7951.0,
+          7942.0,
+          7932.0,
+          7932.0,
+          7931.0,
+          8072.0
+        ]
+      },
+      "adaptive": {
+        "mode": "adaptive",
+        "block": null,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 34808,
+            "VmRSS_KiB": 34528
+          },
+          "after": {
+            "VmHWM_KiB": 34808,
+            "VmRSS_KiB": 34644
+          },
+          "setup_ns": 81992,
+          "payload_bytes": {
+            "weights": 131072,
+            "packed": 40960,
+            "map": 0,
+            "summaries": 0,
+            "scratch": 8192
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 0.0,
+          "coarse": 512.0,
+          "full": 0.49888392857142855,
+          "fallback": 0.0,
+          "survivors": 1.2823660714285714,
+          "groups": 0.0,
+          "exact_rows": 0.0
+        },
+        "touched": 512.0,
+        "skip_fraction": 0.0,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 41087.71428571428,
+          "summaries": 0.0,
+          "mapping": 0.0,
+          "priors": 4097.995535714285,
+          "total": 45185.709821428565
+        },
+        "p50_ns": 2644.0,
+        "p95_ns": 2824.0,
+        "round_p50_ns": [
+          2644.0,
+          2644.0,
+          2644.0,
+          2624.0,
+          2644.0,
+          2644.0,
+          2644.0
+        ]
+      },
+      "token_order": {
+        "mode": "ball",
+        "block": 8,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 34680,
+            "VmRSS_KiB": 34400
+          },
+          "after": {
+            "VmHWM_KiB": 34680,
+            "VmRSS_KiB": 34516
+          },
+          "setup_ns": 117034,
+          "payload_bytes": {
+            "weights": 131072,
+            "packed": 40960,
+            "map": 0,
+            "summaries": 16896,
+            "scratch": 8192
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 16.2109375,
+          "coarse": 382.3125,
+          "full": 0.49888392857142855,
+          "fallback": 0.0,
+          "survivors": 1.2823660714285714,
+          "groups": 64.0,
+          "exact_rows": 0.0
+        },
+        "touched": 382.3125,
+        "skip_fraction": 0.2532958984375,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 30712.714285714286,
+          "summaries": 16896.0,
+          "mapping": 0.0,
+          "priors": 3579.245535714286,
+          "total": 51187.95982142857
+        },
+        "p50_ns": 3175.0,
+        "p95_ns": 3816.0,
+        "round_p50_ns": [
+          3205.0,
+          3144.0,
+          3205.0,
+          3205.0,
+          3155.0,
+          3209.5,
+          3144.0
+        ]
+      },
+      "min_rows": {
+        "mode": "ordered",
+        "block": 8,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 33188,
+            "VmRSS_KiB": 32832
+          },
+          "after": {
+            "VmHWM_KiB": 33188,
+            "VmRSS_KiB": 33012
+          },
+          "setup_ns": 218014,
+          "payload_bytes": {
+            "weights": 131072,
+            "packed": 40960,
+            "map": 2048,
+            "summaries": 16896,
+            "scratch": 8192
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 21.716517857142858,
+          "coarse": 338.26785714285717,
+          "full": 0.49888392857142855,
+          "fallback": 0.0,
+          "survivors": 1.2823660714285714,
+          "groups": 64.0,
+          "exact_rows": 0.0
+        },
+        "touched": 338.26785714285717,
+        "skip_fraction": 0.3393205915178571,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 27189.14285714286,
+          "summaries": 16896.0,
+          "mapping": 1353.0714285714287,
+          "priors": 3403.066964285714,
+          "total": 48841.28125
+        },
+        "p50_ns": 3015.0,
+        "p95_ns": 3235.0,
+        "round_p50_ns": [
+          2994.0,
+          3065.0,
+          2984.0,
+          3004.5,
+          3055.0,
+          2984.0,
+          2984.0
+        ]
+      },
+      "min_bytes": {
+        "mode": "ball",
+        "block": 128,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 34740,
+            "VmRSS_KiB": 34460
+          },
+          "after": {
+            "VmHWM_KiB": 34740,
+            "VmRSS_KiB": 34576
+          },
+          "setup_ns": 124676,
+          "payload_bytes": {
+            "weights": 131072,
+            "packed": 40960,
+            "map": 0,
+            "summaries": 1056,
+            "scratch": 8192
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 0.9252232142857143,
+          "coarse": 393.57142857142856,
+          "full": 0.49888392857142855,
+          "fallback": 0.0,
+          "survivors": 1.2823660714285714,
+          "groups": 4.0,
+          "exact_rows": 0.0
+        },
+        "touched": 393.57142857142856,
+        "skip_fraction": 0.2313058035714286,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 31613.42857142857,
+          "summaries": 1056.0,
+          "mapping": 0.0,
+          "priors": 3624.28125,
+          "total": 36293.709821428565
+        },
+        "p50_ns": 2133.0,
+        "p95_ns": 2664.0,
+        "round_p50_ns": [
+          2354.0,
+          2113.0,
+          2113.0,
+          2113.0,
+          2118.5,
+          2114.0,
+          2114.0
+        ]
+      }
+    }
+  },
+  "story": {
+    "states": 448,
+    "rounds": 7,
+    "warm": 64,
+    "shape": [
+      10000,
+      512
+    ],
+    "arms": {
+      "dense": {
+        "mode": "dense",
+        "block": null,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 53416,
+            "VmRSS_KiB": 53416
+          },
+          "after": {
+            "VmHWM_KiB": 53528,
+            "VmRSS_KiB": 53528
+          },
+          "setup_ns": 2081417,
+          "payload_bytes": {
+            "weights": 20480000,
+            "packed": 0,
+            "map": 0,
+            "summaries": 0,
+            "scratch": 0
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 0.0,
+          "coarse": 0.0,
+          "full": 10000.0,
+          "fallback": 0.0,
+          "survivors": 0.0,
+          "groups": 0.0,
+          "exact_rows": 0.0
+        },
+        "touched": 10000.0,
+        "skip_fraction": 0.0,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 20480000.0,
+          "summaries": 0.0,
+          "mapping": 0.0,
+          "priors": 0,
+          "total": 20480000.0
+        },
+        "p50_ns": 272796.0,
+        "p95_ns": 384104.0,
+        "round_p50_ns": [
+          276962.5,
+          269617.0,
+          279591.0,
+          268565.5,
+          270222.5,
+          273902.5,
+          269631.0
+        ]
+      },
+      "bounded": {
+        "mode": "bounded",
+        "block": null,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 51956,
+            "VmRSS_KiB": 51956
+          },
+          "after": {
+            "VmHWM_KiB": 52132,
+            "VmRSS_KiB": 52132
+          },
+          "setup_ns": 1939777,
+          "payload_bytes": {
+            "weights": 20480000,
+            "packed": 0,
+            "map": 0,
+            "summaries": 0,
+            "scratch": 0
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 0.0,
+          "coarse": 0.0,
+          "full": 10000.0,
+          "fallback": 0.0,
+          "survivors": 0.0,
+          "groups": 0.0,
+          "exact_rows": 0.0
+        },
+        "touched": 10000.0,
+        "skip_fraction": 0.0,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 20480000.0,
+          "summaries": 0.0,
+          "mapping": 0.0,
+          "priors": 0,
+          "total": 20480000.0
+        },
+        "p50_ns": 956128.0,
+        "p95_ns": 1149215.5,
+        "round_p50_ns": [
+          959487.5,
+          970143.5,
+          958316.0,
+          955892.5,
+          959343.0,
+          948817.0,
+          953494.0
+        ]
+      },
+      "adaptive": {
+        "mode": "adaptive",
+        "block": null,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 51916,
+            "VmRSS_KiB": 51916
+          },
+          "after": {
+            "VmHWM_KiB": 57168,
+            "VmRSS_KiB": 57168
+          },
+          "setup_ns": 10299758,
+          "payload_bytes": {
+            "weights": 20480000,
+            "packed": 5280000,
+            "map": 0,
+            "summaries": 0,
+            "scratch": 160000
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 0.0,
+          "coarse": 10000.0,
+          "full": 147.43526785714286,
+          "fallback": 0.0,
+          "survivors": 147.47544642857142,
+          "groups": 0.0,
+          "exact_rows": 0.0
+        },
+        "touched": 10000.0,
+        "skip_fraction": 0.0,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 5581947.428571428,
+          "summaries": 0.0,
+          "mapping": 0.0,
+          "priors": 0,
+          "total": 5581947.428571428
+        },
+        "p50_ns": 90274.5,
+        "p95_ns": 225227.25,
+        "round_p50_ns": [
+          91611.0,
+          90509.5,
+          89903.5,
+          89754.0,
+          90084.0,
+          89913.5,
+          90024.0
+        ]
+      },
+      "token_order": {
+        "mode": "ball",
+        "block": 8,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 53344,
+            "VmRSS_KiB": 53344
+          },
+          "after": {
+            "VmHWM_KiB": 61164,
+            "VmRSS_KiB": 61164
+          },
+          "setup_ns": 17744077,
+          "payload_bytes": {
+            "weights": 20480000,
+            "packed": 5280000,
+            "map": 0,
+            "summaries": 2570000,
+            "scratch": 160000
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 9.415178571428571,
+          "coarse": 9924.67857142857,
+          "full": 145.61607142857142,
+          "fallback": 0.0,
+          "survivors": 145.65625,
+          "groups": 1250.0,
+          "exact_rows": 0.0
+        },
+        "touched": 9924.67857142857,
+        "skip_fraction": 0.007532142857142987,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 5538452.0,
+          "summaries": 2570000.0,
+          "mapping": 0.0,
+          "priors": 0,
+          "total": 8108452.0
+        },
+        "p50_ns": 208735.0,
+        "p95_ns": 373092.75,
+        "round_p50_ns": [
+          209707.5,
+          209937.5,
+          209326.5,
+          207870.0,
+          208460.0,
+          208851.0,
+          207333.0
+        ]
+      },
+      "min_rows": {
+        "mode": "ordered",
+        "block": 8,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 51952,
+            "VmRSS_KiB": 51952
+          },
+          "after": {
+            "VmHWM_KiB": 59644,
+            "VmRSS_KiB": 59644
+          },
+          "setup_ns": 18190120,
+          "payload_bytes": {
+            "weights": 20480000,
+            "packed": 5280000,
+            "map": 40000,
+            "summaries": 2570000,
+            "scratch": 160000
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 107.43303571428571,
+          "coarse": 9140.535714285714,
+          "full": 116.98214285714286,
+          "fallback": 0.0,
+          "survivors": 117.02232142857143,
+          "groups": 1250.0,
+          "exact_rows": 0.0
+        },
+        "touched": 9140.535714285714,
+        "skip_fraction": 0.08594642857142865,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 5065782.285714285,
+          "summaries": 2570000.0,
+          "mapping": 36562.142857142855,
+          "priors": 0,
+          "total": 7672344.428571428
+        },
+        "p50_ns": 201304.0,
+        "p95_ns": 364522.25,
+        "round_p50_ns": [
+          208130.0,
+          201735.0,
+          203953.5,
+          198746.0,
+          199091.0,
+          199071.5,
+          199962.5
+        ]
+      },
+      "min_bytes": {
+        "mode": "ordered",
+        "block": 128,
+        "memory": {
+          "before": {
+            "VmHWM_KiB": 53664,
+            "VmRSS_KiB": 53664
+          },
+          "after": {
+            "VmHWM_KiB": 58876,
+            "VmRSS_KiB": 58876
+          },
+          "setup_ns": 24041268,
+          "payload_bytes": {
+            "weights": 20480000,
+            "packed": 5280000,
+            "map": 40000,
+            "summaries": 162424,
+            "scratch": 160000
+          }
+        },
+        "oracle_errors": 0,
+        "fp32_differences": 0,
+        "mean": {
+          "pruned": 6.127232142857143,
+          "coarse": 9312.214285714286,
+          "full": 122.97321428571429,
+          "fallback": 0.0,
+          "survivors": 123.01339285714286,
+          "groups": 79.0,
+          "exact_rows": 0.0
+        },
+        "touched": 9312.214285714286,
+        "skip_fraction": 0.06877857142857136,
+        "fallback_calls": 0,
+        "logical_bytes": {
+          "rows": 5168698.285714285,
+          "summaries": 162424.0,
+          "mapping": 37248.857142857145,
+          "priors": 0,
+          "total": 5368371.142857143
+        },
+        "p50_ns": 85828.0,
+        "p95_ns": 181475.0,
+        "round_p50_ns": [
+          86258.5,
+          85937.5,
+          85452.0,
+          85677.5,
+          85557.0,
+          85753.0,
+          86153.5
+        ]
+      }
+    }
+  }
+}

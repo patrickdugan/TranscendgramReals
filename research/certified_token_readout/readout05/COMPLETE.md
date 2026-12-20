@@ -1,0 +1,5 @@
+# Follow-up on complete answers
+
+Inspection of the frozen stock prefixes showed poor instruction following. This additional diagnostic is specified after seeing those failures and some primary timings. It has no role in the frozen test. No change to the proposer, model, weights, kernel or primary evaluation.
+
+Use all [six new synthetic prompts](complete.json) with a worked example, five new records each, one pass, greedy through EOS or 48 generated tokens. Score exact complete text after stripping only trailing whitespace and require EOS. No expected text is supplied to a decoder. Use the same four-thread host and run stock, transfer, the previous suffix heuristic and the Arctic suffix tree in a random order per request (NumPy seed 50196). Record full time, token IDs and BF16 logit hashes, including failures. Report the full panel and separately the useful completions if any. No significance claim for this follow-up. Known fixed formats are best handled by ordinary string formatting if the caller can specify the rule.

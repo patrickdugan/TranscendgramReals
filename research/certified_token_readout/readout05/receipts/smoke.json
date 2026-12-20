@@ -1,0 +1,153 @@
+{
+  "checked": {
+    "startup_s": 10.586549408999417,
+    "info": {
+      "ready": true,
+      "accelerated": true,
+      "reason": ""
+    },
+    "outputs": [
+      {
+        "text": "OK",
+        "ids": [
+          3925,
+          151645
+        ],
+        "route": "transfer",
+        "reason": "",
+        "shadow": true,
+        "elapsed_ns": 689665231,
+        "stats": {
+          "wall_ns": 323427675,
+          "input_tokens": 20,
+          "first_logits_ns": 206418139,
+          "plan_ns": 793100,
+          "calls": 2,
+          "proposed": 0,
+          "accepted": 0,
+          "transfer_calls": 0,
+          "transfer_proposed": 0,
+          "transfer_accepted": 0
+        }
+      },
+      {
+        "error": "invalid_request"
+      },
+      {
+        "error": "invalid_request"
+      },
+      {
+        "error": "invalid_request"
+      },
+      {
+        "text": "Hello",
+        "ids": [
+          9707
+        ],
+        "route": "transfer",
+        "reason": "",
+        "shadow": true,
+        "elapsed_ns": 377165444,
+        "stats": {
+          "wall_ns": 183005728,
+          "input_tokens": 15,
+          "first_logits_ns": 182228411,
+          "plan_ns": 404352,
+          "calls": 1,
+          "proposed": 0,
+          "accepted": 0,
+          "transfer_calls": 0,
+          "transfer_proposed": 0,
+          "transfer_accepted": 0
+        }
+      },
+      {
+        "text": "OK",
+        "ids": [
+          3925,
+          151645
+        ],
+        "route": "transfer",
+        "reason": "",
+        "shadow": true,
+        "elapsed_ns": 681208342,
+        "stats": {
+          "wall_ns": 333426945,
+          "input_tokens": 20,
+          "first_logits_ns": 202479387,
+          "plan_ns": 471231,
+          "calls": 2,
+          "proposed": 0,
+          "accepted": 0,
+          "transfer_calls": 0,
+          "transfer_proposed": 0,
+          "transfer_accepted": 0
+        }
+      }
+    ]
+  },
+  "stock": {
+    "startup_s": 6.662095683001098,
+    "info": {
+      "ready": true,
+      "accelerated": false,
+      "reason": "disabled"
+    },
+    "outputs": [
+      {
+        "text": "OK",
+        "ids": [
+          3925,
+          151645
+        ],
+        "route": "stock",
+        "reason": "disabled",
+        "shadow": false,
+        "elapsed_ns": 430807956,
+        "stats": {
+          "wall_ns": 430702288,
+          "input_tokens": 20
+        }
+      },
+      {
+        "error": "invalid_request"
+      },
+      {
+        "error": "invalid_request"
+      },
+      {
+        "error": "invalid_request"
+      },
+      {
+        "text": "Hello",
+        "ids": [
+          9707
+        ],
+        "route": "stock",
+        "reason": "disabled",
+        "shadow": false,
+        "elapsed_ns": 258998448,
+        "stats": {
+          "wall_ns": 258897628,
+          "input_tokens": 15
+        }
+      },
+      {
+        "text": "OK",
+        "ids": [
+          3925,
+          151645
+        ],
+        "route": "stock",
+        "reason": "disabled",
+        "shadow": false,
+        "elapsed_ns": 338836256,
+        "stats": {
+          "wall_ns": 338693864,
+          "input_tokens": 20
+        }
+      }
+    ]
+  },
+  "children_peak_rss_kib": 7155584
+}

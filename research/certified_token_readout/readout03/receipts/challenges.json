@@ -1,0 +1,2899 @@
+{
+  "states": 646,
+  "challenger_counts": [
+    0,
+    1,
+    5,
+    0,
+    2,
+    4,
+    3,
+    2,
+    5,
+    3,
+    0,
+    0,
+    1,
+    7,
+    1,
+    4,
+    1,
+    3,
+    0,
+    4,
+    11,
+    4,
+    5,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    3,
+    2,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    4,
+    21,
+    5,
+    3,
+    5,
+    6,
+    5,
+    2,
+    45,
+    9,
+    0,
+    5,
+    0,
+    0,
+    24,
+    2,
+    3,
+    0,
+    1,
+    1,
+    0,
+    7,
+    2,
+    5,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1,
+    3,
+    0,
+    0,
+    5,
+    7,
+    7,
+    1,
+    3,
+    0,
+    1,
+    20,
+    0,
+    6,
+    5,
+    3,
+    0,
+    1,
+    2,
+    1,
+    3,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0,
+    4,
+    0,
+    1,
+    1,
+    2,
+    3,
+    3,
+    1,
+    1,
+    5,
+    0,
+    0,
+    2,
+    2,
+    158,
+    62,
+    2,
+    0,
+    9,
+    3,
+    0,
+    2,
+    0,
+    0,
+    0,
+    6,
+    6,
+    1,
+    15,
+    0,
+    6,
+    3,
+    0,
+    0,
+    4,
+    3,
+    68,
+    4,
+    2,
+    12,
+    6,
+    11,
+    2,
+    11,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    1,
+    5,
+    8,
+    1,
+    11,
+    1,
+    7,
+    0,
+    1,
+    4,
+    0,
+    1,
+    1,
+    0,
+    1,
+    2,
+    15,
+    3,
+    5,
+    1,
+    0,
+    3,
+    0,
+    0,
+    2,
+    2,
+    5,
+    16,
+    3,
+    4,
+    1,
+    0,
+    4,
+    0,
+    0,
+    2,
+    0,
+    0,
+    3,
+    28,
+    1,
+    4,
+    0,
+    1,
+    3,
+    9,
+    2,
+    6,
+    5,
+    3,
+    0,
+    3,
+    0,
+    0,
+    4,
+    1,
+    13,
+    1,
+    2,
+    1,
+    3,
+    4,
+    1,
+    0,
+    5,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    3,
+    5,
+    5,
+    6,
+    1,
+    5,
+    2,
+    1,
+    2,
+    1,
+    1,
+    3,
+    6,
+    4,
+    2,
+    0,
+    1,
+    0,
+    0,
+    12,
+    1,
+    0,
+    0,
+    0,
+    1,
+    3,
+    2,
+    0,
+    2,
+    1,
+    2,
+    12,
+    4,
+    3,
+    2,
+    0,
+    3,
+    4,
+    8,
+    1,
+    0,
+    5,
+    4,
+    0,
+    5,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    9,
+    0,
+    2,
+    13,
+    0,
+    1,
+    1,
+    6,
+    3,
+    2,
+    3,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0,
+    5,
+    0,
+    1,
+    1,
+    0,
+    1,
+    644,
+    1,
+    2,
+    0,
+    4,
+    7,
+    3,
+    3,
+    0,
+    1,
+    2,
+    5,
+    10,
+    6,
+    3,
+    0,
+    0,
+    1,
+    4,
+    5,
+    2,
+    2,
+    0,
+    0,
+    6,
+    1,
+    0,
+    0,
+    0,
+    8,
+    0,
+    4,
+    0,
+    4,
+    1,
+    5,
+    1,
+    4,
+    6,
+    8,
+    2,
+    4,
+    15,
+    3,
+    1,
+    0,
+    3,
+    7,
+    0,
+    15,
+    1,
+    3,
+    1,
+    21,
+    15,
+    3,
+    0,
+    4,
+    12,
+    1,
+    7,
+    1,
+    5,
+    3,
+    0,
+    2,
+    3,
+    11,
+    6,
+    10,
+    3,
+    0,
+    4,
+    8,
+    3,
+    10,
+    1,
+    0,
+    4,
+    0,
+    12,
+    26,
+    3,
+    0,
+    1,
+    8,
+    1,
+    3,
+    1,
+    4,
+    2,
+    0,
+    2,
+    6,
+    5,
+    9,
+    1,
+    3,
+    6,
+    0,
+    65,
+    3,
+    7,
+    2,
+    0,
+    4,
+    1,
+    35,
+    0,
+    5,
+    0,
+    0,
+    6,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    23,
+    11,
+    4,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    1,
+    4,
+    0,
+    3,
+    7,
+    0,
+    1,
+    0,
+    0,
+    0,
+    5,
+    4,
+    4,
+    2,
+    1,
+    8,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    4,
+    0,
+    1,
+    4,
+    1,
+    0,
+    1,
+    1,
+    4,
+    0,
+    2,
+    10,
+    0,
+    11,
+    1,
+    2,
+    5,
+    2,
+    0,
+    0,
+    4,
+    1,
+    0,
+    4,
+    6,
+    6,
+    2,
+    3,
+    2,
+    4,
+    1,
+    1,
+    1,
+    2,
+    0,
+    2,
+    0,
+    0,
+    14,
+    0,
+    2,
+    3,
+    0,
+    6,
+    2,
+    0,
+    0,
+    1,
+    2,
+    3,
+    0,
+    0,
+    2,
+    8,
+    2,
+    0,
+    0,
+    3,
+    1,
+    1,
+    0,
+    0,
+    1,
+    4,
+    0,
+    2,
+    1,
+    20,
+    3,
+    10,
+    8,
+    3,
+    0,
+    16,
+    0,
+    4,
+    0,
+    2,
+    7,
+    3,
+    2,
+    4,
+    4,
+    1,
+    0,
+    4,
+    3,
+    0,
+    1,
+    3,
+    0,
+    0,
+    0,
+    17,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    10,
+    6,
+    15,
+    1,
+    0,
+    0,
+    11,
+    2,
+    0,
+    2,
+    0,
+    6,
+    10,
+    29,
+    8,
+    36,
+    0,
+    7,
+    3,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    1,
+    8,
+    0,
+    5,
+    11,
+    0,
+    2,
+    1,
+    1,
+    1,
+    6,
+    4,
+    0,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    989,
+    13,
+    13,
+    6,
+    6,
+    2,
+    4,
+    19,
+    2,
+    1,
+    0,
+    1,
+    7,
+    0,
+    1,
+    1
+  ],
+  "cases": [
+    {
+      "state": 2,
+      "anchor": 1470,
+      "challengers": [
+        389,
+        988,
+        869,
+        1185
+      ],
+      "marked": [],
+      "winner": 1470
+    },
+    {
+      "state": 5,
+      "anchor": 376,
+      "challengers": [
+        494,
+        605,
+        732,
+        3675
+      ],
+      "marked": [],
+      "winner": 376
+    },
+    {
+      "state": 8,
+      "anchor": 364,
+      "challengers": [
+        465,
+        545,
+        1038,
+        939
+      ],
+      "marked": [],
+      "winner": 364
+    },
+    {
+      "state": 13,
+      "anchor": 267,
+      "challengers": [
+        262,
+        46,
+        259,
+        314
+      ],
+      "marked": [],
+      "winner": 267
+    },
+    {
+      "state": 15,
+      "anchor": 328,
+      "challengers": [
+        46,
+        428,
+        314,
+        614
+      ],
+      "marked": [],
+      "winner": 328
+    },
+    {
+      "state": 19,
+      "anchor": 316,
+      "challengers": [
+        10,
+        312,
+        797,
+        925
+      ],
+      "marked": [],
+      "winner": 316
+    },
+    {
+      "state": 20,
+      "anchor": 283,
+      "challengers": [
+        364,
+        535,
+        564,
+        667
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 21,
+      "anchor": 390,
+      "challengers": [
+        259,
+        699,
+        549,
+        1414
+      ],
+      "marked": [],
+      "winner": 390
+    },
+    {
+      "state": 22,
+      "anchor": 900,
+      "challengers": [
+        376,
+        732,
+        1414,
+        2269
+      ],
+      "marked": [],
+      "winner": 900
+    },
+    {
+      "state": 39,
+      "anchor": 267,
+      "challengers": [
+        44,
+        46,
+        283,
+        264
+      ],
+      "marked": [],
+      "winner": 267
+    },
+    {
+      "state": 40,
+      "anchor": 270,
+      "challengers": [
+        262,
+        259,
+        341,
+        728
+      ],
+      "marked": [],
+      "winner": 270
+    },
+    {
+      "state": 41,
+      "anchor": 291,
+      "challengers": [
+        45,
+        101,
+        301,
+        776
+      ],
+      "marked": [],
+      "winner": 291
+    },
+    {
+      "state": 43,
+      "anchor": 44,
+      "challengers": [
+        46,
+        121,
+        45,
+        101
+      ],
+      "marked": [],
+      "winner": 44
+    },
+    {
+      "state": 44,
+      "anchor": 652,
+      "challengers": [
+        267,
+        350,
+        341,
+        411
+      ],
+      "marked": [],
+      "winner": 652
+    },
+    {
+      "state": 45,
+      "anchor": 434,
+      "challengers": [
+        385,
+        373,
+        488,
+        626
+      ],
+      "marked": [],
+      "winner": 434
+    },
+    {
+      "state": 47,
+      "anchor": 683,
+      "challengers": [
+        346,
+        726,
+        1382,
+        1203
+      ],
+      "marked": [],
+      "winner": 683
+    },
+    {
+      "state": 48,
+      "anchor": 913,
+      "challengers": [
+        46,
+        726,
+        371,
+        359
+      ],
+      "marked": [],
+      "winner": 913
+    },
+    {
+      "state": 50,
+      "anchor": 502,
+      "challengers": [
+        262,
+        323,
+        641,
+        326
+      ],
+      "marked": [],
+      "winner": 502
+    },
+    {
+      "state": 53,
+      "anchor": 312,
+      "challengers": [
+        341,
+        316,
+        342,
+        284
+      ],
+      "marked": [],
+      "winner": 312
+    },
+    {
+      "state": 60,
+      "anchor": 801,
+      "challengers": [
+        262,
+        259,
+        1300,
+        5500
+      ],
+      "marked": [],
+      "winner": 801
+    },
+    {
+      "state": 62,
+      "anchor": 312,
+      "challengers": [
+        10,
+        298,
+        379,
+        1083
+      ],
+      "marked": [],
+      "winner": 312
+    },
+    {
+      "state": 102,
+      "anchor": 290,
+      "challengers": [
+        110,
+        104,
+        450,
+        1003
+      ],
+      "marked": [],
+      "winner": 290
+    },
+    {
+      "state": 103,
+      "anchor": 46,
+      "challengers": [
+        44,
+        405,
+        121,
+        956
+      ],
+      "marked": [],
+      "winner": 46
+    },
+    {
+      "state": 104,
+      "anchor": 342,
+      "challengers": [
+        10,
+        317,
+        316,
+        284
+      ],
+      "marked": [],
+      "winner": 342
+    },
+    {
+      "state": 109,
+      "anchor": 605,
+      "challengers": [
+        336,
+        364,
+        390,
+        392
+      ],
+      "marked": [],
+      "winner": 605
+    },
+    {
+      "state": 111,
+      "anchor": 342,
+      "challengers": [
+        10,
+        284,
+        32,
+        534
+      ],
+      "marked": [],
+      "winner": 342
+    },
+    {
+      "state": 112,
+      "anchor": 364,
+      "challengers": [
+        283,
+        858,
+        667,
+        1333
+      ],
+      "marked": [],
+      "winner": 364
+    },
+    {
+      "state": 125,
+      "anchor": 327,
+      "challengers": [
+        396,
+        1420,
+        3479,
+        6820
+      ],
+      "marked": [],
+      "winner": 327
+    },
+    {
+      "state": 134,
+      "anchor": 1436,
+      "challengers": [
+        575,
+        504,
+        694,
+        1867
+      ],
+      "marked": [],
+      "winner": 1436
+    },
+    {
+      "state": 139,
+      "anchor": 1768,
+      "challengers": [
+        346,
+        726,
+        389,
+        433
+      ],
+      "marked": [],
+      "winner": 1768
+    },
+    {
+      "state": 140,
+      "anchor": 1255,
+      "challengers": [
+        44,
+        346,
+        726,
+        389
+      ],
+      "marked": [],
+      "winner": 1255
+    },
+    {
+      "state": 143,
+      "anchor": 1436,
+      "challengers": [
+        46,
+        364,
+        575,
+        504
+      ],
+      "marked": [],
+      "winner": 1436
+    },
+    {
+      "state": 150,
+      "anchor": 316,
+      "challengers": [
+        10,
+        342,
+        284,
+        32
+      ],
+      "marked": [],
+      "winner": 316
+    },
+    {
+      "state": 151,
+      "anchor": 364,
+      "challengers": [
+        283,
+        325,
+        505,
+        535
+      ],
+      "marked": [],
+      "winner": 364
+    },
+    {
+      "state": 153,
+      "anchor": 390,
+      "challengers": [
+        259,
+        378,
+        422,
+        605
+      ],
+      "marked": [],
+      "winner": 1421
+    },
+    {
+      "state": 155,
+      "anchor": 569,
+      "challengers": [
+        433,
+        641,
+        531,
+        1013
+      ],
+      "marked": [],
+      "winner": 569
+    },
+    {
+      "state": 159,
+      "anchor": 641,
+      "challengers": [
+        433,
+        531,
+        1065,
+        1091
+      ],
+      "marked": [],
+      "winner": 641
+    },
+    {
+      "state": 161,
+      "anchor": 468,
+      "challengers": [
+        346,
+        389,
+        556,
+        433
+      ],
+      "marked": [],
+      "winner": 468
+    },
+    {
+      "state": 162,
+      "anchor": 46,
+      "challengers": [
+        44,
+        267,
+        511,
+        486
+      ],
+      "marked": [],
+      "winner": 46
+    },
+    {
+      "state": 164,
+      "anchor": 283,
+      "challengers": [
+        364,
+        505,
+        406,
+        535
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 165,
+      "anchor": 390,
+      "challengers": [
+        378,
+        661,
+        494,
+        605
+      ],
+      "marked": [],
+      "winner": 390
+    },
+    {
+      "state": 166,
+      "anchor": 494,
+      "challengers": [
+        376,
+        605,
+        1032,
+        732
+      ],
+      "marked": [],
+      "winner": 494
+    },
+    {
+      "state": 168,
+      "anchor": 1032,
+      "challengers": [
+        286,
+        406,
+        545,
+        538
+      ],
+      "marked": [],
+      "winner": 1032
+    },
+    {
+      "state": 171,
+      "anchor": 545,
+      "challengers": [
+        364,
+        821,
+        596,
+        711
+      ],
+      "marked": [],
+      "winner": 545
+    },
+    {
+      "state": 176,
+      "anchor": 415,
+      "challengers": [
+        768,
+        1698,
+        1317,
+        1113
+      ],
+      "marked": [],
+      "winner": 415
+    },
+    {
+      "state": 177,
+      "anchor": 389,
+      "challengers": [
+        556,
+        988,
+        1070,
+        869
+      ],
+      "marked": [],
+      "winner": 389
+    },
+    {
+      "state": 179,
+      "anchor": 283,
+      "challengers": [
+        364,
+        325,
+        385,
+        535
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 181,
+      "anchor": 494,
+      "challengers": [
+        605,
+        1032,
+        779,
+        1705
+      ],
+      "marked": [],
+      "winner": 494
+    },
+    {
+      "state": 184,
+      "anchor": 1038,
+      "challengers": [
+        364,
+        545,
+        821,
+        596
+      ],
+      "marked": [],
+      "winner": 1038
+    },
+    {
+      "state": 191,
+      "anchor": 283,
+      "challengers": [
+        364,
+        505,
+        424,
+        406
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 193,
+      "anchor": 494,
+      "challengers": [
+        605,
+        1032,
+        779,
+        2139
+      ],
+      "marked": [],
+      "winner": 494
+    },
+    {
+      "state": 201,
+      "anchor": 342,
+      "challengers": [
+        10,
+        284,
+        32,
+        534
+      ],
+      "marked": [],
+      "winner": 342
+    },
+    {
+      "state": 202,
+      "anchor": 283,
+      "challengers": [
+        364,
+        505,
+        424,
+        406
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 204,
+      "anchor": 494,
+      "challengers": [
+        1032,
+        779,
+        2139,
+        3675
+      ],
+      "marked": [],
+      "winner": 494
+    },
+    {
+      "state": 207,
+      "anchor": 1038,
+      "challengers": [
+        364,
+        545,
+        858,
+        821
+      ],
+      "marked": [],
+      "winner": 1038
+    },
+    {
+      "state": 214,
+      "anchor": 560,
+      "challengers": [
+        346,
+        376,
+        557,
+        730
+      ],
+      "marked": [],
+      "winner": 560
+    },
+    {
+      "state": 216,
+      "anchor": 733,
+      "challengers": [
+        286,
+        378,
+        467,
+        971
+      ],
+      "marked": [],
+      "winner": 733
+    },
+    {
+      "state": 220,
+      "anchor": 583,
+      "challengers": [
+        283,
+        385,
+        121,
+        282
+      ],
+      "marked": [],
+      "winner": 583
+    },
+    {
+      "state": 222,
+      "anchor": 390,
+      "challengers": [
+        262,
+        259,
+        378,
+        605
+      ],
+      "marked": [],
+      "winner": 390
+    },
+    {
+      "state": 223,
+      "anchor": 732,
+      "challengers": [
+        376,
+        605,
+        900,
+        914
+      ],
+      "marked": [],
+      "winner": 732
+    },
+    {
+      "state": 229,
+      "anchor": 614,
+      "challengers": [
+        267,
+        46,
+        365,
+        1649
+      ],
+      "marked": [],
+      "winner": 614
+    },
+    {
+      "state": 231,
+      "anchor": 931,
+      "challengers": [
+        346,
+        907,
+        703,
+        1081
+      ],
+      "marked": [],
+      "winner": 931
+    },
+    {
+      "state": 236,
+      "anchor": 733,
+      "challengers": [
+        376,
+        1402,
+        762,
+        732
+      ],
+      "marked": [],
+      "winner": 733
+    },
+    {
+      "state": 239,
+      "anchor": 3229,
+      "challengers": [
+        283,
+        465,
+        821,
+        1038
+      ],
+      "marked": [],
+      "winner": 3229
+    },
+    {
+      "state": 249,
+      "anchor": 282,
+      "challengers": [
+        299,
+        290,
+        450,
+        640
+      ],
+      "marked": [],
+      "winner": 282
+    },
+    {
+      "state": 250,
+      "anchor": 385,
+      "challengers": [
+        381,
+        121,
+        838,
+        583
+      ],
+      "marked": [],
+      "winner": 385
+    },
+    {
+      "state": 251,
+      "anchor": 388,
+      "challengers": [
+        346,
+        359,
+        737,
+        1119
+      ],
+      "marked": [],
+      "winner": 388
+    },
+    {
+      "state": 253,
+      "anchor": 486,
+      "challengers": [
+        266,
+        314,
+        701,
+        702
+      ],
+      "marked": [],
+      "winner": 486
+    },
+    {
+      "state": 260,
+      "anchor": 374,
+      "challengers": [
+        262,
+        477,
+        763,
+        577
+      ],
+      "marked": [],
+      "winner": 374
+    },
+    {
+      "state": 261,
+      "anchor": 282,
+      "challengers": [
+        299,
+        450,
+        640,
+        659
+      ],
+      "marked": [],
+      "winner": 282
+    },
+    {
+      "state": 267,
+      "anchor": 1107,
+      "challengers": [
+        1084,
+        73,
+        83,
+        1520
+      ],
+      "marked": [],
+      "winner": 1107
+    },
+    {
+      "state": 279,
+      "anchor": 350,
+      "challengers": [
+        267,
+        309,
+        383,
+        341
+      ],
+      "marked": [
+        0
+      ],
+      "winner": 267
+    },
+    {
+      "state": 280,
+      "anchor": 323,
+      "challengers": [
+        259,
+        428,
+        728,
+        1752
+      ],
+      "marked": [],
+      "winner": 323
+    },
+    {
+      "state": 285,
+      "anchor": 262,
+      "challengers": [
+        339,
+        726,
+        471,
+        7768
+      ],
+      "marked": [],
+      "winner": 262
+    },
+    {
+      "state": 286,
+      "anchor": 1288,
+      "challengers": [
+        389,
+        556,
+        1238,
+        1070
+      ],
+      "marked": [],
+      "winner": 1288
+    },
+    {
+      "state": 289,
+      "anchor": 34,
+      "challengers": [
+        76,
+        83,
+        77,
+        84
+      ],
+      "marked": [],
+      "winner": 34
+    },
+    {
+      "state": 290,
+      "anchor": 731,
+      "challengers": [
+        1084,
+        73,
+        910,
+        4640
+      ],
+      "marked": [],
+      "winner": 731
+    },
+    {
+      "state": 292,
+      "anchor": 309,
+      "challengers": [
+        383,
+        350,
+        341,
+        770
+      ],
+      "marked": [],
+      "winner": 309
+    },
+    {
+      "state": 300,
+      "anchor": 76,
+      "challengers": [
+        34,
+        256,
+        415,
+        734
+      ],
+      "marked": [],
+      "winner": 76
+    },
+    {
+      "state": 303,
+      "anchor": 262,
+      "challengers": [
+        339,
+        336,
+        407,
+        379
+      ],
+      "marked": [],
+      "winner": 262
+    },
+    {
+      "state": 307,
+      "anchor": 1636,
+      "challengers": [
+        325,
+        564,
+        474,
+        709
+      ],
+      "marked": [],
+      "winner": 1636
+    },
+    {
+      "state": 317,
+      "anchor": 383,
+      "challengers": [
+        44,
+        46,
+        33,
+        457
+      ],
+      "marked": [],
+      "winner": 383
+    },
+    {
+      "state": 323,
+      "anchor": 1330,
+      "challengers": [
+        346,
+        389,
+        556,
+        546
+      ],
+      "marked": [],
+      "winner": 3482
+    },
+    {
+      "state": 327,
+      "anchor": 73,
+      "challengers": [
+        39,
+        1022,
+        1168,
+        1107
+      ],
+      "marked": [],
+      "winner": 73
+    },
+    {
+      "state": 328,
+      "anchor": 283,
+      "challengers": [
+        364,
+        406,
+        694,
+        1307
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 334,
+      "anchor": 341,
+      "challengers": [
+        267,
+        309,
+        392,
+        634
+      ],
+      "marked": [],
+      "winner": 341
+    },
+    {
+      "state": 335,
+      "anchor": 283,
+      "challengers": [
+        364,
+        454,
+        406,
+        884
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 336,
+      "anchor": 390,
+      "challengers": [
+        378,
+        1508,
+        900,
+        2031
+      ],
+      "marked": [],
+      "winner": 390
+    },
+    {
+      "state": 341,
+      "anchor": 341,
+      "challengers": [
+        10,
+        627,
+        1126,
+        1365
+      ],
+      "marked": [],
+      "winner": 341
+    },
+    {
+      "state": 342,
+      "anchor": 283,
+      "challengers": [
+        364,
+        406,
+        667,
+        743
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 347,
+      "anchor": 386,
+      "challengers": [
+        44,
+        267,
+        46,
+        33
+      ],
+      "marked": [],
+      "winner": 386
+    },
+    {
+      "state": 352,
+      "anchor": 1062,
+      "challengers": [
+        794,
+        1421,
+        1220,
+        1375
+      ],
+      "marked": [],
+      "winner": 1062
+    },
+    {
+      "state": 354,
+      "anchor": 10,
+      "challengers": [
+        341,
+        627,
+        1126,
+        1365
+      ],
+      "marked": [],
+      "winner": 10
+    },
+    {
+      "state": 356,
+      "anchor": 434,
+      "challengers": [
+        385,
+        631,
+        1631,
+        3671
+      ],
+      "marked": [],
+      "winner": 434
+    },
+    {
+      "state": 358,
+      "anchor": 3052,
+      "challengers": [
+        378,
+        557,
+        844,
+        1642
+      ],
+      "marked": [],
+      "winner": 3052
+    },
+    {
+      "state": 360,
+      "anchor": 350,
+      "challengers": [
+        262,
+        309,
+        341,
+        411
+      ],
+      "marked": [],
+      "winner": 350
+    },
+    {
+      "state": 361,
+      "anchor": 467,
+      "challengers": [
+        502,
+        631,
+        962,
+        1631
+      ],
+      "marked": [],
+      "winner": 467
+    },
+    {
+      "state": 362,
+      "anchor": 373,
+      "challengers": [
+        502,
+        531,
+        749,
+        568
+      ],
+      "marked": [],
+      "winner": 373
+    },
+    {
+      "state": 364,
+      "anchor": 46,
+      "challengers": [
+        44,
+        33,
+        414,
+        400
+      ],
+      "marked": [],
+      "winner": 46
+    },
+    {
+      "state": 365,
+      "anchor": 429,
+      "challengers": [
+        341,
+        534,
+        870,
+        1274
+      ],
+      "marked": [],
+      "winner": 429
+    },
+    {
+      "state": 370,
+      "anchor": 1617,
+      "challengers": [
+        350,
+        467,
+        434,
+        631
+      ],
+      "marked": [],
+      "winner": 662
+    },
+    {
+      "state": 372,
+      "anchor": 5547,
+      "challengers": [
+        115,
+        121,
+        351,
+        116
+      ],
+      "marked": [],
+      "winner": 5547
+    },
+    {
+      "state": 376,
+      "anchor": 112,
+      "challengers": [
+        121,
+        351,
+        116,
+        73
+      ],
+      "marked": [],
+      "winner": 112
+    },
+    {
+      "state": 377,
+      "anchor": 5930,
+      "challengers": [
+        299,
+        39,
+        111,
+        271
+      ],
+      "marked": [],
+      "winner": 5930
+    },
+    {
+      "state": 380,
+      "anchor": 111,
+      "challengers": [
+        97,
+        372,
+        306,
+        305
+      ],
+      "marked": [],
+      "winner": 111
+    },
+    {
+      "state": 381,
+      "anchor": 303,
+      "challengers": [
+        283,
+        574,
+        101,
+        100
+      ],
+      "marked": [],
+      "winner": 303
+    },
+    {
+      "state": 383,
+      "anchor": 390,
+      "challengers": [
+        378,
+        732,
+        1220,
+        2070
+      ],
+      "marked": [],
+      "winner": 390
+    },
+    {
+      "state": 385,
+      "anchor": 267,
+      "challengers": [
+        44,
+        46,
+        266,
+        383
+      ],
+      "marked": [],
+      "winner": 267
+    },
+    {
+      "state": 390,
+      "anchor": 743,
+      "challengers": [
+        467,
+        631,
+        884,
+        860
+      ],
+      "marked": [],
+      "winner": 743
+    },
+    {
+      "state": 391,
+      "anchor": 259,
+      "challengers": [
+        262,
+        1269,
+        1508,
+        1132
+      ],
+      "marked": [],
+      "winner": 259
+    },
+    {
+      "state": 392,
+      "anchor": 378,
+      "challengers": [
+        346,
+        557,
+        1684,
+        844
+      ],
+      "marked": [],
+      "winner": 378
+    },
+    {
+      "state": 395,
+      "anchor": 46,
+      "challengers": [
+        2960,
+        5930,
+        5430,
+        5463
+      ],
+      "marked": [],
+      "winner": 46
+    },
+    {
+      "state": 396,
+      "anchor": 341,
+      "challengers": [
+        10,
+        316,
+        284,
+        32
+      ],
+      "marked": [],
+      "winner": 341
+    },
+    {
+      "state": 398,
+      "anchor": 912,
+      "challengers": [
+        433,
+        373,
+        326,
+        531
+      ],
+      "marked": [],
+      "winner": 912
+    },
+    {
+      "state": 401,
+      "anchor": 3052,
+      "challengers": [
+        346,
+        844,
+        1654,
+        1497
+      ],
+      "marked": [],
+      "winner": 3052
+    },
+    {
+      "state": 403,
+      "anchor": 112,
+      "challengers": [
+        115,
+        121,
+        116,
+        109
+      ],
+      "marked": [],
+      "winner": 112
+    },
+    {
+      "state": 404,
+      "anchor": 5930,
+      "challengers": [
+        299,
+        39,
+        111,
+        303
+      ],
+      "marked": [],
+      "winner": 5930
+    },
+    {
+      "state": 408,
+      "anchor": 303,
+      "challengers": [
+        283,
+        564,
+        574,
+        111
+      ],
+      "marked": [],
+      "winner": 303
+    },
+    {
+      "state": 412,
+      "anchor": 267,
+      "challengers": [
+        44,
+        46,
+        383,
+        33
+      ],
+      "marked": [],
+      "winner": 267
+    },
+    {
+      "state": 416,
+      "anchor": 73,
+      "challengers": [
+        121,
+        731,
+        1107,
+        4983
+      ],
+      "marked": [],
+      "winner": 73
+    },
+    {
+      "state": 417,
+      "anchor": 631,
+      "challengers": [
+        884,
+        369,
+        1960,
+        1654
+      ],
+      "marked": [],
+      "winner": 631
+    },
+    {
+      "state": 418,
+      "anchor": 912,
+      "challengers": [
+        433,
+        373,
+        326,
+        708
+      ],
+      "marked": [],
+      "winner": 912
+    },
+    {
+      "state": 421,
+      "anchor": 44,
+      "challengers": [
+        267,
+        46,
+        371,
+        299
+      ],
+      "marked": [],
+      "winner": 44
+    },
+    {
+      "state": 423,
+      "anchor": 1288,
+      "challengers": [
+        346,
+        560,
+        725,
+        1384
+      ],
+      "marked": [],
+      "winner": 1288
+    },
+    {
+      "state": 425,
+      "anchor": 262,
+      "challengers": [
+        259,
+        339,
+        336,
+        701
+      ],
+      "marked": [],
+      "winner": 262
+    },
+    {
+      "state": 428,
+      "anchor": 10,
+      "challengers": [
+        317,
+        316,
+        284,
+        429
+      ],
+      "marked": [],
+      "winner": 10
+    },
+    {
+      "state": 430,
+      "anchor": 1107,
+      "challengers": [
+        768,
+        1084,
+        1022,
+        73
+      ],
+      "marked": [],
+      "winner": 1107
+    },
+    {
+      "state": 432,
+      "anchor": 625,
+      "challengers": [
+        262,
+        259,
+        309,
+        383
+      ],
+      "marked": [],
+      "winner": 625
+    },
+    {
+      "state": 435,
+      "anchor": 262,
+      "challengers": [
+        286,
+        392,
+        538,
+        436
+      ],
+      "marked": [],
+      "winner": 262
+    },
+    {
+      "state": 444,
+      "anchor": 298,
+      "challengers": [
+        416,
+        340,
+        407,
+        552
+      ],
+      "marked": [],
+      "winner": 298
+    },
+    {
+      "state": 445,
+      "anchor": 307,
+      "challengers": [
+        299,
+        121,
+        282,
+        97
+      ],
+      "marked": [],
+      "winner": 307
+    },
+    {
+      "state": 446,
+      "anchor": 116,
+      "challengers": [
+        46,
+        639,
+        121,
+        583
+      ],
+      "marked": [],
+      "winner": 116
+    },
+    {
+      "state": 454,
+      "anchor": 73,
+      "challengers": [
+        1022,
+        540,
+        2558,
+        1641
+      ],
+      "marked": [],
+      "winner": 73
+    },
+    {
+      "state": 457,
+      "anchor": 932,
+      "challengers": [
+        346,
+        378,
+        389,
+        417
+      ],
+      "marked": [],
+      "winner": 932
+    },
+    {
+      "state": 463,
+      "anchor": 350,
+      "challengers": [
+        259,
+        625,
+        628,
+        932
+      ],
+      "marked": [],
+      "winner": 350
+    },
+    {
+      "state": 464,
+      "anchor": 872,
+      "challengers": [
+        376,
+        736,
+        1318,
+        3586
+      ],
+      "marked": [],
+      "winner": 872
+    },
+    {
+      "state": 465,
+      "anchor": 267,
+      "challengers": [
+        46,
+        378,
+        400,
+        891
+      ],
+      "marked": [],
+      "winner": 267
+    },
+    {
+      "state": 468,
+      "anchor": 1177,
+      "challengers": [
+        341,
+        534,
+        627,
+        1643
+      ],
+      "marked": [],
+      "winner": 1177
+    },
+    {
+      "state": 482,
+      "anchor": 262,
+      "challengers": [
+        325,
+        407,
+        284,
+        361
+      ],
+      "marked": [],
+      "winner": 262
+    },
+    {
+      "state": 485,
+      "anchor": 389,
+      "challengers": [
+        1070,
+        869,
+        1847,
+        4704
+      ],
+      "marked": [],
+      "winner": 389
+    },
+    {
+      "state": 490,
+      "anchor": 383,
+      "challengers": [
+        44,
+        267,
+        46,
+        266
+      ],
+      "marked": [],
+      "winner": 383
+    },
+    {
+      "state": 493,
+      "anchor": 266,
+      "challengers": [
+        267,
+        511,
+        486,
+        365
+      ],
+      "marked": [],
+      "winner": 266
+    },
+    {
+      "state": 495,
+      "anchor": 1157,
+      "challengers": [
+        556,
+        895,
+        931,
+        2528
+      ],
+      "marked": [],
+      "winner": 1157
+    },
+    {
+      "state": 498,
+      "anchor": 582,
+      "challengers": [
+        262,
+        259,
+        336,
+        486
+      ],
+      "marked": [],
+      "winner": 582
+    },
+    {
+      "state": 502,
+      "anchor": 342,
+      "challengers": [
+        10,
+        32,
+        534,
+        924
+      ],
+      "marked": [],
+      "winner": 342
+    },
+    {
+      "state": 505,
+      "anchor": 346,
+      "challengers": [
+        560,
+        1336,
+        1711,
+        1787
+      ],
+      "marked": [],
+      "winner": 346
+    },
+    {
+      "state": 506,
+      "anchor": 44,
+      "challengers": [
+        615,
+        1908,
+        1336,
+        1711
+      ],
+      "marked": [],
+      "winner": 44
+    },
+    {
+      "state": 507,
+      "anchor": 3699,
+      "challengers": [
+        666,
+        1081,
+        1289,
+        1034
+      ],
+      "marked": [],
+      "winner": 3699
+    },
+    {
+      "state": 511,
+      "anchor": 283,
+      "challengers": [
+        607,
+        1568,
+        1053,
+        906
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 520,
+      "anchor": 283,
+      "challengers": [
+        267,
+        364,
+        325,
+        385
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 525,
+      "anchor": 596,
+      "challengers": [
+        364,
+        545,
+        1568,
+        1038
+      ],
+      "marked": [],
+      "winner": 596
+    },
+    {
+      "state": 535,
+      "anchor": 1487,
+      "challengers": [
+        283,
+        607,
+        1568,
+        596
+      ],
+      "marked": [],
+      "winner": 1487
+    },
+    {
+      "state": 545,
+      "anchor": 32,
+      "challengers": [
+        10,
+        342,
+        534,
+        924
+      ],
+      "marked": [],
+      "winner": 32
+    },
+    {
+      "state": 549,
+      "anchor": 342,
+      "challengers": [
+        10,
+        341,
+        316,
+        284
+      ],
+      "marked": [],
+      "winner": 342
+    },
+    {
+      "state": 551,
+      "anchor": 390,
+      "challengers": [
+        259,
+        804,
+        378,
+        422
+      ],
+      "marked": [],
+      "winner": 390
+    },
+    {
+      "state": 552,
+      "anchor": 732,
+      "challengers": [
+        376,
+        494,
+        605,
+        1032
+      ],
+      "marked": [],
+      "winner": 732
+    },
+    {
+      "state": 555,
+      "anchor": 545,
+      "challengers": [
+        283,
+        364,
+        804,
+        465
+      ],
+      "marked": [],
+      "winner": 545
+    },
+    {
+      "state": 557,
+      "anchor": 1074,
+      "challengers": [
+        641,
+        729,
+        723,
+        1343
+      ],
+      "marked": [],
+      "winner": 1074
+    },
+    {
+      "state": 560,
+      "anchor": 1317,
+      "challengers": [
+        34,
+        415,
+        768,
+        65
+      ],
+      "marked": [],
+      "winner": 1560
+    },
+    {
+      "state": 563,
+      "anchor": 266,
+      "challengers": [
+        267,
+        314,
+        878,
+        702
+      ],
+      "marked": [],
+      "winner": 266
+    },
+    {
+      "state": 564,
+      "anchor": 433,
+      "challengers": [
+        262,
+        336,
+        548,
+        4325
+      ],
+      "marked": [],
+      "winner": 433
+    },
+    {
+      "state": 567,
+      "anchor": 342,
+      "challengers": [
+        10,
+        317,
+        1196,
+        2430
+      ],
+      "marked": [],
+      "winner": 342
+    },
+    {
+      "state": 575,
+      "anchor": 363,
+      "challengers": [
+        309,
+        350,
+        341,
+        634
+      ],
+      "marked": [],
+      "winner": 363
+    },
+    {
+      "state": 584,
+      "anchor": 1351,
+      "challengers": [
+        256,
+        415,
+        768,
+        734
+      ],
+      "marked": [],
+      "winner": 1351
+    },
+    {
+      "state": 585,
+      "anchor": 44,
+      "challengers": [
+        262,
+        336,
+        360,
+        392
+      ],
+      "marked": [],
+      "winner": 44
+    },
+    {
+      "state": 586,
+      "anchor": 360,
+      "challengers": [
+        262,
+        328,
+        336,
+        392
+      ],
+      "marked": [],
+      "winner": 360
+    },
+    {
+      "state": 590,
+      "anchor": 1106,
+      "challengers": [
+        346,
+        546,
+        988,
+        523
+      ],
+      "marked": [],
+      "winner": 1106
+    },
+    {
+      "state": 595,
+      "anchor": 44,
+      "challengers": [
+        726,
+        441,
+        666,
+        907
+      ],
+      "marked": [],
+      "winner": 44
+    },
+    {
+      "state": 596,
+      "anchor": 546,
+      "challengers": [
+        857,
+        666,
+        907,
+        899
+      ],
+      "marked": [],
+      "winner": 546
+    },
+    {
+      "state": 597,
+      "anchor": 44,
+      "challengers": [
+        267,
+        726,
+        441,
+        666
+      ],
+      "marked": [],
+      "winner": 44
+    },
+    {
+      "state": 598,
+      "anchor": 546,
+      "challengers": [
+        267,
+        899,
+        1485,
+        2256
+      ],
+      "marked": [],
+      "winner": 546
+    },
+    {
+      "state": 599,
+      "anchor": 1296,
+      "challengers": [
+        44,
+        267,
+        726,
+        441
+      ],
+      "marked": [],
+      "winner": 1296
+    },
+    {
+      "state": 601,
+      "anchor": 10,
+      "challengers": [
+        312,
+        32,
+        429,
+        5087
+      ],
+      "marked": [],
+      "winner": 10
+    },
+    {
+      "state": 607,
+      "anchor": 360,
+      "challengers": [
+        262,
+        336,
+        392,
+        7768
+      ],
+      "marked": [],
+      "winner": 360
+    },
+    {
+      "state": 612,
+      "anchor": 316,
+      "challengers": [
+        284,
+        312,
+        534,
+        870
+      ],
+      "marked": [],
+      "winner": 316
+    },
+    {
+      "state": 614,
+      "anchor": 378,
+      "challengers": [
+        262,
+        259,
+        390,
+        1082
+      ],
+      "marked": [],
+      "winner": 378
+    },
+    {
+      "state": 615,
+      "anchor": 900,
+      "challengers": [
+        376,
+        794,
+        1032,
+        1062
+      ],
+      "marked": [],
+      "winner": 900
+    },
+    {
+      "state": 621,
+      "anchor": 283,
+      "challengers": [
+        364,
+        325,
+        406,
+        564
+      ],
+      "marked": [],
+      "winner": 283
+    },
+    {
+      "state": 622,
+      "anchor": 378,
+      "challengers": [
+        390,
+        376,
+        900,
+        1414
+      ],
+      "marked": [],
+      "winner": 378
+    },
+    {
+      "state": 630,
+      "anchor": 296,
+      "challengers": [
+        262,
+        259,
+        428,
+        339
+      ],
+      "marked": [],
+      "winner": 296
+    },
+    {
+      "state": 631,
+      "anchor": 357,
+      "challengers": [
+        110,
+        372,
+        305,
+        322
+      ],
+      "marked": [],
+      "winner": 357
+    },
+    {
+      "state": 632,
+      "anchor": 521,
+      "challengers": [
+        44,
+        364,
+        264,
+        97
+      ],
+      "marked": [],
+      "winner": 521
+    },
+    {
+      "state": 633,
+      "anchor": 46,
+      "challengers": [
+        262,
+        44,
+        115,
+        492
+      ],
+      "marked": [],
+      "winner": 46
+    },
+    {
+      "state": 634,
+      "anchor": 312,
+      "challengers": [
+        341,
+        374,
+        594,
+        270
+      ],
+      "marked": [],
+      "winner": 312
+    },
+    {
+      "state": 636,
+      "anchor": 378,
+      "challengers": [
+        262,
+        428,
+        390,
+        704
+      ],
+      "marked": [],
+      "winner": 378
+    },
+    {
+      "state": 637,
+      "anchor": 376,
+      "challengers": [
+        557,
+        730,
+        844,
+        971
+      ],
+      "marked": [],
+      "winner": 376
+    },
+    {
+      "state": 642,
+      "anchor": 1165,
+      "challengers": [
+        867,
+        3161,
+        2638,
+        4447
+      ],
+      "marked": [],
+      "winner": 1165
+    }
+  ]
+}

@@ -1,0 +1,820 @@
+{
+  "matched_runs_reconstructed": 200,
+  "canonical_prefixes": 2,
+  "primary_multitoken_blocks": 31,
+  "absent_as_one_span": 21,
+  "accepted_beyond_one_span": 89,
+  "scores": [
+    {
+      "case": 0,
+      "name": "us_state_capitals",
+      "generated": "Phoenix/Arizona\nHartford/Connecticut\nHonolulu/Hawaii\nDes Moines/Iowa\nAugusta/Maine\nSaint Paul/Minnesota\nLin",
+      "canonical": "Phoenix/Arizona\nHartford/Connecticut\nHonolulu/Hawaii\nDes Moines/Iowa\nAugusta/Maine\nSaint Paul/Minnesota\nLincoln/Nebraska\nSanta Fe/New Mexico\nColumbus/Ohio\nProvidence/Rhode Island",
+      "exact_prefix": true
+    },
+    {
+      "case": 1,
+      "name": "flights_airport",
+      "generated": "ABQ:IAD:365\nATL:BUF:3578\nATL:SWF:1617\nBGM",
+      "canonical": "IAD:365\nBUF:3578\nSWF:1617\nDTW:728\nCMH:916\nDFW:2311\nBTV:613\nSFO:1427\nFLL:683\nEWR:2289",
+      "exact_prefix": false
+    },
+    {
+      "case": 2,
+      "name": "wheat",
+      "generated": "1570\t5.05\n1595\t5.54\n1620\t6.01\n16",
+      "canonical": "5.05 (1570)\n5.54 (1595)\n6.01 (1620)\n6.45 (1645)\n6.9 (1670)\n8.5 (1695)\n12.5 (1720)\n14.5 (1745)\n18.5 (1770)\n27.5 (1795)",
+      "exact_prefix": false
+    },
+    {
+      "case": 3,
+      "name": "global_temp",
+      "generated": "1899;-0.17;1906;-0.22;1913;-0.34;19",
+      "canonical": "1899=-0.17; 1906=-0.22; 1913=-0.34; 1920=-0.27; 1927=-0.22; 1934=-0.12; 1941=0.18; 1948=-0.11; 1955=-0.14; 1962=0.03",
+      "exact_prefix": false
+    },
+    {
+      "case": 4,
+      "name": "penguins",
+      "generated": "Biscoe 3200 Biscoe\nBiscoe 4050 Biscoe\nTorgersen 4000",
+      "canonical": "3200 Biscoe\n4050 Biscoe\n4000 Torgersen\n3550 Biscoe\n3500 Torgersen\n3950 Dream\n4300 Dream\n4050 Dream\n5850 Biscoe\n5700 Biscoe",
+      "exact_prefix": false
+    },
+    {
+      "case": 5,
+      "name": "iowa_electricity",
+      "generated": "2006-01-01\tFossil Fuels\t37014\n2009-01-01\tF",
+      "canonical": "2006-01-01\t37014\n2009-01-01\t38620\n2012-01-01\t37379\n2015-01-01\t32319\n2001-01-01\t3853\n2004-01-01\t4929\n2007-01-01\t4519\n2010-01-01\t4451\n2013-01-01\t5321\n2016-01-01\t4703",
+      "exact_prefix": false
+    },
+    {
+      "case": 6,
+      "name": "obesity",
+      "generated": "6,0.151,CA,12,0.172,FL,17,0.167,IL,",
+      "canonical": "CA,0.151\nFL,0.172\nIL,0.167\nKY,0.169\nMA,0.117\nMO,0.189\nNH,0.151\nNC,0.169\nOR,0.152\nSD,0.139",
+      "exact_prefix": false
+    },
+    {
+      "case": 7,
+      "name": "seattle_weather",
+      "generated": "weather: drizzle, wind: 1.8\nweather: rain, wind: 2.8\nweather: rain, wind: 2.",
+      "canonical": "drizzle: 1.8\nrain: 2.8\nrain: 2.1\nrain: 5.0\nrain: 5.3\nrain: 2.1\nrain: 3.0\nrain: 4.2\nsun: 4.6\nsun: 5.1",
+      "exact_prefix": false
+    },
+    {
+      "case": 8,
+      "name": "us_employment",
+      "generated": "[113884,135762,114814,136882,115",
+      "canonical": "[113884,114814,115878,115921,113759,108446,107250,108335,109788,111558]",
+      "exact_prefix": false
+    },
+    {
+      "case": 9,
+      "name": "population_engineers_hurricanes",
+      "generated": "California 39250017 (California)\nDistrict of Columbia 681170 (District of Columbia)\nIdaho 1",
+      "canonical": "39250017 (California)\n681170 (District of Columbia)\n1683140 (Idaho)\n2907289 (Kansas)\n6016447 (Maryland)\n2988726 (Mississippi)\n2940058 (Nevada)\n19745289 (New York)\n3923561 (Oklahoma)\n4961119 (South Carolina)",
+      "exact_prefix": false
+    },
+    {
+      "case": 10,
+      "name": "bird_migration",
+      "generated": "-58.9085,-30.3569\n-101.9333,51.12",
+      "canonical": "-30.3569,-58.9085\n51.1219,-101.9333\n46.7501,-81.6989\n-30.9779,-58.0053\n47.7499,-67.4525\n18.4517,-72.7905\n7.1329,-73.4862\n60.1802,-92.1351\n11.3521,-70.481\n38.4345,-83.2038",
+      "exact_prefix": false
+    },
+    {
+      "case": 11,
+      "name": "unemployment_across_industries",
+      "generated": "Government: 645\nMining and Extraction: 10\nConstruction: 586\nManufacturing: 1007\nTransport",
+      "canonical": "Government: 645\nMining and Extraction: 10\nConstruction: 586\nManufacturing: 1007\nTransportation and Utilities: 231\nInformation: 211\nFinance: 290\nBusiness services: 791\nEducation and Health: 792\nOther: 167",
+      "exact_prefix": true
+    }
+  ],
+  "rows": [
+    {
+      "case": 0,
+      "name": "us_state_capitals",
+      "calls": 9,
+      "accepted": 23,
+      "proposed": 29,
+      "transfer_calls": 5,
+      "transfer_accepted": 23,
+      "transfer_proposed": 29,
+      "trace": [
+        {
+          "offset": 4,
+          "draft": [
+            39,
+            471,
+            8187,
+            14,
+            14611,
+            27306,
+            198
+          ],
+          "accepted": 7,
+          "literal_max": 1,
+          "accepted_text": "Hartford/Connecticut\n"
+        },
+        {
+          "offset": 12,
+          "draft": [
+            72046,
+            23354,
+            70954,
+            198,
+            4896,
+            77058,
+            38151
+          ],
+          "accepted": 7,
+          "literal_max": 0,
+          "accepted_text": "olulu/Hawaii\nDes Moines/I"
+        },
+        {
+          "offset": 20,
+          "draft": [
+            198,
+            4896,
+            77058,
+            65241,
+            68,
+            198,
+            4896
+          ],
+          "accepted": 1,
+          "literal_max": 1,
+          "accepted_text": "\n"
+        },
+        {
+          "offset": 22,
+          "draft": [
+            64,
+            65241,
+            68,
+            198,
+            56375,
+            6898,
+            14
+          ],
+          "accepted": 7,
+          "literal_max": 0,
+          "accepted_text": "a/Maine\nSaint Paul/"
+        },
+        {
+          "offset": 30,
+          "draft": [
+            198
+          ],
+          "accepted": 1,
+          "literal_max": 1,
+          "accepted_text": "\n"
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "name": "flights_airport",
+      "calls": 12,
+      "accepted": 20,
+      "proposed": 22,
+      "transfer_calls": 3,
+      "transfer_accepted": 19,
+      "transfer_proposed": 20,
+      "trace": [
+        {
+          "offset": 9,
+          "draft": [
+            828,
+            43,
+            25,
+            43831,
+            25,
+            18,
+            20
+          ],
+          "accepted": 7,
+          "literal_max": 2,
+          "accepted_text": "ATL:BUF:35"
+        },
+        {
+          "offset": 17,
+          "draft": [
+            23,
+            198,
+            828,
+            43,
+            25,
+            16844,
+            37
+          ],
+          "accepted": 7,
+          "literal_max": 4,
+          "accepted_text": "8\nATL:SWF"
+        },
+        {
+          "offset": 25,
+          "draft": [
+            16,
+            21,
+            16,
+            22,
+            198,
+            828
+          ],
+          "accepted": 5,
+          "literal_max": 5,
+          "accepted_text": "1617\n"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "name": "wheat",
+      "calls": 10,
+      "accepted": 22,
+      "proposed": 26,
+      "transfer_calls": 3,
+      "transfer_accepted": 17,
+      "transfer_proposed": 17,
+      "trace": [
+        {
+          "offset": 12,
+          "draft": [
+            24,
+            20,
+            197,
+            20,
+            13,
+            20,
+            19
+          ],
+          "accepted": 7,
+          "literal_max": 4,
+          "accepted_text": "95\t5.54"
+        },
+        {
+          "offset": 20,
+          "draft": [
+            16,
+            21,
+            17,
+            15,
+            197,
+            21,
+            13
+          ],
+          "accepted": 7,
+          "literal_max": 5,
+          "accepted_text": "1620\t6."
+        },
+        {
+          "offset": 28,
+          "draft": [
+            16,
+            198,
+            16
+          ],
+          "accepted": 3,
+          "literal_max": 3,
+          "accepted_text": "1\n1"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "name": "global_temp",
+      "calls": 16,
+      "accepted": 16,
+      "proposed": 26,
+      "transfer_calls": 2,
+      "transfer_accepted": 14,
+      "transfer_proposed": 14,
+      "trace": [
+        {
+          "offset": 15,
+          "draft": [
+            15,
+            13,
+            17,
+            17,
+            26,
+            16,
+            24
+          ],
+          "accepted": 7,
+          "literal_max": 4,
+          "accepted_text": "0.22;19"
+        },
+        {
+          "offset": 23,
+          "draft": [
+            18,
+            54433,
+            15,
+            13,
+            18,
+            19,
+            26
+          ],
+          "accepted": 7,
+          "literal_max": 1,
+          "accepted_text": "3;-0.34;"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "name": "penguins",
+      "calls": 16,
+      "accepted": 16,
+      "proposed": 24,
+      "transfer_calls": 2,
+      "transfer_accepted": 11,
+      "transfer_proposed": 14,
+      "trace": [
+        {
+          "offset": 12,
+          "draft": [
+            33,
+            9464,
+            68,
+            220,
+            19,
+            15,
+            20
+          ],
+          "accepted": 7,
+          "literal_max": 4,
+          "accepted_text": "Biscoe 405"
+        },
+        {
+          "offset": 20,
+          "draft": [
+            425,
+            9464,
+            68,
+            198,
+            33,
+            9464,
+            68
+          ],
+          "accepted": 4,
+          "literal_max": 4,
+          "accepted_text": " Biscoe\n"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "name": "iowa_electricity",
+      "calls": 15,
+      "accepted": 17,
+      "proposed": 22,
+      "transfer_calls": 2,
+      "transfer_accepted": 9,
+      "transfer_proposed": 9,
+      "trace": [
+        {
+          "offset": 21,
+          "draft": [
+            17,
+            15,
+            15,
+            24,
+            12,
+            15,
+            16
+          ],
+          "accepted": 7,
+          "literal_max": 7,
+          "accepted_text": "2009-01"
+        },
+        {
+          "offset": 29,
+          "draft": [
+            15,
+            16
+          ],
+          "accepted": 2,
+          "literal_max": 2,
+          "accepted_text": "01"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "name": "obesity",
+      "calls": 15,
+      "accepted": 17,
+      "proposed": 28,
+      "transfer_calls": 3,
+      "transfer_accepted": 16,
+      "transfer_proposed": 21,
+      "trace": [
+        {
+          "offset": 12,
+          "draft": [
+            11,
+            15,
+            13,
+            16,
+            22,
+            17,
+            11
+          ],
+          "accepted": 7,
+          "literal_max": 4,
+          "accepted_text": ",0.172,"
+        },
+        {
+          "offset": 20,
+          "draft": [
+            11,
+            16,
+            17,
+            11,
+            15,
+            13,
+            16
+          ],
+          "accepted": 2,
+          "literal_max": 2,
+          "accepted_text": ",1"
+        },
+        {
+          "offset": 23,
+          "draft": [
+            11,
+            15,
+            13,
+            16,
+            21,
+            22,
+            11
+          ],
+          "accepted": 7,
+          "literal_max": 4,
+          "accepted_text": ",0.167,"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "name": "seattle_weather",
+      "calls": 15,
+      "accepted": 17,
+      "proposed": 33,
+      "transfer_calls": 5,
+      "transfer_accepted": 16,
+      "transfer_proposed": 30,
+      "trace": [
+        {
+          "offset": 4,
+          "draft": [
+            25,
+            11174,
+            25,
+            11174,
+            25,
+            11174,
+            25
+          ],
+          "accepted": 0,
+          "literal_max": 0,
+          "accepted_text": ""
+        },
+        {
+          "offset": 12,
+          "draft": [
+            3612,
+            43137,
+            25,
+            1353,
+            43137,
+            11,
+            220
+          ],
+          "accepted": 0,
+          "literal_max": 0,
+          "accepted_text": ""
+        },
+        {
+          "offset": 13,
+          "draft": [
+            25,
+            11174,
+            11,
+            9956,
+            25,
+            220,
+            17
+          ],
+          "accepted": 7,
+          "literal_max": 1,
+          "accepted_text": ": rain, wind: 2"
+        },
+        {
+          "offset": 21,
+          "draft": [
+            23,
+            198,
+            15206,
+            25,
+            11174,
+            11,
+            9956
+          ],
+          "accepted": 7,
+          "literal_max": 7,
+          "accepted_text": "8\nweather: rain, wind"
+        },
+        {
+          "offset": 29,
+          "draft": [
+            220,
+            17
+          ],
+          "accepted": 2,
+          "literal_max": 2,
+          "accepted_text": " 2"
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "name": "us_employment",
+      "calls": 17,
+      "accepted": 15,
+      "proposed": 25,
+      "transfer_calls": 2,
+      "transfer_accepted": 9,
+      "transfer_proposed": 9,
+      "trace": [
+        {
+          "offset": 21,
+          "draft": [
+            11,
+            16,
+            18,
+            21,
+            23,
+            23,
+            17
+          ],
+          "accepted": 7,
+          "literal_max": 3,
+          "accepted_text": ",136882"
+        },
+        {
+          "offset": 29,
+          "draft": [
+            16,
+            16
+          ],
+          "accepted": 2,
+          "literal_max": 2,
+          "accepted_text": "11"
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "name": "population_engineers_hurricanes",
+      "calls": 12,
+      "accepted": 20,
+      "proposed": 23,
+      "transfer_calls": 3,
+      "transfer_accepted": 16,
+      "transfer_proposed": 16,
+      "trace": [
+        {
+          "offset": 13,
+          "draft": [
+            47840,
+            315,
+            18796,
+            220,
+            21,
+            23,
+            16
+          ],
+          "accepted": 7,
+          "literal_max": 3,
+          "accepted_text": "District of Columbia 681"
+        },
+        {
+          "offset": 21,
+          "draft": [
+            22,
+            15,
+            320,
+            47840,
+            315,
+            18796,
+            340
+          ],
+          "accepted": 7,
+          "literal_max": 2,
+          "accepted_text": "70 (District of Columbia)\n"
+        },
+        {
+          "offset": 29,
+          "draft": [
+            28582,
+            220
+          ],
+          "accepted": 2,
+          "literal_max": 1,
+          "accepted_text": "aho "
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "name": "bird_migration",
+      "calls": 11,
+      "accepted": 21,
+      "proposed": 24,
+      "transfer_calls": 2,
+      "transfer_accepted": 13,
+      "transfer_proposed": 13,
+      "trace": [
+        {
+          "offset": 17,
+          "draft": [
+            12,
+            16,
+            15,
+            16,
+            13,
+            24,
+            18
+          ],
+          "accepted": 7,
+          "literal_max": 7,
+          "accepted_text": "-101.93"
+        },
+        {
+          "offset": 25,
+          "draft": [
+            18,
+            11,
+            20,
+            16,
+            13,
+            16
+          ],
+          "accepted": 6,
+          "literal_max": 1,
+          "accepted_text": "3,51.1"
+        }
+      ]
+    },
+    {
+      "case": 11,
+      "name": "unemployment_across_industries",
+      "calls": 9,
+      "accepted": 23,
+      "proposed": 25,
+      "transfer_calls": 3,
+      "transfer_accepted": 21,
+      "transfer_proposed": 21,
+      "trace": [
+        {
+          "offset": 8,
+          "draft": [
+            323,
+            94506,
+            25,
+            220,
+            16,
+            15,
+            198
+          ],
+          "accepted": 7,
+          "literal_max": 2,
+          "accepted_text": " and Extraction: 10\n"
+        },
+        {
+          "offset": 16,
+          "draft": [
+            25,
+            220,
+            20,
+            23,
+            21,
+            198,
+            78968
+          ],
+          "accepted": 7,
+          "literal_max": 2,
+          "accepted_text": ": 586\nManufact"
+        },
+        {
+          "offset": 24,
+          "draft": [
+            25,
+            220,
+            16,
+            15,
+            15,
+            22,
+            198
+          ],
+          "accepted": 7,
+          "literal_max": 4,
+          "accepted_text": ": 1007\n"
+        }
+      ]
+    },
+    {
+      "case": 12,
+      "name": "unemployment",
+      "calls": 10,
+      "accepted": 14,
+      "proposed": 18,
+      "transfer_calls": 0,
+      "transfer_accepted": 0,
+      "transfer_proposed": 0,
+      "trace": []
+    },
+    {
+      "case": 13,
+      "name": "seattle_weather_hourly_normals",
+      "calls": 16,
+      "accepted": 8,
+      "proposed": 10,
+      "transfer_calls": 0,
+      "transfer_accepted": 0,
+      "transfer_proposed": 0,
+      "trace": []
+    },
+    {
+      "case": 14,
+      "name": "explain",
+      "calls": 21,
+      "accepted": 3,
+      "proposed": 5,
+      "transfer_calls": 0,
+      "transfer_accepted": 0,
+      "transfer_proposed": 0,
+      "trace": []
+    },
+    {
+      "case": 15,
+      "name": "copy",
+      "calls": 9,
+      "accepted": 15,
+      "proposed": 15,
+      "transfer_calls": 0,
+      "transfer_accepted": 0,
+      "transfer_proposed": 0,
+      "trace": []
+    },
+    {
+      "case": 16,
+      "name": "python",
+      "calls": 16,
+      "accepted": 8,
+      "proposed": 8,
+      "transfer_calls": 0,
+      "transfer_accepted": 0,
+      "transfer_proposed": 0,
+      "trace": []
+    },
+    {
+      "case": 17,
+      "name": "translate",
+      "calls": 24,
+      "accepted": 0,
+      "proposed": 0,
+      "transfer_calls": 0,
+      "transfer_accepted": 0,
+      "transfer_proposed": 0,
+      "trace": []
+    },
+    {
+      "case": 18,
+      "name": "reason",
+      "calls": 23,
+      "accepted": 1,
+      "proposed": 6,
+      "transfer_calls": 0,
+      "transfer_accepted": 0,
+      "transfer_proposed": 0,
+      "trace": []
+    },
+    {
+      "case": 19,
+      "name": "repeat",
+      "calls": 11,
+      "accepted": 13,
+      "proposed": 13,
+      "transfer_calls": 0,
+      "transfer_accepted": 0,
+      "transfer_proposed": 0,
+      "trace": []
+    }
+  ]
+}

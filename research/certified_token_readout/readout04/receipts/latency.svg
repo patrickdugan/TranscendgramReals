@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 634" width="980" height="634" role="img" aria-labelledby="title desc">
+<title id="title">Time saved by the combined decoder</title><desc id="desc">Percent reduction in total elapsed time relative to three controls, by workload. Lines show paired 95 percent bootstrap intervals. Positive values favor the combined decoder.</desc>
+<rect width="980" height="634" fill="#fafbfc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#182a42">
+<text x="28" y="32" fill="#326572" text-anchor="start" font-size="14" font-weight="700">Qwen3-1.7B   /   CPU greedy decoding</text>
+<text x="28" y="72" fill="#182a42" text-anchor="start" font-size="29" font-weight="700">Time saved by the combined decoder</text>
+<text x="28" y="101" fill="#182a42" text-anchor="start" font-size="17" font-weight="400">Positive values favor the combined decoder. Lines show paired 95% bootstrap intervals.</text>
+<text x="952" y="140" fill="#182a42" text-anchor="end" font-size="15" font-weight="700">Savings  [95% interval]</text>
+<path d="M275.0 152 V592" stroke="#dce3e9" stroke-width="1"/>
+<text x="275.0" y="140" fill="#182a42" text-anchor="middle" font-size="15" font-weight="400">-10%</text>
+<path d="M362.0 152 V592" stroke="#44607b" stroke-width="2"/>
+<text x="362.0" y="140" fill="#182a42" text-anchor="middle" font-size="15" font-weight="400">0%</text>
+<path d="M449.0 152 V592" stroke="#dce3e9" stroke-width="1"/>
+<text x="449.0" y="140" fill="#182a42" text-anchor="middle" font-size="15" font-weight="400">10%</text>
+<path d="M536.0 152 V592" stroke="#dce3e9" stroke-width="1"/>
+<text x="536.0" y="140" fill="#182a42" text-anchor="middle" font-size="15" font-weight="400">20%</text>
+<path d="M623.0 152 V592" stroke="#dce3e9" stroke-width="1"/>
+<text x="623.0" y="140" fill="#182a42" text-anchor="middle" font-size="15" font-weight="400">30%</text>
+<path d="M710.0 152 V592" stroke="#dce3e9" stroke-width="1"/>
+<text x="710.0" y="140" fill="#182a42" text-anchor="middle" font-size="15" font-weight="400">40%</text>
+<text x="28" y="174" fill="#182a42" text-anchor="start" font-size="16" font-weight="700">vs. serial 02</text>
+<text x="40" y="210" fill="#0c6475" text-anchor="start" font-size="16" font-weight="400">All 16 prompts</text>
+<path d="M382.9468724042346 205 H503.06906659685205" stroke="#0c6475" stroke-width="4" stroke-linecap="round"/><circle cx="442.58149225985244" cy="205" r="7" fill="#0c6475" stroke="white" stroke-width="1.5"/>
+<text x="952" y="210" fill="#0c6475" text-anchor="end" font-size="16" font-weight="700">+9.3%  [+2.4, +16.2]</text>
+<text x="40" y="244" fill="#435988" text-anchor="start" font-size="16" font-weight="400">Book continuations</text>
+<path d="M372.6066044306758 239 H419.9531609184022" stroke="#435988" stroke-width="4" stroke-linecap="round"/><circle cx="396.7497794753129" cy="239" r="7" fill="#435988" stroke="white" stroke-width="1.5"/>
+<text x="952" y="244" fill="#435988" text-anchor="end" font-size="16" font-weight="400">+4.0%  [+1.2, +6.7]</text>
+<text x="40" y="278" fill="#ad542a" text-anchor="start" font-size="16" font-weight="400">Instructions</text>
+<path d="M372.15646914685783 273 H623.3993073252298" stroke="#ad542a" stroke-width="4" stroke-linecap="round"/><circle cx="496.02714136119135" cy="273" r="7" fill="#ad542a" stroke="white" stroke-width="1.5"/>
+<text x="952" y="278" fill="#ad542a" text-anchor="end" font-size="16" font-weight="400">+15.4%  [+1.2, +30.0]</text>
+<text x="28" y="324" fill="#182a42" text-anchor="start" font-size="16" font-weight="700">vs. 02 with the same drafts</text>
+<text x="40" y="360" fill="#0c6475" text-anchor="start" font-size="16" font-weight="400">All 16 prompts</text>
+<path d="M351.68323839130665 355 H416.04136219291314" stroke="#0c6475" stroke-width="4" stroke-linecap="round"/><circle cx="384.47790228197215" cy="355" r="7" fill="#0c6475" stroke="white" stroke-width="1.5"/>
+<text x="952" y="360" fill="#0c6475" text-anchor="end" font-size="16" font-weight="700">+2.6%  [-1.2, +6.2]</text>
+<text x="40" y="394" fill="#435988" text-anchor="start" font-size="16" font-weight="400">Book continuations</text>
+<path d="M364.004966618364 389 H454.62886827040023" stroke="#435988" stroke-width="4" stroke-linecap="round"/><circle cx="411.6944261157847" cy="389" r="7" fill="#435988" stroke="white" stroke-width="1.5"/>
+<text x="952" y="394" fill="#435988" text-anchor="end" font-size="16" font-weight="400">+5.7%  [+0.2, +10.6]</text>
+<text x="40" y="428" fill="#ad542a" text-anchor="start" font-size="16" font-weight="400">Instructions</text>
+<path d="M304.6611328513623 423 H385.4076638142456" stroke="#ad542a" stroke-width="4" stroke-linecap="round"/><circle cx="345.5545650374086" cy="423" r="7" fill="#ad542a" stroke="white" stroke-width="1.5"/>
+<text x="952" y="428" fill="#ad542a" text-anchor="end" font-size="16" font-weight="400">-1.9%  [-6.6, +2.7]</text>
+<text x="28" y="474" fill="#182a42" text-anchor="start" font-size="16" font-weight="700">vs. dense with the same drafts</text>
+<text x="40" y="510" fill="#0c6475" text-anchor="start" font-size="16" font-weight="400">All 16 prompts</text>
+<path d="M356.2886298866868 505 H413.38384582782317" stroke="#0c6475" stroke-width="4" stroke-linecap="round"/><circle cx="382.96742495205996" cy="505" r="7" fill="#0c6475" stroke="white" stroke-width="1.5"/>
+<text x="952" y="510" fill="#0c6475" text-anchor="end" font-size="16" font-weight="700">+2.4%  [-0.7, +5.9]</text>
+<text x="40" y="544" fill="#435988" text-anchor="start" font-size="16" font-weight="400">Book continuations</text>
+<path d="M315.24157180475277 539 H385.1426100684558" stroke="#435988" stroke-width="4" stroke-linecap="round"/><circle cx="350.26041754861103" cy="539" r="7" fill="#435988" stroke="white" stroke-width="1.5"/>
+<text x="952" y="544" fill="#435988" text-anchor="end" font-size="16" font-weight="400">-1.3%  [-5.4, +2.7]</text>
+<text x="40" y="578" fill="#ad542a" text-anchor="start" font-size="16" font-weight="400">Instructions</text>
+<path d="M383.4161401707321 573 H480.86735581064465" stroke="#ad542a" stroke-width="4" stroke-linecap="round"/><circle cx="422.6968928415105" cy="573" r="7" fill="#ad542a" stroke="white" stroke-width="1.5"/>
+<text x="952" y="578" fill="#ad542a" text-anchor="end" font-size="16" font-weight="400">+7.0%  [+2.5, +13.7]</text>
+<text x="28" y="619" fill="#415578" text-anchor="start" font-size="14" font-weight="400">Two rounds per prompt. Eight books and eight instructions. All times include input encoding and prefill.</text>
+</g></svg>

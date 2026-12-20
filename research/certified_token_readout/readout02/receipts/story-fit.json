@@ -1,0 +1,18 @@
+{
+  "x": {
+    "shape": [
+      1536,
+      512
+    ],
+    "dtype": "<f4",
+    "sha256": "bfa453e9c3929eac31667dcbc28ea379fdccedd26811e9d24281cd7fdbfdbf38"
+  },
+  "context": {
+    "shape": [
+      48,
+      256
+    ],
+    "dtype": "<i8",
+    "sha256": "4730c9cc064de91e1b1a8a3a0b73ca9e33f00e07c677a9d45bc1eb02762b2499"
+  }
+}

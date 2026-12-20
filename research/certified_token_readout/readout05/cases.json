@@ -1,0 +1,432 @@
+[
+  {
+    "name": "us_state_capitals",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. Write each city followed by a slash and its state. Keep the original row order, one pair per line. Return only the result, without a heading, numbering or code fences.\n\nstate | city | lon\nArizona | Phoenix | -112.097065\nConnecticut | Hartford | -72.6823164\nHawaii | Honolulu | -157.8573111\nIowa | Des Moines | -93.6038358\nMaine | Augusta | -69.7816228\nMinnesota | Saint Paul | -93.1021034\nNebraska | Lincoln | -96.6997467\nNew Mexico | Santa Fe | -105.9396043\nOhio | Columbus | -82.9987984\nRhode Island | Providence | -71.414855",
+    "source": "us-state-capitals.json",
+    "licenses": [
+      "other-pd",
+      "other-pd"
+    ],
+    "indices": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22,
+      26,
+      30,
+      34,
+      38
+    ],
+    "fields": [
+      "state",
+      "city",
+      "lon"
+    ],
+    "sep": " | "
+  },
+  {
+    "name": "flights_airport",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. For every route write destination, a colon, then count. Keep input order, one route per line. Return only the result, without a heading, numbering or code fences.\n\norigin,destination,count\nABQ,IAD,365\nATL,BUF,3578\nATL,SWF,1617\nBGM,DTW,728\nBOS,CMH,916\nBWI,DFW,2311\nCLE,BTV,613\nCLT,SFO,1427\nCVG,FLL,683\nDCA,EWR,2289",
+    "source": "flights-airport.csv",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      23,
+      160,
+      297,
+      434,
+      571,
+      708,
+      845,
+      982,
+      1119,
+      1256
+    ],
+    "fields": [
+      "origin",
+      "destination",
+      "count"
+    ],
+    "sep": ","
+  },
+  {
+    "name": "wheat",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. Output the wages and year as wages (year), one record per line in source order. Return only the result, without a heading, numbering or code fences.\n\nyear\twheat\twages\n1570\t45\t5.05\n1595\t64\t5.54\n1620\t35\t6.01\n1645\t53\t6.45\n1670\t37\t6.9\n1695\t50\t8.5\n1720\t29\t12.5\n1745\t27.5\t14.5\n1770\t47\t18.5\n1795\t76\t27.5",
+    "source": "wheat.json",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      1,
+      6,
+      11,
+      16,
+      21,
+      26,
+      31,
+      36,
+      41,
+      46
+    ],
+    "fields": [
+      "year",
+      "wheat",
+      "wages"
+    ],
+    "sep": "\t"
+  },
+  {
+    "name": "global_temp",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. Convert all records to a list in the form year=temp. Separate entries with a semicolon and space. Return only the result, without a heading, numbering or code fences.\n\nyear,temp\n1899,-0.17\n1906,-0.22\n1913,-0.34\n1920,-0.27\n1927,-0.22\n1934,-0.12\n1941,0.18\n1948,-0.11\n1955,-0.14\n1962,0.03",
+    "source": "global-temp.csv",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      19,
+      26,
+      33,
+      40,
+      47,
+      54,
+      61,
+      68,
+      75,
+      82
+    ],
+    "fields": [
+      "year",
+      "temp"
+    ],
+    "sep": ","
+  },
+  {
+    "name": "penguins",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. List the body mass followed by the island on each line, with a space between the two fields. Keep all rows in order. Return only the result, without a heading, numbering or code fences.\n\nIsland | Species | Body Mass (g) | Flipper Length (mm)\nBiscoe | Adelie | 3200 | 187\nBiscoe | Adelie | 4050 | 200\nTorgersen | Adelie | 4000 | 195\nBiscoe | Adelie | 3550 | 184\nTorgersen | Adelie | 3500 | 197\nDream | Chinstrap | 3950 | 198\nDream | Chinstrap | 4300 | 201\nDream | Chinstrap | 4050 | 203\nBiscoe | Gentoo | 5850 | 217\nBiscoe | Gentoo | 5700 | 225",
+    "source": "penguins.json",
+    "licenses": [
+      "CC0-1.0"
+    ],
+    "indices": [
+      27,
+      53,
+      79,
+      105,
+      131,
+      157,
+      183,
+      209,
+      235,
+      261
+    ],
+    "fields": [
+      "Island",
+      "Species",
+      "Body Mass (g)",
+      "Flipper Length (mm)"
+    ],
+    "sep": " | "
+  },
+  {
+    "name": "iowa_electricity",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. Keep each year and net_generation as two columns separated by a tab, one row per line. Preserve dates exactly. Return only the result, without a heading, numbering or code fences.\n\nyear;source;net_generation\n2006-01-01;Fossil Fuels;37014\n2009-01-01;Fossil Fuels;38620\n2012-01-01;Fossil Fuels;37379\n2015-01-01;Fossil Fuels;32319\n2001-01-01;Nuclear Energy;3853\n2004-01-01;Nuclear Energy;4929\n2007-01-01;Nuclear Energy;4519\n2010-01-01;Nuclear Energy;4451\n2013-01-01;Nuclear Energy;5321\n2016-01-01;Nuclear Energy;4703",
+    "source": "iowa-electricity.csv",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      5,
+      8,
+      11,
+      14,
+      17,
+      20,
+      23,
+      26,
+      29,
+      32
+    ],
+    "fields": [
+      "year",
+      "source",
+      "net_generation"
+    ],
+    "sep": ";"
+  },
+  {
+    "name": "obesity",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. Write each state and rate in that order as a CSV row. Preserve the order and all decimal places. Return only the result, without a heading, numbering or code fences.\n\nid\trate\tstate\n6\t0.151\tCA\n12\t0.172\tFL\n17\t0.167\tIL\n21\t0.169\tKY\n25\t0.117\tMA\n29\t0.189\tMO\n33\t0.151\tNH\n37\t0.169\tNC\n41\t0.152\tOR\n46\t0.139\tSD",
+    "source": "obesity.json",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40
+    ],
+    "fields": [
+      "id",
+      "rate",
+      "state"
+    ],
+    "sep": "\t"
+  },
+  {
+    "name": "seattle_weather",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. Write weather, followed by a colon and the wind value, one line for every observation in table order. Return only the result, without a heading, numbering or code fences.\n\ndate | temp_max | temp_min | wind | weather\n2012-02-15 | 7.2 | 0.6 | 1.8 | drizzle\n2012-04-24 | 13.9 | 10.0 | 2.8 | rain\n2012-07-02 | 18.9 | 11.7 | 2.1 | rain\n2012-09-09 | 18.9 | 13.9 | 5.0 | rain\n2012-11-17 | 12.2 | 6.1 | 5.3 | rain\n2013-01-25 | 10.6 | 2.8 | 2.1 | rain\n2013-04-04 | 14.4 | 10.0 | 3.0 | rain\n2013-06-12 | 20.6 | 11.7 | 4.2 | rain\n2013-08-20 | 25.6 | 16.1 | 4.6 | sun\n2013-10-28 | 14.4 | 7.2 | 5.1 | sun",
+    "source": "seattle-weather.csv",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      45,
+      114,
+      183,
+      252,
+      321,
+      390,
+      459,
+      528,
+      597,
+      666
+    ],
+    "fields": [
+      "date",
+      "temp_max",
+      "temp_min",
+      "wind",
+      "weather"
+    ],
+    "sep": " | "
+  },
+  {
+    "name": "us_employment",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. Output a JSON array of the private values, keeping the original order. Return only the result, without a heading, numbering or code fences.\n\nmonth;private;nonfarm\n2006-02-01;113884;135762\n2006-10-01;114814;136882\n2007-06-01;115878;138085\n2008-02-01;115921;138338\n2008-10-01;113759;136308\n2009-06-01;108446;131022\n2010-02-01;107250;129726\n2010-10-01;108335;130632\n2011-06-01;109788;131952\n2012-02-01;111558;133505",
+    "source": "us-employment.csv",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      1,
+      9,
+      17,
+      25,
+      33,
+      41,
+      49,
+      57,
+      65,
+      73
+    ],
+    "fields": [
+      "month",
+      "private",
+      "nonfarm"
+    ],
+    "sep": ";"
+  },
+  {
+    "name": "population_engineers_hurricanes",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. For every row, output the population followed by a space and the state in parentheses, one entry per line. Return only the result, without a heading, numbering or code fences.\n\nstate,population,hurricanes\nCalifornia,39250017,0\nDistrict of Columbia,681170,0\nIdaho,1683140,0\nKansas,2907289,0\nMaryland,6016447,2\nMississippi,2988726,15\nNevada,2940058,0\nNew York,19745289,12\nOklahoma,3923561,0\nSouth Carolina,4961119,31",
+    "source": "population_engineers_hurricanes.csv",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40
+    ],
+    "fields": [
+      "state",
+      "population",
+      "hurricanes"
+    ],
+    "sep": ","
+  },
+  {
+    "name": "bird_migration",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. Write the latitude and longitude pairs as lat,lon in source order. Use one line per pair. Return only the result, without a heading, numbering or code fences.\n\nday\tlon\tlat\n14\t-58.9085\t-30.3569\n132\t-101.9333\t51.1219\n248\t-81.6989\t46.7501\n365\t-58.0053\t-30.9779\n174\t-67.4525\t47.7499\n314\t-72.7905\t18.4517\n87\t-73.4862\t7.1329\n203\t-92.1351\t60.1802\n319\t-70.481\t11.3521\n128\t-83.2038\t38.4345",
+    "source": "bird-migration.csv",
+    "licenses": [
+      "CC0-1.0"
+    ],
+    "indices": [
+      13,
+      129,
+      245,
+      361,
+      477,
+      593,
+      709,
+      825,
+      941,
+      1057
+    ],
+    "fields": [
+      "day",
+      "lon",
+      "lat"
+    ],
+    "sep": "\t"
+  },
+  {
+    "name": "unemployment_across_industries",
+    "group": "transfer",
+    "limit": 32,
+    "user": "Use the following table. For each row create a line of the form series: count in input order. Return only the result, without a heading, numbering or code fences.\n\nyear | month | series | count\n2002 | 7 | Government | 645\n2004 | 8 | Mining and Extraction | 10\n2006 | 9 | Construction | 586\n2008 | 10 | Manufacturing | 1007\n2000 | 9 | Transportation and Utilities | 231\n2002 | 10 | Information | 211\n2004 | 11 | Finance | 290\n2006 | 12 | Business services | 791\n2009 | 1 | Education and Health | 792\n2000 | 12 | Other | 167",
+    "source": "unemployment-across-industries.json",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      30,
+      177,
+      324,
+      471,
+      618,
+      765,
+      912,
+      1059,
+      1206,
+      1353
+    ],
+    "fields": [
+      "year",
+      "month",
+      "series",
+      "count"
+    ],
+    "sep": " | "
+  },
+  {
+    "name": "unemployment",
+    "group": "other",
+    "limit": 24,
+    "user": "Use the following table. List only records with rate above 0.08, in decreasing order of rate. Output both fields. Return only the result, without a heading, numbering or code fences.\n\nid,rate\n6035,.118\n12091,.072\n13285,.129\n17191,.097\n19127,.07\n21043,.135\n22127,.091\n27049,.067\n29035,.087\n31017,.031\n35055,.087\n37193,.129",
+    "source": "unemployment.tsv",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      201,
+      363,
+      525,
+      687,
+      849,
+      1011,
+      1173,
+      1335,
+      1497,
+      1659,
+      1821,
+      1983
+    ],
+    "fields": [
+      "id",
+      "rate"
+    ],
+    "sep": ","
+  },
+  {
+    "name": "seattle_weather_hourly_normals",
+    "group": "other",
+    "limit": 24,
+    "user": "Use the following table. Compare the highest and lowest temperatures. Write a short summary in plain English. Return only the result, without a heading, numbering or code fences.\n\ndate | temperature | wind\n2010-01-05T06:00:00 | 4.1 | 3.8\n2010-01-20T04:00:00 | 4.3 | 3.5\n2010-02-04T02:00:00 | 4.6 | 3.7\n2010-02-19T00:00:00 | 5.4 | 3.8\n2010-03-05T22:00:00 | 6.9 | 3.6\n2010-03-20T20:00:00 | 8.1 | 3.9\n2010-04-04T18:00:00 | 10.7 | 4.2",
+    "source": "seattle-weather-hourly-normals.csv",
+    "licenses": [
+      "other-pd"
+    ],
+    "indices": [
+      101,
+      459,
+      817,
+      1175,
+      1533,
+      1891,
+      2249
+    ],
+    "fields": [
+      "date",
+      "temperature",
+      "wind"
+    ],
+    "sep": " | "
+  },
+  {
+    "name": "explain",
+    "group": "other",
+    "limit": 24,
+    "user": "How does a lighthouse help a ship determine its position? Explain it to a twelve year old."
+  },
+  {
+    "name": "copy",
+    "group": "other",
+    "limit": 24,
+    "user": "Repeat this sentence exactly once with no quotation marks. Three old brass bells rang across the harbour while a white gull tried to land on the mast of the sailing boat."
+  },
+  {
+    "name": "python",
+    "group": "other",
+    "limit": 24,
+    "user": "Write a Python function to get the longest word in a paragraph, returning an empty string when necessary."
+  },
+  {
+    "name": "translate",
+    "group": "other",
+    "limit": 24,
+    "user": "Translate the following into Spanish. Each evening a small cat waited beneath the old stone steps until someone opened the door to the bakery."
+  },
+  {
+    "name": "reason",
+    "group": "other",
+    "limit": 24,
+    "user": "A ferry can take forty passengers at a time. How many crossings does it need to carry 147 passengers in one direction? Show your reasoning."
+  },
+  {
+    "name": "repeat",
+    "group": "other",
+    "limit": 24,
+    "user": "Write exactly four lines. Each line should read: Now we can hear the sea again."
+  }
+]

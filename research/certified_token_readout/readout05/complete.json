@@ -1,0 +1,38 @@
+[
+  {
+    "name": "depots",
+    "user": "Reformat the five data rows below exactly like the example. Return five lines of plain text in the same order. Do not include the header, the example or any explanation.\n\nExample input: Abbey|AR\nExample output: Abbey [AR]\n\nData:\nstation|code\nWeston|WX\nChester|CM\nWoodhill|WD\nNewton|NS\nMilton|ME",
+    "expected": "Weston [WX]\nChester [CM]\nWoodhill [WD]\nNewton [NS]\nMilton [ME]",
+    "limit": 48
+  },
+  {
+    "name": "contacts",
+    "user": "Reformat the five data rows below exactly like the example. Return five lines of plain text in the same order. Do not include the header, the example or any explanation.\n\nExample input: Anna|Brown\nExample output: Brown, Anna\n\nData:\ngiven|family\nHenry|White\nEliza|Rose\nJules|Ford\nAlex|Kim\nOmar|Lee",
+    "expected": "White, Henry\nRose, Eliza\nFord, Jules\nKim, Alex\nLee, Omar",
+    "limit": 48
+  },
+  {
+    "name": "classes",
+    "user": "Reformat the five data rows below exactly like the example. Return five lines of plain text in the same order. Do not include the header, the example or any explanation.\n\nExample input: Blue|Math\nExample output: Math in Blue\n\nData:\nroom|class\nRed|Music\nGreen|Physics\nSilver|English\nGold|Biology\nTeal|History",
+    "expected": "Music in Red\nPhysics in Green\nEnglish in Silver\nBiology in Gold\nHistory in Teal",
+    "limit": 48
+  },
+  {
+    "name": "routes",
+    "user": "Reformat the five data rows below exactly like the example. Return five lines of plain text in the same order. Do not include the header, the example or any explanation.\n\nExample input: Harbor|Hill\nExample output: Harbor -> Hill\n\nData:\nfrom|to\nBridge|Lake\nPark|Library\nMarket|Station\nBeach|Tower\nRiver|School",
+    "expected": "Bridge -> Lake\nPark -> Library\nMarket -> Station\nBeach -> Tower\nRiver -> School",
+    "limit": 48
+  },
+  {
+    "name": "languages",
+    "user": "Reformat the five data rows below exactly like the example. Return five lines of plain text in the same order. Do not include the header, the example or any explanation.\n\nExample input: German|Hallo\nExample output: German: Hallo\n\nData:\nlanguage|word\nEnglish|Hello\nFrench|Bonjour\nItalian|Ciao\nSpanish|Hola\nJapanese|こんにちは",
+    "expected": "English: Hello\nFrench: Bonjour\nItalian: Ciao\nSpanish: Hola\nJapanese: こんにちは",
+    "limit": 48
+  },
+  {
+    "name": "shelves",
+    "user": "Reformat the five data rows below exactly like the example. Return five lines of plain text in the same order. Do not include the header, the example or any explanation.\n\nExample input: Nails|19\nExample output: Nails on shelf 19\n\nData:\nitem|shelf\nScrews|30\nHammers|42\nHooks|14\nBolts|67\nHinges|38",
+    "expected": "Screws on shelf 30\nHammers on shelf 42\nHooks on shelf 14\nBolts on shelf 67\nHinges on shelf 38",
+    "limit": 48
+  }
+]

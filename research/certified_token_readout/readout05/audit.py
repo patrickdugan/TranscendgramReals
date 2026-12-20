@@ -53,6 +53,9 @@ def validate_replay(root):
     assert detail["matched_runs_reconstructed"] == len(paired)
     assert len(detail["rows"]) == 20
     multi = novel = beyond = 0
+    saved = json.loads((root / "copy_bound.json").read_bytes())
+    assert len(saved) == 12
+    refs = {r["case"]: r for r in read(root / "stock.jsonl") if r["arm"] == "stock"}
     for i, x in enumerate(detail["rows"]):
         assert x["name"] == prompts[i]["name"] and x["case"] == i
         for r in paired:
@@ -76,7 +79,32 @@ def validate_replay(root):
                     assert 0 <= b["literal_max"] <= n
         assert x["transfer_accepted"] == sum(b["accepted"] for b in x["trace"])
         if i < 12:
+            entry = saved[i]
+            prompt = entry["prompt_ids"]
+            assert entry["case"] == i and len(prompt) == refs[i]["input_tokens"]
+            assert entry["actual_calls"] == x["calls"]
+            ids = refs[i]["ids"]
+            # Independent forward shortest path through the committed lengths.
+            steps = [1e6] * (len(ids) + 1)
+            steps[1] = 1
+            for j in range(1, len(ids)):
+                prev = prompt + ids[:j]
+                for k in range(min(8, len(ids) - j)):
+                    if any(
+                        prev[t : t + k] == ids[j : j + k]
+                        for t in range(len(prev) - k + 1)
+                    ):
+                        steps[j + k + 1] = min(steps[j + k + 1], steps[j] + 1)
+            assert steps[-1] == entry["min_calls"]
             for b in x["trace"]:
+                prev = prompt + ids[: b["offset"]]
+                a = b["draft"][: b["accepted"]]
+                longest = max(
+                    k
+                    for k in range(len(a) + 1)
+                    if any(prev[t : t + k] == a[:k] for t in range(len(prev) - k + 1))
+                )
+                assert longest == b["literal_max"]
                 if b["accepted"] >= 2:
                     diff = b["accepted"] - b["literal_max"]
                     multi += 1

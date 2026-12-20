@@ -66,9 +66,10 @@ taskset -c "$CORES" "$PY" -u stress.py
 taskset -c "$CORES" "$PY" -u smoke.py
 timeout 240 taskset -c "$CORES" "$PY" -u service_test.py
 "$PY" replay.py "$T" --write
+"$PY" copy_bound.py "$T" --write
 "$PY" summarize.py "$T" --write
 "$PY" audit.py "$T"
 "$PY" plot.py "$T"
 ```
 
-For a matched-only run use `python summarize.py "$T" --write --main-only` after the two bench commands. For a tokenizer-based replay of the published arms, run `python replay.py` with W configured. This reconstructs the proposals and checks recorded counters against committed stock prefixes. `python sources.py` optionally verifies all 14 table prompts from the [Vega data collection](https://github.com/vega/vega-datasets/tree/360675726da45d8f416ba57ffff2c0cec05c5e4b), including license tags, row indices and selected fields. The [dataset manifest](https://github.com/vega/vega-datasets/blob/360675726da45d8f416ba57ffff2c0cec05c5e4b/datapackage.json) lists sources and licenses. The selected data are tagged other-pd or CC0-1.0. Six secondary prompts and the full-response fixtures are hand-authored.
+For a matched-only run use `python summarize.py "$T" --write --main-only` after the two bench commands. For a tokenizer-based replay of the published arms, run `python replay.py` and `python copy_bound.py` with W configured. This reconstructs the proposals and checks recorded counters against committed stock prefixes. `python sources.py` optionally verifies all 14 table prompts from the [Vega data collection](https://github.com/vega/vega-datasets/tree/360675726da45d8f416ba57ffff2c0cec05c5e4b), including license tags, row indices and selected fields. The [dataset manifest](https://github.com/vega/vega-datasets/blob/360675726da45d8f416ba57ffff2c0cec05c5e4b/datapackage.json) lists sources and licenses. The selected data are tagged other-pd or CC0-1.0. Six secondary prompts and the full-response fixtures are hand-authored.

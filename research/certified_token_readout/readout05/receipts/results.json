@@ -1,0 +1,1285 @@
+{
+  "hf_differences": [
+    {
+      "case": 2,
+      "prefix_mismatches": 0,
+      "length_delta": 2
+    },
+    {
+      "case": 10,
+      "prefix_mismatches": 0,
+      "length_delta": 4
+    },
+    {
+      "case": 3,
+      "prefix_mismatches": 0,
+      "length_delta": 1
+    },
+    {
+      "case": 12,
+      "prefix_mismatches": 0,
+      "length_delta": 4
+    },
+    {
+      "case": 19,
+      "prefix_mismatches": 0,
+      "length_delta": 1
+    },
+    {
+      "case": 1,
+      "prefix_mismatches": 0,
+      "length_delta": 1
+    }
+  ],
+  "parity_errors": [],
+  "unique_outputs": 576,
+  "primary": {
+    "arms": {
+      "transfer": {
+        "ms_per_output": 90.62056210546875,
+        "output_per_second": 11.035023142277025,
+        "ms_per_prompt_p50_p95": [
+          2741.4265705,
+          3900.6215826499997
+        ],
+        "round_ms_per_output": [
+          89.7541244921875,
+          91.48699971875
+        ],
+        "total_seconds": 69.596591697,
+        "tokens_per_pass": 384,
+        "calls": 157.0,
+        "accepted": 227.0,
+        "proposed": 307.0,
+        "transfer_accepted": 184.0,
+        "transfer_proposed": 213.0,
+        "transfer_calls": 35.0,
+        "first_logits_ms": 1110.00936025,
+        "plan_ms_per_request": 6.974418375
+      },
+      "suffix": {
+        "ms_per_output": 122.55885722135417,
+        "output_per_second": 8.15934500918114,
+        "ms_per_prompt_p50_p95": [
+          3820.382265,
+          4872.489048699999
+        ],
+        "round_ms_per_output": [
+          122.28863235416667,
+          122.82908208854167
+        ],
+        "total_seconds": 94.125202346,
+        "tokens_per_pass": 384,
+        "calls": 272.0,
+        "accepted": 112.0,
+        "proposed": 253.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 1070.6166481666667,
+        "plan_ms_per_request": 1.4647562916666668
+      },
+      "lookup": {
+        "ms_per_output": 110.99245791015625,
+        "output_per_second": 9.009621183535355,
+        "ms_per_prompt_p50_p95": [
+          3284.1442825000004,
+          5277.67671075
+        ],
+        "round_ms_per_output": [
+          109.37838058333334,
+          112.60653523697916
+        ],
+        "total_seconds": 85.242207675,
+        "tokens_per_pass": 384,
+        "calls": 189.0,
+        "accepted": 195.0,
+        "proposed": 865.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 1096.2370200416667,
+        "plan_ms_per_request": 1.6202124166666667
+      },
+      "longest": {
+        "ms_per_output": 125.98281014973958,
+        "output_per_second": 7.937590841253885,
+        "ms_per_prompt_p50_p95": [
+          4004.4344005000003,
+          5236.64991985
+        ],
+        "round_ms_per_output": [
+          127.31344677604166,
+          124.6521735234375
+        ],
+        "total_seconds": 96.754798195,
+        "tokens_per_pass": 384,
+        "calls": 244.0,
+        "accepted": 140.0,
+        "proposed": 683.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 1077.0178600833333,
+        "plan_ms_per_request": 1.3545864583333334
+      },
+      "serial": {
+        "ms_per_output": 155.34177521354167,
+        "output_per_second": 6.437418386814126,
+        "ms_per_prompt_p50_p95": [
+          4949.354949500001,
+          5608.96525765
+        ],
+        "round_ms_per_output": [
+          154.6069109140625,
+          156.07663951302084
+        ],
+        "total_seconds": 119.302483364,
+        "tokens_per_pass": 384,
+        "calls": 384.0,
+        "accepted": 0.0,
+        "proposed": 0.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 1073.7916170833332,
+        "plan_ms_per_request": 1.19088725
+      }
+    },
+    "vs": {
+      "suffix": {
+        "saving_pct": 26.059556885555402,
+        "ci95_pct": [
+          17.93914553463866,
+          33.77144719486298
+        ],
+        "wins": 11,
+        "round_saving_pct": [
+          26.60468698983748,
+          25.516825361601782
+        ]
+      },
+      "lookup": {
+        "saving_pct": 18.354306399068754,
+        "ci95_pct": [
+          5.1012941153838725,
+          30.06896609344082
+        ],
+        "wins": 8,
+        "round_saving_pct": [
+          17.941622454534766,
+          18.755159701684587
+        ]
+      },
+      "longest": {
+        "saving_pct": 28.069105620235234,
+        "ci95_pct": [
+          18.607040218432193,
+          36.550590128322995
+        ],
+        "wins": 11,
+        "round_saving_pct": [
+          29.501457414726296,
+          26.606173696964596
+        ]
+      },
+      "serial": {
+        "saving_pct": 41.66375272788241,
+        "ci95_pct": [
+          36.84271917871585,
+          46.62502816517475
+        ],
+        "wins": 12,
+        "round_saving_pct": [
+          41.94688713360498,
+          41.38328451701601
+        ]
+      }
+    },
+    "fastest": "lookup",
+    "vs_fastest": {
+      "saving_pct": 18.354306399068754,
+      "ci95_pct": [
+        5.1012941153838725,
+        30.06896609344082
+      ],
+      "wins": 8
+    },
+    "vs_per_prompt_min": {
+      "saving_pct": 16.807726134036415,
+      "ci95_pct": [
+        4.474574451258391,
+        27.684418805837456
+      ],
+      "wins": 8
+    },
+    "per_prompt": [
+      {
+        "case": 0,
+        "time_s": {
+          "transfer": 2.6545496305,
+          "suffix": 4.826850882,
+          "lookup": 5.3571668455,
+          "longest": 5.2248877555,
+          "serial": 4.902535341
+        },
+        "vs_best_pct": 45.0045237486166
+      },
+      {
+        "case": 1,
+        "time_s": {
+          "transfer": 2.209749167,
+          "suffix": 3.4291761215,
+          "lookup": 2.6011831,
+          "longest": 3.31488487,
+          "serial": 4.523590525
+        },
+        "vs_best_pct": 15.048303712260779
+      },
+      {
+        "case": 2,
+        "time_s": {
+          "transfer": 2.2989562325,
+          "suffix": 2.693362624,
+          "lookup": 2.14271589,
+          "longest": 2.6441352515,
+          "serial": 4.8847119585
+        },
+        "vs_best_pct": -7.2916966373922865
+      },
+      {
+        "case": 3,
+        "time_s": {
+          "transfer": 2.720788926,
+          "suffix": 3.7082580385,
+          "lookup": 2.720688411,
+          "longest": 4.191227456,
+          "serial": 4.7032371975
+        },
+        "vs_best_pct": -0.0036944693700968756
+      },
+      {
+        "case": 4,
+        "time_s": {
+          "transfer": 3.2683739285,
+          "suffix": 3.8810179155,
+          "lookup": 3.405610985,
+          "longest": 3.7239415465,
+          "serial": 5.126924756
+        },
+        "vs_best_pct": 4.02973378652054
+      },
+      {
+        "case": 5,
+        "time_s": {
+          "transfer": 3.3941975855,
+          "suffix": 3.247890512,
+          "lookup": 2.7054579,
+          "longest": 3.102625036,
+          "serial": 4.966508328
+        },
+        "vs_best_pct": -25.45741648761195
+      },
+      {
+        "case": 6,
+        "time_s": {
+          "transfer": 3.113470646,
+          "suffix": 4.425016915,
+          "lookup": 4.097161663,
+          "longest": 4.472077949,
+          "serial": 4.842652129
+        },
+        "vs_best_pct": 24.009084774061062
+      },
+      {
+        "case": 7,
+        "time_s": {
+          "transfer": 3.6725527235,
+          "suffix": 4.7904198825,
+          "lookup": 4.6697946755,
+          "longest": 5.1503358505,
+          "serial": 5.60148225
+        },
+        "vs_best_pct": 21.35515630338124
+      },
+      {
+        "case": 8,
+        "time_s": {
+          "transfer": 4.010584098,
+          "suffix": 4.5520868755,
+          "lookup": 4.6980859375,
+          "longest": 4.934479705,
+          "serial": 5.5687240255
+        },
+        "vs_best_pct": 11.89570393338597
+      },
+      {
+        "case": 9,
+        "time_s": {
+          "transfer": 2.3597183005,
+          "suffix": 3.6507837815,
+          "lookup": 3.1485264685,
+          "longest": 3.8637522775,
+          "serial": 4.617726307
+        },
+        "vs_best_pct": 25.053248746414347
+      },
+      {
+        "case": 10,
+        "time_s": {
+          "transfer": 2.9549335445,
+          "suffix": 3.770325386,
+          "lookup": 2.8712700385,
+          "longest": 3.423098055,
+          "serial": 5.142089469
+        },
+        "vs_best_pct": -2.9138153109314446
+      },
+      {
+        "case": 11,
+        "time_s": {
+          "transfer": 2.140421066,
+          "suffix": 4.087412239,
+          "lookup": 4.203441923,
+          "longest": 4.331953345,
+          "serial": 4.7710593955
+        },
+        "vs_best_pct": 47.633834297964974
+      }
+    ],
+    "external": {
+      "stock": {
+        "ms_per_output": 285.73788735677084,
+        "output_per_second": 3.4997109037605685,
+        "ms_per_prompt_p50_p95": [
+          9007.3604175,
+          10089.5653386
+        ],
+        "round_ms_per_output": [
+          285.73788735677084
+        ],
+        "total_seconds": 109.723348745,
+        "tokens_per_pass": 384
+      },
+      "hf_lookup": {
+        "ms_per_output": 191.21548195663266,
+        "output_per_second": 5.2297020605622215,
+        "ms_per_prompt_p50_p95": [
+          6139.2039275,
+          8317.386285199998
+        ],
+        "round_ms_per_output": [
+          191.21548195663263
+        ],
+        "total_seconds": 74.956468927,
+        "tokens_per_pass": 392
+      }
+    }
+  },
+  "other": {
+    "arms": {
+      "transfer": {
+        "ms_per_output": 98.4883683828125,
+        "output_per_second": 10.153483263253175,
+        "ms_per_prompt_p50_p95": [
+          2480.9708225,
+          3233.26325225
+        ],
+        "round_ms_per_output": [
+          99.20008709895832,
+          97.77664966666667
+        ],
+        "total_seconds": 37.819533459,
+        "tokens_per_pass": 192,
+        "calls": 130.0,
+        "accepted": 62.0,
+        "proposed": 75.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 471.336863,
+        "plan_ms_per_request": 1.866295125
+      },
+      "suffix": {
+        "ms_per_output": 95.04383644791668,
+        "output_per_second": 10.521460805593561,
+        "ms_per_prompt_p50_p95": [
+          2378.0311254999997,
+          3134.4998404999997
+        ],
+        "round_ms_per_output": [
+          96.21278586979167,
+          93.87488702604166
+        ],
+        "total_seconds": 36.496833196,
+        "tokens_per_pass": 192,
+        "calls": 130.0,
+        "accepted": 62.0,
+        "proposed": 75.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 444.511855125,
+        "plan_ms_per_request": 0.865645125
+      },
+      "lookup": {
+        "ms_per_output": 87.00586969010418,
+        "output_per_second": 11.493477435048701,
+        "ms_per_prompt_p50_p95": [
+          2100.9402345,
+          3282.5377975
+        ],
+        "round_ms_per_output": [
+          87.58266005208333,
+          86.429079328125
+        ],
+        "total_seconds": 33.410253961,
+        "tokens_per_pass": 192,
+        "calls": 107.0,
+        "accepted": 85.0,
+        "proposed": 191.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 451.4837388125,
+        "plan_ms_per_request": 0.959614375
+      },
+      "longest": {
+        "ms_per_output": 89.8863353125,
+        "output_per_second": 11.125161533434277,
+        "ms_per_prompt_p50_p95": [
+          2300.4352200000003,
+          3028.49709275
+        ],
+        "round_ms_per_output": [
+          89.718918921875,
+          90.053751703125
+        ],
+        "total_seconds": 34.51635276,
+        "tokens_per_pass": 192,
+        "calls": 117.0,
+        "accepted": 75.0,
+        "proposed": 127.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 457.4370215625,
+        "plan_ms_per_request": 0.8333790625
+      },
+      "serial": {
+        "ms_per_output": 133.97139354947916,
+        "output_per_second": 7.4642800489395045,
+        "ms_per_prompt_p50_p95": [
+          2990.7843940000002,
+          4023.41714475
+        ],
+        "round_ms_per_output": [
+          137.28764639583332,
+          130.655140703125
+        ],
+        "total_seconds": 51.445015123,
+        "tokens_per_pass": 192,
+        "calls": 192.0,
+        "accepted": 0.0,
+        "proposed": 0.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 467.5145228125,
+        "plan_ms_per_request": 0.789914625
+      }
+    },
+    "vs": {
+      "suffix": {
+        "saving_pct": -3.6241507746621826,
+        "ci95_pct": [
+          -6.861920927286236,
+          -0.3745105738409249
+        ],
+        "wins": 2,
+        "round_saving_pct": [
+          -3.104890064413568,
+          -4.156343367468041
+        ]
+      },
+      "lookup": {
+        "saving_pct": -13.197383962261956,
+        "ci95_pct": [
+          -28.059013540094895,
+          -3.6298260362537222
+        ],
+        "wins": 1,
+        "round_saving_pct": [
+          -13.264528663512154,
+          -13.12934307151532
+        ]
+      },
+      "longest": {
+        "saving_pct": -9.569900742317007,
+        "ci95_pct": [
+          -16.84798867953383,
+          -4.531382458207167
+        ],
+        "wins": 1,
+        "round_saving_pct": [
+          -10.567635333790971,
+          -8.575875871336592
+        ]
+      },
+      "serial": {
+        "saving_pct": 26.48552368275684,
+        "ci95_pct": [
+          12.110761851617912,
+          40.887705780372876
+        ],
+        "wins": 7,
+        "round_saving_pct": [
+          27.74288896107914,
+          25.164330205089247
+        ]
+      }
+    },
+    "fastest": "lookup",
+    "vs_fastest": {
+      "saving_pct": -13.197383962261956,
+      "ci95_pct": [
+        -28.059013540094895,
+        -6.448828658261707
+      ],
+      "wins": 0
+    },
+    "vs_per_prompt_min": {
+      "saving_pct": -17.19318308956761,
+      "ci95_pct": [
+        -29.94153968159661,
+        -9.159863493919241
+      ],
+      "wins": 0
+    },
+    "per_prompt": [
+      {
+        "case": 12,
+        "time_s": {
+          "transfer": 1.9882722175,
+          "suffix": 1.96070731,
+          "lookup": 1.6889426515,
+          "longest": 1.8790744675,
+          "serial": 3.658436014
+        },
+        "vs_best_pct": -17.722896969542255
+      },
+      {
+        "case": 13,
+        "time_s": {
+          "transfer": 3.2197041325,
+          "suffix": 3.0658271025,
+          "lookup": 3.388816774,
+          "longest": 2.8424814315,
+          "serial": 4.0408814175
+        },
+        "vs_best_pct": -13.270894114546117
+      },
+      {
+        "case": 14,
+        "time_s": {
+          "transfer": 2.796200744,
+          "suffix": 2.6288225595,
+          "lookup": 2.6236802265,
+          "longest": 2.6004403595,
+          "serial": 3.081312327
+        },
+        "vs_best_pct": -7.52797055255825
+      },
+      {
+        "case": 15,
+        "time_s": {
+          "transfer": 1.277498559,
+          "suffix": 1.2182410665,
+          "lookup": 0.8213382305,
+          "longest": 0.9201770885,
+          "serial": 2.963526849
+        },
+        "vs_best_pct": -55.5386698878374
+      },
+      {
+        "case": 16,
+        "time_s": {
+          "transfer": 2.0640169845,
+          "suffix": 2.112874165,
+          "lookup": 1.7983443,
+          "longest": 2.033325845,
+          "serial": 3.0371992475
+        },
+        "vs_best_pct": -14.773182448989331
+      },
+      {
+        "case": 17,
+        "time_s": {
+          "transfer": 3.0738463015,
+          "suffix": 3.1540106055,
+          "lookup": 3.050460542,
+          "longest": 3.0775342955,
+          "serial": 3.094718637
+        },
+        "vs_best_pct": -0.7666304539270419
+      },
+      {
+        "case": 18,
+        "time_s": {
+          "transfer": 3.0254502635,
+          "suffix": 2.747766613,
+          "lookup": 2.4496348785,
+          "longest": 2.759906371,
+          "serial": 2.907127007
+        },
+        "vs_best_pct": -23.506171881116945
+      },
+      {
+        "case": 19,
+        "time_s": {
+          "transfer": 1.464777527,
+          "suffix": 1.360167176,
+          "lookup": 0.8839093775,
+          "longest": 1.1452365215,
+          "serial": 2.9393060625
+        },
+        "vs_best_pct": -65.71580348461683
+      }
+    ],
+    "external": {
+      "stock": {
+        "ms_per_output": 273.4106680989583,
+        "output_per_second": 3.6575017608239766,
+        "ms_per_prompt_p50_p95": [
+          6418.9012585,
+          7425.6617253
+        ],
+        "round_ms_per_output": [
+          273.4106680989583
+        ],
+        "total_seconds": 52.494848275,
+        "tokens_per_pass": 192
+      },
+      "hf_lookup": {
+        "ms_per_output": 196.62476249746192,
+        "output_per_second": 5.085829410794117,
+        "ms_per_prompt_p50_p95": [
+          4955.085885,
+          6510.74365695
+        ],
+        "round_ms_per_output": [
+          196.62476249746194
+        ],
+        "total_seconds": 38.735078212,
+        "tokens_per_pass": 197
+      }
+    }
+  },
+  "all": {
+    "arms": {
+      "transfer": {
+        "ms_per_output": 93.24316419791667,
+        "output_per_second": 10.72464677279091,
+        "ms_per_prompt_p50_p95": [
+          2741.4265705,
+          3706.4600874499993
+        ],
+        "round_ms_per_output": [
+          92.90277869444444,
+          93.58354970138889
+        ],
+        "total_seconds": 107.416125156,
+        "tokens_per_pass": 576,
+        "calls": 287.0,
+        "accepted": 289.0,
+        "proposed": 382.0,
+        "transfer_accepted": 184.0,
+        "transfer_proposed": 213.0,
+        "transfer_calls": 35.0,
+        "first_logits_ms": 854.54036135,
+        "plan_ms_per_request": 4.931169075000001
+      },
+      "suffix": {
+        "ms_per_output": 113.38718363020833,
+        "output_per_second": 8.819338905720755,
+        "ms_per_prompt_p50_p95": [
+          3338.291134,
+          4768.1732391
+        ],
+        "round_ms_per_output": [
+          113.59668352604166,
+          113.177683734375
+        ],
+        "total_seconds": 130.622035542,
+        "tokens_per_pass": 576,
+        "calls": 402.0,
+        "accepted": 174.0,
+        "proposed": 328.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 820.17473095,
+        "plan_ms_per_request": 1.225111825
+      },
+      "lookup": {
+        "ms_per_output": 102.99692850347222,
+        "output_per_second": 9.709027390717656,
+        "ms_per_prompt_p50_p95": [
+          2881.033038,
+          5088.591066749999
+        ],
+        "round_ms_per_output": [
+          102.11314040625001,
+          103.88071660069444
+        ],
+        "total_seconds": 118.652461636,
+        "tokens_per_pass": 576,
+        "calls": 296.0,
+        "accepted": 280.0,
+        "proposed": 1056.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 838.3357075499999,
+        "plan_ms_per_request": 1.3559732
+      },
+      "longest": {
+        "ms_per_output": 113.95065187065973,
+        "output_per_second": 8.775728647301248,
+        "ms_per_prompt_p50_p95": [
+          3209.9227730000002,
+          5137.91764705
+        ],
+        "round_ms_per_output": [
+          114.78193749131944,
+          113.11936625
+        ],
+        "total_seconds": 131.271150955,
+        "tokens_per_pass": 576,
+        "calls": 361.0,
+        "accepted": 215.0,
+        "proposed": 810.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 829.1855246749999,
+        "plan_ms_per_request": 1.1461035
+      },
+      "serial": {
+        "ms_per_output": 148.21831465885415,
+        "output_per_second": 6.746804551796749,
+        "ms_per_prompt_p50_p95": [
+          4593.1262735,
+          5516.985298449999
+        ],
+        "round_ms_per_output": [
+          148.83382274131944,
+          147.60280657638887
+        ],
+        "total_seconds": 170.747498487,
+        "tokens_per_pass": 576,
+        "calls": 576.0,
+        "accepted": 0.0,
+        "proposed": 0.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 831.280779375,
+        "plan_ms_per_request": 1.0304982
+      }
+    },
+    "vs": {
+      "suffix": {
+        "saving_pct": 17.765693429680486,
+        "ci95_pct": [
+          9.252730683292594,
+          25.355939331823134
+        ],
+        "wins": 13,
+        "round_saving_pct": [
+          18.216997353495103,
+          17.312718714912933
+        ]
+      },
+      "lookup": {
+        "saving_pct": 9.46995648052431,
+        "ci95_pct": [
+          -2.830880794445248,
+          20.167036299666695
+        ],
+        "wins": 9,
+        "round_saving_pct": [
+          9.01976148727066,
+          9.912491207474705
+        ]
+      },
+      "longest": {
+        "saving_pct": 18.172329278332867,
+        "ci95_pct": [
+          7.601909388101982,
+          26.999807098310647
+        ],
+        "wins": 12,
+        "round_saving_pct": [
+          19.061499810046023,
+          17.270090167793096
+        ]
+      },
+      "serial": {
+        "saving_pct": 37.09065953655642,
+        "ci95_pct": [
+          30.529895654610513,
+          42.893387500285705
+        ],
+        "wins": 19,
+        "round_saving_pct": [
+          37.57952528309772,
+          36.59771662068187
+        ]
+      }
+    },
+    "fastest": "lookup",
+    "vs_fastest": {
+      "saving_pct": 9.46995648052431,
+      "ci95_pct": [
+        -2.830880794445248,
+        20.15675365701615
+      ],
+      "wins": 8
+    },
+    "vs_per_prompt_min": {
+      "saving_pct": 7.342877461989161,
+      "ci95_pct": [
+        -4.569065744892267,
+        17.53162324852442
+      ],
+      "wins": 8
+    },
+    "per_prompt": [
+      {
+        "case": 0,
+        "time_s": {
+          "transfer": 2.6545496305,
+          "suffix": 4.826850882,
+          "lookup": 5.3571668455,
+          "longest": 5.2248877555,
+          "serial": 4.902535341
+        },
+        "vs_best_pct": 45.0045237486166
+      },
+      {
+        "case": 1,
+        "time_s": {
+          "transfer": 2.209749167,
+          "suffix": 3.4291761215,
+          "lookup": 2.6011831,
+          "longest": 3.31488487,
+          "serial": 4.523590525
+        },
+        "vs_best_pct": 15.048303712260779
+      },
+      {
+        "case": 2,
+        "time_s": {
+          "transfer": 2.2989562325,
+          "suffix": 2.693362624,
+          "lookup": 2.14271589,
+          "longest": 2.6441352515,
+          "serial": 4.8847119585
+        },
+        "vs_best_pct": -7.2916966373922865
+      },
+      {
+        "case": 3,
+        "time_s": {
+          "transfer": 2.720788926,
+          "suffix": 3.7082580385,
+          "lookup": 2.720688411,
+          "longest": 4.191227456,
+          "serial": 4.7032371975
+        },
+        "vs_best_pct": -0.0036944693700968756
+      },
+      {
+        "case": 4,
+        "time_s": {
+          "transfer": 3.2683739285,
+          "suffix": 3.8810179155,
+          "lookup": 3.405610985,
+          "longest": 3.7239415465,
+          "serial": 5.126924756
+        },
+        "vs_best_pct": 4.02973378652054
+      },
+      {
+        "case": 5,
+        "time_s": {
+          "transfer": 3.3941975855,
+          "suffix": 3.247890512,
+          "lookup": 2.7054579,
+          "longest": 3.102625036,
+          "serial": 4.966508328
+        },
+        "vs_best_pct": -25.45741648761195
+      },
+      {
+        "case": 6,
+        "time_s": {
+          "transfer": 3.113470646,
+          "suffix": 4.425016915,
+          "lookup": 4.097161663,
+          "longest": 4.472077949,
+          "serial": 4.842652129
+        },
+        "vs_best_pct": 24.009084774061062
+      },
+      {
+        "case": 7,
+        "time_s": {
+          "transfer": 3.6725527235,
+          "suffix": 4.7904198825,
+          "lookup": 4.6697946755,
+          "longest": 5.1503358505,
+          "serial": 5.60148225
+        },
+        "vs_best_pct": 21.35515630338124
+      },
+      {
+        "case": 8,
+        "time_s": {
+          "transfer": 4.010584098,
+          "suffix": 4.5520868755,
+          "lookup": 4.6980859375,
+          "longest": 4.934479705,
+          "serial": 5.5687240255
+        },
+        "vs_best_pct": 11.89570393338597
+      },
+      {
+        "case": 9,
+        "time_s": {
+          "transfer": 2.3597183005,
+          "suffix": 3.6507837815,
+          "lookup": 3.1485264685,
+          "longest": 3.8637522775,
+          "serial": 4.617726307
+        },
+        "vs_best_pct": 25.053248746414347
+      },
+      {
+        "case": 10,
+        "time_s": {
+          "transfer": 2.9549335445,
+          "suffix": 3.770325386,
+          "lookup": 2.8712700385,
+          "longest": 3.423098055,
+          "serial": 5.142089469
+        },
+        "vs_best_pct": -2.9138153109314446
+      },
+      {
+        "case": 11,
+        "time_s": {
+          "transfer": 2.140421066,
+          "suffix": 4.087412239,
+          "lookup": 4.203441923,
+          "longest": 4.331953345,
+          "serial": 4.7710593955
+        },
+        "vs_best_pct": 47.633834297964974
+      },
+      {
+        "case": 12,
+        "time_s": {
+          "transfer": 1.9882722175,
+          "suffix": 1.96070731,
+          "lookup": 1.6889426515,
+          "longest": 1.8790744675,
+          "serial": 3.658436014
+        },
+        "vs_best_pct": -17.722896969542255
+      },
+      {
+        "case": 13,
+        "time_s": {
+          "transfer": 3.2197041325,
+          "suffix": 3.0658271025,
+          "lookup": 3.388816774,
+          "longest": 2.8424814315,
+          "serial": 4.0408814175
+        },
+        "vs_best_pct": -13.270894114546117
+      },
+      {
+        "case": 14,
+        "time_s": {
+          "transfer": 2.796200744,
+          "suffix": 2.6288225595,
+          "lookup": 2.6236802265,
+          "longest": 2.6004403595,
+          "serial": 3.081312327
+        },
+        "vs_best_pct": -7.52797055255825
+      },
+      {
+        "case": 15,
+        "time_s": {
+          "transfer": 1.277498559,
+          "suffix": 1.2182410665,
+          "lookup": 0.8213382305,
+          "longest": 0.9201770885,
+          "serial": 2.963526849
+        },
+        "vs_best_pct": -55.5386698878374
+      },
+      {
+        "case": 16,
+        "time_s": {
+          "transfer": 2.0640169845,
+          "suffix": 2.112874165,
+          "lookup": 1.7983443,
+          "longest": 2.033325845,
+          "serial": 3.0371992475
+        },
+        "vs_best_pct": -14.773182448989331
+      },
+      {
+        "case": 17,
+        "time_s": {
+          "transfer": 3.0738463015,
+          "suffix": 3.1540106055,
+          "lookup": 3.050460542,
+          "longest": 3.0775342955,
+          "serial": 3.094718637
+        },
+        "vs_best_pct": -0.7666304539270419
+      },
+      {
+        "case": 18,
+        "time_s": {
+          "transfer": 3.0254502635,
+          "suffix": 2.747766613,
+          "lookup": 2.4496348785,
+          "longest": 2.759906371,
+          "serial": 2.907127007
+        },
+        "vs_best_pct": -23.506171881116945
+      },
+      {
+        "case": 19,
+        "time_s": {
+          "transfer": 1.464777527,
+          "suffix": 1.360167176,
+          "lookup": 0.8839093775,
+          "longest": 1.1452365215,
+          "serial": 2.9393060625
+        },
+        "vs_best_pct": -65.71580348461683
+      }
+    ],
+    "external": {
+      "stock": {
+        "ms_per_output": 281.6288142708333,
+        "output_per_second": 3.550773036449077,
+        "ms_per_prompt_p50_p95": [
+          8678.086416,
+          9822.3545274
+        ],
+        "round_ms_per_output": [
+          281.62881427083335
+        ],
+        "total_seconds": 162.21819702,
+        "tokens_per_pass": 576
+      },
+      "hf_lookup": {
+        "ms_per_output": 193.02469802886247,
+        "output_per_second": 5.180684182966433,
+        "ms_per_prompt_p50_p95": [
+          5917.9907805,
+          7458.593454800001
+        ],
+        "round_ms_per_output": [
+          193.02469802886247
+        ],
+        "total_seconds": 113.691547139,
+        "tokens_per_pass": 589
+      }
+    }
+  },
+  "arctic_errors": [],
+  "supplement": {
+    "arms": {
+      "transfer": {
+        "ms_per_output": 86.16003090625,
+        "output_per_second": 11.606309671454175,
+        "ms_per_prompt_p50_p95": [
+          2617.980809,
+          3906.4430371999997
+        ],
+        "round_ms_per_output": [
+          86.16003090624999
+        ],
+        "total_seconds": 33.085451868,
+        "tokens_per_pass": 384,
+        "calls": 157.0,
+        "accepted": 227.0,
+        "proposed": 307.0,
+        "transfer_accepted": 184.0,
+        "transfer_proposed": 213.0,
+        "transfer_calls": 35.0,
+        "first_logits_ms": 1052.6723648333334,
+        "plan_ms_per_request": 7.333314916666667
+      },
+      "arctic": {
+        "ms_per_output": 108.59470286197917,
+        "output_per_second": 9.208552292564141,
+        "ms_per_prompt_p50_p95": [
+          3460.1017185,
+          4458.1507384999995
+        ],
+        "round_ms_per_output": [
+          108.59470286197916
+        ],
+        "total_seconds": 41.700365899,
+        "tokens_per_pass": 384,
+        "calls": 225.0,
+        "accepted": 159.0,
+        "proposed": 365.0,
+        "transfer_accepted": 0.0,
+        "transfer_proposed": 0.0,
+        "transfer_calls": 0.0,
+        "first_logits_ms": 1075.6797756666667,
+        "plan_ms_per_request": 3.3192340833333334
+      }
+    },
+    "vs": {
+      "arctic": {
+        "saving_pct": 20.65908498708543,
+        "ci95_pct": [
+          9.295360919762189,
+          32.210630439372515
+        ],
+        "wins": 10,
+        "round_saving_pct": [
+          20.65908498708543
+        ]
+      }
+    },
+    "fastest": "arctic",
+    "vs_fastest": {
+      "saving_pct": 20.65908498708543,
+      "ci95_pct": [
+        9.295360919762189,
+        32.210630439372515
+      ],
+      "wins": 10
+    },
+    "vs_per_prompt_min": {
+      "saving_pct": 20.65908498708543,
+      "ci95_pct": [
+        9.295360919762189,
+        32.210630439372515
+      ],
+      "wins": 10
+    },
+    "per_prompt": [
+      {
+        "case": 0,
+        "time_s": {
+          "transfer": 2.11927377,
+          "arctic": 4.737211669
+        },
+        "vs_best_pct": 55.263266282391655
+      },
+      {
+        "case": 1,
+        "time_s": {
+          "transfer": 2.139088342,
+          "arctic": 2.797615115
+        },
+        "vs_best_pct": 23.538862421394946
+      },
+      {
+        "case": 2,
+        "time_s": {
+          "transfer": 2.003852397,
+          "arctic": 2.55561506
+        },
+        "vs_best_pct": 21.590210186036384
+      },
+      {
+        "case": 3,
+        "time_s": {
+          "transfer": 2.686377875,
+          "arctic": 2.938345104
+        },
+        "vs_best_pct": 8.575140770803069
+      },
+      {
+        "case": 4,
+        "time_s": {
+          "transfer": 3.144624517,
+          "arctic": 3.609534041
+        },
+        "vs_best_pct": 12.88004265146644
+      },
+      {
+        "case": 5,
+        "time_s": {
+          "transfer": 3.158610773,
+          "arctic": 2.885480005
+        },
+        "vs_best_pct": -9.465696089618202
+      },
+      {
+        "case": 6,
+        "time_s": {
+          "transfer": 2.549583743,
+          "arctic": 3.805667517
+        },
+        "vs_best_pct": 33.00560988023905
+      },
+      {
+        "case": 7,
+        "time_s": {
+          "transfer": 3.828450029,
+          "arctic": 4.229828159
+        },
+        "vs_best_pct": 9.489230174657791
+      },
+      {
+        "case": 8,
+        "time_s": {
+          "transfer": 4.001767825,
+          "arctic": 3.735971513
+        },
+        "vs_best_pct": -7.1145165608226035
+      },
+      {
+        "case": 9,
+        "time_s": {
+          "transfer": 2.436066089,
+          "arctic": 3.310669396
+        },
+        "vs_best_pct": 26.417718061994012
+      },
+      {
+        "case": 10,
+        "time_s": {
+          "transfer": 2.794562214,
+          "arctic": 3.21569109
+        },
+        "vs_best_pct": 13.096061288648219
+      },
+      {
+        "case": 11,
+        "time_s": {
+          "transfer": 2.223194294,
+          "arctic": 3.87873723
+        },
+        "vs_best_pct": 42.68252366247558
+      }
+    ]
+  },
+  "primary_pass": true
+}

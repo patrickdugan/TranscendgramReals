@@ -1,0 +1,22 @@
+test_cancel_and_recover (test_decoder.GenerationTest.test_cancel_and_recover) ... ok
+test_constraints (test_decoder.GenerationTest.test_constraints) ... ok
+test_preflight_failure (test_decoder.GenerationTest.test_preflight_failure) ... ok
+test_rejection_and_eos (test_decoder.GenerationTest.test_rejection_and_eos) ... ok
+test_repeated_random_sequences (test_decoder.GenerationTest.test_repeated_random_sequences) ... ok
+test_thread_isolation (test_decoder.GenerationTest.test_thread_isolation) ... ok
+test_inline_and_no_copy (test_decoder.ProposalTest.test_inline_and_no_copy) ... ok
+test_lookup_policies (test_decoder.ProposalTest.test_lookup_policies) ... ok
+test_match_boundaries (test_decoder.ProposalTest.test_match_boundaries) ... ok
+test_order_dates_and_newlines (test_decoder.ProposalTest.test_order_dates_and_newlines) ... ok
+test_seam_and_ambiguity (test_decoder.ProposalTest.test_seam_and_ambiguity) ... ok
+test_manifest_failure (test_decoder.WorkerTest.test_manifest_failure) ... ok
+test_periodic_shadow (test_decoder.WorkerTest.test_periodic_shadow) ... ok
+test_shadow_and_sticky_failure (test_decoder.WorkerTest.test_shadow_and_sticky_failure) ... ok
+test_stream_recovery (test_decoder.WorkerTest.test_stream_recovery) ... ok
+test_random_inputs_all_widths (test_kernel.NativeTest.test_random_inputs_all_widths) ... ok
+test_shape_and_pointer_guards (test_kernel.NativeTest.test_shape_and_pointer_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.647s
+
+OK

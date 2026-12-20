@@ -1,5 +1,7 @@
 # Certified token readout
 
+[TGR-READOUT-05 row transfer](readout05/REPORT.md) · [05 worker and reproduction](readout05/README.md) · [05 prior work](readout05/PRIOR_WORK.md)
+
 [TGR-READOUT-04 on Qwen3-1.7B](readout04/REPORT.md) · [04 reproduction](readout04/README.md) · [04 audit](readout04/AUDIT.md) · [Related work](readout04/PRIOR_WORK.md)
 
 [TGR-READOUT-03 verified generation](readout03/REPORT.md) · [03 reproduction](readout03/README.md) · [03 audit](readout03/AUDIT.md)

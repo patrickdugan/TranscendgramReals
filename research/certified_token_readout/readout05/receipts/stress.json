@@ -1,0 +1,256 @@
+{
+  "widths": [
+    {
+      "width": "reference",
+      "digest": "57dd0646f49d32538a915b3a136c6778986d66a425bbd842b3dd0324576ad644",
+      "unequal_bits_by_tensor": [
+        0,
+        0,
+        0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "width": 1,
+      "digest": "57dd0646f49d32538a915b3a136c6778986d66a425bbd842b3dd0324576ad644",
+      "unequal_bits_by_tensor": [
+        0,
+        0,
+        0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "width": 2,
+      "digest": "57dd0646f49d32538a915b3a136c6778986d66a425bbd842b3dd0324576ad644",
+      "unequal_bits_by_tensor": [
+        0,
+        0,
+        0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "width": 3,
+      "digest": "57dd0646f49d32538a915b3a136c6778986d66a425bbd842b3dd0324576ad644",
+      "unequal_bits_by_tensor": [
+        0,
+        0,
+        0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "width": 4,
+      "digest": "57dd0646f49d32538a915b3a136c6778986d66a425bbd842b3dd0324576ad644",
+      "unequal_bits_by_tensor": [
+        0,
+        0,
+        0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "width": 5,
+      "digest": "57dd0646f49d32538a915b3a136c6778986d66a425bbd842b3dd0324576ad644",
+      "unequal_bits_by_tensor": [
+        0,
+        0,
+        0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "width": 6,
+      "digest": "57dd0646f49d32538a915b3a136c6778986d66a425bbd842b3dd0324576ad644",
+      "unequal_bits_by_tensor": [
+        0,
+        0,
+        0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "width": 7,
+      "digest": "57dd0646f49d32538a915b3a136c6778986d66a425bbd842b3dd0324576ad644",
+      "unequal_bits_by_tensor": [
+        0,
+        0,
+        0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "width": 8,
+      "digest": "57dd0646f49d32538a915b3a136c6778986d66a425bbd842b3dd0324576ad644",
+      "unequal_bits_by_tensor": [
+        0,
+        0,
+        0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "name": "ok",
+      "limit": 12,
+      "input_tokens": 20,
+      "ids": [
+        3925,
+        151645
+      ],
+      "reference_ids": [
+        3925,
+        151645
+      ],
+      "digest": "f62685b538614f4d9925c5a37570ed12aac3dd3a35a904913fcc33b79d44c906",
+      "reference_digest": "f62685b538614f4d9925c5a37570ed12aac3dd3a35a904913fcc33b79d44c906",
+      "eos": true
+    },
+    {
+      "name": "unicode",
+      "limit": 9,
+      "input_tokens": 32,
+      "ids": [
+        78078,
+        11,
+        44966,
+        0,
+        51310,
+        8162,
+        11162,
+        235,
+        236
+      ],
+      "reference_ids": [
+        78078,
+        11,
+        44966,
+        0,
+        51310,
+        8162,
+        11162,
+        235,
+        236
+      ],
+      "digest": "8e98550fa4d4d84ef39df022703f3c92667f7f1f9c900bc92816ba756efdc8d9",
+      "reference_digest": "8e98550fa4d4d84ef39df022703f3c92667f7f1f9c900bc92816ba756efdc8d9",
+      "eos": false
+    },
+    {
+      "name": "medium",
+      "limit": 6,
+      "input_tokens": 303,
+      "ids": [
+        785,
+        1372,
+        315,
+        5128,
+        304,
+        279
+      ],
+      "reference_ids": [
+        785,
+        1372,
+        315,
+        5128,
+        304,
+        279
+      ],
+      "digest": "38fdb7b4fe1ebe6360305562f2c5ea79c653945f9bd69675011afeea57f5daf9",
+      "reference_digest": "38fdb7b4fe1ebe6360305562f2c5ea79c653945f9bd69675011afeea57f5daf9",
+      "eos": false
+    },
+    {
+      "name": "long",
+      "limit": 5,
+      "input_tokens": 1528,
+      "ids": [
+        785,
+        3405,
+        374,
+        10161,
+        25
+      ],
+      "reference_ids": [
+        785,
+        3405,
+        374,
+        10161,
+        25
+      ],
+      "digest": "2da09aa73b723d1bdab4954485a12030d2f43b283a20e7af11aacf0d87b73cbc",
+      "reference_digest": "2da09aa73b723d1bdab4954485a12030d2f43b283a20e7af11aacf0d87b73cbc",
+      "eos": false
+    },
+    {
+      "name": "one",
+      "limit": 1,
+      "input_tokens": 19,
+      "ids": [
+        334
+      ],
+      "reference_ids": [
+        334
+      ],
+      "digest": "55f4a421d84e457af5d4276ed3f7298b31161ceedf8739193add96a57c7a6bca",
+      "reference_digest": "55f4a421d84e457af5d4276ed3f7298b31161ceedf8739193add96a57c7a6bca",
+      "eos": false
+    },
+    {
+      "name": "ok",
+      "limit": 12,
+      "input_tokens": 20,
+      "ids": [
+        3925,
+        151645
+      ],
+      "reference_ids": [
+        3925,
+        151645
+      ],
+      "digest": "f62685b538614f4d9925c5a37570ed12aac3dd3a35a904913fcc33b79d44c906",
+      "reference_digest": "f62685b538614f4d9925c5a37570ed12aac3dd3a35a904913fcc33b79d44c906",
+      "eos": true
+    }
+  ],
+  "cancelled": true,
+  "peak_rss_kib": 8103468
+}

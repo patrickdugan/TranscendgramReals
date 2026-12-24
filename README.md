@@ -43,6 +43,10 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 
 [TGR-CREAL-INTERPRETER-01](research/TGR-CREAL-INTERPRETER-01/REPORT.md) implements outward-rounded dyadic interval arithmetic and a bounded exponential/attention reference. Eight small quantized learned clipped cores have 72/72 phase regions verified by two independent proof paths; coupled attention reasoning reduces box work to one per phase. Exact routing is limited to the declared ideal real network and certified regions. [Agent continuation](research/TGR-CREAL-INTERPRETER-01/AGENT_HANDOFF.md) targets actual tied-attention model abstraction and offline native compilation.
 
+## Finite-field algebraic operator decomposition
+
+[TGR-FINITE-FIELD-01](research/TGR-FINITE-FIELD-01/REPORT.md) audits Ye & Zhang (Dec 2026) [`Polynomial-Field-Factor`](https://github.com/xuda-ye-math/Polynomial-Field-Factor) at `2d5661e`, kernel-checks the 6 unconditional `lem::queries` / CRT operator-splitting lemmas in Lean `4.36.0` (0 `sorry`, keeping `thm::factorization` unproved), benchmarks structured $\mathbb{F}_{p^e}$ operators against SymPy/Berlekamp/Cantor–Zassenhaus baselines with a zero-trust verifier, and ships a benign educational benchmark (`36` train / `36` holdout / `24` tampered controls). Verdict: **HOLD** for ML/optimizer integration and full-paper formalization; **CONDITIONAL GO** for offline symbolic/educational verification only.
+
 ## Research archive
 
 [ATG-01–26](research/dg-atg-rl) imports all 62 research files from [DataGoblin PR #334](https://github.com/MoralityLabAI/DataGoblin/pull/334), pinned at b9920527c7a4ec60559d5aa9088520792f326c0b. [Provenance manifest](research/dg-atg-rl/IMPORT.json) records matching Git blobs. Historical evidence, including negative results, is preserved unchanged. Imported files retain their original provenance; third-party dependencies retain their own licenses.

@@ -1,0 +1,10 @@
+name = "tgr_finite_field_01"
+defaultTargets = ["TgrFiniteField01"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "TgrFiniteField01"

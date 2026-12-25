@@ -1,0 +1,1411 @@
+{
+  "study": "TGR-TOK-TOURNAMENT-01",
+  "pins": {
+    "pleias_blog": "https://pleias.ai/blog/tokeniser",
+    "pleias_hf_repo": "https://huggingface.co/PleIAs/baguettotron-2.0-tokenizer",
+    "pleias_hf_sha": "0e67bdd88dd9e58faf78bba865afe40b14034fe7",
+    "pafast_repo": "https://github.com/Pleias/fast-parity-aware-bpe",
+    "pafast_commit": "9f3fb5386034d13dcf17ea50479a668acbc6b6f1",
+    "parity_bpe_paper": "https://aclanthology.org/2026.acl-long.342/",
+    "tgr_base_commit": "6cb1be8aea40753de4fce61f719badb4e25fd581",
+    "dg_incumbent_ref": "DataGoblin/BabyGoblin llama24 49,152-vocab tokenizer (StarCoder-style Digits(1)+ByteLevel, 17 specials, 235 single bytes)",
+    "qwen_ref": "Qwen/Qwen3.5-0.8B @ 2fc06364715b967f1860aea9cf38778875588b17 (248,044 base + 26 added = 248,070 total vocab)"
+  },
+  "environment": {
+    "training_host": "WSL2 Yukon-Ubuntu24 (20 logical CPUs, 19 GiB RAM, CPU-only)",
+    "eval_host": "Windows Python 3.12.10, tokenizers 0.23.3",
+    "gpu_used": false,
+    "pafast_vs_hf_parity_smoke": {
+      "languages": [
+        "en",
+        "bn",
+        "tl"
+      ],
+      "sentences_per_lang": 100,
+      "merges": 343,
+      "exact_merge_order_match": true
+    }
+  },
+  "corpus_summary": {
+    "total_wiki_train_bytes": 29368960,
+    "total_tech_train_bytes": 6508670,
+    "total_train_bytes": 35877630,
+    "note": "Small CPU-only pilot slice (16-508 Wikipedia articles/lang, 35.9 MB total train vs Pleias 5.3 GB). Official FLORES-200 dev (997/lang) used for parity+pruning; official FLORES-200 devtest (1,012/lang) + hash-disjoint wiki/tech slices strictly held out."
+  },
+  "corpus_manifest": {
+    "languages": {
+      "en": {
+        "wiki_file": "20231101.en/train-00000-of-00041.parquet",
+        "train_docs": 119,
+        "train_bytes": 4058700,
+        "dev_bytes": 213130,
+        "test_bytes": 301946
+      },
+      "bn": {
+        "wiki_file": "20231101.bn/train-00000-of-00002.parquet",
+        "train_docs": 64,
+        "train_bytes": 2527871,
+        "dev_bytes": 253036,
+        "test_bytes": 251000
+      },
+      "tl": {
+        "wiki_file": "20231101.tl/train-00000-of-00001.parquet",
+        "train_docs": 508,
+        "train_bytes": 2500067,
+        "dev_bytes": 218782,
+        "test_bytes": 266014
+      },
+      "fr": {
+        "wiki_file": "20231101.fr/train-00000-of-00017.parquet",
+        "train_docs": 77,
+        "train_bytes": 2500876,
+        "dev_bytes": 204591,
+        "test_bytes": 254490
+      },
+      "de": {
+        "wiki_file": "20231101.de/train-00000-of-00020.parquet",
+        "train_docs": 76,
+        "train_bytes": 2562579,
+        "dev_bytes": 229827,
+        "test_bytes": 264862
+      },
+      "es": {
+        "wiki_file": "20231101.es/train-00000-of-00013.parquet",
+        "train_docs": 137,
+        "train_bytes": 2508490,
+        "dev_bytes": 222738,
+        "test_bytes": 262499
+      },
+      "el": {
+        "wiki_file": "20231101.el/train-00000-of-00003.parquet",
+        "train_docs": 98,
+        "train_bytes": 2561298,
+        "dev_bytes": 207760,
+        "test_bytes": 273517
+      },
+      "ru": {
+        "wiki_file": "20231101.ru/train-00000-of-00021.parquet",
+        "train_docs": 16,
+        "train_bytes": 2549155,
+        "dev_bytes": 258414,
+        "test_bytes": 295787
+      },
+      "hi": {
+        "wiki_file": "20231101.hi/train-00000-of-00002.parquet",
+        "train_docs": 72,
+        "train_bytes": 2540911,
+        "dev_bytes": 210709,
+        "test_bytes": 360254
+      },
+      "ar": {
+        "wiki_file": "20231101.ar/train-00000-of-00007.parquet",
+        "train_docs": 49,
+        "train_bytes": 2530006,
+        "dev_bytes": 346997,
+        "test_bytes": 274566
+      },
+      "zh": {
+        "wiki_file": "20231101.zh/train-00000-of-00006.parquet",
+        "train_docs": 107,
+        "train_bytes": 2529007,
+        "dev_bytes": 230603,
+        "test_bytes": 293547
+      }
+    },
+    "domains": {
+      "code": {
+        "sources": [
+          "bigcode/the-stack-smol-xs/data/python/data.json",
+          "bigcode/the-stack-smol-xs/data/rust/data.json",
+          "bigcode/the-stack-smol-xs/data/javascript/data.json",
+          "bigcode/the-stack-smol-xs/data/typescript/data.json"
+        ],
+        "train_bytes": 1504684,
+        "dev_bytes": 185351,
+        "test_bytes": 115904
+      },
+      "json": {
+        "source": "NousResearch/hermes-function-calling-v1/json-mode-agentic.json",
+        "train_bytes": 1501291,
+        "dev_bytes": 153481,
+        "test_bytes": 252178
+      },
+      "tool_traces": {
+        "source": "NousResearch/hermes-function-calling-v1/func-calling.json",
+        "train_bytes": 1502622,
+        "dev_bytes": 150807,
+        "test_bytes": 250016
+      },
+      "math_latex": {
+        "source": "open-web-math/open-web-math/data/train-00000-of-00114-5a023365406cb9c4.parquet",
+        "train_bytes": 2000073,
+        "dev_bytes": 152163,
+        "test_bytes": 302283
+      }
+    },
+    "flores": {
+      "en": {
+        "fcode": "eng_Latn",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      },
+      "bn": {
+        "fcode": "ben_Beng",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      },
+      "tl": {
+        "fcode": "tgl_Latn",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      },
+      "fr": {
+        "fcode": "fra_Latn",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      },
+      "de": {
+        "fcode": "deu_Latn",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      },
+      "es": {
+        "fcode": "spa_Latn",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      },
+      "el": {
+        "fcode": "ell_Grek",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      },
+      "ru": {
+        "fcode": "rus_Cyrl",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      },
+      "hi": {
+        "fcode": "hin_Deva",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      },
+      "ar": {
+        "fcode": "arb_Arab",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      },
+      "zh": {
+        "fcode": "zho_Hans",
+        "dev_sentences": 997,
+        "devtest_sentences": 1012
+      }
+    },
+    "en_plus_tech_bytes": 10567370,
+    "synthetic_annotations_bytes": 90533,
+    "stress_cases": 18
+  },
+  "trainer_perf": {
+    "arm2_tgr_candidate_bpe_49k": {
+      "wall_s": 33.2084,
+      "max_rss_kb": 929784,
+      "info": {
+        "trainer": "fast-parity-aware-bpe 0.1.0",
+        "vocab_size": 49152,
+        "merges": 48879,
+        "global_merges": "all",
+        "beta": null,
+        "source_field": null,
+        "whole_chars": true,
+        "variant": "base",
+        "min_frequency": 2,
+        "pipeline": "Pipeline { normalization: None, pre_tokenization: Script { digits: 3 } }",
+        "seconds": {
+          "count": 11.507517343,
+          "total": 33.046478978,
+          "train": 20.504834662
+        },
+        "merges_by_chooser": {
+          "ar": 0,
+          "bn": 0,
+          "code": 0,
+          "de": 0,
+          "el": 0,
+          "en": 0,
+          "es": 0,
+          "fr": 0,
+          "global": 48879,
+          "hi": 0,
+          "json": 0,
+          "math_latex": 0,
+          "ru": 0,
+          "tl": 0,
+          "tool_traces": 0,
+          "zh": 0
+        },
+        "languages": [
+          {
+            "dev_bytes": null,
+            "name": "en",
+            "sources": false,
+            "train_bytes": 4096295,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "bn",
+            "sources": false,
+            "train_bytes": 2539324,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "tl",
+            "sources": false,
+            "train_bytes": 2555140,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "fr",
+            "sources": false,
+            "train_bytes": 2523581,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "de",
+            "sources": false,
+            "train_bytes": 2588630,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "es",
+            "sources": false,
+            "train_bytes": 2532546,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "el",
+            "sources": false,
+            "train_bytes": 2575313,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "ru",
+            "sources": false,
+            "train_bytes": 2558158,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "hi",
+            "sources": false,
+            "train_bytes": 2553134,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "ar",
+            "sources": false,
+            "train_bytes": 2543131,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "zh",
+            "sources": false,
+            "train_bytes": 2552821,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "code",
+            "sources": false,
+            "train_bytes": 1584435,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "json",
+            "sources": false,
+            "train_bytes": 1618718,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "tool_traces",
+            "sources": false,
+            "train_bytes": 1612572,
+            "weight": 1
+          },
+          {
+            "dev_bytes": null,
+            "name": "math_latex",
+            "sources": false,
+            "train_bytes": 2064686,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "arm3_pafast_parity_49k": {
+      "wall_s": 35.9901,
+      "max_rss_kb": 1003128,
+      "info": {
+        "trainer": "fast-parity-aware-bpe 0.1.0",
+        "vocab_size": 49152,
+        "merges": 48879,
+        "global_merges": 24576,
+        "beta": 0.75,
+        "source_field": "source",
+        "whole_chars": true,
+        "variant": "base",
+        "min_frequency": 2,
+        "pipeline": "Pipeline { normalization: None, pre_tokenization: Script { digits: 3 } }",
+        "seconds": {
+          "count": 6.444934502,
+          "total": 35.820525873,
+          "train": 28.139170858
+        },
+        "merges_by_chooser": {
+          "ar": 886,
+          "bn": 2425,
+          "de": 1259,
+          "el": 7076,
+          "en_plus_tech": 0,
+          "es": 1166,
+          "fr": 1457,
+          "global": 24576,
+          "hi": 2680,
+          "ru": 5620,
+          "tl": 1734,
+          "zh": 0
+        },
+        "languages": [
+          {
+            "dev_bytes": 165313,
+            "name": "en_plus_tech",
+            "sources": true,
+            "train_bytes": 10976706,
+            "weight": 1
+          },
+          {
+            "dev_bytes": 369854,
+            "name": "bn",
+            "sources": true,
+            "train_bytes": 2539324,
+            "weight": 1
+          },
+          {
+            "dev_bytes": 197761,
+            "name": "tl",
+            "sources": true,
+            "train_bytes": 2555140,
+            "weight": 1
+          },
+          {
+            "dev_bytes": 194481,
+            "name": "fr",
+            "sources": true,
+            "train_bytes": 2523581,
+            "weight": 1
+          },
+          {
+            "dev_bytes": 188990,
+            "name": "de",
+            "sources": true,
+            "train_bytes": 2588630,
+            "weight": 1
+          },
+          {
+            "dev_bytes": 191958,
+            "name": "es",
+            "sources": true,
+            "train_bytes": 2532546,
+            "weight": 1
+          },
+          {
+            "dev_bytes": 313169,
+            "name": "el",
+            "sources": true,
+            "train_bytes": 2575313,
+            "weight": 1
+          },
+          {
+            "dev_bytes": 292445,
+            "name": "ru",
+            "sources": true,
+            "train_bytes": 2558158,
+            "weight": 1
+          },
+          {
+            "dev_bytes": 362133,
+            "name": "hi",
+            "sources": true,
+            "train_bytes": 2553134,
+            "weight": 1
+          },
+          {
+            "dev_bytes": 240778,
+            "name": "ar",
+            "sources": true,
+            "train_bytes": 2543131,
+            "weight": 1
+          },
+          {
+            "dev_bytes": 157136,
+            "name": "zh",
+            "sources": true,
+            "train_bytes": 2552821,
+            "weight": 1
+          }
+        ]
+      }
+    }
+  },
+  "supertoken_report": {
+    "target_vocab_size": 49152,
+    "candidate_leaves": 29856,
+    "dev_docs_scanned": 11115,
+    "pruned_count": 2000,
+    "pruned_zero_usage_on_dev": 2000,
+    "pruned_le5_usage_on_dev": 2000,
+    "pruned_by_script": {
+      "Latin": 609,
+      "Greek": 521,
+      "Cyrillic": 486,
+      "Devanagari": 221,
+      "Bengali": 117,
+      "Arabic": 39,
+      "other_punct_ws_digit": 7
+    },
+    "added_supertokens": 2000,
+    "added_by_script": {
+      "Latin": 1740,
+      "other_punct_ws_digit": 217,
+      "Devanagari": 21,
+      "Greek": 12,
+      "Cyrillic": 6,
+      "Arabic": 3,
+      "Bengali": 1
+    },
+    "supertokens_fired_on_dev_sample": 15,
+    "super_regex_installed": true,
+    "sample_pruned_leaves": [
+      "'inspir",
+      " Erzähl",
+      "prend",
+      " découvre",
+      "वाड़ा",
+      " συγγραφέα",
+      " συνάρτηση",
+      " গভীরতা",
+      " अभियान",
+      " прекратить",
+      "০০৩",
+      " মাহ",
+      " उपास",
+      " पशुओं",
+      " परिसर",
+      " स्तूप",
+      "ंध्य",
+      " σύντομο",
+      " σώζονται",
+      " τετραγωνικών"
+    ],
+    "sample_added_supertokens": [
+      "\": \"",
+      "\", \"",
+      "\": {\"",
+      "type\": \"",
+      "\": {\"type\": \"",
+      " {\"type\": \"",
+      "description\": \"",
+      "\": {\"type\": \"string",
+      "object\", \"",
+      "\"}, \"",
+      "object\", \"properties",
+      "\", \"description\": \"",
+      " of the",
+      "\": {\"type",
+      " are a",
+      "You are a",
+      "\": {\"type\":",
+      " {\"type\": \"string",
+      "\": [\"",
+      ", ",
+      "\", \"description\": \"The",
+      ". Here",
+      "'s the",
+      ". Here's the",
+      " assistant that"
+    ]
+  },
+  "matched_49k_arms": [
+    {
+      "arm": "dg_incumbent_49k",
+      "vocab_size": 49152,
+      "added_tokens": 17,
+      "normalizer": null,
+      "emb_params_tied_d2048": 100663296,
+      "emb_share_of_1b_d2048": 0.1007,
+      "overall_wiki_plus_tech_bpt": 2.4929,
+      "flores_devtest": {
+        "tokens_per_sentence": {
+          "en": 27.392,
+          "bn": 233.412,
+          "tl": 61.219,
+          "fr": 53.036,
+          "de": 56.898,
+          "es": 53.036,
+          "el": 130.024,
+          "ru": 106.298,
+          "hi": 141.268,
+          "ar": 109.201,
+          "zh": 72.343
+        },
+        "bytes_per_token": {
+          "en": 4.7652,
+          "bn": 1.4592,
+          "tl": 2.6839,
+          "fr": 3.0542,
+          "de": 2.7154,
+          "es": 2.9792,
+          "el": 2.1828,
+          "ru": 2.4201,
+          "hi": 2.3578,
+          "ar": 1.9117,
+          "zh": 1.6501
+        },
+        "mean_tps_all_11": 94.921,
+        "premium_vs_en": {
+          "en": 1.0,
+          "bn": 8.5212,
+          "tl": 2.2349,
+          "fr": 1.9362,
+          "de": 2.0772,
+          "es": 1.9362,
+          "el": 4.7468,
+          "ru": 3.8806,
+          "hi": 5.1573,
+          "ar": 3.9866,
+          "zh": 2.641
+        },
+        "spread_all_11": 8.5212,
+        "spread_non_en_10": 4.401,
+        "gini_all_11": 0.3071,
+        "gini_non_en_10": 0.2739,
+        "bn_partial_byte_tok_frac": 0.9128
+      },
+      "wiki_test_bpt": {
+        "en": 4.4783,
+        "bn": 1.4631,
+        "tl": 2.6224,
+        "fr": 2.9483,
+        "de": 2.5276,
+        "es": 2.8733,
+        "el": 2.1043,
+        "ru": 2.3818,
+        "hi": 2.3994,
+        "ar": 1.9426,
+        "zh": 1.5837
+      },
+      "tech_test_bpt": {
+        "code": 3.3036,
+        "json": 3.8622,
+        "tool_traces": 3.715,
+        "math_latex": 3.376,
+        "annotation_traces": 2.4259
+      },
+      "tech_test_tokens_per_doc": {
+        "code": 1131.74,
+        "json": 687.31,
+        "tool_traces": 1602.36,
+        "math_latex": 1243.61,
+        "annotation_traces": 124.4
+      },
+      "marker_token_costs": {
+        "<|im_start|>": 1,
+        "<|im_end|>": 1,
+        "<think>": 3,
+        "</think>": 3,
+        "├─": 3,
+        "└─": 3,
+        "source_1": 3,
+        "<ref": 2,
+        "</ref>": 3,
+        "→": 1,
+        "⟨H≈0.5⟩": 12
+      },
+      "spoof_probe_added_hits": [],
+      "digit_right3_f1": 0.4991,
+      "vocab_newline_mixed_tokens": 122,
+      "vocab_internal_space_tokens": 0,
+      "vocab_by_script": {
+        "Latin": 47217,
+        "other_punct_ws_digit": 1336,
+        "partial_byte": 313,
+        "CJK": 80,
+        "Cyrillic": 77,
+        "Greek": 60,
+        "Arabic": 32,
+        "Devanagari": 19,
+        "Hangul": 1
+      },
+      "utilization_on_holdout": {
+        "non_added_vocab": 49135,
+        "zero_use_count": 21099,
+        "zero_use_frac": 0.4294,
+        "lt10_use_count": 40648,
+        "lt10_use_frac": 0.8273,
+        "pleias_junk_count": 6817,
+        "pleias_junk_frac": 0.1387
+      },
+      "reversibility": {
+        "docs_passed": 11859,
+        "docs_total": 11859,
+        "docs_exact_rate": 1.0,
+        "unk_tokens_flores": 0,
+        "sample_doc_fails": [],
+        "stress_passed": 17,
+        "stress_total": 18,
+        "stress_fails": [
+          {
+            "category": "ctrl_bytes_dg_missing",
+            "orig": "'eot:\\x04 ack:\\x06 dc3:\\x13 dc4:\\x14 syn:\\x16 gs:\\x1d end'",
+            "dec": "'eot: ack: dc3: dc4: syn: gs: end'"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "tgr_candidate_bpe_49k",
+      "vocab_size": 49152,
+      "added_tokens": 17,
+      "normalizer": null,
+      "emb_params_tied_d2048": 100663296,
+      "emb_share_of_1b_d2048": 0.1007,
+      "overall_wiki_plus_tech_bpt": 4.2429,
+      "flores_devtest": {
+        "tokens_per_sentence": {
+          "en": 30.734,
+          "bn": 45.391,
+          "tl": 42.905,
+          "fr": 41.992,
+          "de": 41.224,
+          "es": 41.155,
+          "el": 49.868,
+          "ru": 47.091,
+          "hi": 45.388,
+          "ar": 40.32,
+          "zh": 34.54
+        },
+        "bytes_per_token": {
+          "en": 4.2471,
+          "bn": 7.5035,
+          "tl": 3.8295,
+          "fr": 3.8575,
+          "de": 3.7479,
+          "es": 3.8392,
+          "el": 5.6914,
+          "ru": 5.4629,
+          "hi": 7.3384,
+          "ar": 5.1775,
+          "zh": 3.4561
+        },
+        "mean_tps_all_11": 41.873,
+        "premium_vs_en": {
+          "en": 1.0,
+          "bn": 1.4769,
+          "tl": 1.396,
+          "fr": 1.3663,
+          "de": 1.3413,
+          "es": 1.3391,
+          "el": 1.6226,
+          "ru": 1.5322,
+          "hi": 1.4768,
+          "ar": 1.3119,
+          "zh": 1.1238
+        },
+        "spread_all_11": 1.6226,
+        "spread_non_en_10": 1.4438,
+        "gini_all_11": 0.0676,
+        "gini_non_en_10": 0.0512,
+        "bn_partial_byte_tok_frac": 0.0601
+      },
+      "wiki_test_bpt": {
+        "en": 4.0451,
+        "bn": 8.7861,
+        "tl": 3.6602,
+        "fr": 3.6505,
+        "de": 3.3294,
+        "es": 3.7594,
+        "el": 5.5266,
+        "ru": 5.4725,
+        "hi": 7.8949,
+        "ar": 5.4292,
+        "zh": 3.576
+      },
+      "tech_test_bpt": {
+        "code": 3.0617,
+        "json": 3.8863,
+        "tool_traces": 3.8473,
+        "math_latex": 3.4013,
+        "annotation_traces": 2.5778
+      },
+      "tech_test_tokens_per_doc": {
+        "code": 1221.16,
+        "json": 683.04,
+        "tool_traces": 1547.24,
+        "math_latex": 1234.33,
+        "annotation_traces": 117.07
+      },
+      "marker_token_costs": {
+        "<|im_start|>": 1,
+        "<|im_end|>": 1,
+        "<think>": 4,
+        "</think>": 4,
+        "├─": 6,
+        "└─": 6,
+        "source_1": 3,
+        "<ref": 2,
+        "</ref>": 3,
+        "→": 1,
+        "⟨H≈0.5⟩": 12
+      },
+      "spoof_probe_added_hits": [],
+      "digit_right3_f1": 0.9811,
+      "vocab_newline_mixed_tokens": 0,
+      "vocab_internal_space_tokens": 0,
+      "vocab_by_script": {
+        "Latin": 26972,
+        "CJK": 4541,
+        "Greek": 3523,
+        "Cyrillic": 3521,
+        "Arabic": 3285,
+        "Bengali": 2662,
+        "Devanagari": 2523,
+        "other_punct_ws_digit": 1640,
+        "partial_byte": 468
+      },
+      "utilization_on_holdout": {
+        "non_added_vocab": 49135,
+        "zero_use_count": 5091,
+        "zero_use_frac": 0.1036,
+        "lt10_use_count": 27680,
+        "lt10_use_frac": 0.5633,
+        "pleias_junk_count": 2606,
+        "pleias_junk_frac": 0.053
+      },
+      "reversibility": {
+        "docs_passed": 11859,
+        "docs_total": 11859,
+        "docs_exact_rate": 1.0,
+        "unk_tokens_flores": 0,
+        "sample_doc_fails": [],
+        "stress_passed": 18,
+        "stress_total": 18,
+        "stress_fails": []
+      }
+    },
+    {
+      "arm": "pafast_parity_49k",
+      "vocab_size": 49152,
+      "added_tokens": 17,
+      "normalizer": null,
+      "emb_params_tied_d2048": 100663296,
+      "emb_share_of_1b_d2048": 0.1007,
+      "overall_wiki_plus_tech_bpt": 4.1291,
+      "flores_devtest": {
+        "tokens_per_sentence": {
+          "en": 33.102,
+          "bn": 42.288,
+          "tl": 42.513,
+          "fr": 42.437,
+          "de": 42.49,
+          "es": 42.201,
+          "el": 42.109,
+          "ru": 41.473,
+          "hi": 41.926,
+          "ar": 42.051,
+          "zh": 38.988
+        },
+        "bytes_per_token": {
+          "en": 3.9433,
+          "bn": 8.0543,
+          "tl": 3.8648,
+          "fr": 3.817,
+          "de": 3.6362,
+          "es": 3.7441,
+          "el": 6.7401,
+          "ru": 6.2029,
+          "hi": 7.9444,
+          "ar": 4.9644,
+          "zh": 3.0617
+        },
+        "mean_tps_all_11": 41.053,
+        "premium_vs_en": {
+          "en": 1.0,
+          "bn": 1.2775,
+          "tl": 1.2843,
+          "fr": 1.282,
+          "de": 1.2836,
+          "es": 1.2749,
+          "el": 1.2721,
+          "ru": 1.2529,
+          "hi": 1.2666,
+          "ar": 1.2703,
+          "zh": 1.1778
+        },
+        "spread_all_11": 1.2843,
+        "spread_non_en_10": 1.0904,
+        "gini_all_11": 0.0261,
+        "gini_non_en_10": 0.0101,
+        "bn_partial_byte_tok_frac": 0.0645
+      },
+      "wiki_test_bpt": {
+        "en": 3.7358,
+        "bn": 9.5889,
+        "tl": 3.6471,
+        "fr": 3.5712,
+        "de": 3.1979,
+        "es": 3.652,
+        "el": 6.4744,
+        "ru": 6.2037,
+        "hi": 8.5687,
+        "ar": 5.1318,
+        "zh": 3.1509
+      },
+      "tech_test_bpt": {
+        "code": 2.8508,
+        "json": 3.6695,
+        "tool_traces": 3.6183,
+        "math_latex": 3.1979,
+        "annotation_traces": 2.4014
+      },
+      "tech_test_tokens_per_doc": {
+        "code": 1311.52,
+        "json": 723.4,
+        "tool_traces": 1645.17,
+        "math_latex": 1312.86,
+        "annotation_traces": 125.67
+      },
+      "marker_token_costs": {
+        "<|im_start|>": 1,
+        "<|im_end|>": 1,
+        "<think>": 4,
+        "</think>": 4,
+        "├─": 6,
+        "└─": 6,
+        "source_1": 3,
+        "<ref": 2,
+        "</ref>": 3,
+        "→": 1,
+        "⟨H≈0.5⟩": 12
+      },
+      "spoof_probe_added_hits": [],
+      "digit_right3_f1": 0.9344,
+      "vocab_newline_mixed_tokens": 0,
+      "vocab_internal_space_tokens": 0,
+      "vocab_by_script": {
+        "Latin": 19451,
+        "Greek": 8697,
+        "Cyrillic": 7079,
+        "Devanagari": 3976,
+        "Bengali": 3772,
+        "Arabic": 2460,
+        "CJK": 2261,
+        "other_punct_ws_digit": 999,
+        "partial_byte": 440
+      },
+      "utilization_on_holdout": {
+        "non_added_vocab": 49135,
+        "zero_use_count": 5495,
+        "zero_use_frac": 0.1118,
+        "lt10_use_count": 28926,
+        "lt10_use_frac": 0.5887,
+        "pleias_junk_count": 3156,
+        "pleias_junk_frac": 0.0642
+      },
+      "reversibility": {
+        "docs_passed": 11859,
+        "docs_total": 11859,
+        "docs_exact_rate": 1.0,
+        "unk_tokens_flores": 0,
+        "sample_doc_fails": [],
+        "stress_passed": 18,
+        "stress_total": 18,
+        "stress_fails": []
+      }
+    },
+    {
+      "arm": "pafast_parity_super_49k",
+      "vocab_size": 49152,
+      "added_tokens": 17,
+      "normalizer": null,
+      "emb_params_tied_d2048": 100663296,
+      "emb_share_of_1b_d2048": 0.1007,
+      "overall_wiki_plus_tech_bpt": 4.208,
+      "flores_devtest": {
+        "tokens_per_sentence": {
+          "en": 31.261,
+          "bn": 42.388,
+          "tl": 40.645,
+          "fr": 41.97,
+          "de": 42.375,
+          "es": 41.34,
+          "el": 42.321,
+          "ru": 41.659,
+          "hi": 41.756,
+          "ar": 42.121,
+          "zh": 38.989
+        },
+        "bytes_per_token": {
+          "en": 4.1755,
+          "bn": 8.0351,
+          "tl": 4.0424,
+          "fr": 3.8595,
+          "de": 3.6461,
+          "es": 3.822,
+          "el": 6.7062,
+          "ru": 6.1752,
+          "hi": 7.9767,
+          "ar": 4.9562,
+          "zh": 3.0616
+        },
+        "mean_tps_all_11": 40.62,
+        "premium_vs_en": {
+          "en": 1.0,
+          "bn": 1.3559,
+          "tl": 1.3002,
+          "fr": 1.3426,
+          "de": 1.3555,
+          "es": 1.3224,
+          "el": 1.3538,
+          "ru": 1.3326,
+          "hi": 1.3357,
+          "ar": 1.3474,
+          "zh": 1.2472
+        },
+        "spread_all_11": 1.3559,
+        "spread_non_en_10": 1.0872,
+        "gini_all_11": 0.031,
+        "gini_non_en_10": 0.0118,
+        "bn_partial_byte_tok_frac": 0.0643
+      },
+      "wiki_test_bpt": {
+        "en": 3.9404,
+        "bn": 9.5271,
+        "tl": 3.7656,
+        "fr": 3.6156,
+        "de": 3.1959,
+        "es": 3.7242,
+        "el": 6.4295,
+        "ru": 6.1384,
+        "hi": 8.5758,
+        "ar": 5.1188,
+        "zh": 3.1511
+      },
+      "tech_test_bpt": {
+        "code": 2.871,
+        "json": 3.9066,
+        "tool_traces": 3.8055,
+        "math_latex": 3.3088,
+        "annotation_traces": 2.4012
+      },
+      "tech_test_tokens_per_doc": {
+        "code": 1302.29,
+        "json": 679.49,
+        "tool_traces": 1564.26,
+        "math_latex": 1268.83,
+        "annotation_traces": 125.68
+      },
+      "marker_token_costs": {
+        "<|im_start|>": 1,
+        "<|im_end|>": 1,
+        "<think>": 4,
+        "</think>": 4,
+        "├─": 6,
+        "└─": 6,
+        "source_1": 3,
+        "<ref": 2,
+        "</ref>": 3,
+        "→": 1,
+        "⟨H≈0.5⟩": 12
+      },
+      "spoof_probe_added_hits": [],
+      "digit_right3_f1": 0.9314,
+      "vocab_newline_mixed_tokens": 0,
+      "vocab_internal_space_tokens": 2000,
+      "vocab_by_script": {
+        "Latin": 20582,
+        "Greek": 8188,
+        "Cyrillic": 6599,
+        "Devanagari": 3776,
+        "Bengali": 3656,
+        "Arabic": 2424,
+        "CJK": 2261,
+        "other_punct_ws_digit": 1209,
+        "partial_byte": 440
+      },
+      "utilization_on_holdout": {
+        "non_added_vocab": 49135,
+        "zero_use_count": 6185,
+        "zero_use_frac": 0.1259,
+        "lt10_use_count": 28586,
+        "lt10_use_frac": 0.5818,
+        "pleias_junk_count": 3762,
+        "pleias_junk_frac": 0.0766
+      },
+      "reversibility": {
+        "docs_passed": 11859,
+        "docs_total": 11859,
+        "docs_exact_rate": 1.0,
+        "unk_tokens_flores": 0,
+        "sample_doc_fails": [],
+        "stress_passed": 18,
+        "stress_total": 18,
+        "stress_fails": []
+      }
+    }
+  ],
+  "unbudgeted_references": [
+    {
+      "arm": "pleias_baguettotron2_131k",
+      "vocab_size": 131072,
+      "added_tokens": 113,
+      "normalizer": {
+        "type": "NFC"
+      },
+      "emb_params_tied_d2048": 268435456,
+      "emb_share_of_1b_d2048": 0.2684,
+      "overall_wiki_plus_tech_bpt": 3.7296,
+      "flores_devtest": {
+        "tokens_per_sentence": {
+          "en": 27.708,
+          "bn": 254.944,
+          "tl": 54.946,
+          "fr": 35.809,
+          "de": 36.793,
+          "es": 35.095,
+          "el": 38.181,
+          "ru": 36.758,
+          "hi": 36.552,
+          "ar": 37.792,
+          "zh": 35.559
+        },
+        "bytes_per_token": {
+          "en": 4.711,
+          "bn": 1.336,
+          "tl": 2.9903,
+          "fr": 4.5235,
+          "de": 4.1992,
+          "es": 4.5022,
+          "el": 7.4334,
+          "ru": 6.9986,
+          "hi": 9.1123,
+          "ar": 5.5238,
+          "zh": 3.3569
+        },
+        "mean_tps_all_11": 57.285,
+        "premium_vs_en": {
+          "en": 1.0,
+          "bn": 9.2011,
+          "tl": 1.983,
+          "fr": 1.2924,
+          "de": 1.3279,
+          "es": 1.2666,
+          "el": 1.378,
+          "ru": 1.3266,
+          "hi": 1.3192,
+          "ar": 1.3639,
+          "zh": 1.2833
+        },
+        "spread_all_11": 9.2011,
+        "spread_non_en_10": 7.2644,
+        "gini_all_11": 0.3542,
+        "gini_non_en_10": 0.3536,
+        "bn_partial_byte_tok_frac": 0.9198
+      },
+      "wiki_test_bpt": {
+        "en": 4.3768,
+        "bn": 1.34,
+        "tl": 2.9169,
+        "fr": 4.1138,
+        "de": 3.5654,
+        "es": 4.1722,
+        "el": 6.8374,
+        "ru": 6.2899,
+        "hi": 8.8737,
+        "ar": 5.546,
+        "zh": 3.1793
+      },
+      "tech_test_bpt": {
+        "code": 3.1259,
+        "json": 3.8631,
+        "tool_traces": 3.7638,
+        "math_latex": 3.3709,
+        "annotation_traces": 3.311
+      },
+      "tech_test_tokens_per_doc": {
+        "code": 1196.1,
+        "json": 687.15,
+        "tool_traces": 1581.6,
+        "math_latex": 1245.49,
+        "annotation_traces": 91.14
+      },
+      "marker_token_costs": {
+        "<|im_start|>": 1,
+        "<|im_end|>": 1,
+        "<think>": 1,
+        "</think>": 1,
+        "├─": 1,
+        "└─": 1,
+        "source_1": 1,
+        "<ref": 1,
+        "</ref>": 1,
+        "→": 1,
+        "⟨H≈0.5⟩": 1
+      },
+      "spoof_probe_added_hits": [
+        "source_1",
+        "→",
+        "<ref",
+        "</ref>"
+      ],
+      "digit_right3_f1": 0.9982,
+      "vocab_newline_mixed_tokens": 0,
+      "vocab_internal_space_tokens": 1607,
+      "vocab_by_script": {
+        "Latin": 81852,
+        "Greek": 14877,
+        "Cyrillic": 14418,
+        "Devanagari": 5564,
+        "Arabic": 4120,
+        "CJK": 3511,
+        "other_punct_ws_digit": 3317,
+        "Hangul": 2658,
+        "partial_byte": 642
+      },
+      "utilization_on_holdout": {
+        "non_added_vocab": 130959,
+        "zero_use_count": 70158,
+        "zero_use_frac": 0.5357,
+        "lt10_use_count": 111906,
+        "lt10_use_frac": 0.8545,
+        "pleias_junk_count": 12640,
+        "pleias_junk_frac": 0.0965
+      },
+      "reversibility": {
+        "docs_passed": 11137,
+        "docs_total": 11859,
+        "docs_exact_rate": 0.939118,
+        "unk_tokens_flores": 0,
+        "sample_doc_fails": [
+          {
+            "split": "flores:bn",
+            "orig": "\"\"\"আমাদের এখন ৪-মাস-বয়সী ডায়াবেটিস রোগ ছাড়া ইদুর আছে যেগুলোর আগে ডায়াবেটিস রোগ ছ",
+            "dec": "\"\"\"আমাদের এখন ৪-মাস-বয়সী ডায়াবেটিস রোগ ছাড়া ইদুর আছে যেগুলোর আগে ডায়াবেটিস র"
+          },
+          {
+            "split": "flores:bn",
+            "orig": "হেলিফ্যাক্সে ডালহৌসি বিশ্ববিদ্যালয়ের মেডিসিন বিভাগের প্রফেসর ডঃ ইহুড আর, নোভা স্",
+            "dec": "হেলিফ্যাক্সে ডালহৌসি বিশ্ববিদ্যালয়ের মেডিসিন বিভাগের প্রফেসর ডঃ ইহুড আর, নোভা স"
+          },
+          {
+            "split": "flores:bn",
+            "orig": "সোমবার, সুইডেনের সেভিরস রেডিওতে একটি অনুষ্ঠানের সময় সুইডিশ অ্যাকাডেমিতে সাহিত্যে",
+            "dec": "সোমবার, সুইডেনের সেভিরস রেডিওতে একটি অনুষ্ঠানের সময় সুইডিশ অ্যাকাডেমিতে সাহিত্য"
+          },
+          {
+            "split": "flores:bn",
+            "orig": "সিমিনোফ বলেছিলেন যে 2013 সালে শার্ক ট্যাঙ্কের একটি এপিসোডে যাওয়ার পর থেকে তাঁর ব",
+            "dec": "সিমিনোফ বলেছিলেন যে 2013 সালে শার্ক ট্যাঙ্কের একটি এপিসোডে যাওয়ার পর থেকে তাঁর "
+          },
+          {
+            "split": "flores:bn",
+            "orig": "2017 এর শেষের দিকে, সিমিনফ-কে শপিং টেলিভিশন চ্যানেল QVC-তে দেখা গিয়েছিল।",
+            "dec": "2017 এর শেষের দিকে, সিমিনফ-কে শপিং টেলিভিশন চ্যানেল QVC-তে দেখা গিয়েছিল।"
+          }
+        ],
+        "stress_passed": 17,
+        "stress_total": 18,
+        "stress_fails": [
+          {
+            "category": "nfd_vs_nfc",
+            "orig": "'café résumé naïve क़ ئ'",
+            "dec": "'café résumé naïve क़ ئ'"
+          }
+        ]
+      }
+    },
+    {
+      "arm": "qwen35_08b_248k",
+      "vocab_size": 248070,
+      "added_tokens": 26,
+      "normalizer": {
+        "type": "NFC"
+      },
+      "emb_params_tied_d2048": 508047360,
+      "emb_share_of_1b_d2048": 0.508,
+      "overall_wiki_plus_tech_bpt": 4.2033,
+      "flores_devtest": {
+        "tokens_per_sentence": {
+          "en": 27.204,
+          "bn": 59.32,
+          "tl": 52.228,
+          "fr": 37.932,
+          "de": 35.735,
+          "es": 35.95,
+          "el": 57.419,
+          "ru": 37.081,
+          "hi": 54.702,
+          "ar": 35.601,
+          "zh": 24.781
+        },
+        "bytes_per_token": {
+          "en": 4.7983,
+          "bn": 5.7416,
+          "tl": 3.1459,
+          "fr": 4.2704,
+          "de": 4.3236,
+          "es": 4.3951,
+          "el": 4.9429,
+          "ru": 6.9376,
+          "hi": 6.089,
+          "ar": 5.8639,
+          "zh": 4.8171
+        },
+        "mean_tps_all_11": 41.632,
+        "premium_vs_en": {
+          "en": 1.0,
+          "bn": 2.1806,
+          "tl": 1.9199,
+          "fr": 1.3944,
+          "de": 1.3136,
+          "es": 1.3215,
+          "el": 2.1107,
+          "ru": 1.3631,
+          "hi": 2.0108,
+          "ar": 1.3087,
+          "zh": 0.9109
+        },
+        "spread_all_11": 2.3938,
+        "spread_non_en_10": 2.3938,
+        "gini_all_11": 0.1532,
+        "gini_non_en_10": 0.1412,
+        "bn_partial_byte_tok_frac": 0.0124
+      },
+      "wiki_test_bpt": {
+        "en": 4.494,
+        "bn": 5.4815,
+        "tl": 2.9871,
+        "fr": 3.8588,
+        "de": 3.3849,
+        "es": 3.9941,
+        "el": 4.3406,
+        "ru": 6.1242,
+        "hi": 5.9852,
+        "ar": 5.7941,
+        "zh": 4.0854
+      },
+      "tech_test_bpt": {
+        "code": 3.6457,
+        "json": 4.0535,
+        "tool_traces": 4.0581,
+        "math_latex": 3.6025,
+        "annotation_traces": 2.5547
+      },
+      "tech_test_tokens_per_doc": {
+        "code": 1025.55,
+        "json": 654.87,
+        "tool_traces": 1466.88,
+        "math_latex": 1165.42,
+        "annotation_traces": 118.13
+      },
+      "marker_token_costs": {
+        "<|im_start|>": 1,
+        "<|im_end|>": 1,
+        "<think>": 1,
+        "</think>": 1,
+        "├─": 3,
+        "└─": 3,
+        "source_1": 3,
+        "<ref": 2,
+        "</ref>": 3,
+        "→": 1,
+        "⟨H≈0.5⟩": 8
+      },
+      "spoof_probe_added_hits": [],
+      "digit_right3_f1": 0.4991,
+      "vocab_newline_mixed_tokens": 177,
+      "vocab_internal_space_tokens": 0,
+      "vocab_by_script": {
+        "Latin": 138108,
+        "CJK": 55328,
+        "Cyrillic": 18580,
+        "other_punct_ws_digit": 16442,
+        "Arabic": 8816,
+        "Hangul": 6793,
+        "Greek": 1543,
+        "Devanagari": 959,
+        "partial_byte": 944,
+        "Bengali": 531
+      },
+      "utilization_on_holdout": {
+        "non_added_vocab": 248044,
+        "zero_use_count": 168410,
+        "zero_use_frac": 0.679,
+        "lt10_use_count": 231702,
+        "lt10_use_frac": 0.9341,
+        "pleias_junk_count": 30830,
+        "pleias_junk_frac": 0.1243
+      },
+      "reversibility": {
+        "docs_passed": 11137,
+        "docs_total": 11859,
+        "docs_exact_rate": 0.939118,
+        "unk_tokens_flores": 0,
+        "sample_doc_fails": [
+          {
+            "split": "flores:bn",
+            "orig": "\"\"\"আমাদের এখন ৪-মাস-বয়সী ডায়াবেটিস রোগ ছাড়া ইদুর আছে যেগুলোর আগে ডায়াবেটিস রোগ ছ",
+            "dec": "\"\"\"আমাদের এখন ৪-মাস-বয়সী ডায়াবেটিস রোগ ছাড়া ইদুর আছে যেগুলোর আগে ডায়াবেটিস র"
+          },
+          {
+            "split": "flores:bn",
+            "orig": "হেলিফ্যাক্সে ডালহৌসি বিশ্ববিদ্যালয়ের মেডিসিন বিভাগের প্রফেসর ডঃ ইহুড আর, নোভা স্",
+            "dec": "হেলিফ্যাক্সে ডালহৌসি বিশ্ববিদ্যালয়ের মেডিসিন বিভাগের প্রফেসর ডঃ ইহুড আর, নোভা স"
+          },
+          {
+            "split": "flores:bn",
+            "orig": "সোমবার, সুইডেনের সেভিরস রেডিওতে একটি অনুষ্ঠানের সময় সুইডিশ অ্যাকাডেমিতে সাহিত্যে",
+            "dec": "সোমবার, সুইডেনের সেভিরস রেডিওতে একটি অনুষ্ঠানের সময় সুইডিশ অ্যাকাডেমিতে সাহিত্য"
+          },
+          {
+            "split": "flores:bn",
+            "orig": "সিমিনোফ বলেছিলেন যে 2013 সালে শার্ক ট্যাঙ্কের একটি এপিসোডে যাওয়ার পর থেকে তাঁর ব",
+            "dec": "সিমিনোফ বলেছিলেন যে 2013 সালে শার্ক ট্যাঙ্কের একটি এপিসোডে যাওয়ার পর থেকে তাঁর "
+          },
+          {
+            "split": "flores:bn",
+            "orig": "2017 এর শেষের দিকে, সিমিনফ-কে শপিং টেলিভিশন চ্যানেল QVC-তে দেখা গিয়েছিল।",
+            "dec": "2017 এর শেষের দিকে, সিমিনফ-কে শপিং টেলিভিশন চ্যানেল QVC-তে দেখা গিয়েছিল।"
+          }
+        ],
+        "stress_passed": 17,
+        "stress_total": 18,
+        "stress_fails": [
+          {
+            "category": "nfd_vs_nfc",
+            "orig": "'café résumé naïve क़ ئ'",
+            "dec": "'café résumé naïve क़ ئ'"
+          }
+        ]
+      }
+    }
+  ]
+}

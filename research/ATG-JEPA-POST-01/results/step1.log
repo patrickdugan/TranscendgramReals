@@ -1,0 +1,1 @@
+STEP1_DECISION=STOP_STEP1_CAUSAL_PROXY_FAILED | within(real-wc k1=+0.0065, k3=-0.0176) | cross_raw(real-wc k1=+0.0000, k3=-0.0033) | samebit_clean_drop_k1=0.2708 | hw=NO_LOCAL_RTX3050_PRESENT

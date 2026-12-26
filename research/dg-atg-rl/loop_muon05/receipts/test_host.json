@@ -1,0 +1,17 @@
+{
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "blas": [
+    {
+      "internal_api": "openblas",
+      "version": "0.3.34.106.0",
+      "num_threads": 1,
+      "architecture": "SkylakeX"
+    }
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD",
+  "counter": "Windows QueryThreadCycleTime",
+  "wall": "perf_counter_ns",
+  "freeze": "0c3242bf5d1e5afa53999a895ccd6959f410b243e4b4954a6158e3aaaf2f880c"
+}

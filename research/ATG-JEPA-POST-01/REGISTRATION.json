@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ATG-JEPA-POST-01",
+  "status": "FROZEN_BEFORE_EVALUATION",
+  "repo": "patrickdugan/TranscendgramReals",
+  "branch": "research/atg-jepa-post-01",
+  "base_commit": "6cb1be8aea40753de4fce61f719badb4e25fd581",
+  "pinned_dependencies": {
+    "tgr_pr4_atg35_commit": "77de4aa02e5312161dd02d629c6694dc98d068c9",
+    "tgr_spectral_jepa_commit": "6cb1be8aea40753de4fce61f719badb4e25fd581",
+    "bpd_agents_commit": "1c6ee94a5a8f8faade7f488fb8cbe68046910681",
+    "bpd_fdn07_commit": "efea371c785c74a1ed231111b039bdfb1cf3910e",
+    "bpd_sub06_commit": "2a8e0f59d96a3455617b9cc58ef1411248b4b205",
+    "bpd_rot_jepa01_commit": "69e82f8b1de4ae4ab8c06fb5fe85e724c51cc5be",
+    "bpd_rot_jepa01_pr": "https://github.com/MoralityLabAI/BPD/pull/425",
+    "bpd_rot_jepa01_manifest_sha256": "6a9dad9bb338fff19b893440f9464ddc2e65ccd4bbcb1537aca6ae25ce019026",
+    "evalmath_commit": "641088594873f15eb01d3880449c56867b6d788a",
+    "evalmath_preflight_git_blob": "bc45006d675378ab963aae42dd3270939e25e150",
+    "evalmath_preflight_sha256": "9b6ce098facb1265b067866a8b9d42902f2f6f85993e23963db9d362016af602"
+  },
+  "step1_qualification_gate": {
+    "reuse_existing_rot_jepa_receipts": true,
+    "dev_roots": [1261321, 1261322, 1261323, 1261324, 1261325, 1261326, 1261327, 1261328, 1261329, 1261330, 1261331, 1261332],
+    "primary_endpoint": "simultaneous correctness across all six reversible continuations (rev_all) on fresh development roots",
+    "min_aligned_rev_all_rate": 0.05,
+    "require_ci95_lo_gt_zero_over_wrong_clock": true,
+    "require_beats_max_sham": true,
+    "require_unseen_gap_non_regression_vs_wrong_clock": true,
+    "max_reset_drop_vs_clean": 0.05,
+    "max_reset_gross_corruption": 0.05,
+    "max_samebit_clean_rev_corruption": 0.10,
+    "rotation_arm_requires_rot_gt_real": true
+  },
+  "step2_post_training_policy": {
+    "optimizer_fixed": "Prime v0.12 Muon (no ATG-35 optimizer swap)",
+    "target_gpu_required": "NVIDIA GeForce RTX 3050 4 GB (3 GiB VRAMorama lease)",
+    "forbid_rtx5080": true,
+    "forbid_paid_calls": true,
+    "forbid_new_downloads": true,
+    "forbid_qpu": true,
+    "step3_min_gain_over_behavior_only": "0.10",
+    "heldout_sealed": false,
+    "confirmation_authorized": false
+  }
+}

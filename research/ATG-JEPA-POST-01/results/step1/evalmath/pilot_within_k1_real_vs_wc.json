@@ -1,0 +1,162 @@
+{
+  "alpha": "0.05",
+  "confirm_units_planned": 64,
+  "experiment_id": "ATG-JEPA-POST-01-STEP1-WITHIN-REAL-VS-WC",
+  "heldout_sealed": false,
+  "independent_unit": "independent fitted unary TRM model/symbol root within fixed unary algebra",
+  "measurement_resolution": "1/128",
+  "pilot": [
+    {
+      "paired_effect": "0.0",
+      "sham_effects": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "unit_id": "1261321"
+    },
+    {
+      "paired_effect": "0.0",
+      "sham_effects": [
+        "0.0078125",
+        "0.0078125",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "unit_id": "1261322"
+    },
+    {
+      "paired_effect": "0.0",
+      "sham_effects": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "unit_id": "1261323"
+    },
+    {
+      "paired_effect": "-0.0078125",
+      "sham_effects": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "unit_id": "1261324"
+    },
+    {
+      "paired_effect": "0.0",
+      "sham_effects": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "unit_id": "1261325"
+    },
+    {
+      "paired_effect": "0.078125",
+      "sham_effects": [
+        "0.0078125",
+        "0.0078125",
+        "0.0",
+        "0.0078125",
+        "0.0",
+        "-0.0078125"
+      ],
+      "unit_id": "1261326"
+    },
+    {
+      "paired_effect": "0.0",
+      "sham_effects": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "unit_id": "1261327"
+    },
+    {
+      "paired_effect": "0.0",
+      "sham_effects": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "unit_id": "1261328"
+    },
+    {
+      "paired_effect": "0.0",
+      "sham_effects": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "unit_id": "1261329"
+    },
+    {
+      "paired_effect": "0.0078125",
+      "sham_effects": [
+        "0.0",
+        "0.0",
+        "0.0078125",
+        "0.0",
+        "0.0",
+        "0.0078125"
+      ],
+      "unit_id": "1261330"
+    },
+    {
+      "paired_effect": "0.0",
+      "sham_effects": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "unit_id": "1261331"
+    },
+    {
+      "paired_effect": "0.0",
+      "sham_effects": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "unit_id": "1261332"
+    }
+  ],
+  "pilot_from_development_only": true,
+  "planned_comparisons": 1,
+  "schema_version": 1,
+  "scientific_min_effect": "0.10",
+  "sham_confidence": "0.95",
+  "sham_quantile": "0.95",
+  "target_effect": "0.20",
+  "units_independent": true
+}

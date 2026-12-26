@@ -1,0 +1,163 @@
+{
+  "verdict": "fail",
+  "compute_pass": true,
+  "margin": 0.0001,
+  "roots": 24,
+  "trajectories": 288,
+  "arms": {
+    "aligned": {
+      "loss": 3.311487082932218,
+      "steps": 33.27777777777778,
+      "cycles": 630014270.8194444,
+      "utilization": 0.9843972981553819,
+      "wall_ms": 355.13411527777777,
+      "by_panel": {
+        "alternating": 3.4263304084095227,
+        "turn": 3.4711428487564313,
+        "shear": 3.0369879916307005
+      },
+      "matched_loss": 3.311481238911394,
+      "matched_cycles": 622992249.7777778,
+      "matched_ms": 353.0969972222222,
+      "matched_panel": {
+        "alternating": 3.4263205281867193,
+        "turn": 3.4711406791685224,
+        "shear": 3.0369825093789395
+      }
+    },
+    "independent": {
+      "loss": 3.3114836130405414,
+      "steps": 33.5,
+      "cycles": 630552887.0555556,
+      "utilization": 0.9852388860243056,
+      "wall_ms": 356.10745833333334,
+      "by_panel": {
+        "alternating": 3.4262692272064474,
+        "turn": 3.471257489089392,
+        "shear": 3.0369241228257837
+      },
+      "matched_loss": 3.3114837091700036,
+      "matched_cycles": 618854467.375,
+      "matched_ms": 351.1959,
+      "matched_panel": {
+        "alternating": 3.4262534361830324,
+        "turn": 3.471268010238211,
+        "shear": 3.036929681088768
+      }
+    },
+    "sham": {
+      "loss": 3.311481177169661,
+      "steps": 33.666666666666664,
+      "cycles": 630954232.8888888,
+      "utilization": 0.9858659888888888,
+      "wall_ms": 356.8741888888889,
+      "by_panel": {
+        "alternating": 3.4262648310926647,
+        "turn": 3.4712480080146846,
+        "shear": 3.0369306924016324
+      },
+      "matched_loss": 3.3114823413565007,
+      "matched_cycles": 616020704.9722222,
+      "matched_ms": 350.0870875,
+      "matched_panel": {
+        "alternating": 3.426250403376884,
+        "turn": 3.4712563289882534,
+        "shear": 3.0369402917043655
+      }
+    },
+    "ns5": {
+      "loss": 3.311548872596146,
+      "steps": 40.65277777777778,
+      "cycles": 631238554.4305556,
+      "utilization": 0.9863102412977431,
+      "wall_ms": 358.5481277777778,
+      "by_panel": {
+        "alternating": 3.42649984473262,
+        "turn": 3.471165973002131,
+        "shear": 3.03698080005369
+      }
+    }
+  },
+  "comparisons": {
+    "matched_loss_independent": {
+      "mean": -9.7506488541392e-08,
+      "lower": -4.8326659811578205e-06,
+      "marginal95": [
+        -4.1535084199321744e-06,
+        4.3378109377989625e-06
+      ],
+      "root_wins": 10,
+      "root_wins_over_margin": 0,
+      "regime": {
+        "alternating": -1.9585570760870857e-05,
+        "turn": 3.6669272244981425e-05,
+        "shear": -1.7376220949734746e-05
+      },
+      "passed": false
+    },
+    "matched_loss_sham": {
+      "mean": -3.4676107389961907e-07,
+      "lower": -5.258844693055166e-06,
+      "marginal95": [
+        -4.621162688739602e-06,
+        4.650712056487185e-06
+      ],
+      "root_wins": 9,
+      "root_wins_over_margin": 0,
+      "regime": {
+        "alternating": -2.046928288158488e-05,
+        "turn": 3.3318618310132656e-05,
+        "shear": -1.3889618650246632e-05
+      },
+      "passed": false
+    },
+    "loss_independent": {
+      "mean": -1.9570973331239974e-06,
+      "lower": -9.0388558670465e-06,
+      "marginal95": [
+        -7.931625273462912e-06,
+        4.121774521353307e-06
+      ],
+      "root_wins": 9,
+      "root_wins_over_margin": 0,
+      "regime": {
+        "alternating": -1.7847372707276602e-05,
+        "turn": 3.301333622904652e-05,
+        "shear": -2.1037255521141903e-05
+      },
+      "passed": false
+    },
+    "loss_sham": {
+      "mean": -2.5723036069617382e-06,
+      "lower": -8.659599472901196e-06,
+      "marginal95": [
+        -7.81229017004083e-06,
+        3.1252590926203007e-06
+      ],
+      "root_wins": 6,
+      "root_wins_over_margin": 0,
+      "regime": {
+        "alternating": -1.9135912493101217e-05,
+        "turn": 3.029251539689498e-05,
+        "shear": -1.8873513724678977e-05
+      },
+      "passed": false
+    },
+    "loss_ns5": {
+      "mean": 1.79110538032086e-05,
+      "lower": 4.0619228491328785e-06,
+      "marginal95": [
+        6.111051031207164e-06,
+        3.0667783236469323e-05
+      ],
+      "root_wins": 14,
+      "root_wins_over_margin": 0,
+      "regime": {
+        "alternating": 4.948909230209451e-05,
+        "turn": 6.654328840686487e-06,
+        "shear": -2.410259733155194e-06
+      },
+      "passed": false
+    }
+  }
+}

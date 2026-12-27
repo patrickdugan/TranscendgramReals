@@ -88,3 +88,34 @@ Scaling [`TGR-TOK-TOURNAMENT-03`](https://github.com/patrickdugan/TranscendgramR
 - **Note on `en_code_bpe_49k`:** Even if Bet/Gimme were deployed solely on EN/code, note that `ordinary_bpe_49k` and `pafast_parity_75_49k` beat it whenever any non-Latin text is present in training (`+34%` vs `+6.9%` exposure); test `en_code_bpe_49k` only inside a strictly `0%`-non-Latin training pipeline (never on a multilingual mix).
 - **Aleph & 4B migration:** Retain all existing Aleph checkpoints on their original vocabulary; no 4B vocabulary migration is warranted from this study.
 - **Full evidence:** [`fixtures/receipt.json`](fixtures/receipt.json) (`140.8 KB`) contains all paired doc-level `z`-scores, full 27-split tables, `train_curve` logs, `trajectory` snapshots, `en_code_bpe_49k` eval, and roundtrip audits.
+
+---
+
+## 5. Second-Seed Finalist Qualification (`seed = 20261227`, `100.66M` Tok/Arm)
+
+Qualifying the two finalists (`pafast_parity_75_49k` provisional research tokenizer and `ordinary_bpe_49k` control) on an independent second seed (`seed = 20261227`, `RTX 5080`, `peak = 6,166.6–6,169.1 MiB`, zero restarts/sleeps, `0` rev fails / `0` dropped B across all `6,308,501` eval bytes; [`fixtures/seed2_receipt.json`](fixtures/seed2_receipt.json)):
+
+| Metric (2-seed mean ± std) | `dg_incumbent_49k` *(s1)* | `ordinary_bpe_49k` *(s1/s2)* | `pafast_parity_75_49k` *(s1/s2)* | `par75 − ord` (`par75` wins) | `ord / DG` | `par75 / DG` |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw bytes seen (`M`) | `295.16` | **`397.24 ± 0.66`** | `391.39 ± 0.53` | `-5.85` (`0/2`) | `+34.59%` | `+32.60%` |
+| **`target_mix_npb`** | `0.96662` | **`0.91995 ± 0.00441`** | `0.92122 ± 0.00010` | `+0.00127` (`1/2`) | `-4.83%` | `-4.70%` |
+| **`real_byte_wtd_npb`** | `0.93919` | **`0.89312 ± 0.00395`** | `0.89643 ± 0.00052` | `+0.00331` (`0/2`) | `-4.90%` | `-4.55%` |
+| **`flores11` mean** | `1.16417` | **`1.13737 ± 0.00340`** | `1.14600 ± 0.00329` | `+0.00863` (`0/2`) | `-2.30%` | `-1.56%` |
+| `wiki_mean` | `1.01314` | **`0.96494 ± 0.00385`** | `0.97182 ± 0.00013` | `+0.00689` (`0/2`) | `-4.76%` | `-4.08%` |
+| **`tech_mean` (`4` real)** | `0.81708` | `0.76881 ± 0.00450` | **`0.76527 ± 0.00133`** | **`-0.00355` (`2/2`)** | `-5.91%` | `-6.34%` |
+| **`tech:code`** | `0.81534` | `0.76728 ± 0.00576` | **`0.75849 ± 0.00078`** | **`-0.00879` (`2/2`)** | `-5.89%` | `-6.97%` |
+| `tech:math_latex` | `1.10070` | `1.05579 ± 0.00538` | **`1.05243 ± 0.00070`** | `-0.00336` (`2/2`) | `-4.08%` | `-4.38%` |
+| `tech:tool_traces` | `0.68025` | `0.63119 ± 0.00291` | **`0.62886 ± 0.00060`** | `-0.00233` (`2/2`) | `-7.21%` | `-7.55%` |
+| `tech:json` | `0.67203` | **`0.62098 ± 0.00397`** | `0.62129 ± 0.00323` | `+0.00031` (`1/2`) | `-7.60%` | `-7.55%` |
+| `flores:en` | `1.17056` | **`1.15046 ± 0.00337`** | `1.15829 ± 0.00893` | `+0.00783` (`0/2`) | `-1.72%` | `-1.05%` |
+| **`flores:bn`** *(explicit regression)* | **`0.74466`** | `0.76426 ± 0.00501` | `0.76950 ± 0.00002` | `+0.00524` (`0/2`) | **`+2.63%`** | **`+3.34%`** |
+| **`wiki:bn`** *(long context)* | `0.59891` | **`0.55832 ± 0.00679`** | `0.56657 ± 0.00343` | `+0.00825` (`0/2`) | **`-6.78%`** | **`-5.40%`** |
+| `flores:tl` | `1.29110` | **`1.25839 ± 0.00384`** | `1.25879 ± 0.00571` | `+0.00039` (`1/2`) | `-2.53%` | `-2.50%` |
+| `flores:zh` | `1.90860` | `1.78891 ± 0.00064` | **`1.78745 ± 0.00259`** | `-0.00145` (`2/2`) | `-6.27%` | `-6.35%` |
+| **`flores:el`** | `0.84016` | **`0.83473 ± 0.00131`** | `0.87673 ± 0.00320` | `+0.04200` (`0/2`) | `-0.65%` | `+4.35%` |
+
+### Same-Seed Paired Doc-Level `z`-Scores (`pafast_parity_75_49k − ordinary_bpe_49k`)
+
+- **Reproducible `pafast_parity_75_49k` edge:** `tech:code` `s1 z = -4.05` / `s2 z = -3.26` (`2/2`); `tech:math_latex` `z = -2.31` / `+0.65` (`2/2`); `tech:tool_traces` `z = -2.83` / `-0.56` (`2/2`); plus `44×` tighter `target_mix` seed std (`±0.00010` vs `±0.00441`).
+- **Reproducible `ordinary_bpe_49k` edge:** `flores:el` `z = +31.16` / `+31.33` (Greek over-allocated `4,934` parity merges in `par75`); `flores:en` `z = +2.22` / `+7.53`; `wiki:bn` `z = +4.17` / `+5.81`; `flores:bn` `z = +10.61` / `+1.49`; `real_byte_wtd` (`2/2`, `-0.37%`); `flores11` (`2/2`, `-0.75%`).
+- **Status after 2 seeds:** `target_mix_npb` flipped on seed 2 (`ordBPE 0.91683` vs `par75 0.92115`), making the two finalists **statistically tied on `target_mix` (`0.14%` apart)** and sharply complementary: **`pafast_parity_75_49k`** leads technical domains (`code`/`math`/`tool`, `2/2`) with `1.52×` token-count parity and `3.9%` zero-use; **`ordinary_bpe_49k`** leads broad byte-weighted loss, `flores11`, `wiki:bn`, `flores:en`, and `flores:el`. Both beat `dg_incumbent_49k` (`s1`) by `4.5–7.6%` on aggregate/tech/long-context Bengali while keeping the isolated short-sentence `flores:bn` regression (`+2.63%` / `+3.34%`) explicit. Aleph remains on its original vocabulary.

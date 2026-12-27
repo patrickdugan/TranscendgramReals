@@ -1,0 +1,2274 @@
+{
+  "study": "TGR-TOK-TOURNAMENT-04-S2",
+  "pins": {
+    "seed1_commit": "0a9c879a35dc9341aaeb914929eb4f5dbd6f846b",
+    "tgr_base_commit": "6cb1be8aea40753de4fce61f719badb4e25fd581",
+    "pafast_commit": "9f3fb5386034d13dcf17ea50479a668acbc6b6f1"
+  },
+  "notes": {
+    "aleph_policy": "Existing Aleph checkpoints remain on their original vocabulary.",
+    "provisional_pick": "pafast_parity_75_49k (provisional research tokenizer) vs ordinary_bpe_49k (control).",
+    "explicit_bn_caveat": "On isolated short-sentence flores:bn, both finalists remain above DG seed-1 (ordBPE +2.63%, par75 +3.34% 2-seed mean) where DG spends 4.78x-5.29x more FLOPs/byte; on long-context wiki:bn both finalists beat DG outright (-6.78% / -5.40% 2-seed mean) using 5.2x-5.7x less compute/byte.",
+    "hardware": "RTX 5080 Laptop GPU (BF16, SDPA), vramorama run --vram 7G --guard-power 60 --restart 5 (peak 6,166.6-6,169.1 MiB, zero restarts/sleeps)."
+  },
+  "two_seed_summary_vs_dg_s1": {
+    "raw_B_M": {
+      "dg_s1": 295.157078,
+      "ordinary_bpe_49k": {
+        "s1": 396.77153,
+        "s2": 397.707321,
+        "mean": 397.239425,
+        "std": 0.661704,
+        "pct_vs_dg_s1": 34.59
+      },
+      "pafast_parity_75_49k": {
+        "s1": 391.010018,
+        "s2": 391.7646,
+        "mean": 391.387309,
+        "std": 0.53357,
+        "pct_vs_dg_s1": 32.6
+      },
+      "p75_minus_ord_mean": -5.852117,
+      "p75_wins_of_2_seeds": 0
+    },
+    "target_mix_npb": {
+      "dg_s1": 0.966621,
+      "ordinary_bpe_49k": {
+        "s1": 0.923066,
+        "s2": 0.916835,
+        "mean": 0.919951,
+        "std": 0.004406,
+        "pct_vs_dg_s1": -4.83
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.921291,
+        "s2": 0.921154,
+        "mean": 0.921223,
+        "std": 9.7e-05,
+        "pct_vs_dg_s1": -4.7
+      },
+      "p75_minus_ord_mean": 0.001272,
+      "p75_wins_of_2_seeds": 1
+    },
+    "real_byte_wtd_npb": {
+      "dg_s1": 0.939188,
+      "ordinary_bpe_49k": {
+        "s1": 0.895915,
+        "s2": 0.890329,
+        "mean": 0.893122,
+        "std": 0.00395,
+        "pct_vs_dg_s1": -4.9
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.896802,
+        "s2": 0.896063,
+        "mean": 0.896432,
+        "std": 0.000523,
+        "pct_vs_dg_s1": -4.55
+      },
+      "p75_minus_ord_mean": 0.00331,
+      "p75_wins_of_2_seeds": 0
+    },
+    "flores11_mean": {
+      "dg_s1": 1.164175,
+      "ordinary_bpe_49k": {
+        "s1": 1.134963,
+        "s2": 1.139776,
+        "mean": 1.137369,
+        "std": 0.003403,
+        "pct_vs_dg_s1": -2.3
+      },
+      "pafast_parity_75_49k": {
+        "s1": 1.143679,
+        "s2": 1.148327,
+        "mean": 1.146003,
+        "std": 0.003287,
+        "pct_vs_dg_s1": -1.56
+      },
+      "p75_minus_ord_mean": 0.008633,
+      "p75_wins_of_2_seeds": 0
+    },
+    "wiki_mean": {
+      "dg_s1": 1.013139,
+      "ordinary_bpe_49k": {
+        "s1": 0.967659,
+        "s2": 0.962216,
+        "mean": 0.964938,
+        "std": 0.003849,
+        "pct_vs_dg_s1": -4.76
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.971734,
+        "s2": 0.971912,
+        "mean": 0.971823,
+        "std": 0.000126,
+        "pct_vs_dg_s1": -4.08
+      },
+      "p75_minus_ord_mean": 0.006885,
+      "p75_wins_of_2_seeds": 0
+    },
+    "tech_mean_4real": {
+      "dg_s1": 0.81708,
+      "ordinary_bpe_49k": {
+        "s1": 0.771998,
+        "s2": 0.76563,
+        "mean": 0.768814,
+        "std": 0.004503,
+        "pct_vs_dg_s1": -5.91
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.766208,
+        "s2": 0.764329,
+        "mean": 0.765269,
+        "std": 0.001329,
+        "pct_vs_dg_s1": -6.34
+      },
+      "p75_minus_ord_mean": -0.003545,
+      "p75_wins_of_2_seeds": 2
+    },
+    "en_code_math_tool_avg": {
+      "dg_s1": 0.941713,
+      "ordinary_bpe_49k": {
+        "s1": 0.90307,
+        "s2": 0.899296,
+        "mean": 0.901183,
+        "std": 0.002669,
+        "pct_vs_dg_s1": -4.3
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.898308,
+        "s2": 0.900729,
+        "mean": 0.899518,
+        "std": 0.001712,
+        "pct_vs_dg_s1": -4.48
+      },
+      "p75_minus_ord_mean": -0.001665,
+      "p75_wins_of_2_seeds": 1
+    },
+    "flores:en": {
+      "dg_s1": 1.170563,
+      "ordinary_bpe_49k": {
+        "s1": 1.148078,
+        "s2": 1.15284,
+        "mean": 1.150459,
+        "std": 0.003367,
+        "pct_vs_dg_s1": -1.72
+      },
+      "pafast_parity_75_49k": {
+        "s1": 1.15197,
+        "s2": 1.164604,
+        "mean": 1.158287,
+        "std": 0.008934,
+        "pct_vs_dg_s1": -1.05
+      },
+      "p75_minus_ord_mean": 0.007828,
+      "p75_wins_of_2_seeds": 0
+    },
+    "tech:code": {
+      "dg_s1": 0.815339,
+      "ordinary_bpe_49k": {
+        "s1": 0.771354,
+        "s2": 0.763212,
+        "mean": 0.767283,
+        "std": 0.005757,
+        "pct_vs_dg_s1": -5.89
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.759042,
+        "s2": 0.757934,
+        "mean": 0.758488,
+        "std": 0.000783,
+        "pct_vs_dg_s1": -6.97
+      },
+      "p75_minus_ord_mean": -0.008795,
+      "p75_wins_of_2_seeds": 2
+    },
+    "tech:math_latex": {
+      "dg_s1": 1.100698,
+      "ordinary_bpe_49k": {
+        "s1": 1.059595,
+        "s2": 1.051993,
+        "mean": 1.055794,
+        "std": 0.005375,
+        "pct_vs_dg_s1": -4.08
+      },
+      "pafast_parity_75_49k": {
+        "s1": 1.052931,
+        "s2": 1.051936,
+        "mean": 1.052434,
+        "std": 0.000704,
+        "pct_vs_dg_s1": -4.38
+      },
+      "p75_minus_ord_mean": -0.003361,
+      "p75_wins_of_2_seeds": 2
+    },
+    "tech:tool_traces": {
+      "dg_s1": 0.680251,
+      "ordinary_bpe_49k": {
+        "s1": 0.633252,
+        "s2": 0.629138,
+        "mean": 0.631195,
+        "std": 0.002909,
+        "pct_vs_dg_s1": -7.21
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.629287,
+        "s2": 0.628441,
+        "mean": 0.628864,
+        "std": 0.000598,
+        "pct_vs_dg_s1": -7.55
+      },
+      "p75_minus_ord_mean": -0.002331,
+      "p75_wins_of_2_seeds": 2
+    },
+    "tech:json": {
+      "dg_s1": 0.672032,
+      "ordinary_bpe_49k": {
+        "s1": 0.623789,
+        "s2": 0.618178,
+        "mean": 0.620984,
+        "std": 0.003968,
+        "pct_vs_dg_s1": -7.6
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.623573,
+        "s2": 0.619007,
+        "mean": 0.62129,
+        "std": 0.003229,
+        "pct_vs_dg_s1": -7.55
+      },
+      "p75_minus_ord_mean": 0.000306,
+      "p75_wins_of_2_seeds": 1
+    },
+    "tech:annotation_traces": {
+      "dg_s1": 1.757668,
+      "ordinary_bpe_49k": {
+        "s1": 1.631829,
+        "s2": 1.598306,
+        "mean": 1.615067,
+        "std": 0.023704,
+        "pct_vs_dg_s1": -8.11
+      },
+      "pafast_parity_75_49k": {
+        "s1": 1.704733,
+        "s2": 1.663897,
+        "mean": 1.684315,
+        "std": 0.028875,
+        "pct_vs_dg_s1": -4.17
+      },
+      "p75_minus_ord_mean": 0.069248,
+      "p75_wins_of_2_seeds": 0
+    },
+    "wiki:bn": {
+      "dg_s1": 0.598909,
+      "ordinary_bpe_49k": {
+        "s1": 0.563116,
+        "s2": 0.55352,
+        "mean": 0.558318,
+        "std": 0.006785,
+        "pct_vs_dg_s1": -6.78
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.568991,
+        "s2": 0.564144,
+        "mean": 0.566568,
+        "std": 0.003427,
+        "pct_vs_dg_s1": -5.4
+      },
+      "p75_minus_ord_mean": 0.00825,
+      "p75_wins_of_2_seeds": 0
+    },
+    "flores:bn": {
+      "dg_s1": 0.744658,
+      "ordinary_bpe_49k": {
+        "s1": 0.760721,
+        "s2": 0.767803,
+        "mean": 0.764262,
+        "std": 0.005008,
+        "pct_vs_dg_s1": 2.63
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.769485,
+        "s2": 0.769516,
+        "mean": 0.7695,
+        "std": 2.2e-05,
+        "pct_vs_dg_s1": 3.34
+      },
+      "p75_minus_ord_mean": 0.005238,
+      "p75_wins_of_2_seeds": 0
+    },
+    "flores:tl": {
+      "dg_s1": 1.291103,
+      "ordinary_bpe_49k": {
+        "s1": 1.255681,
+        "s2": 1.261106,
+        "mean": 1.258393,
+        "std": 0.003836,
+        "pct_vs_dg_s1": -2.53
+      },
+      "pafast_parity_75_49k": {
+        "s1": 1.254747,
+        "s2": 1.262826,
+        "mean": 1.258787,
+        "std": 0.005713,
+        "pct_vs_dg_s1": -2.5
+      },
+      "p75_minus_ord_mean": 0.000393,
+      "p75_wins_of_2_seeds": 1
+    },
+    "flores:zh": {
+      "dg_s1": 1.908598,
+      "ordinary_bpe_49k": {
+        "s1": 1.788452,
+        "s2": 1.78936,
+        "mean": 1.788906,
+        "std": 0.000642,
+        "pct_vs_dg_s1": -6.27
+      },
+      "pafast_parity_75_49k": {
+        "s1": 1.785619,
+        "s2": 1.789288,
+        "mean": 1.787454,
+        "std": 0.002594,
+        "pct_vs_dg_s1": -6.35
+      },
+      "p75_minus_ord_mean": -0.001452,
+      "p75_wins_of_2_seeds": 2
+    },
+    "flores:el": {
+      "dg_s1": 0.840157,
+      "ordinary_bpe_49k": {
+        "s1": 0.833798,
+        "s2": 0.835657,
+        "mean": 0.834728,
+        "std": 0.001315,
+        "pct_vs_dg_s1": -0.65
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.874466,
+        "s2": 0.878998,
+        "mean": 0.876732,
+        "std": 0.003205,
+        "pct_vs_dg_s1": 4.35
+      },
+      "p75_minus_ord_mean": 0.042004,
+      "p75_wins_of_2_seeds": 0
+    },
+    "flores:hi": {
+      "dg_s1": 0.688021,
+      "ordinary_bpe_49k": {
+        "s1": 0.697678,
+        "s2": 0.697106,
+        "mean": 0.697392,
+        "std": 0.000404,
+        "pct_vs_dg_s1": 1.36
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.694737,
+        "s2": 0.703712,
+        "mean": 0.699225,
+        "std": 0.006346,
+        "pct_vs_dg_s1": 1.63
+      },
+      "p75_minus_ord_mean": 0.001833,
+      "p75_wins_of_2_seeds": 1
+    },
+    "flores:ar": {
+      "dg_s1": 1.050134,
+      "ordinary_bpe_49k": {
+        "s1": 1.071834,
+        "s2": 1.080435,
+        "mean": 1.076134,
+        "std": 0.006082,
+        "pct_vs_dg_s1": 2.48
+      },
+      "pafast_parity_75_49k": {
+        "s1": 1.074333,
+        "s2": 1.075908,
+        "mean": 1.075121,
+        "std": 0.001114,
+        "pct_vs_dg_s1": 2.38
+      },
+      "p75_minus_ord_mean": -0.001014,
+      "p75_wins_of_2_seeds": 1
+    },
+    "flores:ru": {
+      "dg_s1": 0.921706,
+      "ordinary_bpe_49k": {
+        "s1": 0.926095,
+        "s2": 0.929813,
+        "mean": 0.927954,
+        "std": 0.002629,
+        "pct_vs_dg_s1": 0.68
+      },
+      "pafast_parity_75_49k": {
+        "s1": 0.946411,
+        "s2": 0.942358,
+        "mean": 0.944384,
+        "std": 0.002866,
+        "pct_vs_dg_s1": 2.46
+      },
+      "p75_minus_ord_mean": 0.016431,
+      "p75_wins_of_2_seeds": 0
+    },
+    "flores:fr": {
+      "dg_s1": 1.329448,
+      "ordinary_bpe_49k": {
+        "s1": 1.270147,
+        "s2": 1.289133,
+        "mean": 1.27964,
+        "std": 0.013425,
+        "pct_vs_dg_s1": -3.75
+      },
+      "pafast_parity_75_49k": {
+        "s1": 1.280929,
+        "s2": 1.293239,
+        "mean": 1.287084,
+        "std": 0.008704,
+        "pct_vs_dg_s1": -3.19
+      },
+      "p75_minus_ord_mean": 0.007444,
+      "p75_wins_of_2_seeds": 0
+    },
+    "flores:de": {
+      "dg_s1": 1.494863,
+      "ordinary_bpe_49k": {
+        "s1": 1.432207,
+        "s2": 1.428754,
+        "mean": 1.430481,
+        "std": 0.002442,
+        "pct_vs_dg_s1": -4.31
+      },
+      "pafast_parity_75_49k": {
+        "s1": 1.438111,
+        "s2": 1.440964,
+        "mean": 1.439537,
+        "std": 0.002017,
+        "pct_vs_dg_s1": -3.7
+      },
+      "p75_minus_ord_mean": 0.009057,
+      "p75_wins_of_2_seeds": 0
+    },
+    "flores:es": {
+      "dg_s1": 1.366678,
+      "ordinary_bpe_49k": {
+        "s1": 1.2999,
+        "s2": 1.305524,
+        "mean": 1.302712,
+        "std": 0.003977,
+        "pct_vs_dg_s1": -4.68
+      },
+      "pafast_parity_75_49k": {
+        "s1": 1.309666,
+        "s2": 1.310181,
+        "mean": 1.309924,
+        "std": 0.000364,
+        "pct_vs_dg_s1": -4.15
+      },
+      "p75_minus_ord_mean": 0.007211,
+      "p75_wins_of_2_seeds": 0
+    }
+  },
+  "paired_p75_minus_ord_s1": {
+    "flores:en": {
+      "mean_diff_npb": 0.003374,
+      "paired_se": 0.001521,
+      "n_docs": 1012
+    },
+    "flores:bn": {
+      "mean_diff_npb": 0.009096,
+      "paired_se": 0.000857,
+      "n_docs": 1012
+    },
+    "flores:tl": {
+      "mean_diff_npb": 4e-05,
+      "paired_se": 0.001584,
+      "n_docs": 1012
+    },
+    "flores:fr": {
+      "mean_diff_npb": 0.012923,
+      "paired_se": 0.001644,
+      "n_docs": 1012
+    },
+    "flores:de": {
+      "mean_diff_npb": 0.006678,
+      "paired_se": 0.001791,
+      "n_docs": 1012
+    },
+    "flores:es": {
+      "mean_diff_npb": 0.011938,
+      "paired_se": 0.001729,
+      "n_docs": 1012
+    },
+    "flores:el": {
+      "mean_diff_npb": 0.041718,
+      "paired_se": 0.001339,
+      "n_docs": 1012
+    },
+    "flores:ru": {
+      "mean_diff_npb": 0.021172,
+      "paired_se": 0.001219,
+      "n_docs": 1012
+    },
+    "flores:hi": {
+      "mean_diff_npb": -0.002823,
+      "paired_se": 0.000812,
+      "n_docs": 1012
+    },
+    "flores:ar": {
+      "mean_diff_npb": 0.002525,
+      "paired_se": 0.001083,
+      "n_docs": 1012
+    },
+    "flores:zh": {
+      "mean_diff_npb": -0.002361,
+      "paired_se": 0.001779,
+      "n_docs": 1012
+    },
+    "wiki:en": {
+      "mean_diff_npb": 0.002131,
+      "paired_se": 0.002062,
+      "n_docs": 7
+    },
+    "wiki:bn": {
+      "mean_diff_npb": 0.008892,
+      "paired_se": 0.00213,
+      "n_docs": 6
+    },
+    "wiki:tl": {
+      "mean_diff_npb": 7.7e-05,
+      "paired_se": 0.002465,
+      "n_docs": 55
+    },
+    "wiki:fr": {
+      "mean_diff_npb": -0.004169,
+      "paired_se": 0.001618,
+      "n_docs": 6
+    },
+    "wiki:de": {
+      "mean_diff_npb": 0.000836,
+      "paired_se": 0.003197,
+      "n_docs": 10
+    },
+    "wiki:es": {
+      "mean_diff_npb": -0.008291,
+      "paired_se": 0.002446,
+      "n_docs": 21
+    },
+    "wiki:el": {
+      "mean_diff_npb": 0.052873,
+      "paired_se": 0.009662,
+      "n_docs": 8
+    },
+    "wiki:ru": {
+      "mean_diff_npb": 0.022205,
+      "paired_se": 0.002909,
+      "n_docs": 3
+    },
+    "wiki:hi": {
+      "mean_diff_npb": 0.009774,
+      "paired_se": 0.003421,
+      "n_docs": 7
+    },
+    "wiki:ar": {
+      "mean_diff_npb": -0.000865,
+      "paired_se": 0.002142,
+      "n_docs": 4
+    },
+    "wiki:zh": {
+      "mean_diff_npb": -0.008549,
+      "paired_se": 0.003084,
+      "n_docs": 4
+    },
+    "tech:code": {
+      "mean_diff_npb": -0.010562,
+      "paired_se": 0.002608,
+      "n_docs": 98
+    },
+    "tech:json": {
+      "mean_diff_npb": 0.000599,
+      "paired_se": 0.001287,
+      "n_docs": 113
+    },
+    "tech:tool_traces": {
+      "mean_diff_npb": -0.00378,
+      "paired_se": 0.001336,
+      "n_docs": 47
+    },
+    "tech:math_latex": {
+      "mean_diff_npb": -0.006809,
+      "paired_se": 0.002949,
+      "n_docs": 60
+    },
+    "tech:annotation_traces": {
+      "mean_diff_npb": 0.072851,
+      "paired_se": 0.001624,
+      "n_docs": 300
+    }
+  },
+  "paired_p75_minus_ord_s2": {
+    "flores:en": {
+      "mean_diff_npb": 0.011227,
+      "paired_se": 0.001491,
+      "n_docs": 1012
+    },
+    "flores:bn": {
+      "mean_diff_npb": 0.001242,
+      "paired_se": 0.000833,
+      "n_docs": 1012
+    },
+    "flores:tl": {
+      "mean_diff_npb": 0.001864,
+      "paired_se": 0.001546,
+      "n_docs": 1012
+    },
+    "flores:fr": {
+      "mean_diff_npb": 0.005041,
+      "paired_se": 0.00167,
+      "n_docs": 1012
+    },
+    "flores:de": {
+      "mean_diff_npb": 0.012498,
+      "paired_se": 0.001718,
+      "n_docs": 1012
+    },
+    "flores:es": {
+      "mean_diff_npb": 0.004346,
+      "paired_se": 0.001651,
+      "n_docs": 1012
+    },
+    "flores:el": {
+      "mean_diff_npb": 0.044864,
+      "paired_se": 0.001432,
+      "n_docs": 1012
+    },
+    "flores:ru": {
+      "mean_diff_npb": 0.014109,
+      "paired_se": 0.001309,
+      "n_docs": 1012
+    },
+    "flores:hi": {
+      "mean_diff_npb": 0.007382,
+      "paired_se": 0.000813,
+      "n_docs": 1012
+    },
+    "flores:ar": {
+      "mean_diff_npb": -0.004398,
+      "paired_se": 0.00108,
+      "n_docs": 1012
+    },
+    "flores:zh": {
+      "mean_diff_npb": 1.2e-05,
+      "paired_se": 0.001952,
+      "n_docs": 1012
+    },
+    "wiki:en": {
+      "mean_diff_npb": 0.007374,
+      "paired_se": 0.002312,
+      "n_docs": 7
+    },
+    "wiki:bn": {
+      "mean_diff_npb": 0.015097,
+      "paired_se": 0.002597,
+      "n_docs": 6
+    },
+    "wiki:tl": {
+      "mean_diff_npb": 0.007909,
+      "paired_se": 0.003398,
+      "n_docs": 55
+    },
+    "wiki:fr": {
+      "mean_diff_npb": 0.007166,
+      "paired_se": 0.002647,
+      "n_docs": 6
+    },
+    "wiki:de": {
+      "mean_diff_npb": 0.002269,
+      "paired_se": 0.006428,
+      "n_docs": 10
+    },
+    "wiki:es": {
+      "mean_diff_npb": 0.003374,
+      "paired_se": 0.002754,
+      "n_docs": 21
+    },
+    "wiki:el": {
+      "mean_diff_npb": 0.060858,
+      "paired_se": 0.008919,
+      "n_docs": 8
+    },
+    "wiki:ru": {
+      "mean_diff_npb": 0.017376,
+      "paired_se": 0.003568,
+      "n_docs": 3
+    },
+    "wiki:hi": {
+      "mean_diff_npb": 0.013166,
+      "paired_se": 0.003028,
+      "n_docs": 7
+    },
+    "wiki:ar": {
+      "mean_diff_npb": -0.002995,
+      "paired_se": 0.001868,
+      "n_docs": 4
+    },
+    "wiki:zh": {
+      "mean_diff_npb": 0.005999,
+      "paired_se": 0.003059,
+      "n_docs": 4
+    },
+    "tech:code": {
+      "mean_diff_npb": -0.009834,
+      "paired_se": 0.003013,
+      "n_docs": 98
+    },
+    "tech:json": {
+      "mean_diff_npb": 0.000463,
+      "paired_se": 0.001384,
+      "n_docs": 113
+    },
+    "tech:tool_traces": {
+      "mean_diff_npb": -0.000757,
+      "paired_se": 0.001342,
+      "n_docs": 47
+    },
+    "tech:math_latex": {
+      "mean_diff_npb": 0.001304,
+      "paired_se": 0.00201,
+      "n_docs": 60
+    },
+    "tech:annotation_traces": {
+      "mean_diff_npb": 0.065585,
+      "paired_se": 0.001882,
+      "n_docs": 300
+    }
+  },
+  "seed2_run": {
+    "config": {
+      "ref_arm": "ordinary_bpe_49k",
+      "device": "cuda",
+      "bf16": true,
+      "seed": 20261227,
+      "d_model": 384,
+      "n_layers": 6,
+      "n_heads": 6,
+      "d_ff": 1024,
+      "seq_len": 512,
+      "steps": 3072,
+      "eval_steps": "256,1024,2048,3072",
+      "ckpt_every": 512,
+      "batch_size": 64,
+      "micro_bs": 16,
+      "eval_batch_size": 8,
+      "lr": 0.0006,
+      "wiki_eval_cap": 200000,
+      "tech_eval_cap": 300000
+    },
+    "eval_roundtrip_audit": {
+      "ordinary_bpe_49k": {
+        "rev_fails": 0,
+        "dropped_bytes": 0,
+        "total_bytes": 6308501
+      },
+      "pafast_parity_75_49k": {
+        "rev_fails": 0,
+        "dropped_bytes": 0,
+        "total_bytes": 6308501
+      }
+    },
+    "eval_total_raw_bytes": 6308501,
+    "eval_common_clean_bytes": 6308501,
+    "floor_scorecard_vs_ref": {
+      "pafast_parity_75_49k": {
+        "exposure_bytes_pct_vs_ref": -1.49,
+        "target_mix_pct_vs_ref": 0.47,
+        "real_byte_wtd_pct_vs_ref": 0.64,
+        "floors": {
+          "code": {
+            "delta_pct": -0.69,
+            "pass_le_1_5pct": true
+          },
+          "math_latex": {
+            "delta_pct": -0.01,
+            "pass_le_1_5pct": true
+          },
+          "tool_traces": {
+            "delta_pct": -0.11,
+            "pass_le_2_0pct": true
+          },
+          "json": {
+            "delta_pct": 0.13,
+            "pass_le_2_0pct": true
+          },
+          "multilingual_fairness": {
+            "flores11_delta_pct": 0.75,
+            "bn_delta_pct": 0.22,
+            "tl_delta_pct": 0.14,
+            "zh_delta_pct": -0.0,
+            "en_delta_pct": 1.02,
+            "pass_flores11_lt_0_and_bn_tl_lt_0": false
+          }
+        }
+      }
+    },
+    "paired_diffs_vs_ref": {
+      "pafast_parity_75_49k_minus_ordinary_bpe_49k": {
+        "flores:en": {
+          "mean_diff_npb": 0.011227,
+          "paired_se": 0.001491,
+          "n_docs": 1012
+        },
+        "flores:bn": {
+          "mean_diff_npb": 0.001242,
+          "paired_se": 0.000833,
+          "n_docs": 1012
+        },
+        "flores:tl": {
+          "mean_diff_npb": 0.001864,
+          "paired_se": 0.001546,
+          "n_docs": 1012
+        },
+        "flores:fr": {
+          "mean_diff_npb": 0.005041,
+          "paired_se": 0.00167,
+          "n_docs": 1012
+        },
+        "flores:de": {
+          "mean_diff_npb": 0.012498,
+          "paired_se": 0.001718,
+          "n_docs": 1012
+        },
+        "flores:es": {
+          "mean_diff_npb": 0.004346,
+          "paired_se": 0.001651,
+          "n_docs": 1012
+        },
+        "flores:el": {
+          "mean_diff_npb": 0.044864,
+          "paired_se": 0.001432,
+          "n_docs": 1012
+        },
+        "flores:ru": {
+          "mean_diff_npb": 0.014109,
+          "paired_se": 0.001309,
+          "n_docs": 1012
+        },
+        "flores:hi": {
+          "mean_diff_npb": 0.007382,
+          "paired_se": 0.000813,
+          "n_docs": 1012
+        },
+        "flores:ar": {
+          "mean_diff_npb": -0.004398,
+          "paired_se": 0.00108,
+          "n_docs": 1012
+        },
+        "flores:zh": {
+          "mean_diff_npb": 1.2e-05,
+          "paired_se": 0.001952,
+          "n_docs": 1012
+        },
+        "wiki:en": {
+          "mean_diff_npb": 0.007374,
+          "paired_se": 0.002312,
+          "n_docs": 7
+        },
+        "wiki:bn": {
+          "mean_diff_npb": 0.015097,
+          "paired_se": 0.002597,
+          "n_docs": 6
+        },
+        "wiki:tl": {
+          "mean_diff_npb": 0.007909,
+          "paired_se": 0.003398,
+          "n_docs": 55
+        },
+        "wiki:fr": {
+          "mean_diff_npb": 0.007166,
+          "paired_se": 0.002647,
+          "n_docs": 6
+        },
+        "wiki:de": {
+          "mean_diff_npb": 0.002269,
+          "paired_se": 0.006428,
+          "n_docs": 10
+        },
+        "wiki:es": {
+          "mean_diff_npb": 0.003374,
+          "paired_se": 0.002754,
+          "n_docs": 21
+        },
+        "wiki:el": {
+          "mean_diff_npb": 0.060858,
+          "paired_se": 0.008919,
+          "n_docs": 8
+        },
+        "wiki:ru": {
+          "mean_diff_npb": 0.017376,
+          "paired_se": 0.003568,
+          "n_docs": 3
+        },
+        "wiki:hi": {
+          "mean_diff_npb": 0.013166,
+          "paired_se": 0.003028,
+          "n_docs": 7
+        },
+        "wiki:ar": {
+          "mean_diff_npb": -0.002995,
+          "paired_se": 0.001868,
+          "n_docs": 4
+        },
+        "wiki:zh": {
+          "mean_diff_npb": 0.005999,
+          "paired_se": 0.003059,
+          "n_docs": 4
+        },
+        "tech:code": {
+          "mean_diff_npb": -0.009834,
+          "paired_se": 0.003013,
+          "n_docs": 98
+        },
+        "tech:json": {
+          "mean_diff_npb": 0.000463,
+          "paired_se": 0.001384,
+          "n_docs": 113
+        },
+        "tech:tool_traces": {
+          "mean_diff_npb": -0.000757,
+          "paired_se": 0.001342,
+          "n_docs": 47
+        },
+        "tech:math_latex": {
+          "mean_diff_npb": 0.001304,
+          "paired_se": 0.00201,
+          "n_docs": 60
+        },
+        "tech:annotation_traces": {
+          "mean_diff_npb": 0.065585,
+          "paired_se": 0.001882,
+          "n_docs": 300
+        }
+      }
+    },
+    "arms": [
+      {
+        "arm": "ordinary_bpe_49k",
+        "seed": 20261227,
+        "model_config": {
+          "vocab_size": 49152,
+          "d_model": 384,
+          "n_layers": 6,
+          "n_heads": 6,
+          "d_ff": 1024,
+          "max_seq_len": 512,
+          "rope_theta": 10000.0,
+          "rms_eps": 1e-06
+        },
+        "total_params": 29496192,
+        "emb_params_tied": 18874368,
+        "non_emb_params": 10621824,
+        "device": "cuda",
+        "bf16": true,
+        "steps": 3072,
+        "batch_size": 64,
+        "micro_bs": 16,
+        "lr": 0.0006,
+        "train_tokens_seen": 100663296,
+        "train_raw_utf8_bytes_seen": 397707321,
+        "train_roundtrip_utf8_bytes_seen": 397707321,
+        "train_dropped_bytes_full_docs": 0,
+        "train_rev_fails": 0,
+        "train_docs_seen": 63477,
+        "train_bytes_by_file": {
+          "en.jsonl": 119598683,
+          "bn.jsonl": 13178392,
+          "tl.jsonl": 13429409,
+          "fr.jsonl": 13031238,
+          "de.jsonl": 13374194,
+          "es.jsonl": 13894420,
+          "el.jsonl": 13601256,
+          "ru.jsonl": 14307450,
+          "hi.jsonl": 13940223,
+          "ar.jsonl": 13744823,
+          "zh.jsonl": 13565032,
+          "code.jsonl": 80209638,
+          "math_latex.jsonl": 48180179,
+          "json.jsonl": 3926753,
+          "tool_traces.jsonl": 9725631
+        },
+        "train_bytes_per_token": 3.9509,
+        "data_prep_s": 114.43,
+        "train_wall_s": 3056.84,
+        "eval_wall_s": 112.69,
+        "train_tok_per_s": 32930.5,
+        "train_bytes_per_s": 130103.9,
+        "peak_cuda_mib": 6166.6,
+        "train_curve": [
+          {
+            "step": 1,
+            "loss_nats_per_tok": 10.87186,
+            "lr": 3.9e-06,
+            "grad_norm": 3.3759
+          },
+          {
+            "step": 256,
+            "loss_nats_per_tok": 6.15143,
+            "lr": 0.0005984,
+            "grad_norm": 0.7314
+          },
+          {
+            "step": 512,
+            "loss_nats_per_tok": 5.40538,
+            "lr": 0.0005802,
+            "grad_norm": 0.6103
+          },
+          {
+            "step": 768,
+            "loss_nats_per_tok": 4.77224,
+            "lr": 0.0005432,
+            "grad_norm": 0.6097
+          },
+          {
+            "step": 1024,
+            "loss_nats_per_tok": 4.27771,
+            "lr": 0.00049,
+            "grad_norm": 0.6375
+          },
+          {
+            "step": 1280,
+            "loss_nats_per_tok": 4.27643,
+            "lr": 0.0004248,
+            "grad_norm": 0.6593
+          },
+          {
+            "step": 1536,
+            "loss_nats_per_tok": 4.03331,
+            "lr": 0.0003525,
+            "grad_norm": 0.6463
+          },
+          {
+            "step": 1792,
+            "loss_nats_per_tok": 3.99029,
+            "lr": 0.0002784,
+            "grad_norm": 0.6365
+          },
+          {
+            "step": 2048,
+            "loss_nats_per_tok": 3.93349,
+            "lr": 0.0002083,
+            "grad_norm": 0.6567
+          },
+          {
+            "step": 2304,
+            "loss_nats_per_tok": 3.75915,
+            "lr": 0.0001473,
+            "grad_norm": 0.6257
+          },
+          {
+            "step": 2560,
+            "loss_nats_per_tok": 3.9009,
+            "lr": 0.0001001,
+            "grad_norm": 0.6506
+          },
+          {
+            "step": 2816,
+            "loss_nats_per_tok": 3.5599,
+            "lr": 7.03e-05,
+            "grad_norm": 0.6518
+          },
+          {
+            "step": 3072,
+            "loss_nats_per_tok": 3.80459,
+            "lr": 6e-05,
+            "grad_norm": 0.6523
+          }
+        ],
+        "trajectory": [
+          {
+            "step": 256,
+            "tokens_seen": 8388608,
+            "aggregates": {
+              "flores_mean_nats_per_byte": 1.555712,
+              "flores_en_nats_per_byte": 1.440228,
+              "flores_bn_nats_per_byte": 1.034251,
+              "flores_tl_nats_per_byte": 1.7039,
+              "flores_zh_nats_per_byte": 2.336191,
+              "flores_el_nats_per_byte": 1.302911,
+              "flores_hi_nats_per_byte": 0.962066,
+              "wiki_mean_nats_per_byte": 1.465897,
+              "tech_mean_nats_per_byte": 1.425089,
+              "target_mix_nats_per_byte": 1.475019,
+              "real_test_byte_weighted_nats_per_byte": 1.436794,
+              "real_test_roundtrip_weighted_nats_per_byte": 1.436794,
+              "en_code_math_tool_avg_npb": 1.484417,
+              "total_rev_fails_in_eval": 0,
+              "total_dropped_bytes_in_eval": 0
+            },
+            "code_npb": 1.582594,
+            "math_npb": 1.65132,
+            "tool_npb": 1.263528,
+            "json_npb": 1.202915
+          },
+          {
+            "step": 1024,
+            "tokens_seen": 33554432,
+            "aggregates": {
+              "flores_mean_nats_per_byte": 1.296823,
+              "flores_en_nats_per_byte": 1.268632,
+              "flores_bn_nats_per_byte": 0.860622,
+              "flores_tl_nats_per_byte": 1.432692,
+              "flores_zh_nats_per_byte": 2.02409,
+              "flores_el_nats_per_byte": 0.987885,
+              "flores_hi_nats_per_byte": 0.790588,
+              "wiki_mean_nats_per_byte": 1.145299,
+              "tech_mean_nats_per_byte": 0.958566,
+              "target_mix_nats_per_byte": 1.096246,
+              "real_test_byte_weighted_nats_per_byte": 1.074759,
+              "real_test_roundtrip_weighted_nats_per_byte": 1.074759,
+              "en_code_math_tool_avg_npb": 1.075027,
+              "total_rev_fails_in_eval": 0,
+              "total_dropped_bytes_in_eval": 0
+            },
+            "code_npb": 0.991703,
+            "math_npb": 1.237042,
+            "tool_npb": 0.802731,
+            "json_npb": 0.802787
+          },
+          {
+            "step": 2048,
+            "tokens_seen": 67108864,
+            "aggregates": {
+              "flores_mean_nats_per_byte": 1.179812,
+              "flores_en_nats_per_byte": 1.182895,
+              "flores_bn_nats_per_byte": 0.793101,
+              "flores_tl_nats_per_byte": 1.297458,
+              "flores_zh_nats_per_byte": 1.84721,
+              "flores_el_nats_per_byte": 0.875675,
+              "flores_hi_nats_per_byte": 0.717542,
+              "wiki_mean_nats_per_byte": 0.999553,
+              "tech_mean_nats_per_byte": 0.802818,
+              "target_mix_nats_per_byte": 0.952358,
+              "real_test_byte_weighted_nats_per_byte": 0.927097,
+              "real_test_roundtrip_weighted_nats_per_byte": 0.927097,
+              "en_code_math_tool_avg_npb": 0.93455,
+              "total_rev_fails_in_eval": 0,
+              "total_dropped_bytes_in_eval": 0
+            },
+            "code_npb": 0.804438,
+            "math_npb": 1.087099,
+            "tool_npb": 0.663769,
+            "json_npb": 0.655968
+          },
+          {
+            "step": 3072,
+            "tokens_seen": 100663296,
+            "aggregates": {
+              "flores_mean_nats_per_byte": 1.139776,
+              "flores_en_nats_per_byte": 1.15284,
+              "flores_bn_nats_per_byte": 0.767803,
+              "flores_tl_nats_per_byte": 1.261106,
+              "flores_zh_nats_per_byte": 1.78936,
+              "flores_el_nats_per_byte": 0.835657,
+              "flores_hi_nats_per_byte": 0.697106,
+              "wiki_mean_nats_per_byte": 0.962216,
+              "tech_mean_nats_per_byte": 0.76563,
+              "target_mix_nats_per_byte": 0.916835,
+              "real_test_byte_weighted_nats_per_byte": 0.890329,
+              "real_test_roundtrip_weighted_nats_per_byte": 0.890329,
+              "en_code_math_tool_avg_npb": 0.899296,
+              "total_rev_fails_in_eval": 0,
+              "total_dropped_bytes_in_eval": 0
+            },
+            "code_npb": 0.763212,
+            "math_npb": 1.051993,
+            "tool_npb": 0.629138,
+            "json_npb": 0.618178
+          }
+        ],
+        "aggregates": {
+          "flores_mean_nats_per_byte": 1.139776,
+          "flores_en_nats_per_byte": 1.15284,
+          "flores_bn_nats_per_byte": 0.767803,
+          "flores_tl_nats_per_byte": 1.261106,
+          "flores_zh_nats_per_byte": 1.78936,
+          "flores_el_nats_per_byte": 0.835657,
+          "flores_hi_nats_per_byte": 0.697106,
+          "wiki_mean_nats_per_byte": 0.962216,
+          "tech_mean_nats_per_byte": 0.76563,
+          "target_mix_nats_per_byte": 0.916835,
+          "real_test_byte_weighted_nats_per_byte": 0.890329,
+          "real_test_roundtrip_weighted_nats_per_byte": 0.890329,
+          "en_code_math_tool_avg_npb": 0.899296,
+          "total_rev_fails_in_eval": 0,
+          "total_dropped_bytes_in_eval": 0
+        },
+        "eval_splits": {
+          "flores:en": {
+            "docs": 1012,
+            "utf8_bytes": 132096,
+            "roundtrip_utf8_bytes": 132096,
+            "dropped_bytes": 0,
+            "tokens": 29073,
+            "bytes_per_token": 4.5436,
+            "total_nll_nats": 152285.5479,
+            "nats_per_byte": 1.15284,
+            "nats_per_roundtrip_byte": 1.15284,
+            "clean_common_nats_per_byte": 1.15284,
+            "clean_common_bytes": 132096,
+            "nats_per_token": 5.23804,
+            "rev_fails": 0
+          },
+          "flores:bn": {
+            "docs": 1012,
+            "utf8_bytes": 344682,
+            "roundtrip_utf8_bytes": 344682,
+            "dropped_bytes": 0,
+            "tokens": 49424,
+            "bytes_per_token": 6.974,
+            "total_nll_nats": 264647.8966,
+            "nats_per_byte": 0.767803,
+            "nats_per_roundtrip_byte": 0.767803,
+            "clean_common_nats_per_byte": 0.767803,
+            "clean_common_bytes": 344682,
+            "nats_per_token": 5.354643,
+            "rev_fails": 0
+          },
+          "flores:tl": {
+            "docs": 1012,
+            "utf8_bytes": 166276,
+            "roundtrip_utf8_bytes": 166276,
+            "dropped_bytes": 0,
+            "tokens": 45377,
+            "bytes_per_token": 3.6643,
+            "total_nll_nats": 209691.7149,
+            "nats_per_byte": 1.261106,
+            "nats_per_roundtrip_byte": 1.261106,
+            "clean_common_nats_per_byte": 1.261106,
+            "clean_common_bytes": 166276,
+            "nats_per_token": 4.621101,
+            "rev_fails": 0
+          },
+          "flores:fr": {
+            "docs": 1012,
+            "utf8_bytes": 163927,
+            "roundtrip_utf8_bytes": 163927,
+            "dropped_bytes": 0,
+            "tokens": 43678,
+            "bytes_per_token": 3.7531,
+            "total_nll_nats": 211323.6274,
+            "nats_per_byte": 1.289133,
+            "nats_per_roundtrip_byte": 1.289133,
+            "clean_common_nats_per_byte": 1.289133,
+            "clean_common_bytes": 163927,
+            "nats_per_token": 4.838217,
+            "rev_fails": 0
+          },
+          "flores:de": {
+            "docs": 1012,
+            "utf8_bytes": 156358,
+            "roundtrip_utf8_bytes": 156358,
+            "dropped_bytes": 0,
+            "tokens": 42861,
+            "bytes_per_token": 3.648,
+            "total_nll_nats": 223397.0471,
+            "nats_per_byte": 1.428754,
+            "nats_per_roundtrip_byte": 1.428754,
+            "clean_common_nats_per_byte": 1.428754,
+            "clean_common_bytes": 156358,
+            "nats_per_token": 5.212129,
+            "rev_fails": 0
+          },
+          "flores:es": {
+            "docs": 1012,
+            "utf8_bytes": 159899,
+            "roundtrip_utf8_bytes": 159899,
+            "dropped_bytes": 0,
+            "tokens": 42998,
+            "bytes_per_token": 3.7188,
+            "total_nll_nats": 208751.9873,
+            "nats_per_byte": 1.305524,
+            "nats_per_roundtrip_byte": 1.305524,
+            "clean_common_nats_per_byte": 1.305524,
+            "clean_common_bytes": 159899,
+            "nats_per_token": 4.854923,
+            "rev_fails": 0
+          },
+          "flores:el": {
+            "docs": 1012,
+            "utf8_bytes": 287221,
+            "roundtrip_utf8_bytes": 287221,
+            "dropped_bytes": 0,
+            "tokens": 56043,
+            "bytes_per_token": 5.125,
+            "total_nll_nats": 240018.1752,
+            "nats_per_byte": 0.835657,
+            "nats_per_roundtrip_byte": 0.835657,
+            "clean_common_nats_per_byte": 0.835657,
+            "clean_common_bytes": 287221,
+            "nats_per_token": 4.28275,
+            "rev_fails": 0
+          },
+          "flores:ru": {
+            "docs": 1012,
+            "utf8_bytes": 260342,
+            "roundtrip_utf8_bytes": 260342,
+            "dropped_bytes": 0,
+            "tokens": 50387,
+            "bytes_per_token": 5.1668,
+            "total_nll_nats": 242069.3374,
+            "nats_per_byte": 0.929813,
+            "nats_per_roundtrip_byte": 0.929813,
+            "clean_common_nats_per_byte": 0.929813,
+            "clean_common_bytes": 260342,
+            "nats_per_token": 4.804202,
+            "rev_fails": 0
+          },
+          "flores:hi": {
+            "docs": 1012,
+            "utf8_bytes": 337073,
+            "roundtrip_utf8_bytes": 337073,
+            "dropped_bytes": 0,
+            "tokens": 49359,
+            "bytes_per_token": 6.829,
+            "total_nll_nats": 234975.7512,
+            "nats_per_byte": 0.697106,
+            "nats_per_roundtrip_byte": 0.697106,
+            "clean_common_nats_per_byte": 0.697106,
+            "clean_common_bytes": 337073,
+            "nats_per_token": 4.760545,
+            "rev_fails": 0
+          },
+          "flores:ar": {
+            "docs": 1012,
+            "utf8_bytes": 211263,
+            "roundtrip_utf8_bytes": 211263,
+            "dropped_bytes": 0,
+            "tokens": 43980,
+            "bytes_per_token": 4.8036,
+            "total_nll_nats": 228255.893,
+            "nats_per_byte": 1.080435,
+            "nats_per_roundtrip_byte": 1.080435,
+            "clean_common_nats_per_byte": 1.080435,
+            "clean_common_bytes": 211263,
+            "nats_per_token": 5.189993,
+            "rev_fails": 0
+          },
+          "flores:zh": {
+            "docs": 1012,
+            "utf8_bytes": 120803,
+            "roundtrip_utf8_bytes": 120803,
+            "dropped_bytes": 0,
+            "tokens": 36862,
+            "bytes_per_token": 3.2772,
+            "total_nll_nats": 216160.0358,
+            "nats_per_byte": 1.78936,
+            "nats_per_roundtrip_byte": 1.78936,
+            "clean_common_nats_per_byte": 1.78936,
+            "clean_common_bytes": 120803,
+            "nats_per_token": 5.864034,
+            "rev_fails": 0
+          },
+          "wiki:en": {
+            "docs": 7,
+            "utf8_bytes": 237005,
+            "roundtrip_utf8_bytes": 237005,
+            "dropped_bytes": 0,
+            "tokens": 51988,
+            "bytes_per_token": 4.5588,
+            "total_nll_nats": 225496.2637,
+            "nats_per_byte": 0.951441,
+            "nats_per_roundtrip_byte": 0.951441,
+            "clean_common_nats_per_byte": 0.951441,
+            "clean_common_bytes": 237005,
+            "nats_per_token": 4.337468,
+            "rev_fails": 0
+          },
+          "wiki:bn": {
+            "docs": 6,
+            "utf8_bytes": 279859,
+            "roundtrip_utf8_bytes": 279859,
+            "dropped_bytes": 0,
+            "tokens": 36616,
+            "bytes_per_token": 7.6431,
+            "total_nll_nats": 154907.5434,
+            "nats_per_byte": 0.55352,
+            "nats_per_roundtrip_byte": 0.55352,
+            "clean_common_nats_per_byte": 0.55352,
+            "clean_common_bytes": 279859,
+            "nats_per_token": 4.230597,
+            "rev_fails": 0
+          },
+          "wiki:tl": {
+            "docs": 55,
+            "utf8_bytes": 200011,
+            "roundtrip_utf8_bytes": 200011,
+            "dropped_bytes": 0,
+            "tokens": 53825,
+            "bytes_per_token": 3.7159,
+            "total_nll_nats": 211657.3187,
+            "nats_per_byte": 1.058228,
+            "nats_per_roundtrip_byte": 1.058228,
+            "clean_common_nats_per_byte": 1.058228,
+            "clean_common_bytes": 200011,
+            "nats_per_token": 3.932324,
+            "rev_fails": 0
+          },
+          "wiki:fr": {
+            "docs": 6,
+            "utf8_bytes": 204591,
+            "roundtrip_utf8_bytes": 204591,
+            "dropped_bytes": 0,
+            "tokens": 56761,
+            "bytes_per_token": 3.6044,
+            "total_nll_nats": 235757.9379,
+            "nats_per_byte": 1.152338,
+            "nats_per_roundtrip_byte": 1.152338,
+            "clean_common_nats_per_byte": 1.152338,
+            "clean_common_bytes": 204591,
+            "nats_per_token": 4.15352,
+            "rev_fails": 0
+          },
+          "wiki:de": {
+            "docs": 10,
+            "utf8_bytes": 201276,
+            "roundtrip_utf8_bytes": 201276,
+            "dropped_bytes": 0,
+            "tokens": 58253,
+            "bytes_per_token": 3.4552,
+            "total_nll_nats": 254251.6265,
+            "nats_per_byte": 1.263199,
+            "nats_per_roundtrip_byte": 1.263199,
+            "clean_common_nats_per_byte": 1.263199,
+            "clean_common_bytes": 201276,
+            "nats_per_token": 4.36461,
+            "rev_fails": 0
+          },
+          "wiki:es": {
+            "docs": 21,
+            "utf8_bytes": 264092,
+            "roundtrip_utf8_bytes": 264092,
+            "dropped_bytes": 0,
+            "tokens": 72371,
+            "bytes_per_token": 3.6491,
+            "total_nll_nats": 300018.2809,
+            "nats_per_byte": 1.136037,
+            "nats_per_roundtrip_byte": 1.136037,
+            "clean_common_nats_per_byte": 1.136037,
+            "clean_common_bytes": 264092,
+            "nats_per_token": 4.145559,
+            "rev_fails": 0
+          },
+          "wiki:el": {
+            "docs": 8,
+            "utf8_bytes": 208734,
+            "roundtrip_utf8_bytes": 208734,
+            "dropped_bytes": 0,
+            "tokens": 39330,
+            "bytes_per_token": 5.3072,
+            "total_nll_nats": 142369.0508,
+            "nats_per_byte": 0.68206,
+            "nats_per_roundtrip_byte": 0.68206,
+            "clean_common_nats_per_byte": 0.68206,
+            "clean_common_bytes": 208734,
+            "nats_per_token": 3.619859,
+            "rev_fails": 0
+          },
+          "wiki:ru": {
+            "docs": 3,
+            "utf8_bytes": 258414,
+            "roundtrip_utf8_bytes": 258414,
+            "dropped_bytes": 0,
+            "tokens": 47160,
+            "bytes_per_token": 5.4795,
+            "total_nll_nats": 191286.8004,
+            "nats_per_byte": 0.740234,
+            "nats_per_roundtrip_byte": 0.740234,
+            "clean_common_nats_per_byte": 0.740234,
+            "clean_common_bytes": 258414,
+            "nats_per_token": 4.056124,
+            "rev_fails": 0
+          },
+          "wiki:hi": {
+            "docs": 7,
+            "utf8_bytes": 227999,
+            "roundtrip_utf8_bytes": 227999,
+            "dropped_bytes": 0,
+            "tokens": 32912,
+            "bytes_per_token": 6.9275,
+            "total_nll_nats": 138529.7054,
+            "nats_per_byte": 0.607589,
+            "nats_per_roundtrip_byte": 0.607589,
+            "clean_common_nats_per_byte": 0.607589,
+            "clean_common_bytes": 227999,
+            "nats_per_token": 4.209094,
+            "rev_fails": 0
+          },
+          "wiki:ar": {
+            "docs": 4,
+            "utf8_bytes": 346997,
+            "roundtrip_utf8_bytes": 346997,
+            "dropped_bytes": 0,
+            "tokens": 68774,
+            "bytes_per_token": 5.0455,
+            "total_nll_nats": 308371.1172,
+            "nats_per_byte": 0.888685,
+            "nats_per_roundtrip_byte": 0.888685,
+            "clean_common_nats_per_byte": 0.888685,
+            "clean_common_bytes": 346997,
+            "nats_per_token": 4.483833,
+            "rev_fails": 0
+          },
+          "wiki:zh": {
+            "docs": 4,
+            "utf8_bytes": 230603,
+            "roundtrip_utf8_bytes": 230603,
+            "dropped_bytes": 0,
+            "tokens": 68964,
+            "bytes_per_token": 3.3438,
+            "total_nll_nats": 357676.7504,
+            "nats_per_byte": 1.55105,
+            "nats_per_roundtrip_byte": 1.55105,
+            "clean_common_nats_per_byte": 1.55105,
+            "clean_common_bytes": 230603,
+            "nats_per_token": 5.186427,
+            "rev_fails": 0
+          },
+          "tech:code": {
+            "docs": 98,
+            "utf8_bytes": 313912,
+            "roundtrip_utf8_bytes": 313912,
+            "dropped_bytes": 0,
+            "tokens": 89409,
+            "bytes_per_token": 3.511,
+            "total_nll_nats": 239581.5509,
+            "nats_per_byte": 0.763212,
+            "nats_per_roundtrip_byte": 0.763212,
+            "clean_common_nats_per_byte": 0.763212,
+            "clean_common_bytes": 313912,
+            "nats_per_token": 2.679613,
+            "rev_fails": 0
+          },
+          "tech:json": {
+            "docs": 113,
+            "utf8_bytes": 300280,
+            "roundtrip_utf8_bytes": 300280,
+            "dropped_bytes": 0,
+            "tokens": 74576,
+            "bytes_per_token": 4.0265,
+            "total_nll_nats": 185626.4523,
+            "nats_per_byte": 0.618178,
+            "nats_per_roundtrip_byte": 0.618178,
+            "clean_common_nats_per_byte": 0.618178,
+            "clean_common_bytes": 300280,
+            "nats_per_token": 2.489091,
+            "rev_fails": 0
+          },
+          "tech:tool_traces": {
+            "docs": 47,
+            "utf8_bytes": 303847,
+            "roundtrip_utf8_bytes": 303847,
+            "dropped_bytes": 0,
+            "tokens": 78647,
+            "bytes_per_token": 3.8634,
+            "total_nll_nats": 191161.8212,
+            "nats_per_byte": 0.629138,
+            "nats_per_roundtrip_byte": 0.629138,
+            "clean_common_nats_per_byte": 0.629138,
+            "clean_common_bytes": 303847,
+            "nats_per_token": 2.430631,
+            "rev_fails": 0
+          },
+          "tech:math_latex": {
+            "docs": 60,
+            "utf8_bytes": 300408,
+            "roundtrip_utf8_bytes": 300408,
+            "dropped_bytes": 0,
+            "tokens": 82712,
+            "bytes_per_token": 3.632,
+            "total_nll_nats": 316027.2466,
+            "nats_per_byte": 1.051993,
+            "nats_per_roundtrip_byte": 1.051993,
+            "clean_common_nats_per_byte": 1.051993,
+            "clean_common_bytes": 300408,
+            "nats_per_token": 3.820815,
+            "rev_fails": 0
+          },
+          "tech:annotation_traces": {
+            "docs": 300,
+            "utf8_bytes": 90533,
+            "roundtrip_utf8_bytes": 90533,
+            "dropped_bytes": 0,
+            "tokens": 30240,
+            "bytes_per_token": 2.9938,
+            "total_nll_nats": 144699.3951,
+            "nats_per_byte": 1.598306,
+            "nats_per_roundtrip_byte": 1.598306,
+            "clean_common_nats_per_byte": 1.598306,
+            "clean_common_bytes": 90533,
+            "nats_per_token": 4.785033,
+            "rev_fails": 0
+          }
+        }
+      },
+      {
+        "arm": "pafast_parity_75_49k",
+        "seed": 20261227,
+        "model_config": {
+          "vocab_size": 49152,
+          "d_model": 384,
+          "n_layers": 6,
+          "n_heads": 6,
+          "d_ff": 1024,
+          "max_seq_len": 512,
+          "rope_theta": 10000.0,
+          "rms_eps": 1e-06
+        },
+        "total_params": 29496192,
+        "emb_params_tied": 18874368,
+        "non_emb_params": 10621824,
+        "device": "cuda",
+        "bf16": true,
+        "steps": 3072,
+        "batch_size": 64,
+        "micro_bs": 16,
+        "lr": 0.0006,
+        "train_tokens_seen": 100663296,
+        "train_raw_utf8_bytes_seen": 391764600,
+        "train_roundtrip_utf8_bytes_seen": 391764600,
+        "train_dropped_bytes_full_docs": 0,
+        "train_rev_fails": 0,
+        "train_docs_seen": 62456,
+        "train_bytes_by_file": {
+          "en.jsonl": 117823113,
+          "bn.jsonl": 12963090,
+          "tl.jsonl": 13159358,
+          "fr.jsonl": 12833939,
+          "de.jsonl": 12995959,
+          "es.jsonl": 13651494,
+          "el.jsonl": 13462230,
+          "ru.jsonl": 13928841,
+          "hi.jsonl": 13640614,
+          "ar.jsonl": 13719105,
+          "zh.jsonl": 13466591,
+          "code.jsonl": 79125488,
+          "math_latex.jsonl": 47544113,
+          "json.jsonl": 3869224,
+          "tool_traces.jsonl": 9581441
+        },
+        "train_bytes_per_token": 3.8918,
+        "data_prep_s": 85.57,
+        "train_wall_s": 2762.64,
+        "eval_wall_s": 111.51,
+        "train_tok_per_s": 36437.4,
+        "train_bytes_per_s": 141808.2,
+        "peak_cuda_mib": 6169.1,
+        "train_curve": [
+          {
+            "step": 1,
+            "loss_nats_per_tok": 10.87221,
+            "lr": 3.9e-06,
+            "grad_norm": 3.1871
+          },
+          {
+            "step": 256,
+            "loss_nats_per_tok": 6.04322,
+            "lr": 0.0005984,
+            "grad_norm": 0.641
+          },
+          {
+            "step": 512,
+            "loss_nats_per_tok": 5.33161,
+            "lr": 0.0005802,
+            "grad_norm": 0.6223
+          },
+          {
+            "step": 768,
+            "loss_nats_per_tok": 4.99225,
+            "lr": 0.0005432,
+            "grad_norm": 0.68
+          },
+          {
+            "step": 1024,
+            "loss_nats_per_tok": 4.63419,
+            "lr": 0.00049,
+            "grad_norm": 0.6567
+          },
+          {
+            "step": 1280,
+            "loss_nats_per_tok": 4.11178,
+            "lr": 0.0004248,
+            "grad_norm": 0.6359
+          },
+          {
+            "step": 1536,
+            "loss_nats_per_tok": 4.28279,
+            "lr": 0.0003525,
+            "grad_norm": 0.6457
+          },
+          {
+            "step": 1792,
+            "loss_nats_per_tok": 3.9948,
+            "lr": 0.0002784,
+            "grad_norm": 0.6745
+          },
+          {
+            "step": 2048,
+            "loss_nats_per_tok": 3.90326,
+            "lr": 0.0002083,
+            "grad_norm": 0.6273
+          },
+          {
+            "step": 2304,
+            "loss_nats_per_tok": 3.85886,
+            "lr": 0.0001473,
+            "grad_norm": 0.6211
+          },
+          {
+            "step": 2560,
+            "loss_nats_per_tok": 3.73718,
+            "lr": 0.0001001,
+            "grad_norm": 0.6893
+          },
+          {
+            "step": 2816,
+            "loss_nats_per_tok": 3.92899,
+            "lr": 7.03e-05,
+            "grad_norm": 0.676
+          },
+          {
+            "step": 3072,
+            "loss_nats_per_tok": 3.81523,
+            "lr": 6e-05,
+            "grad_norm": 0.6802
+          }
+        ],
+        "trajectory": [
+          {
+            "step": 256,
+            "tokens_seen": 8388608,
+            "aggregates": {
+              "flores_mean_nats_per_byte": 1.565135,
+              "flores_en_nats_per_byte": 1.481824,
+              "flores_bn_nats_per_byte": 1.001984,
+              "flores_tl_nats_per_byte": 1.693529,
+              "flores_zh_nats_per_byte": 2.405586,
+              "flores_el_nats_per_byte": 1.203048,
+              "flores_hi_nats_per_byte": 0.949679,
+              "wiki_mean_nats_per_byte": 1.465576,
+              "tech_mean_nats_per_byte": 1.436496,
+              "target_mix_nats_per_byte": 1.48332,
+              "real_test_byte_weighted_nats_per_byte": 1.44067,
+              "real_test_roundtrip_weighted_nats_per_byte": 1.44067,
+              "en_code_math_tool_avg_npb": 1.498429,
+              "total_rev_fails_in_eval": 0,
+              "total_dropped_bytes_in_eval": 0
+            },
+            "code_npb": 1.578551,
+            "math_npb": 1.663477,
+            "tool_npb": 1.269865,
+            "json_npb": 1.234092
+          },
+          {
+            "step": 1024,
+            "tokens_seen": 33554432,
+            "aggregates": {
+              "flores_mean_nats_per_byte": 1.292095,
+              "flores_en_nats_per_byte": 1.266536,
+              "flores_bn_nats_per_byte": 0.856558,
+              "flores_tl_nats_per_byte": 1.428178,
+              "flores_zh_nats_per_byte": 2.037073,
+              "flores_el_nats_per_byte": 0.993683,
+              "flores_hi_nats_per_byte": 0.780924,
+              "wiki_mean_nats_per_byte": 1.158446,
+              "tech_mean_nats_per_byte": 0.981355,
+              "target_mix_nats_per_byte": 1.112106,
+              "real_test_byte_weighted_nats_per_byte": 1.090408,
+              "real_test_roundtrip_weighted_nats_per_byte": 1.090408,
+              "en_code_math_tool_avg_npb": 1.089856,
+              "total_rev_fails_in_eval": 0,
+              "total_dropped_bytes_in_eval": 0
+            },
+            "code_npb": 1.017209,
+            "math_npb": 1.25745,
+            "tool_npb": 0.818227,
+            "json_npb": 0.832533
+          },
+          {
+            "step": 2048,
+            "tokens_seen": 67108864,
+            "aggregates": {
+              "flores_mean_nats_per_byte": 1.182564,
+              "flores_en_nats_per_byte": 1.185892,
+              "flores_bn_nats_per_byte": 0.789834,
+              "flores_tl_nats_per_byte": 1.306521,
+              "flores_zh_nats_per_byte": 1.836971,
+              "flores_el_nats_per_byte": 0.911176,
+              "flores_hi_nats_per_byte": 0.724045,
+              "wiki_mean_nats_per_byte": 1.011566,
+              "tech_mean_nats_per_byte": 0.802015,
+              "target_mix_nats_per_byte": 0.958029,
+              "real_test_byte_weighted_nats_per_byte": 0.934664,
+              "real_test_roundtrip_weighted_nats_per_byte": 0.934664,
+              "en_code_math_tool_avg_npb": 0.934675,
+              "total_rev_fails_in_eval": 0,
+              "total_dropped_bytes_in_eval": 0
+            },
+            "code_npb": 0.799679,
+            "math_npb": 1.090383,
+            "tool_npb": 0.662744,
+            "json_npb": 0.655253
+          },
+          {
+            "step": 3072,
+            "tokens_seen": 100663296,
+            "aggregates": {
+              "flores_mean_nats_per_byte": 1.148327,
+              "flores_en_nats_per_byte": 1.164604,
+              "flores_bn_nats_per_byte": 0.769516,
+              "flores_tl_nats_per_byte": 1.262826,
+              "flores_zh_nats_per_byte": 1.789288,
+              "flores_el_nats_per_byte": 0.878998,
+              "flores_hi_nats_per_byte": 0.703712,
+              "wiki_mean_nats_per_byte": 0.971912,
+              "tech_mean_nats_per_byte": 0.764329,
+              "target_mix_nats_per_byte": 0.921154,
+              "real_test_byte_weighted_nats_per_byte": 0.896063,
+              "real_test_roundtrip_weighted_nats_per_byte": 0.896063,
+              "en_code_math_tool_avg_npb": 0.900729,
+              "total_rev_fails_in_eval": 0,
+              "total_dropped_bytes_in_eval": 0
+            },
+            "code_npb": 0.757934,
+            "math_npb": 1.051936,
+            "tool_npb": 0.628441,
+            "json_npb": 0.619007
+          }
+        ],
+        "aggregates": {
+          "flores_mean_nats_per_byte": 1.148327,
+          "flores_en_nats_per_byte": 1.164604,
+          "flores_bn_nats_per_byte": 0.769516,
+          "flores_tl_nats_per_byte": 1.262826,
+          "flores_zh_nats_per_byte": 1.789288,
+          "flores_el_nats_per_byte": 0.878998,
+          "flores_hi_nats_per_byte": 0.703712,
+          "wiki_mean_nats_per_byte": 0.971912,
+          "tech_mean_nats_per_byte": 0.764329,
+          "target_mix_nats_per_byte": 0.921154,
+          "real_test_byte_weighted_nats_per_byte": 0.896063,
+          "real_test_roundtrip_weighted_nats_per_byte": 0.896063,
+          "en_code_math_tool_avg_npb": 0.900729,
+          "total_rev_fails_in_eval": 0,
+          "total_dropped_bytes_in_eval": 0
+        },
+        "eval_splits": {
+          "flores:en": {
+            "docs": 1012,
+            "utf8_bytes": 132096,
+            "roundtrip_utf8_bytes": 132096,
+            "dropped_bytes": 0,
+            "tokens": 29669,
+            "bytes_per_token": 4.4523,
+            "total_nll_nats": 153839.4696,
+            "nats_per_byte": 1.164604,
+            "nats_per_roundtrip_byte": 1.164604,
+            "clean_common_nats_per_byte": 1.164604,
+            "clean_common_bytes": 132096,
+            "nats_per_token": 5.185192,
+            "rev_fails": 0
+          },
+          "flores:bn": {
+            "docs": 1012,
+            "utf8_bytes": 344682,
+            "roundtrip_utf8_bytes": 344682,
+            "dropped_bytes": 0,
+            "tokens": 44636,
+            "bytes_per_token": 7.7221,
+            "total_nll_nats": 265238.1954,
+            "nats_per_byte": 0.769516,
+            "nats_per_roundtrip_byte": 0.769516,
+            "clean_common_nats_per_byte": 0.769516,
+            "clean_common_bytes": 344682,
+            "nats_per_token": 5.942248,
+            "rev_fails": 0
+          },
+          "flores:tl": {
+            "docs": 1012,
+            "utf8_bytes": 166276,
+            "roundtrip_utf8_bytes": 166276,
+            "dropped_bytes": 0,
+            "tokens": 44836,
+            "bytes_per_token": 3.7085,
+            "total_nll_nats": 209977.6049,
+            "nats_per_byte": 1.262826,
+            "nats_per_roundtrip_byte": 1.262826,
+            "clean_common_nats_per_byte": 1.262826,
+            "clean_common_bytes": 166276,
+            "nats_per_token": 4.683237,
+            "rev_fails": 0
+          },
+          "flores:fr": {
+            "docs": 1012,
+            "utf8_bytes": 163927,
+            "roundtrip_utf8_bytes": 163927,
+            "dropped_bytes": 0,
+            "tokens": 45070,
+            "bytes_per_token": 3.6372,
+            "total_nll_nats": 211996.7949,
+            "nats_per_byte": 1.293239,
+            "nats_per_roundtrip_byte": 1.293239,
+            "clean_common_nats_per_byte": 1.293239,
+            "clean_common_bytes": 163927,
+            "nats_per_token": 4.703723,
+            "rev_fails": 0
+          },
+          "flores:de": {
+            "docs": 1012,
+            "utf8_bytes": 156358,
+            "roundtrip_utf8_bytes": 156358,
+            "dropped_bytes": 0,
+            "tokens": 44822,
+            "bytes_per_token": 3.4884,
+            "total_nll_nats": 225306.3177,
+            "nats_per_byte": 1.440964,
+            "nats_per_roundtrip_byte": 1.440964,
+            "clean_common_nats_per_byte": 1.440964,
+            "clean_common_bytes": 156358,
+            "nats_per_token": 5.02669,
+            "rev_fails": 0
+          },
+          "flores:es": {
+            "docs": 1012,
+            "utf8_bytes": 159899,
+            "roundtrip_utf8_bytes": 159899,
+            "dropped_bytes": 0,
+            "tokens": 44589,
+            "bytes_per_token": 3.5861,
+            "total_nll_nats": 209496.6022,
+            "nats_per_byte": 1.310181,
+            "nats_per_roundtrip_byte": 1.310181,
+            "clean_common_nats_per_byte": 1.310181,
+            "clean_common_bytes": 159899,
+            "nats_per_token": 4.698392,
+            "rev_fails": 0
+          },
+          "flores:el": {
+            "docs": 1012,
+            "utf8_bytes": 287221,
+            "roundtrip_utf8_bytes": 287221,
+            "dropped_bytes": 0,
+            "tokens": 44685,
+            "bytes_per_token": 6.4277,
+            "total_nll_nats": 252466.6902,
+            "nats_per_byte": 0.878998,
+            "nats_per_roundtrip_byte": 0.878998,
+            "clean_common_nats_per_byte": 0.878998,
+            "clean_common_bytes": 287221,
+            "nats_per_token": 5.64992,
+            "rev_fails": 0
+          },
+          "flores:ru": {
+            "docs": 1012,
+            "utf8_bytes": 260342,
+            "roundtrip_utf8_bytes": 260342,
+            "dropped_bytes": 0,
+            "tokens": 44017,
+            "bytes_per_token": 5.9146,
+            "total_nll_nats": 245335.4722,
+            "nats_per_byte": 0.942358,
+            "nats_per_roundtrip_byte": 0.942358,
+            "clean_common_nats_per_byte": 0.942358,
+            "clean_common_bytes": 260342,
+            "nats_per_token": 5.573653,
+            "rev_fails": 0
+          },
+          "flores:hi": {
+            "docs": 1012,
+            "utf8_bytes": 337073,
+            "roundtrip_utf8_bytes": 337073,
+            "dropped_bytes": 0,
+            "tokens": 44338,
+            "bytes_per_token": 7.6024,
+            "total_nll_nats": 237202.3116,
+            "nats_per_byte": 0.703712,
+            "nats_per_roundtrip_byte": 0.703712,
+            "clean_common_nats_per_byte": 0.703712,
+            "clean_common_bytes": 337073,
+            "nats_per_token": 5.349865,
+            "rev_fails": 0
+          },
+          "flores:ar": {
+            "docs": 1012,
+            "utf8_bytes": 211263,
+            "roundtrip_utf8_bytes": 211263,
+            "dropped_bytes": 0,
+            "tokens": 44360,
+            "bytes_per_token": 4.7625,
+            "total_nll_nats": 227299.4983,
+            "nats_per_byte": 1.075908,
+            "nats_per_roundtrip_byte": 1.075908,
+            "clean_common_nats_per_byte": 1.075908,
+            "clean_common_bytes": 211263,
+            "nats_per_token": 5.123974,
+            "rev_fails": 0
+          },
+          "flores:zh": {
+            "docs": 1012,
+            "utf8_bytes": 120803,
+            "roundtrip_utf8_bytes": 120803,
+            "dropped_bytes": 0,
+            "tokens": 39207,
+            "bytes_per_token": 3.0812,
+            "total_nll_nats": 216151.3372,
+            "nats_per_byte": 1.789288,
+            "nats_per_roundtrip_byte": 1.789288,
+            "clean_common_nats_per_byte": 1.789288,
+            "clean_common_bytes": 120803,
+            "nats_per_token": 5.51308,
+            "rev_fails": 0
+          },
+          "wiki:en": {
+            "docs": 7,
+            "utf8_bytes": 237005,
+            "roundtrip_utf8_bytes": 237005,
+            "dropped_bytes": 0,
+            "tokens": 53254,
+            "bytes_per_token": 4.4505,
+            "total_nll_nats": 227064.606,
+            "nats_per_byte": 0.958058,
+            "nats_per_roundtrip_byte": 0.958058,
+            "clean_common_nats_per_byte": 0.958058,
+            "clean_common_bytes": 237005,
+            "nats_per_token": 4.263804,
+            "rev_fails": 0
+          },
+          "wiki:bn": {
+            "docs": 6,
+            "utf8_bytes": 279859,
+            "roundtrip_utf8_bytes": 279859,
+            "dropped_bytes": 0,
+            "tokens": 32456,
+            "bytes_per_token": 8.6227,
+            "total_nll_nats": 157880.8303,
+            "nats_per_byte": 0.564144,
+            "nats_per_roundtrip_byte": 0.564144,
+            "clean_common_nats_per_byte": 0.564144,
+            "clean_common_bytes": 279859,
+            "nats_per_token": 4.864457,
+            "rev_fails": 0
+          },
+          "wiki:tl": {
+            "docs": 55,
+            "utf8_bytes": 200011,
+            "roundtrip_utf8_bytes": 200011,
+            "dropped_bytes": 0,
+            "tokens": 53674,
+            "bytes_per_token": 3.7264,
+            "total_nll_nats": 212652.8761,
+            "nats_per_byte": 1.063206,
+            "nats_per_roundtrip_byte": 1.063206,
+            "clean_common_nats_per_byte": 1.063206,
+            "clean_common_bytes": 200011,
+            "nats_per_token": 3.961935,
+            "rev_fails": 0
+          },
+          "wiki:fr": {
+            "docs": 6,
+            "utf8_bytes": 204591,
+            "roundtrip_utf8_bytes": 204591,
+            "dropped_bytes": 0,
+            "tokens": 58753,
+            "bytes_per_token": 3.4822,
+            "total_nll_nats": 236700.5303,
+            "nats_per_byte": 1.156945,
+            "nats_per_roundtrip_byte": 1.156945,
+            "clean_common_nats_per_byte": 1.156945,
+            "clean_common_bytes": 204591,
+            "nats_per_token": 4.028739,
+            "rev_fails": 0
+          },
+          "wiki:de": {
+            "docs": 10,
+            "utf8_bytes": 201276,
+            "roundtrip_utf8_bytes": 201276,
+            "dropped_bytes": 0,
+            "tokens": 60820,
+            "bytes_per_token": 3.3094,
+            "total_nll_nats": 256401.1121,
+            "nats_per_byte": 1.273878,
+            "nats_per_roundtrip_byte": 1.273878,
+            "clean_common_nats_per_byte": 1.273878,
+            "clean_common_bytes": 201276,
+            "nats_per_token": 4.215737,
+            "rev_fails": 0
+          },
+          "wiki:es": {
+            "docs": 21,
+            "utf8_bytes": 264092,
+            "roundtrip_utf8_bytes": 264092,
+            "dropped_bytes": 0,
+            "tokens": 75257,
+            "bytes_per_token": 3.5092,
+            "total_nll_nats": 300390.0375,
+            "nats_per_byte": 1.137445,
+            "nats_per_roundtrip_byte": 1.137445,
+            "clean_common_nats_per_byte": 1.137445,
+            "clean_common_bytes": 264092,
+            "nats_per_token": 3.991523,
+            "rev_fails": 0
+          },
+          "wiki:el": {
+            "docs": 8,
+            "utf8_bytes": 208734,
+            "roundtrip_utf8_bytes": 208734,
+            "dropped_bytes": 0,
+            "tokens": 31320,
+            "bytes_per_token": 6.6646,
+            "total_nll_nats": 151086.4539,
+            "nats_per_byte": 0.723823,
+            "nats_per_roundtrip_byte": 0.723823,
+            "clean_common_nats_per_byte": 0.723823,
+            "clean_common_bytes": 208734,
+            "nats_per_token": 4.823961,
+            "rev_fails": 0
+          },
+          "wiki:ru": {
+            "docs": 3,
+            "utf8_bytes": 258414,
+            "roundtrip_utf8_bytes": 258414,
+            "dropped_bytes": 0,
+            "tokens": 41012,
+            "bytes_per_token": 6.3009,
+            "total_nll_nats": 194525.6323,
+            "nats_per_byte": 0.752767,
+            "nats_per_roundtrip_byte": 0.752767,
+            "clean_common_nats_per_byte": 0.752767,
+            "clean_common_bytes": 258414,
+            "nats_per_token": 4.743139,
+            "rev_fails": 0
+          },
+          "wiki:hi": {
+            "docs": 7,
+            "utf8_bytes": 227999,
+            "roundtrip_utf8_bytes": 227999,
+            "dropped_bytes": 0,
+            "tokens": 29587,
+            "bytes_per_token": 7.7061,
+            "total_nll_nats": 140878.4429,
+            "nats_per_byte": 0.617891,
+            "nats_per_roundtrip_byte": 0.617891,
+            "clean_common_nats_per_byte": 0.617891,
+            "clean_common_bytes": 227999,
+            "nats_per_token": 4.761498,
+            "rev_fails": 0
+          },
+          "wiki:ar": {
+            "docs": 4,
+            "utf8_bytes": 346997,
+            "roundtrip_utf8_bytes": 346997,
+            "dropped_bytes": 0,
+            "tokens": 69427,
+            "bytes_per_token": 4.998,
+            "total_nll_nats": 307904.8308,
+            "nats_per_byte": 0.887341,
+            "nats_per_roundtrip_byte": 0.887341,
+            "clean_common_nats_per_byte": 0.887341,
+            "clean_common_bytes": 346997,
+            "nats_per_token": 4.434944,
+            "rev_fails": 0
+          },
+          "wiki:zh": {
+            "docs": 4,
+            "utf8_bytes": 230603,
+            "roundtrip_utf8_bytes": 230603,
+            "dropped_bytes": 0,
+            "tokens": 73404,
+            "bytes_per_token": 3.1416,
+            "total_nll_nats": 358710.7822,
+            "nats_per_byte": 1.555534,
+            "nats_per_roundtrip_byte": 1.555534,
+            "clean_common_nats_per_byte": 1.555534,
+            "clean_common_bytes": 230603,
+            "nats_per_token": 4.886802,
+            "rev_fails": 0
+          },
+          "tech:code": {
+            "docs": 98,
+            "utf8_bytes": 313912,
+            "roundtrip_utf8_bytes": 313912,
+            "dropped_bytes": 0,
+            "tokens": 91701,
+            "bytes_per_token": 3.4232,
+            "total_nll_nats": 237924.477,
+            "nats_per_byte": 0.757934,
+            "nats_per_roundtrip_byte": 0.757934,
+            "clean_common_nats_per_byte": 0.757934,
+            "clean_common_bytes": 313912,
+            "nats_per_token": 2.594568,
+            "rev_fails": 0
+          },
+          "tech:json": {
+            "docs": 113,
+            "utf8_bytes": 300280,
+            "roundtrip_utf8_bytes": 300280,
+            "dropped_bytes": 0,
+            "tokens": 75983,
+            "bytes_per_token": 3.9519,
+            "total_nll_nats": 185875.3003,
+            "nats_per_byte": 0.619007,
+            "nats_per_roundtrip_byte": 0.619007,
+            "clean_common_nats_per_byte": 0.619007,
+            "clean_common_bytes": 300280,
+            "nats_per_token": 2.446275,
+            "rev_fails": 0
+          },
+          "tech:tool_traces": {
+            "docs": 47,
+            "utf8_bytes": 303847,
+            "roundtrip_utf8_bytes": 303847,
+            "dropped_bytes": 0,
+            "tokens": 80260,
+            "bytes_per_token": 3.7858,
+            "total_nll_nats": 190949.9689,
+            "nats_per_byte": 0.628441,
+            "nats_per_roundtrip_byte": 0.628441,
+            "clean_common_nats_per_byte": 0.628441,
+            "clean_common_bytes": 303847,
+            "nats_per_token": 2.379142,
+            "rev_fails": 0
+          },
+          "tech:math_latex": {
+            "docs": 60,
+            "utf8_bytes": 300408,
+            "roundtrip_utf8_bytes": 300408,
+            "dropped_bytes": 0,
+            "tokens": 84603,
+            "bytes_per_token": 3.5508,
+            "total_nll_nats": 316009.9677,
+            "nats_per_byte": 1.051936,
+            "nats_per_roundtrip_byte": 1.051936,
+            "clean_common_nats_per_byte": 1.051936,
+            "clean_common_bytes": 300408,
+            "nats_per_token": 3.73521,
+            "rev_fails": 0
+          },
+          "tech:annotation_traces": {
+            "docs": 300,
+            "utf8_bytes": 90533,
+            "roundtrip_utf8_bytes": 90533,
+            "dropped_bytes": 0,
+            "tokens": 30865,
+            "bytes_per_token": 2.9332,
+            "total_nll_nats": 150637.6272,
+            "nats_per_byte": 1.663897,
+            "nats_per_roundtrip_byte": 1.663897,
+            "clean_common_nats_per_byte": 1.663897,
+            "clean_common_bytes": 90533,
+            "nats_per_token": 4.880532,
+            "rev_fails": 0
+          }
+        }
+      }
+    ]
+  }
+}

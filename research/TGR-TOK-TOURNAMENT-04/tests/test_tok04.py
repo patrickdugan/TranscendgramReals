@@ -42,3 +42,16 @@ def test_en_code_bpe_byte_exact() -> None:
         "Ang Maynila ay ang kabisera ng Pilipinas.",
     ]:
         assert tok.decode(tok.encode(s, add_special_tokens=False).ids, skip_special_tokens=False) == s
+
+
+def test_seed2_receipt_invariants() -> None:
+    s2 = json.loads((ROOT / "fixtures" / "seed2_receipt.json").read_text(encoding="utf-8"))
+    assert s2["study"] == "TGR-TOK-TOURNAMENT-04-S2"
+    arms = s2["seed2_run"]["arms"]
+    assert {a["arm"] for a in arms} == {"ordinary_bpe_49k", "pafast_parity_75_49k"}
+    for a in arms:
+        assert a["seed"] == 20261227
+        assert a["train_tokens_seen"] == 100_663_296
+        assert a["aggregates"]["total_rev_fails_in_eval"] == 0
+    assert s2["two_seed_summary_vs_dg_s1"]["tech:code"]["p75_wins_of_2_seeds"] == 2
+    assert s2["two_seed_summary_vs_dg_s1"]["real_byte_wtd_npb"]["p75_wins_of_2_seeds"] == 0

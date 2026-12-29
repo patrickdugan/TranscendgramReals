@@ -1,0 +1,193 @@
+{
+  "grammar_sha256": "db01c2580638fec6294dcdf635a8c5efa3b62a9f9179463b055e17c2630ad4e0",
+  "panels": {
+    "balanced_fixture": {
+      "equal_total_control": {
+        "class_exposures": {
+          "period:1": 1428,
+          "period:2": 1452
+        },
+        "pool_hash": "66aaffd77c06aec96af277bc9b370908af8fcc5419c0961e741bde67e323c918",
+        "replay_tokens": 0,
+        "root_cut_coverage": 864,
+        "rows_hash": "678d2306d4b3b30fb0e4de7433d782d08bf289c5626bd7c69e7d2be5aedf0184",
+        "supervised_tokens": 11520,
+        "weights": {
+          "period:1": "11/32",
+          "period:2": "11/32"
+        }
+      },
+      "rco_primitive": {
+        "class_exposures": {
+          "period:1": 1428,
+          "period:2": 1452
+        },
+        "pool_hash": "66aaffd77c06aec96af277bc9b370908af8fcc5419c0961e741bde67e323c918",
+        "replay_tokens": 0,
+        "root_cut_coverage": 864,
+        "rows_hash": "0ef15f4758b4011b18d1a45f7c7aed7addaf4c0560d224d2f00a06cf72891d9f",
+        "supervised_tokens": 11520,
+        "weights": {
+          "period:1": "1/2",
+          "period:2": "1/2"
+        }
+      },
+      "rco_weighted": {
+        "class_exposures": {
+          "period:1": 1428,
+          "period:2": 1452
+        },
+        "pool_hash": "66aaffd77c06aec96af277bc9b370908af8fcc5419c0961e741bde67e323c918",
+        "replay_tokens": 0,
+        "root_cut_coverage": 864,
+        "rows_hash": "d3f878b1cc8a37bb824869ef4df8a57b1c501f73bb36b391b8e5da3872a28e78",
+        "supervised_tokens": 11520,
+        "weights": {
+          "period:1": "3/8",
+          "period:2": "5/16"
+        }
+      },
+      "uniform": {
+        "class_exposures": {
+          "period:1": 1430,
+          "period:2": 1450
+        },
+        "pool_hash": "66aaffd77c06aec96af277bc9b370908af8fcc5419c0961e741bde67e323c918",
+        "replay_tokens": 0,
+        "root_cut_coverage": 829,
+        "rows_hash": "f055d3cd7c2049dfd82a3a2a949a25ae1bcd81477648970bdb5faed3b73ddc2a",
+        "supervised_tokens": 11520,
+        "weights": {
+          "period:1": "1/2",
+          "period:2": "1/2"
+        }
+      }
+    },
+    "default": {
+      "equal_total_control": {
+        "class_exposures": {
+          "period:1": 1669,
+          "period:2": 1211
+        },
+        "pool_hash": "41c3f3ec3a64f4306973513bcb2bce1e0a11b6dd0440c54b26c894159d937eff",
+        "replay_tokens": 0,
+        "root_cut_coverage": 864,
+        "rows_hash": "5bb78aeb881daed9cf3c07068ff63c968f1252ce8bc5c6d72b333f44e5decbd7",
+        "supervised_tokens": 11520,
+        "weights": {
+          "period:1": "11/32",
+          "period:2": "11/32"
+        }
+      },
+      "rco_primitive": {
+        "class_exposures": {
+          "period:1": 1667,
+          "period:2": 1213
+        },
+        "pool_hash": "41c3f3ec3a64f4306973513bcb2bce1e0a11b6dd0440c54b26c894159d937eff",
+        "replay_tokens": 0,
+        "root_cut_coverage": 864,
+        "rows_hash": "7e8f4ed7ad1c240e25cd5349e88175a5c51c4dbb81675eac61088865a262460a",
+        "supervised_tokens": 11520,
+        "weights": {
+          "period:1": "1/2",
+          "period:2": "1/2"
+        }
+      },
+      "rco_weighted": {
+        "class_exposures": {
+          "period:1": 1669,
+          "period:2": 1211
+        },
+        "pool_hash": "41c3f3ec3a64f4306973513bcb2bce1e0a11b6dd0440c54b26c894159d937eff",
+        "replay_tokens": 0,
+        "root_cut_coverage": 864,
+        "rows_hash": "c25a0d8f6a1ad136c34bb0b61a71f08ef5a62e928a3591675883122274ce654a",
+        "supervised_tokens": 11520,
+        "weights": {
+          "period:1": "3/8",
+          "period:2": "5/16"
+        }
+      },
+      "uniform": {
+        "class_exposures": {
+          "period:1": 1716,
+          "period:2": 1164
+        },
+        "pool_hash": "41c3f3ec3a64f4306973513bcb2bce1e0a11b6dd0440c54b26c894159d937eff",
+        "replay_tokens": 0,
+        "root_cut_coverage": 829,
+        "rows_hash": "f055d3cd7c2049dfd82a3a2a949a25ae1bcd81477648970bdb5faed3b73ddc2a",
+        "supervised_tokens": 11520,
+        "weights": {
+          "period:1": "1/2",
+          "period:2": "1/2"
+        }
+      }
+    },
+    "smoke": {
+      "equal_total_control": {
+        "class_exposures": {
+          "period:1": 12,
+          "period:2": 4
+        },
+        "pool_hash": "b40c418dca87f6fa09e5cfeefcff89a0340478f4a4d181a80f7b36930edcf16c",
+        "replay_tokens": 0,
+        "root_cut_coverage": 16,
+        "rows_hash": "c5a942bdac9556cb5b89bea10f3e4f810dd16fa8089410022d2eebf9d7d957cc",
+        "supervised_tokens": 64,
+        "weights": {
+          "period:1": "11/32",
+          "period:2": "11/32"
+        }
+      },
+      "rco_primitive": {
+        "class_exposures": {
+          "period:1": 12,
+          "period:2": 4
+        },
+        "pool_hash": "b40c418dca87f6fa09e5cfeefcff89a0340478f4a4d181a80f7b36930edcf16c",
+        "replay_tokens": 0,
+        "root_cut_coverage": 16,
+        "rows_hash": "c5a942bdac9556cb5b89bea10f3e4f810dd16fa8089410022d2eebf9d7d957cc",
+        "supervised_tokens": 64,
+        "weights": {
+          "period:1": "1/2",
+          "period:2": "1/2"
+        }
+      },
+      "rco_weighted": {
+        "class_exposures": {
+          "period:1": 12,
+          "period:2": 4
+        },
+        "pool_hash": "b40c418dca87f6fa09e5cfeefcff89a0340478f4a4d181a80f7b36930edcf16c",
+        "replay_tokens": 0,
+        "root_cut_coverage": 16,
+        "rows_hash": "c5a942bdac9556cb5b89bea10f3e4f810dd16fa8089410022d2eebf9d7d957cc",
+        "supervised_tokens": 64,
+        "weights": {
+          "period:1": "3/8",
+          "period:2": "5/16"
+        }
+      },
+      "uniform": {
+        "class_exposures": {
+          "period:1": 13,
+          "period:2": 3
+        },
+        "pool_hash": "b40c418dca87f6fa09e5cfeefcff89a0340478f4a4d181a80f7b36930edcf16c",
+        "replay_tokens": 0,
+        "root_cut_coverage": 16,
+        "rows_hash": "0920be39557d8473eae614861d311e5172d34c725c883f1c490c95a8caa80f32",
+        "supervised_tokens": 64,
+        "weights": {
+          "period:1": "1/2",
+          "period:2": "1/2"
+        }
+      }
+    }
+  },
+  "scope": "schedule only",
+  "seed": 137
+}

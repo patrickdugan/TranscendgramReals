@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 390" role="img">
+<title>Balanced gap and adaptive lower bound on specialist ±1</title>
+<desc>Balanced replay has a negative mean gap in all five cases. The adaptive guarantee is positive in each.</desc>
+<rect width="940" height="390" fill="#f8fafb"/>
+<g font-family="Segoe UI,sans-serif" font-size="15" fill="#193244">
+<text x="30" y="36" font-size="22" font-weight="600">Three uses and two draws under specialist ±1 recoding</text>
+<rect x="32" y="59" width="10" height="10" fill="#ae4429"/>
+<text x="51" y="70">Balanced upper bound</text>
+<circle cx="302" cy="64" r="5.5" fill="#006d69"/>
+<text x="316" y="70">Adaptive lower bound</text>
+<text x="30" y="116">TV rule</text><text x="139" y="116">TV</text>
+<text x="222" y="116">Bits</text>
+<path d="M302 125 V331" stroke="#d7dfe3"/>
+<text x="302" y="115" text-anchor="middle">-0.5</text>
+<path d="M376 125 V331" stroke="#d7dfe3"/>
+<text x="376" y="115" text-anchor="middle">-0.4</text>
+<path d="M450 125 V331" stroke="#d7dfe3"/>
+<text x="450" y="115" text-anchor="middle">-0.3</text>
+<path d="M524 125 V331" stroke="#d7dfe3"/>
+<text x="524" y="115" text-anchor="middle">-0.2</text>
+<path d="M598 125 V331" stroke="#d7dfe3"/>
+<text x="598" y="115" text-anchor="middle">-0.1</text>
+<path d="M672 125 V331" stroke="#364d60"/>
+<text x="672" y="115" text-anchor="middle">0</text>
+<path d="M746 125 V331" stroke="#d7dfe3"/>
+<text x="746" y="115" text-anchor="middle">0.1</text>
+<path d="M820 125 V331" stroke="#d7dfe3"/>
+<text x="820" y="115" text-anchor="middle">0.2</text>
+<path d="M894 125 V331" stroke="#d7dfe3"/>
+<text x="894" y="115" text-anchor="middle">0.3</text>
+<text x="30" y="149">Fixed</text>
+<text x="136" y="149">1/32</text>
+<text x="222" y="149">7/4</text>
+<path d="M576.31 144 H850.47" stroke="#879da7" stroke-width="2"/>
+<rect x="571.31" y="139" width="10" height="10" fill="#ae4429"/>
+<circle cx="850.47" cy="144" r="5.5" fill="#006d69"/>
+<text x="30" y="191">Fixed</text>
+<text x="136" y="191">1/32</text>
+<text x="222" y="191">2</text>
+<path d="M330.93 186 H675.53" stroke="#879da7" stroke-width="2"/>
+<rect x="325.93" y="181" width="10" height="10" fill="#ae4429"/>
+<circle cx="675.53" cy="186" r="5.5" fill="#006d69"/>
+<text x="30" y="233">Fixed</text>
+<text x="136" y="233">7/200</text>
+<text x="222" y="233">6/5</text>
+<path d="M603.48 228 H714.65" stroke="#879da7" stroke-width="2"/>
+<rect x="598.48" y="223" width="10" height="10" fill="#ae4429"/>
+<circle cx="714.65" cy="228" r="5.5" fill="#006d69"/>
+<text x="30" y="275">Pooled</text>
+<text x="136" y="275">1/32</text>
+<text x="222" y="275">3/2</text>
+<path d="M629.77 270 H850.19" stroke="#879da7" stroke-width="2"/>
+<rect x="624.77" y="265" width="10" height="10" fill="#ae4429"/>
+<circle cx="850.19" cy="270" r="5.5" fill="#006d69"/>
+<text x="30" y="317">Pooled</text>
+<text x="136" y="317">3/100</text>
+<text x="222" y="317">7/4</text>
+<path d="M514.20 312 H817.03" stroke="#879da7" stroke-width="2"/>
+<rect x="509.20" y="307" width="10" height="10" fill="#ae4429"/>
+<circle cx="817.03" cy="312" r="5.5" fill="#006d69"/>
+<text x="576" y="364" text-anchor="middle">Mean transfer gap (percentage points)</text>
+</g>
+</svg>

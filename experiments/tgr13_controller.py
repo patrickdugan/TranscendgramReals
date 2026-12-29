@@ -134,7 +134,7 @@ def deficit(stats, item):
     return F(n-passed+1, n+2)  # Laplace smoothing, unmeasured is neutral
 
 
-def priority(rows, available, arm, stats, history):
+def priority(rows, available, arm, stats, history, *, class_scores=None):
     """Score once per wave. Within each class discount successive equivalent examples."""
     tie = lambda i: rows[i].uid
     if arm in ARMS:
@@ -143,7 +143,7 @@ def priority(rows, available, arm, stats, history):
     roots = {rows[i].root for i in history}
     rewrites = {rows[i].rewrite for i in history}
     counts = Counter(rows[i].cls for i in history)
-    rank = robust_rank()
+    rank = robust_rank() if class_scores is None else class_scores
     def novel(i):
         r = rows[i]
         return (r.root not in roots, r.rewrite not in rewrites, bool(r.credit))
@@ -231,12 +231,13 @@ def allocate(rows, order, reserve):
     return sorted(chosen, key=lambda i: digest(("TGR13/order/"+rows[i].uid).encode()))
 
 
-def plan(arm=PLAN, updates=()):
+def plan(arm=PLAN, updates=(), *, class_scores=None):
     rows, src = inputs()
     require(arm in ARMS+(PLAN, FROZEN), "unknown policy")
     require(all(type(u["after_wave"]) is int and 1 <= u["after_wave"] <= 3 for u in updates),
             "development update outside refresh window")
-    fixed = (priority(rows, range(len(rows)), PLAN, measurements(src["evidence"]), [])
+    fixed = (priority(rows, range(len(rows)), PLAN, measurements(src["evidence"]), [],
+                      class_scores=class_scores)
              if arm == FROZEN else None)
     history, waves = [], []
     parent = src["evidence"]["adapter"]
@@ -257,7 +258,7 @@ def plan(arm=PLAN, updates=()):
         eligible = [i for i in range(len(rows)) if i not in exclude]
         stats = measurements(src["evidence"], [u for u in updates if u["after_wave"] <= t])
         order = ([i for i in fixed if i not in exclude] if fixed is not None else
-                 priority(rows, eligible, arm, stats, history))
+                 priority(rows, eligible, arm, stats, history, class_scores=class_scores))
         # Common rotation. A static slate can do this in advance, with no feedback.
         if t >= 2:
             exposed = set(history)

@@ -101,6 +101,8 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 
 [TGR-OMEGA-18](research/TGR-OMEGA-18/REPORT.md) optimizes cumulative weight profiles and searches 81 feasible curricula per fold. The absolute-exposure optimizer improved held-out exposure over ζ and linear. No tested profile guaranteed a win against both across all calibrated completions. See the [proofs](research/TGR-OMEGA-18/THEORY.md) and run `python -B experiments/tgr18.py --check` on CPU.
 
+[TGR-OMEGA-19](research/TGR-OMEGA-19/REPORT.md) solves the randomized curriculum game with shared calibrated labels. Private draws improved both worst-case margins, but no mixture of the 81 schedules guaranteed a tie against ζ and linear. See the [sharp certificates](research/TGR-OMEGA-19/THEORY.md) and run `python -B experiments/tgr19.py --check` on CPU.
+
 ## Research archive
 
 [ATG-01–26](research/dg-atg-rl) imports all 62 research files from [DataGoblin PR #334](https://github.com/MoralityLabAI/DataGoblin/pull/334), pinned at b9920527c7a4ec60559d5aa9088520792f326c0b. [Provenance manifest](research/dg-atg-rl/IMPORT.json) records matching Git blobs. Historical evidence, including negative results, is preserved unchanged. Imported files retain their original provenance; third-party dependencies retain their own licenses.

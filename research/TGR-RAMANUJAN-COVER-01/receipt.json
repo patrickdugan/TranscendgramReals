@@ -1,0 +1,907 @@
+{
+  "experiment": "TGR-RAMANUJAN-COVER-01",
+  "scope": "synthetic_finite_cpu_exact",
+  "gpuVramMiB": 0,
+  "checksPassed": 179223,
+  "benchmark1_ramanujanGraphs": [
+    {
+      "name": "Petersen",
+      "family": "ramanujan_schreier",
+      "n": 10,
+      "d": 3,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 2,
+      "ramanujanBound": 2.828427,
+      "ramanujanRatio": 0.707107,
+      "normalizedSpectralGap": 0.333333,
+      "ramanujanGapFloor": 0.057191,
+      "isRamanujan": true,
+      "eigenResidualMax": 2.47e-14
+    },
+    {
+      "name": "Heawood",
+      "family": "ramanujan_bipartite",
+      "n": 14,
+      "d": 3,
+      "bipartite": true,
+      "lambdaMaxNontrivial": 1.414214,
+      "ramanujanBound": 2.828427,
+      "ramanujanRatio": 0.5,
+      "normalizedSpectralGap": 0.528595,
+      "ramanujanGapFloor": 0.057191,
+      "isRamanujan": true,
+      "eigenResidualMax": 9.2e-15
+    },
+    {
+      "name": "Paley(13)",
+      "family": "ramanujan_cayley",
+      "n": 13,
+      "d": 6,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 2.302776,
+      "ramanujanBound": 4.472136,
+      "ramanujanRatio": 0.514916,
+      "normalizedSpectralGap": 0.616204,
+      "ramanujanGapFloor": 0.254644,
+      "isRamanujan": true,
+      "eigenResidualMax": 5.56e-14
+    },
+    {
+      "name": "Paley(17)",
+      "family": "ramanujan_cayley",
+      "n": 17,
+      "d": 8,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 2.561553,
+      "ramanujanBound": 5.291503,
+      "ramanujanRatio": 0.484088,
+      "normalizedSpectralGap": 0.679806,
+      "ramanujanGapFloor": 0.338562,
+      "isRamanujan": true,
+      "eigenResidualMax": 3.1e-15
+    },
+    {
+      "name": "Paley(29)",
+      "family": "ramanujan_cayley",
+      "n": 29,
+      "d": 14,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 3.192582,
+      "ramanujanBound": 7.211103,
+      "ramanujanRatio": 0.442732,
+      "normalizedSpectralGap": 0.771958,
+      "ramanujanGapFloor": 0.484921,
+      "isRamanujan": true,
+      "eigenResidualMax": 2.87e-16
+    },
+    {
+      "name": "LPS(13,5)",
+      "family": "ramanujan_lps_cayley",
+      "n": 120,
+      "d": 14,
+      "bipartite": true,
+      "lambdaMaxNontrivial": 4,
+      "ramanujanBound": 7.211103,
+      "ramanujanRatio": 0.5547,
+      "normalizedSpectralGap": 0.714286,
+      "ramanujanGapFloor": 0.484921,
+      "isRamanujan": true,
+      "eigenResidualMax": 2.41e-15
+    },
+    {
+      "name": "RandomReg(10,3,s7101)",
+      "family": "random_regular",
+      "n": 10,
+      "d": 3,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 2.456193,
+      "ramanujanBound": 2.828427,
+      "ramanujanRatio": 0.868395,
+      "normalizedSpectralGap": 0.181269,
+      "ramanujanGapFloor": 0.057191,
+      "isRamanujan": true,
+      "eigenResidualMax": 4.46e-15
+    },
+    {
+      "name": "RandomReg(13,6,s7102)",
+      "family": "random_regular",
+      "n": 13,
+      "d": 6,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 3.649274,
+      "ramanujanBound": 4.472136,
+      "ramanujanRatio": 0.816002,
+      "normalizedSpectralGap": 0.391788,
+      "ramanujanGapFloor": 0.254644,
+      "isRamanujan": true,
+      "eigenResidualMax": 6.53e-15
+    },
+    {
+      "name": "RandomReg(17,8,s7103)",
+      "family": "random_regular",
+      "n": 17,
+      "d": 8,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 4.040806,
+      "ramanujanBound": 5.291503,
+      "ramanujanRatio": 0.763641,
+      "normalizedSpectralGap": 0.494899,
+      "ramanujanGapFloor": 0.338562,
+      "isRamanujan": true,
+      "eigenResidualMax": 3.79e-15
+    },
+    {
+      "name": "RandomReg(29,14,s7104)",
+      "family": "random_regular",
+      "n": 29,
+      "d": 14,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 5.126018,
+      "ramanujanBound": 7.211103,
+      "ramanujanRatio": 0.710851,
+      "normalizedSpectralGap": 0.633856,
+      "ramanujanGapFloor": 0.484921,
+      "isRamanujan": true,
+      "eigenResidualMax": 4.07e-15
+    },
+    {
+      "name": "Bottleneck(14,6)",
+      "family": "untempered_bottleneck",
+      "n": 14,
+      "d": 6,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 5.531129,
+      "ramanujanBound": 4.472136,
+      "ramanujanRatio": 1.236798,
+      "normalizedSpectralGap": 0.078145,
+      "ramanujanGapFloor": 0.254644,
+      "isRamanujan": false,
+      "eigenResidualMax": 3.14e-15
+    },
+    {
+      "name": "Bottleneck(18,8)",
+      "family": "untempered_bottleneck",
+      "n": 18,
+      "d": 8,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 7.623475,
+      "ramanujanBound": 5.291503,
+      "ramanujanRatio": 1.440701,
+      "normalizedSpectralGap": 0.047066,
+      "ramanujanGapFloor": 0.338562,
+      "isRamanujan": false,
+      "eigenResidualMax": 3.42e-15
+    },
+    {
+      "name": "Bottleneck(30,14)",
+      "family": "untempered_bottleneck",
+      "n": 30,
+      "d": 14,
+      "bipartite": false,
+      "lambdaMaxNontrivial": 13.761356,
+      "ramanujanBound": 7.211103,
+      "ramanujanRatio": 1.908357,
+      "normalizedSpectralGap": 0.017046,
+      "ramanujanGapFloor": 0.484921,
+      "isRamanujan": false,
+      "eigenResidualMax": 6.09e-15
+    }
+  ],
+  "benchmark1_tiedCoreDynamics": [
+    {
+      "panel": "Paley(13)",
+      "degree": 6,
+      "arms": [
+        {
+          "arm": "Paley(13)_normal",
+          "dim": 12,
+          "spectralRadius": 0.383796,
+          "ramanujanNormBound": 0.745356,
+          "peakSpectralNorm2": 0.383796,
+          "peakStep": 1,
+          "overshootAboveOne": false,
+          "mixingDepth1e2": 5,
+          "mixingDepth1e3": 8,
+          "normTrajectoryFirst8": [
+            0.383796,
+            0.147299,
+            0.056533,
+            0.021697,
+            0.008327,
+            0.003196,
+            0.001227,
+            0.000471
+          ],
+          "selectiveForecastH8": {
+            "cut_1": {
+              "ramanujanCoverage": 0.949219,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_2": {
+              "ramanujanCoverage": 0.992188,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_4": {
+              "ramanujanCoverage": 1,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_6": {
+              "ramanujanCoverage": 1,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            }
+          }
+        },
+        {
+          "arm": "Paley(13)_jordan_eta0.8",
+          "dim": 12,
+          "spectralRadius": 0.383796,
+          "ramanujanNormBound": 0.745356,
+          "peakSpectralNorm2": 1.957292,
+          "peakStep": 6,
+          "overshootAboveOne": true,
+          "mixingDepth1e2": 21,
+          "mixingDepth1e3": 24,
+          "normTrajectoryFirst8": [
+            1.159128,
+            1.328495,
+            1.510329,
+            1.691904,
+            1.85322,
+            1.957292,
+            1.950487,
+            1.805277
+          ],
+          "selectiveForecastH8": {
+            "cut_1": {
+              "ramanujanCoverage": 0.78125,
+              "ramanujanCertErrors": 1,
+              "ramanujanBoundViolations": 90,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 18,
+              "naiveBoundViolations": 190,
+              "stationaryEndpointAgreement": 0.929688
+            },
+            "cut_2": {
+              "ramanujanCoverage": 0.703125,
+              "ramanujanCertErrors": 1,
+              "ramanujanBoundViolations": 4,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 18,
+              "naiveBoundViolations": 187,
+              "stationaryEndpointAgreement": 0.929688
+            },
+            "cut_4": {
+              "ramanujanCoverage": 0.410156,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 0.996094,
+              "naiveEigCertErrors": 18,
+              "naiveBoundViolations": 177,
+              "stationaryEndpointAgreement": 0.929688
+            },
+            "cut_6": {
+              "ramanujanCoverage": 0.324219,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 0.710938,
+              "naiveEigCertErrors": 1,
+              "naiveBoundViolations": 26,
+              "stationaryEndpointAgreement": 0.929688
+            }
+          }
+        },
+        {
+          "arm": "Paley(13)_jordan_eta2.0",
+          "dim": 12,
+          "spectralRadius": 0.383796,
+          "ramanujanNormBound": 0.745356,
+          "peakSpectralNorm2": 2704.590074,
+          "peakStep": 11,
+          "overshootAboveOne": true,
+          "mixingDepth1e2": ">24",
+          "mixingDepth1e3": ">24",
+          "normTrajectoryFirst8": [
+            2.353517,
+            5.490068,
+            12.69161,
+            28.845124,
+            63.604553,
+            132.374683,
+            255.587386,
+            472.132128
+          ],
+          "selectiveForecastH8": {
+            "cut_1": {
+              "ramanujanCoverage": 0.402344,
+              "ramanujanCertErrors": 16,
+              "ramanujanBoundViolations": 192,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 95,
+              "naiveBoundViolations": 192,
+              "stationaryEndpointAgreement": 0.628906
+            },
+            "cut_2": {
+              "ramanujanCoverage": 0.25,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 192,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 95,
+              "naiveBoundViolations": 192,
+              "stationaryEndpointAgreement": 0.628906
+            },
+            "cut_4": {
+              "ramanujanCoverage": 0.25,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 187,
+              "naiveEigCoverage": 0.265625,
+              "naiveEigCertErrors": 2,
+              "naiveBoundViolations": 192,
+              "stationaryEndpointAgreement": 0.628906
+            },
+            "cut_6": {
+              "ramanujanCoverage": 0.25,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 65,
+              "naiveEigCoverage": 0.25,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 182,
+              "stationaryEndpointAgreement": 0.628906
+            }
+          }
+        },
+        {
+          "arm": "RandomReg(13,6,s7102)_normal",
+          "dim": 12,
+          "spectralRadius": 0.608212,
+          "ramanujanNormBound": 0.745356,
+          "peakSpectralNorm2": 0.608212,
+          "peakStep": 1,
+          "overshootAboveOne": false,
+          "mixingDepth1e2": 10,
+          "mixingDepth1e3": 14,
+          "normTrajectoryFirst8": [
+            0.608212,
+            0.369922,
+            0.224991,
+            0.136842,
+            0.083229,
+            0.050621,
+            0.030788,
+            0.018726
+          ],
+          "selectiveForecastH8": {
+            "cut_1": {
+              "ramanujanCoverage": 0.898438,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_2": {
+              "ramanujanCoverage": 0.933594,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_4": {
+              "ramanujanCoverage": 0.96875,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_6": {
+              "ramanujanCoverage": 0.992188,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            }
+          }
+        },
+        {
+          "arm": "Bottleneck(14,6)_untempered",
+          "dim": 13,
+          "spectralRadius": 0.921855,
+          "ramanujanNormBound": 0.745356,
+          "peakSpectralNorm2": 0.921855,
+          "peakStep": 1,
+          "overshootAboveOne": false,
+          "mixingDepth1e2": ">24",
+          "mixingDepth1e3": ">24",
+          "normTrajectoryFirst8": [
+            0.921855,
+            0.849816,
+            0.783407,
+            0.722188,
+            0.665752,
+            0.613727,
+            0.565767,
+            0.521555
+          ],
+          "selectiveForecastH8": {
+            "cut_1": {
+              "ramanujanCoverage": 0.851563,
+              "ramanujanCertErrors": 6,
+              "ramanujanBoundViolations": 147,
+              "naiveEigCoverage": 0.28125,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 0.914063
+            },
+            "cut_2": {
+              "ramanujanCoverage": 0.855469,
+              "ramanujanCertErrors": 5,
+              "ramanujanBoundViolations": 172,
+              "naiveEigCoverage": 0.484375,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 0.914063
+            },
+            "cut_4": {
+              "ramanujanCoverage": 0.746094,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 0.542969,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 0.914063
+            },
+            "cut_6": {
+              "ramanujanCoverage": 0.597656,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 0.542969,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 0.914063
+            }
+          }
+        }
+      ]
+    },
+    {
+      "panel": "Paley(17)",
+      "degree": 8,
+      "arms": [
+        {
+          "arm": "Paley(17)_normal",
+          "dim": 16,
+          "spectralRadius": 0.320194,
+          "ramanujanNormBound": 0.661438,
+          "peakSpectralNorm2": 0.320194,
+          "peakStep": 1,
+          "overshootAboveOne": false,
+          "mixingDepth1e2": 5,
+          "mixingDepth1e3": 7,
+          "normTrajectoryFirst8": [
+            0.320194,
+            0.102524,
+            0.032828,
+            0.010511,
+            0.003366,
+            0.001078,
+            0.000345,
+            0.00011
+          ],
+          "selectiveForecastH8": {
+            "cut_1": {
+              "ramanujanCoverage": 1,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_2": {
+              "ramanujanCoverage": 1,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_4": {
+              "ramanujanCoverage": 1,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_6": {
+              "ramanujanCoverage": 1,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            }
+          }
+        },
+        {
+          "arm": "Paley(17)_jordan_eta0.8",
+          "dim": 16,
+          "spectralRadius": 0.320194,
+          "ramanujanNormBound": 0.661438,
+          "peakSpectralNorm2": 1.79528,
+          "peakStep": 8,
+          "overshootAboveOne": true,
+          "mixingDepth1e2": 22,
+          "mixingDepth1e3": ">24",
+          "normTrajectoryFirst8": [
+            1.106992,
+            1.218883,
+            1.337435,
+            1.458597,
+            1.576952,
+            1.683592,
+            1.764285,
+            1.79528
+          ],
+          "selectiveForecastH8": {
+            "cut_1": {
+              "ramanujanCoverage": 0.878906,
+              "ramanujanCertErrors": 14,
+              "ramanujanBoundViolations": 140,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 29,
+              "naiveBoundViolations": 192,
+              "stationaryEndpointAgreement": 0.886719
+            },
+            "cut_2": {
+              "ramanujanCoverage": 0.839844,
+              "ramanujanCertErrors": 8,
+              "ramanujanBoundViolations": 123,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 29,
+              "naiveBoundViolations": 192,
+              "stationaryEndpointAgreement": 0.886719
+            },
+            "cut_4": {
+              "ramanujanCoverage": 0.667969,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 9,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 29,
+              "naiveBoundViolations": 183,
+              "stationaryEndpointAgreement": 0.886719
+            },
+            "cut_6": {
+              "ramanujanCoverage": 0.382813,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 0.8125,
+              "naiveEigCertErrors": 4,
+              "naiveBoundViolations": 133,
+              "stationaryEndpointAgreement": 0.886719
+            }
+          }
+        },
+        {
+          "arm": "Paley(17)_jordan_eta2.0",
+          "dim": 16,
+          "spectralRadius": 0.320194,
+          "ramanujanNormBound": 0.661438,
+          "peakSpectralNorm2": 43151.216928,
+          "peakStep": 15,
+          "overshootAboveOne": true,
+          "mixingDepth1e2": ">24",
+          "mixingDepth1e3": ">24",
+          "normTrajectoryFirst8": [
+            2.30439,
+            5.289923,
+            12.103039,
+            27.53042,
+            62.04939,
+            137.754918,
+            298.0199,
+            614.955299
+          ],
+          "selectiveForecastH8": {
+            "cut_1": {
+              "ramanujanCoverage": 0.710938,
+              "ramanujanCertErrors": 50,
+              "ramanujanBoundViolations": 192,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 96,
+              "naiveBoundViolations": 192,
+              "stationaryEndpointAgreement": 0.625
+            },
+            "cut_2": {
+              "ramanujanCoverage": 0.269531,
+              "ramanujanCertErrors": 2,
+              "ramanujanBoundViolations": 191,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 96,
+              "naiveBoundViolations": 192,
+              "stationaryEndpointAgreement": 0.625
+            },
+            "cut_4": {
+              "ramanujanCoverage": 0.25,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 186,
+              "naiveEigCoverage": 0.570313,
+              "naiveEigCertErrors": 34,
+              "naiveBoundViolations": 191,
+              "stationaryEndpointAgreement": 0.625
+            },
+            "cut_6": {
+              "ramanujanCoverage": 0.25,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 79,
+              "naiveEigCoverage": 0.25,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 176,
+              "stationaryEndpointAgreement": 0.625
+            }
+          }
+        },
+        {
+          "arm": "RandomReg(17,8,s7103)_normal",
+          "dim": 16,
+          "spectralRadius": 0.505101,
+          "ramanujanNormBound": 0.661438,
+          "peakSpectralNorm2": 0.505101,
+          "peakStep": 1,
+          "overshootAboveOne": false,
+          "mixingDepth1e2": 7,
+          "mixingDepth1e3": 11,
+          "normTrajectoryFirst8": [
+            0.505101,
+            0.255127,
+            0.128865,
+            0.06509,
+            0.032877,
+            0.016606,
+            0.008388,
+            0.004237
+          ],
+          "selectiveForecastH8": {
+            "cut_1": {
+              "ramanujanCoverage": 0.976563,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_2": {
+              "ramanujanCoverage": 0.992188,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_4": {
+              "ramanujanCoverage": 1,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            },
+            "cut_6": {
+              "ramanujanCoverage": 1,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 1,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 1
+            }
+          }
+        },
+        {
+          "arm": "Bottleneck(18,8)_untempered",
+          "dim": 17,
+          "spectralRadius": 0.952934,
+          "ramanujanNormBound": 0.661438,
+          "peakSpectralNorm2": 0.952934,
+          "peakStep": 1,
+          "overshootAboveOne": false,
+          "mixingDepth1e2": ">24",
+          "mixingDepth1e3": ">24",
+          "normTrajectoryFirst8": [
+            0.952934,
+            0.908084,
+            0.865345,
+            0.824617,
+            0.785806,
+            0.748821,
+            0.713577,
+            0.679992
+          ],
+          "selectiveForecastH8": {
+            "cut_1": {
+              "ramanujanCoverage": 0.953125,
+              "ramanujanCertErrors": 36,
+              "ramanujanBoundViolations": 186,
+              "naiveEigCoverage": 0.265625,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 0.828125
+            },
+            "cut_2": {
+              "ramanujanCoverage": 0.917969,
+              "ramanujanCertErrors": 29,
+              "ramanujanBoundViolations": 191,
+              "naiveEigCoverage": 0.464844,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 0.828125
+            },
+            "cut_4": {
+              "ramanujanCoverage": 0.808594,
+              "ramanujanCertErrors": 13,
+              "ramanujanBoundViolations": 192,
+              "naiveEigCoverage": 0.507813,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 0.828125
+            },
+            "cut_6": {
+              "ramanujanCoverage": 0.628906,
+              "ramanujanCertErrors": 0,
+              "ramanujanBoundViolations": 0,
+              "naiveEigCoverage": 0.507813,
+              "naiveEigCertErrors": 0,
+              "naiveBoundViolations": 0,
+              "stationaryEndpointAgreement": 0.828125
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "benchmark2_coveringTowers": [
+    {
+      "tower": "M16_metabelian_Z4xZ4",
+      "description": "S2=Z/4Z⋊Z/4Z (16, non-abelian) -> S1=Z/2Z×Z/4Z (8, abelianization) -> S0=Z/4Z (4, cyclic)",
+      "sizes": {
+        "S2": 16,
+        "S1": 8,
+        "S0": 4
+      },
+      "fiberDegrees": {
+        "S2_over_S1": 2,
+        "S1_over_S0": 2,
+        "S2_over_S0": 4
+      },
+      "opaqueRelabellingSeed": 9301,
+      "nonAbelianVerified": true,
+      "blindExtractedQuotientSize": 4,
+      "bitCompression": {
+        "fullBits": 4,
+        "quotientBits": 2
+      },
+      "deckGroupSizes": {
+        "S2_over_S1": 2,
+        "S2_over_S0": 4
+      },
+      "deckFreeAndSharplyTransitive": true,
+      "deckFiberPairChecks": 96,
+      "exhaustiveLen4Words": 625,
+      "len4EndpointAgreements": "10000/10000",
+      "trillionStepAgreements": "1024/1024",
+      "deckInvarianceAgreements": "4096/4096",
+      "faultControl": {
+        "reversibilityPreserved": true,
+        "coverEquivarianceRejected": true,
+        "faultDeckGroupSize": 1,
+        "regularityCollapsed": true
+      }
+    },
+    {
+      "tower": "F20_frobenius_Z5xZ4",
+      "description": "S2=Z/5Z⋊Z/4Z (20, Frobenius metabelian) -> S1=Z/4Z (4, abelianization) -> S0=Z/2Z (2, cyclic)",
+      "sizes": {
+        "S2": 20,
+        "S1": 4,
+        "S0": 2
+      },
+      "fiberDegrees": {
+        "S2_over_S1": 5,
+        "S1_over_S0": 2,
+        "S2_over_S0": 10
+      },
+      "opaqueRelabellingSeed": 9302,
+      "nonAbelianVerified": true,
+      "blindExtractedQuotientSize": 2,
+      "bitCompression": {
+        "fullBits": 4.321928,
+        "quotientBits": 1
+      },
+      "deckGroupSizes": {
+        "S2_over_S1": 5,
+        "S2_over_S0": 10
+      },
+      "deckFreeAndSharplyTransitive": true,
+      "deckFiberPairChecks": 300,
+      "exhaustiveLen4Words": 256,
+      "len4EndpointAgreements": "5120/5120",
+      "trillionStepAgreements": "1280/1280",
+      "deckInvarianceAgreements": "12800/12800",
+      "faultControl": {
+        "reversibilityPreserved": true,
+        "coverEquivarianceRejected": true,
+        "faultDeckGroupSize": 1,
+        "regularityCollapsed": true
+      }
+    },
+    {
+      "tower": "D28_dihedral_tower",
+      "description": "S2=D_28 (28, dihedral) -> S1=D_14 (14, dihedral) -> S0=Z/2Z (2, cyclic)",
+      "sizes": {
+        "S2": 28,
+        "S1": 14,
+        "S0": 2
+      },
+      "fiberDegrees": {
+        "S2_over_S1": 2,
+        "S1_over_S0": 7,
+        "S2_over_S0": 14
+      },
+      "opaqueRelabellingSeed": 9303,
+      "nonAbelianVerified": true,
+      "blindExtractedQuotientSize": 2,
+      "bitCompression": {
+        "fullBits": 4.807355,
+        "quotientBits": 1
+      },
+      "deckGroupSizes": {
+        "S2_over_S1": 2,
+        "S2_over_S0": 14
+      },
+      "deckFreeAndSharplyTransitive": true,
+      "deckFiberPairChecks": 448,
+      "exhaustiveLen4Words": 256,
+      "len4EndpointAgreements": "7168/7168",
+      "trillionStepAgreements": "1792/1792",
+      "deckInvarianceAgreements": "25088/25088",
+      "faultControl": {
+        "reversibilityPreserved": true,
+        "coverEquivarianceRejected": true,
+        "faultDeckGroupSize": 1,
+        "regularityCollapsed": true
+      }
+    }
+  ]
+}

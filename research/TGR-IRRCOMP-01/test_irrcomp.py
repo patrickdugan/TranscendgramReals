@@ -1,0 +1,49 @@
+import math, sys, unittest
+sys.path.insert(0, ".")
+from fractions import Fraction as F
+import irrcomp as ic
+
+class T(unittest.TestCase):
+    def test_pi(self):
+        lo, hi = ic.PI.bound(40)
+        self.assertTrue(float(lo) <= math.pi <= float(hi))
+        self.assertLess(float(hi - lo), 1e-10)
+    def test_e(self):
+        lo, hi = ic.ECONST.bound(40)
+        self.assertTrue(float(lo) <= math.e <= float(hi))
+    def test_sqrt2(self):
+        lo, hi = ic.Sqrt(2).bound(40)
+        self.assertTrue(float(lo) <= math.sqrt(2) <= float(hi))
+    def test_exp1(self):
+        lo, hi = ic.Exp(ic.Const(1)).bound(16)
+        self.assertTrue(float(lo) <= math.e <= float(hi))
+    def test_golden(self):
+        g = ic.RootOf([-1, -1, 1], 1, 2)
+        lo, hi = g.bound(40)
+        self.assertTrue(float(lo) <= 1.618033988749895 <= float(hi))
+    def test_dsl(self):
+        c = ic.Compiler()
+        v = c.parse_expr("pi / 2")
+        lo, hi = v.bound(30)
+        self.assertTrue(float(lo) <= math.pi / 2 <= float(hi))
+        w = c.parse_expr("sqrt(2) ^ 2")
+        lo, hi = w.bound(20)
+        self.assertTrue(float(lo) <= 2.0000001 and float(hi) >= 1.9999999)
+    def test_compile_program(self):
+        prog = ic.compile_program("let halfpi = pi / 2\nlet root3 = sqrt(3)\n")
+        self.assertIn("halfpi", prog)
+        q = ic.emit_qasm(prog, bits=12)
+        self.assertIn("parameter real", q)
+    def test_sa(self):
+        ising = ic.Ising(h=[-1.0, 1.0], J={(0, 1): -1.0}, seed=1)
+        sa = ic.ClassicalSA(ising, lambda u: 0.5, steps=50, seed=1)
+        s, e, hist = sa.run()
+        self.assertEqual(e, -1.0)
+    def test_tunnel(self):
+        ising = ic.Ising(h=[-1.0, 1.0], J={(0, 1): -1.0}, seed=1)
+        tw = ic.QuantumTunnelingWalk(ising, lambda u: 0.5, steps=50, seed=1)
+        s, e, hist = tw.run()
+        self.assertEqual(e, -1.0)
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,17 @@
+{
+ "schema": "dg_omega_13.sources_pins.v1",
+ "tgr_handoff_commit": "c53832c5fd553580ff6a0a68bf268f4d58357a49",
+ "tgr_bank_commit": "a91e65f0f2e017a5196d2a068734159d4a43986e",
+ "support_sha256": "4acec588000719311e2dca1aa8441118dbed38c60c015ec6ea291072e1e1e4e1",
+ "sources_sha256": "f23dd77e3af81cf2620dd1eb86a4ef8b6185ac78a2d214750fdb63d4f83d255b",
+ "ledger_logical_sha256": "e6963615df33f2f9b21c666fc434750e5173f5678b85f8a9938ff754d1425cc4",
+ "ledger_verified_subset_sha256": "ef462671ae1830201ee5dac903f90f59968980c401f92d530aefebef2db75921",
+ "df_omega_curricula_revision": "92fd4d843491e2cdb66e6e4765eacda900348bc3",
+ "account_inky_commit": "4b0d31a0a54115c92114a88b01d236a502aa4313",
+ "account_inky_traces_sha256": "a0281edb815789c14a71ba068c63eae4b1ba6dd6547680ef0c9ae0dee8a053e7",
+ "account_inky_decisions_sha256": "dd9b5a71f7c79af6998195160027352fee898ac96f78034af1a5bfa47c795199",
+ "account_inky_export_manifest_sha256": "0995658aa6316a92e079954fc8c3f6b5216ce6c4a799bf53e4e78e88fd778daa",
+ "aleph_tokenizer_blob": "f922b1797f0c88e71addc8393787831f2477a4bd",
+ "aleph_tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+ "worker2_packs": "AlephFunk/df-omega-01-curricula worker2/*.jsonl @92fd4d843491e2cdb66e6e4765eacda900348bc3"
+}

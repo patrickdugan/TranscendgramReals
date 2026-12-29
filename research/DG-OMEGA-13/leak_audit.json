@@ -1,0 +1,27 @@
+{
+ "schema": "dg_omega_13.leak_audit.v1",
+ "support_selected_exclusion_hits": 0,
+ "accounting_dev8_root_hits": 0,
+ "accounting_sealed_root_hits": 0,
+ "accounting_exclusion_alias_hits": 0,
+ "accounting_action_pair_mismatches": 0,
+ "accounting_rw_cf_unjoined_dropped": 160,
+ "accounting_fenced_output_dropped": 4,
+ "accounting_admitted_docs": 1231,
+ "accounting_consumed_rows": 1139,
+ "accounting_consumed_sup": 296456,
+ "think_wrapper_rows": 0,
+ "pku_lanes": [],
+ "openfrontier_lanes": [],
+ "license_scan_bad": 0,
+ "within_wave_duplicate_items": 0,
+ "within_half_item_repeats": 0,
+ "unique_items": 14824,
+ "root_disjoint_splits": "train roots disjoint from dev8/sealed/exclusions; verified 0 hits",
+ "holdout_sealed": "Entendre/Crypto-Accounting-Bench untouched; ACC-SE-* sealed roots excluded",
+ "repeated_uses_total": 3433,
+ "half_disjoint": {
+  "wave1_cap_wave2": 0,
+  "wave3_cap_wave4": 0
+ }
+}

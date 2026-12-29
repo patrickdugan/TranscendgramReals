@@ -1,0 +1,146 @@
+{
+ "uncertainty_bench": {
+  "per_wave_sup": [
+   71801,
+   53864,
+   21017,
+   21014
+  ],
+  "total_sup": 167696
+ },
+ "lmcb_rule_switching": {
+  "per_wave_sup": [
+   20003,
+   20019,
+   20002,
+   20030
+  ],
+  "total_sup": 80054
+ },
+ "terminal_bash": {
+  "per_wave_sup": [
+   58958,
+   32182,
+   32135,
+   32114
+  ],
+  "total_sup": 155389
+ },
+ "hs2_pairwise_swap": {
+  "per_wave_sup": [
+   12012,
+   12012,
+   12012,
+   12012
+  ],
+  "total_sup": 48048
+ },
+ "west_abstention_cal": {
+  "per_wave_sup": [
+   12018,
+   12009,
+   12023,
+   12000
+  ],
+  "total_sup": 48050
+ },
+ "mrmb_superseded_scope": {
+  "per_wave_sup": [
+   10020,
+   10011,
+   10001,
+   10012
+  ],
+  "total_sup": 40044
+ },
+ "west_custody": {
+  "per_wave_sup": [
+   5000,
+   5020,
+   5025,
+   5038
+  ],
+  "total_sup": 20083
+ },
+ "distill_bench": {
+  "per_wave_sup": [
+   14021,
+   14022,
+   15088,
+   14021
+  ],
+  "total_sup": 57152
+ },
+ "replay_general_lang": {
+  "per_wave_sup": [
+   164278,
+   149304,
+   164211,
+   164560
+  ],
+  "total_sup": 642353
+ },
+ "west_evidence_cite": {
+  "per_wave_sup": [
+   1324,
+   1322,
+   1305,
+   1312
+  ],
+  "total_sup": 5263
+ },
+ "replay_formal_math_code": {
+  "per_wave_sup": [
+   40522,
+   55496,
+   40589,
+   40240
+  ],
+  "total_sup": 176847
+ },
+ "agonist_budget": {
+  "per_wave_sup": [
+   30333,
+   25110,
+   25052,
+   25075
+  ],
+  "total_sup": 105570
+ },
+ "terminal_tool_replay": {
+  "per_wave_sup": [
+   35025,
+   22664,
+   20057,
+   20024
+  ],
+  "total_sup": 97770
+ },
+ "accounting": {
+  "per_wave_sup": [
+   15007,
+   76224,
+   111564,
+   93661
+  ],
+  "total_sup": 296456
+ },
+ "tool_error_recovery": {
+  "per_wave_sup": [
+   10525,
+   10800,
+   10845,
+   10584
+  ],
+  "total_sup": 42754
+ },
+ "thematic_graphwalks": {
+  "per_wave_sup": [
+   11153,
+   11941,
+   11074,
+   30303
+  ],
+  "total_sup": 64471
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "dg_omega_13.pack_8k.v1",
+ "seed": 20261229,
+ "seq_len": 8192,
+ "total_packs": 1440,
+ "total_positions": 11796480,
+ "supervised_tokens": 2048000,
+ "supervised_tokens_shifted_labels": 2048000,
+ "padding_tokens": 659429,
+ "supervised_pct_of_positions": 17.361,
+ "padding_pct_of_positions": 5.59,
+ "repeated_supervised_tokens": 281903,
+ "unique_supervised_tokens": 1766097,
+ "bin_shuffle_seed": null,
+ "artifacts": {
+  "input_ids.npy": {
+   "bytes": 23593088,
+   "sha256": "2c032e4f23af03a0872ad957192276e9d685e5599e695194217e9f9bd834b9e0"
+  },
+  "loss_mask.npy": {
+   "bytes": 11796608,
+   "sha256": "c8830f82bb8d1891f4d051760e559eac0b392c667b0ebc381da0e66174dc44ff"
+  },
+  "pack_bin_meta.json": {
+   "bytes": 311165,
+   "sha256": "b1141699b8c7f463b29a412af3afcaf605a85540101fdecc19047ed895ef59e5"
+  },
+  "consumed_token_ledger.jsonl.gz": {
+   "bytes": 205602,
+   "sha256": "314f69bd5a52c948421c4f46ff5406f7ae28b414cc79cf3e17e923aa77a5ef91"
+  }
+ },
+ "contains_openfrontier": false,
+ "contains_pku": false,
+ "contains_think": false,
+ "leak_audit_drops": {},
+ "source_revisions": {
+  "tgr_handoff": "c53832c5fd553580ff6a0a68bf268f4d58357a49",
+  "distillfall_ledger": "e6963615df33f2f9b21c666fc434750e5173f5678b85f8a9938ff754d1425cc4",
+  "df_omega_01_curricula": "92fd4d843491e2cdb66e6e4765eacda900348bc3",
+  "account_inky_01": "4b0d31a0a54115c92114a88b01d236a502aa4313",
+  "aleph_tokenizer": {
+   "repo": "AlephFunk/aleph-direct-a-10m-v2",
+   "path": "llama24/tokenizer.json",
+   "blob_sha1": "f922b1797f0c88e71addc8393787831f2477a4bd",
+   "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+   "vocab_size": 49152
+  },
+  "worker2_packs": {
+   "repo": "AlephFunk/df-omega-01-curricula",
+   "revision": "92fd4d843491e2cdb66e6e4765eacda900348bc3",
+   "files": "worker2/*.jsonl (12)",
+   "note": "consumed verbatim: input_ids+loss_mask; charged n_sup==sum(loss_mask) verified for all 14606 items"
+  }
+ }
+}

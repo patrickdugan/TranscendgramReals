@@ -97,6 +97,8 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 
 [TGR-OMEGA-16](research/TGR-OMEGA-16/REPORT.md) derives a sharp calibration threshold for grounded choices within equal-length groups. Development feedback improved early exposure under robust weighting, with a comparable gain from evenly spaced weights. See the [proofs](research/TGR-OMEGA-16/THEORY.md) and run `python -B experiments/tgr16.py --check` on CPU.
 
+[TGR-OMEGA-17](research/TGR-OMEGA-17/REPORT.md) compares decreasing weight sequences at matched total variation. Linear spacing had the strongest guarantee of six tested profiles on both calibrated Distillfall folds. The paired replay could not separate it from ζ. See the [proofs](research/TGR-OMEGA-17/THEORY.md) and run `python -B experiments/tgr17.py --check` on CPU.
+
 ## Research archive
 
 [ATG-01–26](research/dg-atg-rl) imports all 62 research files from [DataGoblin PR #334](https://github.com/MoralityLabAI/DataGoblin/pull/334), pinned at b9920527c7a4ec60559d5aa9088520792f326c0b. [Provenance manifest](research/dg-atg-rl/IMPORT.json) records matching Git blobs. Historical evidence, including negative results, is preserved unchanged. Imported files retain their original provenance; third-party dependencies retain their own licenses.

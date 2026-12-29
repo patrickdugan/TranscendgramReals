@@ -89,6 +89,8 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 
 [TGR-OMEGA-12](research/TGR-OMEGA-12/REPORT.md) limits the controller to one private pass or failure per use. It separates hidden timing from informative feedback and certifies 20 leakage thresholds and 60 minimax intervals under fixed and pooled TV. The [proofs](research/TGR-OMEGA-12/THEORY.md) include a sharp three-use formula and a four-use phase boundary. Run `python -B experiments/omega_noisy.py --check` on CPU.
 
+[TGR-OMEGA-13](research/TGR-OMEGA-13/REPORT.md) generalizes noisy stopping to arbitrary horizons and shows why the four-use cutoff fails to scale with the draw budget. A [2,048,000-token proposal](research/TGR-OMEGA-13/curriculum.v1.json) compares sequential acquisition with frozen and RCO orders on the pinned Distillfall training export. Read the [proofs](research/TGR-OMEGA-13/THEORY.md) and [handoff](research/TGR-OMEGA-13/HANDOFF.md). Run `python -B experiments/tgr13.py --check` without training.
+
 ## Research archive
 
 [ATG-01–26](research/dg-atg-rl) imports all 62 research files from [DataGoblin PR #334](https://github.com/MoralityLabAI/DataGoblin/pull/334), pinned at b9920527c7a4ec60559d5aa9088520792f326c0b. [Provenance manifest](research/dg-atg-rl/IMPORT.json) records matching Git blobs. Historical evidence, including negative results, is preserved unchanged. Imported files retain their original provenance; third-party dependencies retain their own licenses.

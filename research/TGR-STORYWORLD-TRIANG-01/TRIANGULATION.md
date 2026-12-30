@@ -52,3 +52,20 @@ UGC-world fixtures. General: any storyworld eval scored by satisfaction fraction
 
 Status: SYNTHETIC_TRIANGULATION_DRAFT; no model runs, CPU only; Lean citations from worker surveys (see research memos:
 evalmath-ugc.md, storyworld-hilbert.md, lean-formal-triangulate.md).
+
+
+## F. Addendum (late-verified, feat/hg-lean-01-epistemic-hypergame)
+GPTStoryworld branch feat/hg-lean-01-epistemic-hypergame carries lean/ StoryworldLean, Lean 4.35.0 lake project (11 modules):
+HilbertMetric.lean 62 kernel-verified theorems (weighted inner product Fin d -> Int, Cauchy-Schwarz/parallelogram/polarization/pythagorean/lagrange,
+Dirac/Clifford metric geometry, L1/L-inf narrative-metric interpolation diracSq_le_l1Dist_sq / l1Dist_sq_le_dim_mul_diracSq /
+linfDist_sq_le_diracSq, trajectory Lipschitz diracSq_trajectory_lipschitz, HG-01 kernel/chordal/Voronoi/rank-obstruction/projection-margin, 9D pathing basis)
+zero sorry zero custom axioms (propext/Quot.sound/Classical.choice only, AxiomAudit).
+Compactification.lean 18 theorems: approx_compactification_value_loss_bound |V_h(s)-V~_h(q(s))| <= eps0 + h*(epsr+epsT*M),
+greedy_quotient_policy_regret_bound <= 2*epsQ, pp2_kite_projection_sound alpha=1-(1/5)/rA -> certified value-loss and policy-regret gates for C4.
+HybridTRMLDT DualLDTTrajectory.uniform_value_error_regret value reference: value chosen <= 2*epsilon (Int omega) 0 sorry -> certified intervention shield bound.
+Negatives ix51 decision probes hand-proved "No formal Lean proof" + JS 3,937,696-check audit; RSITopology CONTROL_RISK_THEOREM handwritten not-Lean;
+Metamath ports of Lean mechinterp gates on codex/lean-library-context formal/metamath (8 ports set.mm 806509385).
+No Lean SAE/steering/concept-erasure/logit-lens anywhere; those are Python certified numerics: TRMStoryworld trm-interp SAE CLI, Pixieology steering,
+percolation-interp SAE/VPD sieve, FERN shuffled-control probes, SelfModels nafsprobe 12/12 vs 0/12 sham.
+StoryworldLean gives certified constants for C3/C4 directly: narrative-metric interpolation inequalities and trajectory Lipschitz bound the propagation gates;
+Compactification value-loss eps0 + h*(epsr+epsT*M) and regret <= 2 epsQ make C4's supercriticality gate certified end-to-end rather than rational-threshold-only.

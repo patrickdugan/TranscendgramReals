@@ -45,5 +45,15 @@ class T(unittest.TestCase):
         s, e, hist = tw.run()
         self.assertEqual(e, -1.0)
 
+    def test_ramanujan_arm(self):
+        rho = ic.ramanujan_rho(8)
+        lo, hi = rho.bound(40)
+        self.assertTrue(float(lo) <= 5.291502622129181 <= float(hi))
+        pe = ic.paley_eig(13)
+        lo, hi = pe.bound(40)
+        self.assertTrue(float(lo) <= (math.sqrt(13) + 1) / 2 <= float(hi))
+        lo, hi, lo2, hi2 = ic.ramanujan_gap_cert(8)
+        self.assertEqual(float(lo), 36.0)
+
 if __name__ == "__main__":
     unittest.main()

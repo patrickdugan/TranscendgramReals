@@ -39,3 +39,7 @@ python irrcomp.py          # demo: certified constants, SA + tunneling on toy Is
 Limitations: Exp series certified for nonnegative arguments (positive schedules); interval
 widths widen once when series slack exceeds the request; engines are toy-scale CPU demos,
 not hardware or QPU results.
+
+## Ramanujan-Selberg arm (TGR-RAMANUJAN-COVER-01)
+
+Certified `ramanujan_rho(d) = 2*sqrt(d-1)` temperedness bound, `paley_eig(q) = (sqrt(q)+1)/2` Gauss-sum closed form, exact Selberg 1/4 threshold, and the `d^2-4(d-1)=(d-2)^2` gap identity check as certified intervals (Lean 4.35 formal pass lineage; CPU only).

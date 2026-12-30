@@ -113,6 +113,8 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 
 [TGR-OMEGA-24](research/TGR-OMEGA-24/REPORT.md) measures leakage tolerance of the Ω-23 lottery. Full-draw disclosure breaks even at **21.8576%**. A targeted channel can erase the advantage for under 0.6 bits. See the [channel definitions and proofs](research/TGR-OMEGA-24/THEORY.md) and run `python -B experiments/tgr24.py --check` on CPU.
 
+[TGR-OMEGA-25](research/TGR-OMEGA-25/REPORT.md) narrows Ω-23's unrestricted leakage threshold to **0.3200227477–0.386275350782 bits**. The exact crossing remains open. See the [proof](research/TGR-OMEGA-25/THEORY.md) and run `python -B experiments/tgr25.py --check` on CPU.
+
 ## Research archive
 
 [ATG-01–26](research/dg-atg-rl) imports all 62 research files from [DataGoblin PR #334](https://github.com/MoralityLabAI/DataGoblin/pull/334), pinned at b9920527c7a4ec60559d5aa9088520792f326c0b. [Provenance manifest](research/dg-atg-rl/IMPORT.json) records matching Git blobs. Historical evidence, including negative results, is preserved unchanged. Imported files retain their original provenance; third-party dependencies retain their own licenses.

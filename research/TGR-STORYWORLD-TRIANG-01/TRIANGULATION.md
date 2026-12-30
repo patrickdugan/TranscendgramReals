@@ -69,3 +69,15 @@ No Lean SAE/steering/concept-erasure/logit-lens anywhere; those are Python certi
 percolation-interp SAE/VPD sieve, FERN shuffled-control probes, SelfModels nafsprobe 12/12 vs 0/12 sham.
 StoryworldLean gives certified constants for C3/C4 directly: narrative-metric interpolation inequalities and trajectory Lipschitz bound the propagation gates;
 Compactification value-loss eps0 + h*(epsr+epsT*M) and regret <= 2 epsQ make C4's supercriticality gate certified end-to-end rather than rational-threshold-only.
+
+
+## G. Second addendum (BPD mechinterp Lean certificates)
+MoralityLabAI/BPD mechinterp/bpd/theory: Lean 4.19.0 Init-only kernel certificates for BPD identifiability/mask invariance -
+OptimalBasis.lean 17 thms (conjugate_mask_iff_commute, observed_edit_invariance_iff_commute, block_write_invariant, five-direction
+exhaustive atomic examples, shear counterexample) 0 sorry in-file #print axioms; FiniteFiltration.lean 6 thms optimal_iff_saturates;
+GreedyRank.lean 3; EnergyFiberRank.lean 5 EFD-01 rank arithmetic, all re-verified 0 sorry.
+Honest scope per OPTIMAL_BASIS_AND_MASKS.md: general vector-matroid theorem NOT yet Lean-formalized; greedy/anchor-invariant/real-norm parts paper derivations.
+LS-SAE-adjacent exact-rational Fraction witness: LoopedTransformers mechinterp/sae_causal_transfer/loop_depth.py matched-feature kill +5k/8 vs -5k/8 under recurrence (toy, no Lean in SAE campaigns).
+EvalMath experiments/bpd_lean_curriculum_v2 KERNEL_AUDIT.md Lean 4.19.0 commit 6caaee842e94 CI run 43705790859: 192 positive + 192 negative refutations kernel-checked six files, 384/384 empty axiom inventories via #print axioms, negatives witnessed by explicit satisfying assignments.
+Negatives kept: EvalMath mechinterp-reverb BPD mirror no Lean float32 torch; VPD llama_steer.py NumPy float steering; percolation TopK-SAE consumer-only; SelfModels/Hermes no Lean SAE/steering.
+Still no Lean SAE-training/steering-vector formalization anywhere in the orgs -> mechinterp verb hook (iv) gap stands; BPD mask-invariance certificates give certified edit-invariance shields for storyworld character edits (block_write_invariant).

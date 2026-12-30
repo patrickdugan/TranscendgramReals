@@ -16,7 +16,7 @@ PARENT_FILE="${PARENT_FILE:-exports/phase10_silico_overnight_20261223/s1_500m_re
 PARENT_SHA="${PARENT_SHA:-cca5dc2d35a6c2d7eede0fa99f57dd5d00978594de85c433b4dc07c78337b271}"
 
 mkdir -p "$WORK/pack_dg_omega13" "$OUT"
-cp "$PACK_DIR/input_ids.npy" "$WORK/pack_dg_omega13/" 2>/dev/null || true
+for f in input_ids.npy loss_mask.npy pack_bin_meta.json manifest.json; do cp "$PACK_DIR/$f" "$WORK/pack_dg_omega13/$f"; done
 
 VRAM_MB=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -n1 | tr -d ' ')
 GC_FLAG=""

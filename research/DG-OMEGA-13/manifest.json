@@ -1,0 +1,33 @@
+{
+ "schema": "dg_omega_13.pack_dir_manifest.v1",
+ "pack_stats": {
+  "seq_len": 8192,
+  "total_packs": 1440,
+  "total_positions": 11796480,
+  "supervised_tokens": 2048000,
+  "supervised_tokens_shifted_labels": 2048000,
+  "padding_tokens": 659429,
+  "supervised_pct_of_positions": 17.361,
+  "padding_pct_of_positions": 5.59,
+  "repeated_supervised_tokens": 281903,
+  "unique_supervised_tokens": 1766097
+ },
+ "artifacts": {
+  "input_ids.npy": {
+   "bytes": 23593088,
+   "sha256": "2c032e4f23af03a0872ad957192276e9d685e5599e695194217e9f9bd834b9e0"
+  },
+  "loss_mask.npy": {
+   "bytes": 11796608,
+   "sha256": "c8830f82bb8d1891f4d051760e559eac0b392c667b0ebc381da0e66174dc44ff"
+  },
+  "pack_bin_meta.json": {
+   "bytes": 311165,
+   "sha256": "b1141699b8c7f463b29a412af3afcaf605a85540101fdecc19047ed895ef59e5"
+  },
+  "consumed_token_ledger.jsonl.gz": {
+   "bytes": 205602,
+   "sha256": "314f69bd5a52c948421c4f46ff5406f7ae28b414cc79cf3e17e923aa77a5ef91"
+  }
+ }
+}

@@ -43,3 +43,7 @@ not hardware or QPU results.
 ## Ramanujan-Selberg arm (TGR-RAMANUJAN-COVER-01)
 
 Certified `ramanujan_rho(d) = 2*sqrt(d-1)` temperedness bound, `paley_eig(q) = (sqrt(q)+1)/2` Gauss-sum closed form, exact Selberg 1/4 threshold, and the `d^2-4(d-1)=(d-2)^2` gap identity check as certified intervals (Lean 4.35 formal pass lineage; CPU only).
+
+## Ramanujan tunneling ceiling
+
+`ramanujan_tunnel_schedule(d, tau)` sets the tunneling field ceiling Gamma0 to the certified Ramanujan radius `rho(d) = 2*sqrt(d-1)` with certified irrational decay; the walk engine consumes it directly.

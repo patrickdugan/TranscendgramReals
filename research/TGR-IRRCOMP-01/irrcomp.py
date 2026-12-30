@@ -469,3 +469,18 @@ def ramanujan_gap_cert(d, bits=40):
     lo, hi = lhs.bound(bits)
     lo2, hi2 = rhs.bound(bits)
     return (lo, hi, lo2, hi2)
+
+
+def ramanujan_tunnel_schedule(d, tau_expr, steps_hint=64):
+    """tunneling ceiling Gamma0 = certified Ramanujan radius rho(d) = 2*sqrt(d-1),
+    decay exp(-u/tau) with certified irrational tau; returns callable u -> certified float."""
+    rho = ramanujan_rho(d)
+    pts = []
+    for t in range(1, steps_hint + 1):
+        u = F(t, steps_hint)
+        expr = rho * Exp((Const(F(0)) - Const(u.limit_denominator(4096))) / tau_expr)
+        pts.append(float(expr.lo(16)))
+    def sched(u):
+        i = min(int(u * steps_hint), steps_hint - 1)
+        return max(pts[i], 1e-3)
+    return sched, pts

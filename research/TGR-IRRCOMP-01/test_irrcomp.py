@@ -55,5 +55,15 @@ class T(unittest.TestCase):
         lo, hi, lo2, hi2 = ic.ramanujan_gap_cert(8)
         self.assertEqual(float(lo), 36.0)
 
+    def test_ramanujan_tunnel(self):
+        c2 = ic.Compiler()
+        tau = c2.parse_expr("sqrt(3)")
+        sched, pts = ic.ramanujan_tunnel_schedule(8, tau, 32)
+        self.assertTrue(pts[0] <= 2 * math.sqrt(7) * 1.01)
+        ising = ic.Ising(h=[-1.0, -0.5, 0.3], J={(0, 1): -1.0, (1, 2): -0.5}, seed=3)
+        tw = ic.QuantumTunnelingWalk(ising, sched, steps=64, seed=3)
+        s, e, h = tw.run()
+        self.assertTrue(e <= -0.2)
+
 if __name__ == "__main__":
     unittest.main()

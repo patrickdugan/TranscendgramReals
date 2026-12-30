@@ -107,6 +107,8 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 
 [TGR-OMEGA-21](research/TGR-OMEGA-21/REPORT.md) uses one fold-independent schedule on every available Distillfall task root. It guarantees +2,707 root-checkpoints under pooled class counts and +1,005 with either side unrestricted. See the [sharp count sensitivity bounds](research/TGR-OMEGA-21/THEORY.md) and run `python -B experiments/tgr21.py --check` on CPU.
 
+[TGR-OMEGA-22](research/TGR-OMEGA-22/REPORT.md) closes the deterministic Ω-21 gap at **+3,663 root-checkpoints** on the same support and budgets. The [proof](research/TGR-OMEGA-22/THEORY.md) combines an integer branch certificate with a dynamic program. Run `python -B experiments/tgr22.py --check` on CPU.
+
 ## Research archive
 
 [ATG-01–26](research/dg-atg-rl) imports all 62 research files from [DataGoblin PR #334](https://github.com/MoralityLabAI/DataGoblin/pull/334), pinned at b9920527c7a4ec60559d5aa9088520792f326c0b. [Provenance manifest](research/dg-atg-rl/IMPORT.json) records matching Git blobs. Historical evidence, including negative results, is preserved unchanged. Imported files retain their original provenance; third-party dependencies retain their own licenses.

@@ -51,3 +51,7 @@ Certified `ramanujan_rho(d) = 2*sqrt(d-1)` temperedness bound, `paley_eig(q) = (
 ## Certified zeta arm (Omega lineage)
 
 `ZETA3` Apéry certified tower (partial sums + rigorous integral tail), `zeta2_cert()` = π²/6 from the certified Machin tower, and `zeta_ceiling_schedule(which, tau)` anchoring tunneling ceilings at certified ζ(2)/ζ(3) with certified irrational decay — the ζ references the TGR-OMEGA-14..21 schedules compare against become certified schedule anchors.
+
+## Fold-independent scheduler port (Omega-21 pattern)
+
+`irrcomp_sched.py` is a synthetic toy port of the omega-21 selector structure (masked rows, family dictionary, neutral planner, deferred-skill bonus, priority + advance bonus, greedy wave assign, credited root-checkpoints vs first-appearance-after-wave-two). CPU toy only, not Distillfall; test_irrcomp_sched.py green.

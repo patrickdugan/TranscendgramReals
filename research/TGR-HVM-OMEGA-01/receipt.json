@@ -1,0 +1,1762 @@
+{
+  "c_baselines_compiled": true,
+  "exp1_tgr_parity": {
+    "omega01_horizons": [
+      {
+        "exact_parity": true,
+        "horizon": 0,
+        "hvm4_flat_itrs": 0,
+        "hvm4_shared_itrs": 0,
+        "itr_reduction_ratio": 0.0,
+        "pending_mass": "307/512",
+        "rejected_mass": "0",
+        "verified_mass": "0"
+      },
+      {
+        "exact_parity": true,
+        "horizon": 1,
+        "hvm4_flat_itrs": 0,
+        "hvm4_shared_itrs": 0,
+        "itr_reduction_ratio": 0.0,
+        "pending_mass": "307/512",
+        "rejected_mass": "0",
+        "verified_mass": "0"
+      },
+      {
+        "exact_parity": true,
+        "horizon": 2,
+        "hvm4_flat_itrs": 665,
+        "hvm4_shared_itrs": 701,
+        "itr_reduction_ratio": 0.9486,
+        "pending_mass": "19/512",
+        "rejected_mass": "1/16",
+        "verified_mass": "1/2"
+      },
+      {
+        "exact_parity": true,
+        "horizon": 3,
+        "hvm4_flat_itrs": 1609,
+        "hvm4_shared_itrs": 1365,
+        "itr_reduction_ratio": 1.1788,
+        "pending_mass": "3/512",
+        "rejected_mass": "1/16",
+        "verified_mass": "17/32"
+      },
+      {
+        "exact_parity": true,
+        "horizon": 4,
+        "hvm4_flat_itrs": 2261,
+        "hvm4_shared_itrs": 1697,
+        "itr_reduction_ratio": 1.3324,
+        "pending_mass": "5/1024",
+        "rejected_mass": "1/16",
+        "verified_mass": "545/1024"
+      },
+      {
+        "exact_parity": true,
+        "horizon": 5,
+        "hvm4_flat_itrs": 2845,
+        "hvm4_shared_itrs": 1993,
+        "itr_reduction_ratio": 1.4275,
+        "pending_mass": "3/1024",
+        "rejected_mass": "1/16",
+        "verified_mass": "547/1024"
+      },
+      {
+        "exact_parity": true,
+        "horizon": 6,
+        "hvm4_flat_itrs": 3789,
+        "hvm4_shared_itrs": 2289,
+        "itr_reduction_ratio": 1.6553,
+        "pending_mass": "1/1024",
+        "rejected_mass": "1/16",
+        "verified_mass": "549/1024"
+      },
+      {
+        "exact_parity": true,
+        "horizon": 7,
+        "hvm4_flat_itrs": 4441,
+        "hvm4_shared_itrs": 2437,
+        "itr_reduction_ratio": 1.8223,
+        "pending_mass": "0",
+        "rejected_mass": "1/16",
+        "verified_mass": "275/512"
+      }
+    ],
+    "omega03_scratch64": {
+      "classes": 15,
+      "exact_parity": true,
+      "hvm4_flat_itrs": 309050,
+      "hvm4_flat_time_s": 0.044,
+      "hvm4_shared_itrs": 184050,
+      "hvm4_shared_time_s": 0.016,
+      "itr_reduction_ratio": 1.6792,
+      "kraft_mass": "5/8",
+      "programs": 330,
+      "python_wall_s": 0.010112
+    }
+  },
+  "exp2_exhaustive_omega": [
+    {
+      "L": 2,
+      "c_naive": {
+        "ops": 32,
+        "time_s": 0.000122
+      },
+      "c_trie": {
+        "ops": 20,
+        "time_s": 7.7e-05
+      },
+      "exact_parity": true,
+      "hvm4_flat_itrs": 6859,
+      "hvm4_flat_over_shared_itrs": 3.8,
+      "hvm4_flat_time_s": 0.0,
+      "hvm4_shared_heap": 6560,
+      "hvm4_shared_itrs": 1805,
+      "hvm4_shared_itrs_per_prog": 112.81,
+      "hvm4_shared_time_s": 0.0,
+      "hvm4_shared_wall_s": 0.022226,
+      "kraft_sum": "1",
+      "max_class_mass": "1/16",
+      "programs": 16,
+      "python_naive_ops": 32,
+      "python_naive_wall_s": 8.4e-05,
+      "python_trie_ops": 20,
+      "python_trie_wall_s": 4.6e-05,
+      "semantic_classes": 16
+    },
+    {
+      "L": 3,
+      "c_naive": {
+        "ops": 192,
+        "time_s": 0.000162
+      },
+      "c_trie": {
+        "ops": 84,
+        "time_s": 0.000169
+      },
+      "exact_parity": true,
+      "hvm4_flat_itrs": 31475,
+      "hvm4_flat_over_shared_itrs": 4.21,
+      "hvm4_flat_time_s": 0.002,
+      "hvm4_shared_heap": 25780,
+      "hvm4_shared_itrs": 7477,
+      "hvm4_shared_itrs_per_prog": 116.83,
+      "hvm4_shared_time_s": 0.001,
+      "hvm4_shared_wall_s": 0.033197,
+      "kraft_sum": "1",
+      "max_class_mass": "1/64",
+      "programs": 64,
+      "python_naive_ops": 192,
+      "python_naive_wall_s": 0.000668,
+      "python_trie_ops": 84,
+      "python_trie_wall_s": 0.000162,
+      "semantic_classes": 64
+    },
+    {
+      "L": 4,
+      "c_naive": {
+        "ops": 1024,
+        "time_s": 0.000292
+      },
+      "c_trie": {
+        "ops": 340,
+        "time_s": 0.000414
+      },
+      "exact_parity": true,
+      "hvm4_flat_itrs": 131859,
+      "hvm4_flat_over_shared_itrs": 4.371,
+      "hvm4_flat_time_s": 0.006,
+      "hvm4_shared_heap": 102660,
+      "hvm4_shared_itrs": 30165,
+      "hvm4_shared_itrs_per_prog": 117.83,
+      "hvm4_shared_time_s": 0.003,
+      "hvm4_shared_wall_s": 0.026414,
+      "kraft_sum": "1",
+      "max_class_mass": "1/256",
+      "programs": 256,
+      "python_naive_ops": 1024,
+      "python_naive_wall_s": 0.001509,
+      "python_trie_ops": 340,
+      "python_trie_wall_s": 0.000679,
+      "semantic_classes": 256
+    },
+    {
+      "L": 5,
+      "c_naive": {
+        "ops": 5120,
+        "time_s": 0.000464
+      },
+      "c_trie": {
+        "ops": 1364,
+        "time_s": 0.000253
+      },
+      "exact_parity": true,
+      "hvm4_flat_itrs": 535327,
+      "hvm4_flat_over_shared_itrs": 4.427,
+      "hvm4_flat_time_s": 0.029,
+      "hvm4_shared_heap": 410180,
+      "hvm4_shared_itrs": 120917,
+      "hvm4_shared_itrs_per_prog": 118.08,
+      "hvm4_shared_time_s": 0.01,
+      "hvm4_shared_wall_s": 0.038966,
+      "kraft_sum": "1",
+      "max_class_mass": "1/512",
+      "programs": 1024,
+      "python_naive_ops": 5120,
+      "python_naive_wall_s": 0.006727,
+      "python_trie_ops": 1364,
+      "python_trie_wall_s": 0.002518,
+      "semantic_classes": 1018
+    },
+    {
+      "L": 6,
+      "c_naive": {
+        "ops": 24576,
+        "time_s": 0.000674
+      },
+      "c_trie": {
+        "ops": 5460,
+        "time_s": 0.000526
+      },
+      "exact_parity": true,
+      "hvm4_flat_itrs": 2151131,
+      "hvm4_flat_over_shared_itrs": 4.445,
+      "hvm4_flat_time_s": 0.145,
+      "hvm4_shared_heap": 1640260,
+      "hvm4_shared_itrs": 483925,
+      "hvm4_shared_itrs_per_prog": 118.15,
+      "hvm4_shared_time_s": 0.041,
+      "hvm4_shared_wall_s": 0.064597,
+      "kraft_sum": "1",
+      "max_class_mass": "5/4096",
+      "programs": 4096,
+      "python_naive_ops": 24576,
+      "python_naive_wall_s": 0.035639,
+      "python_trie_ops": 5460,
+      "python_trie_wall_s": 0.011731,
+      "semantic_classes": 3931
+    },
+    {
+      "L": 7,
+      "c_naive": {
+        "ops": 114688,
+        "time_s": 0.0025
+      },
+      "c_trie": {
+        "ops": 21844,
+        "time_s": 0.001038
+      },
+      "exact_parity": true,
+      "hvm4_flat_itrs": null,
+      "hvm4_flat_over_shared_itrs": null,
+      "hvm4_flat_time_s": null,
+      "hvm4_shared_heap": 6560580,
+      "hvm4_shared_itrs": 1935957,
+      "hvm4_shared_itrs_per_prog": 118.16,
+      "hvm4_shared_time_s": 0.198,
+      "hvm4_shared_wall_s": 0.235475,
+      "kraft_sum": "1",
+      "max_class_mass": "9/16384",
+      "programs": 16384,
+      "python_naive_ops": 114688,
+      "python_naive_wall_s": 0.184432,
+      "python_trie_ops": 21844,
+      "python_trie_wall_s": 0.049085,
+      "semantic_classes": 13591
+    }
+  ],
+  "exp3a_targeted_dsl_omega": {
+    "dsl_runs": [
+      {
+        "bitlen_hist": {
+          "12": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 249,
+          "pruned_programs": 114,
+          "time_s": 7e-06
+        },
+        "c_naive": {
+          "eval_steps": 562,
+          "time_s": 1.9e-05
+        },
+        "depth": 2,
+        "exact_omega_mass": "1/4096",
+        "exact_omega_mass_float": 0.000244140625,
+        "exact_parity": true,
+        "grammar_programs": 115,
+        "hvm4_heap_nodes": 26998,
+        "hvm4_interactions": 8677,
+        "hvm4_itrs_per_grammar_prog": 75.452174,
+        "hvm4_time_s": 0.0,
+        "hvm4_wall_s": 0.035022,
+        "python_naive": {
+          "survivors": 1,
+          "wall_s": 0.000295
+        },
+        "spec": "not",
+        "verified_survivors": 1
+      },
+      {
+        "bitlen_hist": {
+          "12": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 2166,
+          "pruned_programs": 15114,
+          "time_s": 2.8e-05
+        },
+        "c_naive": {
+          "eval_steps": 80099,
+          "time_s": 0.001255
+        },
+        "depth": 3,
+        "exact_omega_mass": "1/4096",
+        "exact_omega_mass_float": 0.000244140625,
+        "exact_parity": true,
+        "grammar_programs": 15115,
+        "hvm4_heap_nodes": 107335,
+        "hvm4_interactions": 35901,
+        "hvm4_itrs_per_grammar_prog": 2.37519,
+        "hvm4_time_s": 0.001,
+        "hvm4_wall_s": 0.02192,
+        "python_naive": {
+          "survivors": 1,
+          "wall_s": 0.057572
+        },
+        "spec": "not",
+        "verified_survivors": 1
+      },
+      {
+        "bitlen_hist": {
+          "12": 1,
+          "22": 2,
+          "25": 1,
+          "32": 1,
+          "34": 1,
+          "35": 1,
+          "37": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 27633,
+          "pruned_programs": 228947123,
+          "time_s": 0.000255
+        },
+        "c_naive": null,
+        "depth": 4,
+        "exact_omega_mass": "33624109/137438953472",
+        "exact_omega_mass_float": 0.00024464759189868346,
+        "exact_parity": true,
+        "grammar_programs": 228947131,
+        "hvm4_heap_nodes": 660777,
+        "hvm4_interactions": 225619,
+        "hvm4_itrs_per_grammar_prog": 0.000985,
+        "hvm4_time_s": 0.013,
+        "hvm4_wall_s": 0.051294,
+        "python_naive": null,
+        "spec": "not",
+        "verified_survivors": 8
+      },
+      {
+        "bitlen_hist": {
+          "12": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 332,
+          "pruned_programs": 114,
+          "time_s": 1.1e-05
+        },
+        "c_naive": {
+          "eval_steps": 597,
+          "time_s": 2e-05
+        },
+        "depth": 2,
+        "exact_omega_mass": "1/4096",
+        "exact_omega_mass_float": 0.000244140625,
+        "exact_parity": true,
+        "grammar_programs": 115,
+        "hvm4_heap_nodes": 30508,
+        "hvm4_interactions": 10001,
+        "hvm4_itrs_per_grammar_prog": 86.965217,
+        "hvm4_time_s": 0.001,
+        "hvm4_wall_s": 0.052512,
+        "python_naive": {
+          "survivors": 1,
+          "wall_s": 0.00165
+        },
+        "spec": "inc_complete",
+        "verified_survivors": 1
+      },
+      {
+        "bitlen_hist": {
+          "12": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 2707,
+          "pruned_programs": 15114,
+          "time_s": 3.7e-05
+        },
+        "c_naive": {
+          "eval_steps": 81948,
+          "time_s": 0.001131
+        },
+        "depth": 3,
+        "exact_omega_mass": "1/4096",
+        "exact_omega_mass_float": 0.000244140625,
+        "exact_parity": true,
+        "grammar_programs": 15115,
+        "hvm4_heap_nodes": 126556,
+        "hvm4_interactions": 42736,
+        "hvm4_itrs_per_grammar_prog": 2.82739,
+        "hvm4_time_s": 0.003,
+        "hvm4_wall_s": 0.031305,
+        "python_naive": {
+          "survivors": 1,
+          "wall_s": 0.063312
+        },
+        "spec": "inc_complete",
+        "verified_survivors": 1
+      },
+      {
+        "bitlen_hist": {
+          "12": 1,
+          "22": 2,
+          "24": 1,
+          "25": 1,
+          "32": 1,
+          "34": 1,
+          "35": 1,
+          "37": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 33202,
+          "pruned_programs": 228947122,
+          "time_s": 0.000335
+        },
+        "c_naive": null,
+        "depth": 4,
+        "exact_omega_mass": "33632301/137438953472",
+        "exact_omega_mass_float": 0.00024470719654345885,
+        "exact_parity": true,
+        "grammar_programs": 228947131,
+        "hvm4_heap_nodes": 719735,
+        "hvm4_interactions": 249369,
+        "hvm4_itrs_per_grammar_prog": 0.001089,
+        "hvm4_time_s": 0.038,
+        "hvm4_wall_s": 0.071817,
+        "python_naive": null,
+        "spec": "inc_complete",
+        "verified_survivors": 9
+      },
+      {
+        "bitlen_hist": {},
+        "c_demand_pruned": {
+          "eval_steps": 400,
+          "pruned_programs": 115,
+          "time_s": 1.1e-05
+        },
+        "c_naive": {
+          "eval_steps": 540,
+          "time_s": 1.5e-05
+        },
+        "depth": 2,
+        "exact_omega_mass": "0",
+        "exact_omega_mass_float": 0.0,
+        "exact_parity": true,
+        "grammar_programs": 115,
+        "hvm4_heap_nodes": 21777,
+        "hvm4_interactions": 7167,
+        "hvm4_itrs_per_grammar_prog": 62.321739,
+        "hvm4_time_s": 0.001,
+        "hvm4_wall_s": 0.037839,
+        "python_naive": {
+          "survivors": 0,
+          "wall_s": 0.00053
+        },
+        "spec": "xors",
+        "verified_survivors": 0
+      },
+      {
+        "bitlen_hist": {
+          "27": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 3926,
+          "pruned_programs": 15114,
+          "time_s": 5.5e-05
+        },
+        "c_naive": {
+          "eval_steps": 79503,
+          "time_s": 0.001251
+        },
+        "depth": 3,
+        "exact_omega_mass": "1/134217728",
+        "exact_omega_mass_float": 7.450580596923828e-09,
+        "exact_parity": true,
+        "grammar_programs": 15115,
+        "hvm4_heap_nodes": 136528,
+        "hvm4_interactions": 46430,
+        "hvm4_itrs_per_grammar_prog": 3.071783,
+        "hvm4_time_s": 0.003,
+        "hvm4_wall_s": 0.040582,
+        "python_naive": {
+          "survivors": 1,
+          "wall_s": 0.069937
+        },
+        "spec": "xors",
+        "verified_survivors": 1
+      },
+      {
+        "bitlen_hist": {
+          "27": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 40712,
+          "pruned_programs": 228947130,
+          "time_s": 0.000392
+        },
+        "c_naive": null,
+        "depth": 4,
+        "exact_omega_mass": "1/134217728",
+        "exact_omega_mass_float": 7.450580596923828e-09,
+        "exact_parity": true,
+        "grammar_programs": 228947131,
+        "hvm4_heap_nodes": 742314,
+        "hvm4_interactions": 259217,
+        "hvm4_itrs_per_grammar_prog": 0.001132,
+        "hvm4_time_s": 0.016,
+        "hvm4_wall_s": 0.039922,
+        "python_naive": null,
+        "spec": "xors",
+        "verified_survivors": 1
+      },
+      {
+        "bitlen_hist": {},
+        "c_demand_pruned": {
+          "eval_steps": 350,
+          "pruned_programs": 115,
+          "time_s": 9e-06
+        },
+        "c_naive": {
+          "eval_steps": 497,
+          "time_s": 1.4e-05
+        },
+        "depth": 2,
+        "exact_omega_mass": "0",
+        "exact_omega_mass_float": 0.0,
+        "exact_parity": true,
+        "grammar_programs": 115,
+        "hvm4_heap_nodes": 26306,
+        "hvm4_interactions": 8479,
+        "hvm4_itrs_per_grammar_prog": 73.730435,
+        "hvm4_time_s": 0.0,
+        "hvm4_wall_s": 0.023991,
+        "python_naive": {
+          "survivors": 0,
+          "wall_s": 0.00081
+        },
+        "spec": "xor_xnor_complete",
+        "verified_survivors": 0
+      },
+      {
+        "bitlen_hist": {},
+        "c_demand_pruned": {
+          "eval_steps": 4578,
+          "pruned_programs": 15115,
+          "time_s": 5e-05
+        },
+        "c_naive": {
+          "eval_steps": 83788,
+          "time_s": 0.00124
+        },
+        "depth": 3,
+        "exact_omega_mass": "0",
+        "exact_omega_mass_float": 0.0,
+        "exact_parity": true,
+        "grammar_programs": 15115,
+        "hvm4_heap_nodes": 204167,
+        "hvm4_interactions": 67855,
+        "hvm4_itrs_per_grammar_prog": 4.489249,
+        "hvm4_time_s": 0.004,
+        "hvm4_wall_s": 0.030198,
+        "python_naive": {
+          "survivors": 0,
+          "wall_s": 0.064374
+        },
+        "spec": "xor_xnor_complete",
+        "verified_survivors": 0
+      },
+      {
+        "bitlen_hist": {
+          "37": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 41452,
+          "pruned_programs": 228947130,
+          "time_s": 0.000378
+        },
+        "c_naive": null,
+        "depth": 4,
+        "exact_omega_mass": "1/137438953472",
+        "exact_omega_mass_float": 7.275957614183426e-12,
+        "exact_parity": true,
+        "grammar_programs": 228947131,
+        "hvm4_heap_nodes": 1221230,
+        "hvm4_interactions": 411910,
+        "hvm4_itrs_per_grammar_prog": 0.001799,
+        "hvm4_time_s": 0.029,
+        "hvm4_wall_s": 0.07052,
+        "python_naive": null,
+        "spec": "xor_xnor_complete",
+        "verified_survivors": 1
+      },
+      {
+        "bitlen_hist": {
+          "12": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 329,
+          "pruned_programs": 114,
+          "time_s": 1.1e-05
+        },
+        "c_naive": {
+          "eval_steps": 594,
+          "time_s": 1.5e-05
+        },
+        "depth": 2,
+        "exact_omega_mass": "1/4096",
+        "exact_omega_mass_float": 0.000244140625,
+        "exact_parity": true,
+        "grammar_programs": 115,
+        "hvm4_heap_nodes": 28171,
+        "hvm4_interactions": 9273,
+        "hvm4_itrs_per_grammar_prog": 80.634783,
+        "hvm4_time_s": 0.001,
+        "hvm4_wall_s": 0.02407,
+        "python_naive": {
+          "survivors": 1,
+          "wall_s": 0.000806
+        },
+        "spec": "inc_underdetermined",
+        "verified_survivors": 1
+      },
+      {
+        "bitlen_hist": {
+          "12": 1
+        },
+        "c_demand_pruned": {
+          "eval_steps": 2704,
+          "pruned_programs": 15114,
+          "time_s": 3.4e-05
+        },
+        "c_naive": {
+          "eval_steps": 81945,
+          "time_s": 0.001134
+        },
+        "depth": 3,
+        "exact_omega_mass": "1/4096",
+        "exact_omega_mass_float": 0.000244140625,
+        "exact_parity": true,
+        "grammar_programs": 15115,
+        "hvm4_heap_nodes": 119814,
+        "hvm4_interactions": 40640,
+        "hvm4_itrs_per_grammar_prog": 2.68872,
+        "hvm4_time_s": 0.002,
+        "hvm4_wall_s": 0.039541,
+        "python_naive": {
+          "survivors": 1,
+          "wall_s": 0.062999
+        },
+        "spec": "inc_underdetermined",
+        "verified_survivors": 1
+      },
+      {
+        "bitlen_hist": {
+          "12": 1,
+          "22": 2,
+          "24": 1,
+          "25": 1,
+          "30": 6,
+          "32": 10,
+          "33": 4,
+          "34": 7,
+          "35": 16,
+          "36": 5,
+          "37": 24,
+          "38": 14,
+          "39": 16,
+          "40": 36,
+          "41": 8,
+          "42": 40,
+          "43": 20,
+          "44": 16,
+          "45": 32,
+          "47": 16
+        },
+        "c_demand_pruned": {
+          "eval_steps": 31858,
+          "pruned_programs": 228946856,
+          "time_s": 0.00122
+        },
+        "c_naive": null,
+        "depth": 4,
+        "exact_omega_mass": "2152549109/8796093022208",
+        "exact_omega_mass_float": 0.0002447165012426922,
+        "exact_parity": true,
+        "grammar_programs": 228947131,
+        "hvm4_heap_nodes": 985207,
+        "hvm4_interactions": 324210,
+        "hvm4_itrs_per_grammar_prog": 0.001416,
+        "hvm4_time_s": 0.02,
+        "hvm4_wall_s": 0.043784,
+        "python_naive": null,
+        "spec": "inc_underdetermined",
+        "verified_survivors": 275
+      }
+    ],
+    "hvm1_dup_reference": {
+      "Test_inc": {
+        "first_hit": "(Mat (MkI (Ret)) (MkO (Rec)))",
+        "hvm1_time_s": 0.0,
+        "rewrites": 13951
+      },
+      "Test_not": {
+        "first_hit": "(Mat (MkI (Rec)) (MkO (Rec)))",
+        "hvm1_time_s": 0.0,
+        "rewrites": 15102
+      },
+      "Test_xor_xnor": {
+        "first_hit": "(Mat (Mat (MkO (MkI (Rec))) (MkI (MkO (Rec)))) (Mat (MkI (MkO (Rec))) (MkO (MkI (Rec)))))",
+        "hvm1_time_s": 0.29,
+        "rewrites": 1771646
+      },
+      "Test_xors": {
+        "first_hit": "(Mat (Mat (MkI (Rec)) (MkO (Rec))) (Mat (MkO (Rec)) (MkI (Rec))))",
+        "hvm1_time_s": 0.03,
+        "rewrites": 123026
+      }
+    },
+    "kraft_checks": {
+      "D1": {
+        "kraft_mass": "3/8",
+        "programs": 7
+      },
+      "D2": {
+        "kraft_mass": "3729/8192",
+        "programs": 115
+      },
+      "D3": {
+        "kraft_mass": "272551521/536870912",
+        "programs": 15115
+      },
+      "D4": {
+        "kraft_lt_1": true,
+        "programs": 228947131
+      }
+    }
+  },
+  "exp3b_targeted_tile_omega": [
+    {
+      "L": 3,
+      "c_naive": {
+        "ops": 192,
+        "time_s": 3e-06
+      },
+      "c_trie": {
+        "ops": 84,
+        "time_s": 1e-06
+      },
+      "exact_omega_mass": "1/64",
+      "exact_parity": true,
+      "hvm4_heap_nodes": 17694,
+      "hvm4_interactions": 3435,
+      "hvm4_itrs_per_prog": 53.67,
+      "hvm4_time_s": 0.0,
+      "programs": 64,
+      "python_trie_ops": 84,
+      "python_trie_wall_s": 0.000104,
+      "target_packed": 1719249,
+      "verified_survivors": 1
+    },
+    {
+      "L": 4,
+      "c_naive": {
+        "ops": 1024,
+        "time_s": 1.2e-05
+      },
+      "c_trie": {
+        "ops": 340,
+        "time_s": 3e-06
+      },
+      "exact_omega_mass": "1/256",
+      "exact_parity": true,
+      "hvm4_heap_nodes": 69314,
+      "hvm4_interactions": 13612,
+      "hvm4_itrs_per_prog": 53.17,
+      "hvm4_time_s": 0.001,
+      "programs": 256,
+      "python_trie_ops": 340,
+      "python_trie_wall_s": 0.000473,
+      "target_packed": 13751353,
+      "verified_survivors": 1
+    },
+    {
+      "L": 5,
+      "c_naive": {
+        "ops": 5120,
+        "time_s": 6.2e-05
+      },
+      "c_trie": {
+        "ops": 1364,
+        "time_s": 9e-06
+      },
+      "exact_omega_mass": "1/1024",
+      "exact_parity": true,
+      "hvm4_heap_nodes": 274795,
+      "hvm4_interactions": 53751,
+      "hvm4_itrs_per_prog": 52.49,
+      "hvm4_time_s": 0.005,
+      "programs": 1024,
+      "python_trie_ops": 1364,
+      "python_trie_wall_s": 0.00219,
+      "target_packed": 7685104,
+      "verified_survivors": 1
+    },
+    {
+      "L": 6,
+      "c_naive": {
+        "ops": 24576,
+        "time_s": 0.000327
+      },
+      "c_trie": {
+        "ops": 5460,
+        "time_s": 4.5e-05
+      },
+      "exact_omega_mass": "1/4096",
+      "exact_parity": true,
+      "hvm4_heap_nodes": 1097298,
+      "hvm4_interactions": 214622,
+      "hvm4_itrs_per_prog": 52.4,
+      "hvm4_time_s": 0.022,
+      "programs": 4096,
+      "python_trie_ops": 5460,
+      "python_trie_wall_s": 0.006907,
+      "target_packed": 9793035,
+      "verified_survivors": 1
+    },
+    {
+      "L": 7,
+      "c_naive": {
+        "ops": 114688,
+        "time_s": 0.001832
+      },
+      "c_trie": {
+        "ops": 21844,
+        "time_s": 0.000153
+      },
+      "exact_omega_mass": "1/16384",
+      "exact_parity": true,
+      "hvm4_heap_nodes": 4387159,
+      "hvm4_interactions": 857877,
+      "hvm4_itrs_per_prog": 52.36,
+      "hvm4_time_s": 0.107,
+      "programs": 16384,
+      "python_trie_ops": 21844,
+      "python_trie_wall_s": 0.032673,
+      "target_packed": 5634062,
+      "verified_survivors": 1
+    },
+    {
+      "L": 8,
+      "c_naive": {
+        "ops": 524288,
+        "time_s": 0.007587
+      },
+      "c_trie": {
+        "ops": 87380,
+        "time_s": 0.000808
+      },
+      "exact_omega_mass": "1/65536",
+      "exact_parity": true,
+      "hvm4_heap_nodes": 17554396,
+      "hvm4_interactions": 3436081,
+      "hvm4_itrs_per_prog": 52.43,
+      "hvm4_time_s": 0.418,
+      "programs": 65536,
+      "python_trie_ops": 87380,
+      "python_trie_wall_s": 0.15709,
+      "target_packed": 15370124,
+      "verified_survivors": 1
+    }
+  ],
+  "exp4_stagecraft_lattice": {
+    "by_tier_width": {
+      "core_G6_W1": {
+        "bt_nodes": 146,
+        "count": 6,
+        "gac_steps": 515,
+        "gac_wall_s": 0.002126,
+        "hvm4_staged_itrs": 6610,
+        "hvm4_time_s": 0.0
+      },
+      "core_G6_W2": {
+        "bt_nodes": 525,
+        "count": 6,
+        "gac_steps": 3680,
+        "gac_wall_s": 0.033285,
+        "hvm4_staged_itrs": 23917,
+        "hvm4_time_s": 0.001
+      },
+      "core_G6_W3": {
+        "bt_nodes": 1597,
+        "count": 6,
+        "gac_steps": 13340,
+        "gac_wall_s": 0.04208,
+        "hvm4_staged_itrs": 80123,
+        "hvm4_time_s": 0.005
+      },
+      "core_G6_W4": {
+        "bt_nodes": 5336,
+        "count": 6,
+        "gac_steps": 45775,
+        "gac_wall_s": 0.442015,
+        "hvm4_staged_itrs": 290749,
+        "hvm4_time_s": 0.012
+      },
+      "scale_G8_W2": {
+        "bt_nodes": 138,
+        "count": 2,
+        "gac_steps": 1397,
+        "gac_wall_s": 0.003368,
+        "hvm4_staged_itrs": 8012,
+        "hvm4_time_s": 0.0
+      },
+      "scale_G8_W3": {
+        "bt_nodes": 300,
+        "count": 2,
+        "gac_steps": 4147,
+        "gac_wall_s": 0.014936,
+        "hvm4_staged_itrs": 15898,
+        "hvm4_time_s": 0.0
+      },
+      "scale_G8_W4": {
+        "bt_nodes": 933,
+        "count": 2,
+        "gac_steps": 13498,
+        "gac_wall_s": 0.100835,
+        "hvm4_staged_itrs": 52376,
+        "hvm4_time_s": 0.003
+      }
+    },
+    "exact_parity_all": true,
+    "panel_count": 30,
+    "puzzles": [
+      {
+        "G": 6,
+        "K": 3,
+        "W": 1,
+        "ambiguity": "unique",
+        "bt_checks": 18,
+        "bt_nodes": 18,
+        "bt_wall_s": 0.000209,
+        "exact_parity": true,
+        "gac_nodes": 1,
+        "gac_steps": 48,
+        "gac_wall_s": 0.000214,
+        "hvm4_flat_itrs": 1560,
+        "hvm4_flat_time_s": 0.0,
+        "hvm4_staged_heap": 2332,
+        "hvm4_staged_itrs": 800,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K3_W1_unique_venetian_clockwork",
+        "search_space": 729,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": 1.95,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 1,
+        "ambiguity": "multi",
+        "bt_checks": 33,
+        "bt_nodes": 33,
+        "bt_wall_s": 0.000208,
+        "exact_parity": true,
+        "gac_nodes": 7,
+        "gac_steps": 126,
+        "gac_wall_s": 0.000505,
+        "hvm4_flat_itrs": 1935,
+        "hvm4_flat_time_s": 0.0,
+        "hvm4_staged_heap": 4057,
+        "hvm4_staged_itrs": 1599,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K3_W1_multi_venetian_clockwork",
+        "search_space": 729,
+        "solution_count": 4,
+        "staged_vs_flat_ratio": 1.21,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 1,
+        "ambiguity": "unsat",
+        "bt_checks": 16,
+        "bt_nodes": 15,
+        "bt_wall_s": 0.000236,
+        "exact_parity": true,
+        "gac_nodes": 1,
+        "gac_steps": 58,
+        "gac_wall_s": 0.000178,
+        "hvm4_flat_itrs": 1539,
+        "hvm4_flat_time_s": 0.0,
+        "hvm4_staged_heap": 1780,
+        "hvm4_staged_itrs": 539,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K3_W1_unsat_venetian_clockwork",
+        "search_space": 729,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": 2.855,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 1,
+        "ambiguity": "unique",
+        "bt_checks": 24,
+        "bt_nodes": 24,
+        "bt_wall_s": 0.000202,
+        "exact_parity": true,
+        "gac_nodes": 1,
+        "gac_steps": 64,
+        "gac_wall_s": 0.00025,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 3039,
+        "hvm4_staged_itrs": 1074,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K4_W1_unique_jacobean_alchemist",
+        "search_space": 4096,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 1,
+        "ambiguity": "multi",
+        "bt_checks": 44,
+        "bt_nodes": 44,
+        "bt_wall_s": 0.000273,
+        "exact_parity": true,
+        "gac_nodes": 7,
+        "gac_steps": 142,
+        "gac_wall_s": 0.000695,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 5566,
+        "hvm4_staged_itrs": 2196,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K4_W1_multi_jacobean_alchemist",
+        "search_space": 4096,
+        "solution_count": 4,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 1,
+        "ambiguity": "unsat",
+        "bt_checks": 13,
+        "bt_nodes": 12,
+        "bt_wall_s": 0.000186,
+        "exact_parity": true,
+        "gac_nodes": 1,
+        "gac_steps": 77,
+        "gac_wall_s": 0.000284,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 1531,
+        "hvm4_staged_itrs": 402,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K4_W1_unsat_jacobean_alchemist",
+        "search_space": 4096,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 2,
+        "ambiguity": "unique",
+        "bt_checks": 69,
+        "bt_nodes": 60,
+        "bt_wall_s": 0.000435,
+        "exact_parity": true,
+        "gac_nodes": 5,
+        "gac_steps": 497,
+        "gac_wall_s": 0.001163,
+        "hvm4_flat_itrs": 5118,
+        "hvm4_flat_time_s": 0.0,
+        "hvm4_staged_heap": 8022,
+        "hvm4_staged_itrs": 2852,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K3_W2_unique_jacobean_alchemist",
+        "search_space": 729,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": 1.795,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 2,
+        "ambiguity": "multi",
+        "bt_checks": 63,
+        "bt_nodes": 66,
+        "bt_wall_s": 0.000291,
+        "exact_parity": true,
+        "gac_nodes": 7,
+        "gac_steps": 345,
+        "gac_wall_s": 0.001186,
+        "hvm4_flat_itrs": 4630,
+        "hvm4_flat_time_s": 0.0,
+        "hvm4_staged_heap": 7324,
+        "hvm4_staged_itrs": 2842,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K3_W2_multi_jacobean_alchemist",
+        "search_space": 729,
+        "solution_count": 3,
+        "staged_vs_flat_ratio": 1.629,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 2,
+        "ambiguity": "unsat",
+        "bt_checks": 36,
+        "bt_nodes": 39,
+        "bt_wall_s": 0.000309,
+        "exact_parity": true,
+        "gac_nodes": 4,
+        "gac_steps": 408,
+        "gac_wall_s": 0.000911,
+        "hvm4_flat_itrs": 4479,
+        "hvm4_flat_time_s": 0.0,
+        "hvm4_staged_heap": 3766,
+        "hvm4_staged_itrs": 1232,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K3_W2_unsat_jacobean_alchemist",
+        "search_space": 729,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": 3.636,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 2,
+        "ambiguity": "unique",
+        "bt_checks": 108,
+        "bt_nodes": 108,
+        "bt_wall_s": 0.000456,
+        "exact_parity": true,
+        "gac_nodes": 6,
+        "gac_steps": 720,
+        "gac_wall_s": 0.001589,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 12645,
+        "hvm4_staged_itrs": 4725,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K4_W2_unique_venetian_clockwork",
+        "search_space": 4096,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 2,
+        "ambiguity": "multi",
+        "bt_checks": 149,
+        "bt_nodes": 144,
+        "bt_wall_s": 0.000552,
+        "exact_parity": true,
+        "gac_nodes": 10,
+        "gac_steps": 737,
+        "gac_wall_s": 0.026403,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 18628,
+        "hvm4_staged_itrs": 7357,
+        "hvm4_staged_time_s": 0.001,
+        "puzzle_id": "G6_K4_W2_multi_venetian_clockwork",
+        "search_space": 4096,
+        "solution_count": 5,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 2,
+        "ambiguity": "unsat",
+        "bt_checks": 110,
+        "bt_nodes": 108,
+        "bt_wall_s": 0.00049,
+        "exact_parity": true,
+        "gac_nodes": 5,
+        "gac_steps": 973,
+        "gac_wall_s": 0.002033,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 13771,
+        "hvm4_staged_itrs": 4909,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K4_W2_unsat_venetian_clockwork",
+        "search_space": 4096,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 3,
+        "ambiguity": "unique",
+        "bt_checks": 156,
+        "bt_nodes": 156,
+        "bt_wall_s": 0.00067,
+        "exact_parity": true,
+        "gac_nodes": 14,
+        "gac_steps": 1248,
+        "gac_wall_s": 0.003647,
+        "hvm4_flat_itrs": 12533,
+        "hvm4_flat_time_s": 0.001,
+        "hvm4_staged_heap": 18884,
+        "hvm4_staged_itrs": 7062,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K3_W3_unique_venetian_clockwork",
+        "search_space": 729,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": 1.775,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 3,
+        "ambiguity": "multi",
+        "bt_checks": 153,
+        "bt_nodes": 156,
+        "bt_wall_s": 0.000648,
+        "exact_parity": true,
+        "gac_nodes": 16,
+        "gac_steps": 1128,
+        "gac_wall_s": 0.003517,
+        "hvm4_flat_itrs": 11979,
+        "hvm4_flat_time_s": 0.001,
+        "hvm4_staged_heap": 22157,
+        "hvm4_staged_itrs": 8203,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K3_W3_multi_venetian_clockwork",
+        "search_space": 729,
+        "solution_count": 3,
+        "staged_vs_flat_ratio": 1.46,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 3,
+        "ambiguity": "unsat",
+        "bt_checks": 129,
+        "bt_nodes": 129,
+        "bt_wall_s": 0.000808,
+        "exact_parity": true,
+        "gac_nodes": 13,
+        "gac_steps": 1575,
+        "gac_wall_s": 0.004808,
+        "hvm4_flat_itrs": 12361,
+        "hvm4_flat_time_s": 0.0,
+        "hvm4_staged_heap": 18417,
+        "hvm4_staged_itrs": 6446,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G6_K3_W3_unsat_venetian_clockwork",
+        "search_space": 729,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": 1.918,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 3,
+        "ambiguity": "unique",
+        "bt_checks": 352,
+        "bt_nodes": 356,
+        "bt_wall_s": 0.001687,
+        "exact_parity": true,
+        "gac_nodes": 22,
+        "gac_steps": 3091,
+        "gac_wall_s": 0.010412,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 47659,
+        "hvm4_staged_itrs": 17338,
+        "hvm4_staged_time_s": 0.002,
+        "puzzle_id": "G6_K4_W3_unique_jacobean_alchemist",
+        "search_space": 4096,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 3,
+        "ambiguity": "multi",
+        "bt_checks": 448,
+        "bt_nodes": 444,
+        "bt_wall_s": 0.001546,
+        "exact_parity": true,
+        "gac_nodes": 23,
+        "gac_steps": 2602,
+        "gac_wall_s": 0.008395,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 60337,
+        "hvm4_staged_itrs": 23034,
+        "hvm4_staged_time_s": 0.001,
+        "puzzle_id": "G6_K4_W3_multi_jacobean_alchemist",
+        "search_space": 4096,
+        "solution_count": 2,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 3,
+        "ambiguity": "unsat",
+        "bt_checks": 356,
+        "bt_nodes": 356,
+        "bt_wall_s": 0.001506,
+        "exact_parity": true,
+        "gac_nodes": 21,
+        "gac_steps": 3696,
+        "gac_wall_s": 0.011301,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 50205,
+        "hvm4_staged_itrs": 18040,
+        "hvm4_staged_time_s": 0.002,
+        "puzzle_id": "G6_K4_W3_unsat_jacobean_alchemist",
+        "search_space": 4096,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 4,
+        "ambiguity": "unique",
+        "bt_checks": 420,
+        "bt_nodes": 390,
+        "bt_wall_s": 0.003131,
+        "exact_parity": true,
+        "gac_nodes": 41,
+        "gac_steps": 4672,
+        "gac_wall_s": 0.028413,
+        "hvm4_flat_itrs": 32358,
+        "hvm4_flat_time_s": 0.001,
+        "hvm4_staged_heap": 70667,
+        "hvm4_staged_itrs": 24926,
+        "hvm4_staged_time_s": 0.001,
+        "puzzle_id": "G6_K3_W4_unique_jacobean_alchemist",
+        "search_space": 729,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": 1.298,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 4,
+        "ambiguity": "multi",
+        "bt_checks": 387,
+        "bt_nodes": 390,
+        "bt_wall_s": 0.001249,
+        "exact_parity": true,
+        "gac_nodes": 43,
+        "gac_steps": 3387,
+        "gac_wall_s": 0.01576,
+        "hvm4_flat_itrs": 28894,
+        "hvm4_flat_time_s": 0.002,
+        "hvm4_staged_heap": 51679,
+        "hvm4_staged_itrs": 19447,
+        "hvm4_staged_time_s": 0.001,
+        "puzzle_id": "G6_K3_W4_multi_jacobean_alchemist",
+        "search_space": 729,
+        "solution_count": 3,
+        "staged_vs_flat_ratio": 1.486,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 3,
+        "W": 4,
+        "ambiguity": "unsat",
+        "bt_checks": 372,
+        "bt_nodes": 372,
+        "bt_wall_s": 0.002055,
+        "exact_parity": true,
+        "gac_nodes": 40,
+        "gac_steps": 4182,
+        "gac_wall_s": 0.02722,
+        "hvm4_flat_itrs": 29594,
+        "hvm4_flat_time_s": 0.001,
+        "hvm4_staged_heap": 50072,
+        "hvm4_staged_itrs": 17972,
+        "hvm4_staged_time_s": 0.001,
+        "puzzle_id": "G6_K3_W4_unsat_jacobean_alchemist",
+        "search_space": 729,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": 1.647,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 4,
+        "ambiguity": "unique",
+        "bt_checks": 1378,
+        "bt_nodes": 1384,
+        "bt_wall_s": 0.005968,
+        "exact_parity": true,
+        "gac_nodes": 86,
+        "gac_steps": 11858,
+        "gac_wall_s": 0.121669,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 210598,
+        "hvm4_staged_itrs": 76622,
+        "hvm4_staged_time_s": 0.003,
+        "puzzle_id": "G6_K4_W4_unique_venetian_clockwork",
+        "search_space": 4096,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 4,
+        "ambiguity": "multi",
+        "bt_checks": 1406,
+        "bt_nodes": 1420,
+        "bt_wall_s": 0.005437,
+        "exact_parity": true,
+        "gac_nodes": 90,
+        "gac_steps": 9822,
+        "gac_wall_s": 0.128669,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 202962,
+        "hvm4_staged_itrs": 76931,
+        "hvm4_staged_time_s": 0.003,
+        "puzzle_id": "G6_K4_W4_multi_venetian_clockwork",
+        "search_space": 4096,
+        "solution_count": 5,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 6,
+        "K": 4,
+        "W": 4,
+        "ambiguity": "unsat",
+        "bt_checks": 1360,
+        "bt_nodes": 1380,
+        "bt_wall_s": 0.006015,
+        "exact_parity": true,
+        "gac_nodes": 85,
+        "gac_steps": 11854,
+        "gac_wall_s": 0.120284,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 206241,
+        "hvm4_staged_itrs": 74851,
+        "hvm4_staged_time_s": 0.003,
+        "puzzle_id": "G6_K4_W4_unsat_venetian_clockwork",
+        "search_space": 4096,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": null,
+        "tier": "core_G6"
+      },
+      {
+        "G": 8,
+        "K": 3,
+        "W": 2,
+        "ambiguity": "unique",
+        "bt_checks": 93,
+        "bt_nodes": 78,
+        "bt_wall_s": 0.000721,
+        "exact_parity": true,
+        "gac_nodes": 5,
+        "gac_steps": 812,
+        "gac_wall_s": 0.002079,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 14732,
+        "hvm4_staged_itrs": 5180,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G8_K3_W2_unique_venetian_clockwork",
+        "search_space": 6561,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": null,
+        "tier": "scale_G8"
+      },
+      {
+        "G": 8,
+        "K": 3,
+        "W": 2,
+        "ambiguity": "unsat",
+        "bt_checks": 61,
+        "bt_nodes": 60,
+        "bt_wall_s": 0.000503,
+        "exact_parity": true,
+        "gac_nodes": 4,
+        "gac_steps": 585,
+        "gac_wall_s": 0.001289,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 8258,
+        "hvm4_staged_itrs": 2832,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G8_K3_W2_unsat_venetian_clockwork",
+        "search_space": 6561,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": null,
+        "tier": "scale_G8"
+      },
+      {
+        "G": 8,
+        "K": 3,
+        "W": 3,
+        "ambiguity": "unique",
+        "bt_checks": 139,
+        "bt_nodes": 138,
+        "bt_wall_s": 0.001085,
+        "exact_parity": true,
+        "gac_nodes": 14,
+        "gac_steps": 1962,
+        "gac_wall_s": 0.006099,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 21166,
+        "hvm4_staged_itrs": 7339,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G8_K3_W3_unique_jacobean_alchemist",
+        "search_space": 6561,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": null,
+        "tier": "scale_G8"
+      },
+      {
+        "G": 8,
+        "K": 3,
+        "W": 3,
+        "ambiguity": "unsat",
+        "bt_checks": 163,
+        "bt_nodes": 162,
+        "bt_wall_s": 0.001208,
+        "exact_parity": true,
+        "gac_nodes": 13,
+        "gac_steps": 2185,
+        "gac_wall_s": 0.008837,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 24344,
+        "hvm4_staged_itrs": 8559,
+        "hvm4_staged_time_s": 0.0,
+        "puzzle_id": "G8_K3_W3_unsat_jacobean_alchemist",
+        "search_space": 6561,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": null,
+        "tier": "scale_G8"
+      },
+      {
+        "G": 8,
+        "K": 3,
+        "W": 4,
+        "ambiguity": "unique",
+        "bt_checks": 480,
+        "bt_nodes": 480,
+        "bt_wall_s": 0.003371,
+        "exact_parity": true,
+        "gac_nodes": 41,
+        "gac_steps": 6553,
+        "gac_wall_s": 0.062423,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 81875,
+        "hvm4_staged_itrs": 29263,
+        "hvm4_staged_time_s": 0.001,
+        "puzzle_id": "G8_K3_W4_unique_venetian_clockwork",
+        "search_space": 6561,
+        "solution_count": 1,
+        "staged_vs_flat_ratio": null,
+        "tier": "scale_G8"
+      },
+      {
+        "G": 8,
+        "K": 3,
+        "W": 4,
+        "ambiguity": "unsat",
+        "bt_checks": 453,
+        "bt_nodes": 453,
+        "bt_wall_s": 0.002631,
+        "exact_parity": true,
+        "gac_nodes": 40,
+        "gac_steps": 6945,
+        "gac_wall_s": 0.038412,
+        "hvm4_flat_itrs": null,
+        "hvm4_flat_time_s": null,
+        "hvm4_staged_heap": 64363,
+        "hvm4_staged_itrs": 23113,
+        "hvm4_staged_time_s": 0.002,
+        "puzzle_id": "G8_K3_W4_unsat_venetian_clockwork",
+        "search_space": 6561,
+        "solution_count": 0,
+        "staged_vs_flat_ratio": null,
+        "tier": "scale_G8"
+      }
+    ],
+    "sealed_confirm_accessed": false
+  },
+  "exp5_midpoint_trees": {
+    "interval_certifications": {
+      "exact_parity": true,
+      "pairs_checked": 12,
+      "sample_hvm4_cmp_itrs": [
+        4131,
+        4152,
+        3188,
+        3829
+      ],
+      "strict_losses": 5,
+      "strict_wins": 5,
+      "unresolved": 2
+    },
+    "omega01_horizons": [
+      {
+        "canonical_nodes": 1,
+        "exact_parity": true,
+        "horizon": 0,
+        "hvm4_norm_itrs": 1,
+        "raw_trie_nodes": 1,
+        "upper_mass": "307/512",
+        "verified_mass": "0"
+      },
+      {
+        "canonical_nodes": 1,
+        "exact_parity": true,
+        "horizon": 1,
+        "hvm4_norm_itrs": 1,
+        "raw_trie_nodes": 1,
+        "upper_mass": "307/512",
+        "verified_mass": "0"
+      },
+      {
+        "canonical_nodes": 3,
+        "exact_parity": true,
+        "horizon": 2,
+        "hvm4_norm_itrs": 14,
+        "raw_trie_nodes": 3,
+        "upper_mass": "275/512",
+        "verified_mass": "1/2"
+      },
+      {
+        "canonical_nodes": 11,
+        "exact_parity": true,
+        "horizon": 3,
+        "hvm4_norm_itrs": 1135,
+        "raw_trie_nodes": 67,
+        "upper_mass": "275/512",
+        "verified_mass": "17/32"
+      },
+      {
+        "canonical_nodes": 21,
+        "exact_parity": true,
+        "horizon": 4,
+        "hvm4_norm_itrs": 2713,
+        "raw_trie_nodes": 131,
+        "upper_mass": "275/512",
+        "verified_mass": "545/1024"
+      },
+      {
+        "canonical_nodes": 21,
+        "exact_parity": true,
+        "horizon": 5,
+        "hvm4_norm_itrs": 3113,
+        "raw_trie_nodes": 143,
+        "upper_mass": "275/512",
+        "verified_mass": "547/1024"
+      },
+      {
+        "canonical_nodes": 21,
+        "exact_parity": true,
+        "horizon": 6,
+        "hvm4_norm_itrs": 3058,
+        "raw_trie_nodes": 141,
+        "upper_mass": "275/512",
+        "verified_mass": "549/1024"
+      },
+      {
+        "canonical_nodes": 19,
+        "exact_parity": true,
+        "horizon": 7,
+        "hvm4_norm_itrs": 3160,
+        "raw_trie_nodes": 145,
+        "upper_mass": "275/512",
+        "verified_mass": "275/512"
+      }
+    ],
+    "tv_via_bmul_norm": {
+      "dimension": 16,
+      "exact_parity": true,
+      "exact_tv": "15/64",
+      "hvm4_itrs": 10429
+    }
+  },
+  "hardware": "CPU-only single-threaded local benchmark (0 MiB GPU VRAM, $0.00 paid compute)",
+  "sealed_confirm_accessed": false,
+  "stagecraft_panel_sha256": "cb969b0cc3bae8986d603f7df1dafc0f66599f887caef79ddd9ee81aa3c09f05",
+  "study": "TGR-HVM-OMEGA-01",
+  "upstream_pins": {
+    "HVM1_dup_labels": {
+      "branch": "dup_labels",
+      "commit": "31b1c78024f57fb90bff7625fb2e81b7c226ea08",
+      "repo": "https://github.com/HigherOrderCO/HVM1"
+    },
+    "HVM4": {
+      "commit": "6defdfc7dae2a3cca5dd6e74ed0612385b5646a8",
+      "repo": "https://github.com/HigherOrderCO/HVM4"
+    },
+    "Interaction_Calculus": {
+      "commit": "e9f0185682ba8b41205691efd4f58491dc405a53",
+      "repo": "https://github.com/VictorTaelin/Interaction-Calculus"
+    }
+  }
+}

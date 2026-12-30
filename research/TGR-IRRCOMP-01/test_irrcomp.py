@@ -65,5 +65,16 @@ class T(unittest.TestCase):
         s, e, h = tw.run()
         self.assertTrue(e <= -0.2)
 
+    def test_zeta_arm(self):
+        lo, hi = ic.ZETA3.bound(40)
+        self.assertTrue(float(lo) <= 1.2020569031595943 <= float(hi))
+        lo2, hi2 = ic.zeta2_cert(40)
+        self.assertTrue(float(lo2) <= 1.6449340668482264 <= float(hi2))
+        c3 = ic.Compiler()
+        tau = c3.parse_expr("sqrt(5)")
+        sched, pts = ic.zeta_ceiling_schedule(2, tau, 16)
+        expect = 1.6449340668482264 * math.exp(-(1 / 16) / math.sqrt(5))
+        self.assertTrue(abs(pts[0] - expect) < 0.01)
+
 if __name__ == "__main__":
     unittest.main()

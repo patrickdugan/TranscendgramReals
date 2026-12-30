@@ -484,3 +484,47 @@ def ramanujan_tunnel_schedule(d, tau_expr, steps_hint=64):
         i = min(int(u * steps_hint), steps_hint - 1)
         return max(pts[i], 1e-3)
     return sched, pts
+
+
+# ------------------------------------------------- certified zeta arm (Omega lineage)
+# TGR-OMEGA-14..21 schedules lean on zeta references with certified bounds;
+# zeta(2) = pi^2/6 exact via the certified Machin pi tower;
+# zeta(3) Apéry via partial sums with rigorous integral tail 1/(2 N^2).
+
+class Zeta3(Real):
+    def __init__(self): super().__init__("zeta3")
+    def bound(self, bits):
+        n = bits + 10
+        acc = F(0)
+        for k in range(1, n + 1):
+            acc += F(1, k ** 3)
+        tail = F(1, 2 * n * n)
+        return (acc, acc + tail)
+
+ZETA3 = Zeta3()
+
+def zeta2_cert(bits=40):
+    """zeta(2) = pi^2/6 certified from the Machin pi interval."""
+    lo, hi = PI.bound(bits + 4)
+    return (lo * lo / 6, hi * hi / 6)
+
+def zeta_ceiling_schedule(which, tau_expr, steps_hint=64):
+    """tunneling ceiling anchored at certified zeta constant, decay exp(-u/tau)."""
+    if which == 2:
+        class Z2(Real):
+            def __init__(self): super().__init__("zeta2")
+            def bound(self, b2):
+                return zeta2_cert(b2)
+        base = Z2()
+    else:
+        base = ZETA3
+    pts = []
+    for t in range(1, steps_hint + 1):
+        u = F(t, steps_hint)
+        v = base * Exp((Const(F(0)) - Const(u.limit_denominator(4096))) / tau_expr)
+        val = float(v.lo(16))
+        pts.append(val)
+    def sched(u):
+        i = min(int(u * steps_hint), steps_hint - 1)
+        return max(pts[i], 1e-3)
+    return sched, pts

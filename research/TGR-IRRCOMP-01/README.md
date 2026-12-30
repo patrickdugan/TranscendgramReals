@@ -47,3 +47,7 @@ Certified `ramanujan_rho(d) = 2*sqrt(d-1)` temperedness bound, `paley_eig(q) = (
 ## Ramanujan tunneling ceiling
 
 `ramanujan_tunnel_schedule(d, tau)` sets the tunneling field ceiling Gamma0 to the certified Ramanujan radius `rho(d) = 2*sqrt(d-1)` with certified irrational decay; the walk engine consumes it directly.
+
+## Certified zeta arm (Omega lineage)
+
+`ZETA3` Apéry certified tower (partial sums + rigorous integral tail), `zeta2_cert()` = π²/6 from the certified Machin tower, and `zeta_ceiling_schedule(which, tau)` anchoring tunneling ceilings at certified ζ(2)/ζ(3) with certified irrational decay — the ζ references the TGR-OMEGA-14..21 schedules compare against become certified schedule anchors.

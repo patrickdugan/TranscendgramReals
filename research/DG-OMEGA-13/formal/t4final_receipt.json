@@ -1,0 +1,29 @@
+{
+ "task": "Formalize adjunct theorem T4 from TGR-OMEGA-13 THEORY.md section 5 (divisible horizons: short-block Cesaro slope theta_J = log2(C_J)/t decreases to y_d; 1 < C_J < 1/x)",
+ "theory_source": "C:/Users/patri/work/dg13/tgr13/research/TGR-OMEGA-13/THEORY.md section 5",
+ "deliverable_dir": "C:/Users/patri/work/dg13/formal/t4final",
+ "files": [
+  {
+   "path": "T4.lean",
+   "role": "Lean-4-style formalization source (theorem statements + proof sketch)",
+   "bytes": 13515,
+   "sha256": "923d653d22ab614eb62c3c1a04ebbe72f28399881f9b712ff3307302382b2427"
+  }
+ ],
+ "sha256": "923d653d22ab614eb62c3c1a04ebbe72f28399881f9b712ff3307302382b2427",
+ "sha256_of": "T4.lean",
+ "compile_status": "uncompiled",
+ "compile_status_detail": "VERIFIED-UNCOMPILED: Lean 4 + Mathlib toolchain not installed in this environment (`lean`/`lake` absent from PATH); installation forbidden by task constraints (disk 98% full). The file was not compiled; proofs are section-5 sketches in comments and declarations are sorry-ed.",
+ "marking": "VERIFIED-UNCOMPILED",
+ "formal_statement": {
+  "definitions": "OMEGA-12 section 2 parameters reused by OMEGA-13 section 5: p=3/5, q=2/5 (pp, qq in the file), unit price t>0, x=2^(-t) in (0,1), P_s=p+q*x^s>0, y_s=q*x^s/P_s in (0,1) strictly decreasing in s, G_s=-log2 P_s, block length d>=2 integer, J>=1 blocks; short exponent s_j=d-1/j; L_j=log2(P_{d-1/j}/P_d); secant slope secSlope_j=j*L_j (slope of G over [d-1/j,d] times j); term barY_j=secSlope_j/t = j*integral_{d-1/j}^{d} y_s ds = average of y_s over [d-1/j,d]; C_J=prod_{j=1}^J (P_{d-1/j}/P_d)^(j/J) with log2 C_J=sum_{j=1}^J (j/J) L_j; price slope theta_J=log2(C_J)/t.",
+  "T4a": "theorem T4a_logratio_recursion (t d : RR) (J : NN) (ht : 0 < t) (hd : 2 <= d) (hJ : 2 <= J) : logb2 (C t d J) = L t d J + (1 - 1/(J:RR)) * logb2 (C t d (J-1))  -- the log ratio is the sum of log2(P_{d-1/J}/P_d) and (1-1/J)*log2 C_{J-1}; base case C_1 = P_{d-1}/P_d (C_one), 'starting with P_{d-1}/P_d'",
+  "T4b": "theorem T4b_cesaro (t d : RR) (J : NN) (ht : 0 < t) (hJ : 1 <= J) : theta t d J = (sum_{j=1}^{J} barY t d j)/(J:RR)  -- theta_J = log2(C_J)/t is a Cesaro average of secant slopes divided by t; each term barY_j = secSlope_j/t = j*integral_{d-1/j}^{d} y_s ds is the average of y_s over [d-1/j,d] (barY_avg, via logP_secant: logb2(P_a/P_d) = t*integral_a^d y_s ds from d/ds log2 P_s = y_s*log2 x = -t*y_s)",
+  "T4c": "theorem T4c_term_limits ... (\u2200 j j', 1 <= j -> j < j' -> barY t d j' < barY t d j) \u2227 (\u2200 j >= 1, y t d < barY t d j \u2227 barY t d j < 1) \u2227 Tendsto (fun j => barY t d j) atTop (nhds (y t d))  -- the secant-slope terms strictly decrease in j, stay in (y_d, 1), converge to y_d",
+  "T4d": "theorem T4d_theta_slope (t d : RR) (ht : 0 < t) (hd : 2 <= d) (J : NN) (hJ : 1 <= J) : y t d < theta t d J \u2227 theta t d (J+1) < theta t d J \u2227 Tendsto (fun n => theta t d n) atTop (nhds (y t d))  -- theta_J strictly decreases to y_d from above (theta_J downarrow y_d)",
+  "T4e": "theorem T4e_enclosure (t d : RR) (J : NN) (ht : 0 < t) (hd : 2 <= d) (hJ : 1 <= J) : 1 < C t d J \u2227 C t d J < 1/(xx t)  -- 1 < C_J < 1/x = 2^t since 0 < t*y_d < log2 C_J = t*theta_J < t",
+  "T4": "theorem T4 (t d : RR) (J : NN) (ht : 0 < t) (hd : 2 <= d) (hJ : 1 <= J) : (2 <= J -> recursion of T4a) \u2227 (Cesaro/secant form of T4b) \u2227 (y_d < theta_J \u2227 theta_{J+1} < theta_J \u2227 theta_n -> y_d) \u2227 (1 < C_J < 1/x)  -- section 5: 'Thus theta_J decreases to y_d and 1 < C_J < 1/x'"
+ },
+ "proof_route": "d/ds log2 P_s = y_s*log2 x = -t*y_s (deriv_logP, logb_xx) gives logP_secant logb2(P_a/P_d) = t*integral_a^d y_s ds by FTC; secant slope of G over [d-1/j,d] divided by t is therefore the average of y_s over [d-1/j,d] (barY_avg). y strictly decreasing (y_strictAnti) makes these interval averages strictly decreasing in j by the nesting argument (drop the left subinterval carrying strictly larger values), bounded in (y_d, 1), converging to y_d by continuity at d. theta_J is the Cesaro average (1/J)*sum barY_j (T4b), Cesaro averages of a strictly decreasing convergent sequence strictly decrease to the common limit y_d (T4d). log2 C_J = t*theta_J with 0 < y_d < theta_J < 1 gives 1 < C_J < 2^t = 1/x (T4e). The log-ratio recursion T4a is finite-sum algebra on logC_sum.",
+ "created_utc": "2026-12-30T23:16:44Z"
+}

@@ -1,0 +1,26 @@
+{
+  "task": "Formalize adjunct theorem T3 from TGR-OMEGA-13 THEORY.md section 4 (blind outcomes, exact all-horizon value)",
+  "theory_source": "C:/Users/patri/work/dg13/tgr13/research/TGR-OMEGA-13/THEORY.md section 4",
+  "deliverable_dir": "C:/Users/patri/work/dg13/formal/t3final",
+  "files": [
+    {
+      "path": "T3.lean",
+      "role": "Lean-4-style formalization source (theorem statements + proof sketch)",
+      "bytes": 7931,
+      "sha256": "e29d4841f87693f0905bc29f2b659f428e5beeb6618e27978c1e6fbe9cab4de2"
+    }
+  ],
+  "sha256": "e29d4841f87693f0905bc29f2b659f428e5beeb6618e27978c1e6fbe9cab4de2",
+  "sha256_of": "T3.lean",
+  "compile_status": "uncompiled",
+  "compile_status_detail": "VERIFIED-UNCOMPILED: Lean 4 + Mathlib toolchain not installed in this environment; installation forbidden by task constraints (disk 98% full). The file was not compiled; proofs are section-4 sketches in comments and declarations are sorry-ed.",
+  "marking": "VERIFIED-UNCOMPILED",
+  "formal_statement": {
+    "definitions": "p=3/5, q=2/5, x=2^(-t) (t>0 unit price), P_s=p+q*x^s, G_s=-log2(P_s); tilde = linear interpolation on integer lengths; J(n,1)=G_n; for completely uninformative private bits J(n,k)=max_{1<=s<=n-k+1}[G_s + J~(n-s,k-1)].",
+    "T3a": "theorem T3a_concavity_in_n (t : RR) (ht : 0 < t) (k n : NN) (hk : 1 <= k) (hkn : k+1 <= n) : J t k (n+1) + J t k (n-1) <= 2 * J t k n  -- concavity in n on the integer lattice by sup-convolution followed by restriction to the integer lattice",
+    "T3b": "theorem T3b_divisible_tie (t : RR) (ht : 0 < t) (K m : NN) (hK : 1 <= K) (hm : 1 <= m) : J t K (K*m) = (K:RR) * G t m  -- blind timing ties equal replay if K divides N because J <= K*G_{N/K} by concavity",
+    "T3c": "theorem T3c_strict_improvement (t : RR) (ht : 0 < t) (N K : NN) (hK : 2 <= K) (hKN : K <= N-1) (hnd : not (K | N)) : let d := N / K; let r := N % K; J t K N > ((K-r:NN):RR) * G t d + ((r:NN):RR) * G t (d+1)  -- lengths differ: two adjacent balanced lengths d,d+1 first, order randomized with a hidden coin, strict concavity G_{d+1/2} > (G_d+G_{d+1})/2 proves strict improvement for every nondivisible horizon and interior budget even with no informative feedback"
+  },
+  "proof_route": "sup-convolution of concave functions over a convex domain (G concave, tilde interpolant concave by discrete concavity induction), then restriction to the integer lattice; Jensen/concavity upper bound J<=K*G_{N/K} with feasible equal replay lower bound for the divisible tie; adjacent balanced pair d,d+1 randomized by hidden coin with strict-concavity midpoint inequality G_{d+1/2}>(G_d+G_{d+1})/2 for the nondivisible strict improvement.",
+  "created_utc": "2026-12-30T23:04:38Z"
+}

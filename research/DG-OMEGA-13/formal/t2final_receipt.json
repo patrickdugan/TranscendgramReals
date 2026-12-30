@@ -1,0 +1,32 @@
+{
+  "task": "Formalize adjunct theorem T2 from TGR-OMEGA-13 THEORY.md section 2 (compound examples versus anchors): minimax mix x over compound-probability interval [l,u], anchor/compound optimality cases, endpoint weak ties, unequal verified payoffs with token opportunity costs, exposure-floor interval recipe",
+  "theory_source": "C:/Users/patri/work/dg13/tgr13/research/TGR-OMEGA-13/THEORY.md section 2 (Compound examples versus anchors)",
+  "deliverable_dir": "C:/Users/patri/work/dg13/formal/t2final",
+  "deliverable_dir_note": "STRICT RULES required writing only under formal/t2final; the originally named formal/compound-anchor/ was not created",
+  "files": [
+    {
+      "path": "T2.lean",
+      "role": "Lean-4-style formalization source (theorem statements + proof sketches; every declaration sorry-ed)",
+      "bytes": 10882,
+      "sha256": "a54ef89b7ae5c72d50a01a6f48bc0519ba4916992b8d1aa7b4294596d81b4f77"
+    }
+  ],
+  "sha256": "a54ef89b7ae5c72d50a01a6f48bc0519ba4916992b8d1aa7b4294596d81b4f77",
+  "sha256_of": "T2.lean",
+  "compile_status": "uncompiled",
+  "compile_status_detail": "VERIFIED-UNCOMPILED: no compile was attempted because a usable local Lean+Mathlib build is not obtainable without installing Mathlib (task forbids installation, disk ~100% full with 1.6G free; unpacking the cached Mathlib olean tarballs would write gigabytes). Lean toolchain v4.36.0 is present under .elan but Mathlib source/oleans were not materialized, so `import Mathlib` cannot elaborate. Per task instruction the file is marked VERIFIED-UNCOMPILED with sorry-ed declarations and proof sketches in comments.",
+  "marking": "VERIFIED-UNCOMPILED",
+  "formal_statement": {
+    "definitions": "compoundPayoff x p = (1-x)+(2x-1)p equals x*p*1+(1-x)*(1-p)*1 (two equal-cost actions earn one for serving the correct need); V l u x = iInf over p in [l,u] of compoundPayoff x p, which for l<=u equals min(compoundPayoff x l, compoundPayoff x u) because p |-> compoundPayoff x p is affine in p (inf_endpoints).",
+    "T2a": "theorem anchor_optimal_strict {l u} (hl : l <= u) (hu : u < 1/2) : ∀ x ∈ Icc 0 1, x ≠ 0 → V l u x < V l u 0 -- anchor x=0 uniquely optimal when u<1/2 (value 1-u)",
+    "T2b": "theorem compound_optimal_strict {l u} (hl : l <= u) (hl2 : 1/2 < l) : ∀ x ∈ Icc 0 1, x ≠ 1 → V l u x < V l u 1 -- compound x=1 uniquely optimal when l>1/2 (value l)",
+    "T2c": "theorem straddle_unique_optimum {l u} (hl : l <= u) (h1 : l < 1/2) (h2 : 1/2 < u) : (∀ x ∈ Icc 0 1, x ≠ 1/2 → V l u x < V l u (1/2)) ∧ V l u (1/2) = 1/2 -- unique optimum x=1/2 when l<1/2<u",
+    "T2d": "theorem anchor_endpoint_weak_ties {l u} (hl : l <= u) (hu : u = 1/2) : (∀ x ∈ Icc 0 1, V l u x <= V l u 0) ∧ ∀ x ∈ Icc 0 (1/2), V l u x = V l u 0 ; theorem compound_endpoint_weak_ties {l u} (hl : l <= u) (hl2 : l = 1/2) : (∀ x ∈ Icc 0 1, V l u x <= V l u 1) ∧ ∀ x ∈ Icc (1/2) 1, V l u x = V l u 1 -- endpoint cases keep weak inequalities with equalizing ties",
+    "T2e": "unequalPayoff vA vC tA tC x p = vA*(1-x)*(1-p) + vC*x*p - (tA*(1-x)+tC*x) with verified payoffs vA (anchor serves primitive), vC (compound serves compound), mismatched pair earns nothing verified, token opportunity costs tA, tC netted; endpoint lines lineL x = unequalPayoff x l, lineU x = unequalPayoff x u are affine in x; theorem unequal_payoffs_recipe {vA vC tA tC l u} (hlu : l <= u) : ∃ x₀ ∈ insert 0 (insert 1 {γ ∈ Icc 0 1 | lineL γ = lineU γ}), ∀ x ∈ Icc 0 1, min (lineL x) (lineU x) <= min (lineL x₀) (lineU x₀) -- maximize the lower envelope of the two affine endpoint lines at 0, 1 or their intersection x* = vA/(vA+vC) (token opportunity costs cancel in the crossing equation; equal payoffs vA=vC=1 give x*=1/2, tying T2c)",
+    "T2f": "theorem exposure_floor_equal_payoff {l u xlo xhi} (hlu : l <= u) (hlo : 0 <= xlo) (hle : xlo <= xhi) (hhi : xhi <= 1) : ∃ x₀ ∈ insert xlo (insert xhi {γ ∈ Icc xlo xhi | compoundPayoff γ l = compoundPayoff γ u}), ∀ x ∈ Icc xlo xhi, V l u x <= V l u x₀ -- an exposure floor restricting x to an interval keeps the same recipe (interval endpoints or the crossing inside); unequal payoffs follow from the same lower_envelope_max_candidates lemma with α=xlo β=xhi",
+    "recipe_lemma": "theorem lower_envelope_max_candidates {f g} (hf : ∃ a b, ∀ x, f x = a*x+b) (hg : ∃ c d, ∀ x, g x = c*x+d) {α β} (hαβ : α <= β) : ∃ x₀ ∈ insert α (insert β {γ ∈ Icc α β | f γ = g γ}), ∀ x ∈ Icc α β, min (f x) (g x) <= min (f x₀) (g x₀) -- the lower envelope of two affine lines is maximized at an endpoint or at a crossing",
+    "remark": "A generic larger ambiguity set alone does not imply that more compound data is valuable (section 2 closing sentence) is left as a comment, not formalized."
+  },
+  "proof_route": "worst-case p sits at an endpoint because the payoff is affine in p with slope 2x-1 (sign splits x<1/2, x=1/2, x>1/2), giving two affine endpoint lines in x whose lower envelope is the minimax value; monotonicity of the endpoint lines (slopes 2u-1, 2l-1) proves the three strict cases with uniqueness, and slope zero at u=1/2 or l=1/2 gives the weak endpoint ties; for unequal verified payoffs the token opportunity costs are affine in x and cancel in the crossing equation, so the lower envelope of two affine lines is maximized at 0, 1 or the intersection x*=vA/(vA+vC) (equal payoffs 1/2), and an exposure floor interval [xlo,xhi] keeps the same candidates by the same concavity-of-lower-envelope argument.",
+  "created_utc": "2026-12-30T23:14:43Z"
+}

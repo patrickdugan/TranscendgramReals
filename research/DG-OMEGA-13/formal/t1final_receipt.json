@@ -1,0 +1,31 @@
+{
+ "task": "Formalize adjunct theorem T1 from TGR-OMEGA-13 THEORY.md section 1 (Normalization and aliases): finite nonempty prefix-free support, per-word ratio r_p=z_p/omega_p in [a,b], D=b/a>=1, reweighting Q_i=P_i*r_i/E_P[r]; prove (a) event bounds s/(s+D(1-s)) <= Q(E) <= D*s/(1-s+D*s) for P-mass s of E; (b) TV(P,Q) <= (sqrt(D)-1)/(sqrt(D)+1) exact for the free box; (c) finite programs give D<2 so universal supremum 3-2*sqrt(2), approached by equal-length distinct words from two small clusters near all-zero/all-one strings, counts growing slowly relative to 2^L toward s*=1/(1+sqrt(D)).",
+ "theory_source": "C:/Users/patri/work/dg13/tgr13/research/TGR-OMEGA-13/THEORY.md section 1",
+ "deliverable_dir": "C:/Users/patri/work/dg13/formal/t1final",
+ "files": [
+  {
+   "path": "T1.lean",
+   "role": "Lean-4-style formalization source (theorem statements T1a/T1b/T1c + support definitions; proofs sorry-ed, rigorous sketches in comments)",
+   "bytes": 15891,
+   "sha256": "53d4e5599ddbb0ab15e3bb9db76f94165f802b3f7fcdf10223fd63279cf6817c"
+  }
+ ],
+ "sha256": "53d4e5599ddbb0ab15e3bb9db76f94165f802b3f7fcdf10223fd63279cf6817c",
+ "sha256_of": "T1.lean",
+ "compile_status": "uncompiled",
+ "compile_status_detail": "VERIFIED-UNCOMPILED: Lean 4 toolchain present but Mathlib is not installed and installation is forbidden by task constraints (disk 98% full / 100% used, 1.6G available). The file was compiled-attempted with the local toolchain and failed at the Mathlib import; declarations remain sorry-ed with rigorous proof sketches in comments. Toolchain report: Lean 4.36.0 (leanprover--lean4---v4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) at C:/Users/patri/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean; lake present in the same toolchain; Mathlib version: not installed (no Mathlib source or oleans in the toolchain search path; a partial ~/.cache/mathlib .ltar olean cache exists but unpacking it to a full Mathlib build was not attempted because installation/full build is forbidden and disk is full).",
+ "marking": "VERIFIED-UNCOMPILED",
+ "compile_attempt": {
+  "command": "cd /c/Users/patri/work/dg13/formal/t1final && /c/Users/patri/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean T1.lean",
+  "exit_code": 1,
+  "output_verbatim": "T1.lean:29:0: error: unknown module prefix 'Mathlib'\n\nNo directory 'Mathlib' or file 'Mathlib.olean' in the search path entries:\nc:\\Users\\patri\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\lib\\lean"
+ },
+ "formal_statement": {
+  "definitions": "Support S = finite nonempty prefix-free set of binary words p; omega_p = 2^{-|p|}; z_p = 1/(2^{|p|}+value(p)) with denominator the binary integer 1p (value MSB-first, value(b::rest)=b*2^|rest|+value rest); r_p = z_p/omega_p = 2^|p|/(2^|p|+value p); per-word ratio r_p in [a,b]; D=b/a>=1; reweighting Q_i = P_i*r_i/E_P[r] with R=E_P[r]=sum_j P_j*r_j; P-mass s of event E = sum_{i in E} P_i; TV(P,Q) = (1/2) sum_i |P_i - Q_i| = sup_E |P(E)-Q(E)| on finite support; conditioned priors P_omega p = omega_p/sum_{q in S} omega_q, P_zeta p = zeta_p/sum zeta_q; aBox L = 2^L/(2^(L+1)-1) = 1/(2-2^{-L}); s* = 1/(1+sqrt D).",
+  "T1a": "theorem T1a_event_bounds {P r : iota -> RR} (hP : IsProb P) {a b : RR} (ha : 0 < a) (hab : a <= b) (hr : forall i, a <= r i and r i <= b) (E : Finset iota) : let s := sum i in E, P i; let D := b/a; let Q := reweight P r; s/(s+D*(1-s)) <= sum i in E, Q i and sum i in E, Q i <= D*s/(1-s+D*s)  -- event bounds for P-mass s of E, equality conditions r=a on E and r=b off E (lower) or reversed (upper) when both sides have positive mass",
+  "T1b": "theorem T1b_tv_bound {P r : iota -> RR} (hP : IsProb P) {a b : RR} (ha : 0 < a) (hab : a <= b) (hr : forall i, a <= r i and r i <= b) : tv P (reweight P r) <= (Real.sqrt (b/a)-1)/(Real.sqrt (b/a)+1)  -- plus T1b_freebox_exact: the bound is exact for the free box, attained by two atoms with ratios b,a and masses s*=1/(1+sqrt D), 1-s*",
+  "T1c": "theorem T1c_finite_programs_strict (S : Finset Word) (hS : S.Nonempty) (hpf : prefixFree S) (L : NN) (hcap : forall p in S, p.length <= L) : tvS S < 3-2*sqrt 2  -- finite programs give D<2 (D_lt_two: 1/aBox L < 2) so the universal supremum is at most 3-2*sqrt 2 and strictly below it per program; theorem T1c_sup_approached (eps : RR) (h : 0 < eps) : exists L S, S.Nonempty and prefixFree S and (forall p in S, p.length <= L) and 3-2*sqrt 2 - eps < tvS S  -- approached by equal-length distinct words from two small clusters near all-zero (ratio ~ b=1) and all-one (ratio ~ a) strings, counts growing slowly relative to 2^L in proportions toward s*=1/(1+sqrt D); prefix-freeness automatic"
+ },
+ "proof_route": "(a) A=sum_{E} P r in [a s, b s], B=sum_{E^c} P r in [a(1-s), b(1-s)], Q(E)=A/(A+B) monotone in A,B gives the two event bounds by cross-multiplication b(1-s)A >= (a s) B and a(1-s) A <= (b s) B; divide by a to expose D=b/a. (b) Q(E)-P(E) <= s(D-1)(1-s)/(1-s+Ds) and P(E)-Q(E) <= s(D-1)(1-s)/(s+D(1-s)) by T1a; both squared identities (1-s+Ds)-s(1-s)(1+t)^2 = (1-(1+t)s)^2 >= 0 and (s+D(1-s))-s(1-s)(1+t)^2 = (1-(1+t)(1-s))^2 >= 0 with t=sqrt D give each fraction <= (t-1)/(t+1) with equality at s*=1/(1+t); TV = sup_E |P(E)-Q(E)| (finite-type identity 1/2 sum |d| = sum_{d>0} d attained by the sign event) gives TV <= (sqrt D -1)/(sqrt D +1); free-box equality by the two-atom configuration s*,1-s* with ratios b,a. (c) value p < 2^|p| gives rword p in [2^L/(2^(L+1)-1), 1] = [aBox L, 1] for |p| <= L so D = 1/aBox L = 2-2^{-L} < 2, TV < (sqrt 2 -1)/(sqrt 2 +1) = 3-2 sqrt 2 strictly per finite program by monotonicity in D; the two-cluster construction (equal-length distinct words near 0^L and 1^L, counts o(2^L), cluster-A share -> s*) drives tvS S up to 3-2 sqrt 2 - eps for every eps > 0, so the universal supremum 3-2 sqrt 2 is approached and never attained.",
+ "created_utc": "2026-12-30T23:13:05.948501Z"
+}

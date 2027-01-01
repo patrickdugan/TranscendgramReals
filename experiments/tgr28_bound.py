@@ -89,7 +89,15 @@ def compressed(m, ref, k, s):
     return b, isolated, [q for q in sets if q[1] <= ONE], layout(m, ref)
 
 
-def majorant(w, data, entries, cell, witness):
+def linear_maximum(u, sets):
+    high = sum(max(v, 0) for v in u)
+    for l, r, count in sets:
+        v = sorted(u[l:r], reverse=True)
+        high += sum(v[:count])-sum(max(z, 0) for z in v)
+    return high
+
+
+def majorant(w, data, entries, cell, witness, restrictions=()):
     b, rows, sets, groups = data
     box, prices, centers, diag, cuts = witness
     require(len(diag) == N+len(cuts) and len(centers) == len(rows) == len(w)
@@ -106,14 +114,19 @@ def majorant(w, data, entries, cell, witness):
         return max(sum(x*y for x, y in zip(h, coeff)) +
                    coeff[-1]*(k if coeff[-1] >= 0 else box[-1][0]) for h, k in cell)
 
-    for weight, base, (u, mix), center, ((delta, top, rates), gamma) in zip(
-            w, b, rows, centers, entries, strict=True):
+    for t_index, (weight, base, (u, mix), center, ((delta, top, rates), gamma)) in enumerate(
+            zip(w, b, rows, centers, entries, strict=True)):
         base += delta - gamma*offset//UNIT
         coeff = tuple(x-gamma*p//UNIT for x, p in zip(mix, prices))
-        high = base + sum(max(v, 0) for v in u) + maximum(coeff)
-        for l, r, count in sets:
-            v = sorted(u[l:r], reverse=True)
-            high += sum(v[:count])-sum(max(z, 0) for z in v)
+        high = base + maximum(coeff)
+        residual = u
+        # On a projection branch l <= d.x <= r, move any multiple of d
+        # from the quota maximization to the known interval.
+        for d, l, r, slopes, _ in restrictions:
+            price = slopes[t_index]
+            residual = [x-price*y for x, y in zip(residual, d)]
+            high += max(price*l, price*r)
+        high += linear_maximum(residual, sets)
         radius = max(F(1, 10000), F(high-center, UNIT))
         t = F(center, UNIT)
         lo, hi = exp_box(t)
@@ -147,10 +160,17 @@ def majorant(w, data, entries, cell, witness):
     for ids, price in zip(cuts, diag[N:]):
         require(all(abs(i) <= ONE+1 for i in ids), "triple on continuous coordinate")
         cut(gram, ids, price)
+    extra = 0
+    for d, l, r, _, price in restrictions:
+        require(price >= 0 and l < r, "projection price or range")
+        vector = [(i, x) for i, x in enumerate(d) if x]+[(ONE, sum(d)-l-r)]
+        # The square is at most (r-l)^2. Rounding down strengthens the PSD test.
+        subtract(gram, vector, (price*(DEN//UNIT))//(r-l)**2)
+        extra += price
     # The inherited quota elimination expects the homogenizing sign last.
     order = list(range(ONE))+list(range(ONE+1, N))+[ONE]
     positive([[-gram[i][j] for j in order] for i in order], sets)
-    return F(constant, H)+F(sum(diag), UNIT)
+    return F(constant, H)+F(sum(diag)+extra, UNIT)
 
 
 def lower(m, parent, proof):

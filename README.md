@@ -121,6 +121,8 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 
 [TGR-OMEGA-28](research/TGR-OMEGA-28/REPORT.md) resolves the unrestricted 0.35-bit test. Every legal adversary leaves at least **+0.004406418312738** expected credited root-checkpoints over Ω-22 at that budget. The first tie lies in **0.350203427771131–0.384556602303126 bits** per draw. Run `python -B experiments/tgr28.py --check` on CPU.
 
+[TGR-OMEGA-29](research/TGR-OMEGA-29/REPORT.md) narrows the unrestricted first tie to **0.356246800263494–0.384310560032214 bits** and proves a ceiling on template-only moment certificates. The exact threshold remains open. Run `python -B experiments/tgr29.py --check` on CPU.
+
 ## Research archive
 
 [ATG-01–26](research/dg-atg-rl) imports all 62 research files from [DataGoblin PR #334](https://github.com/MoralityLabAI/DataGoblin/pull/334), pinned at b9920527c7a4ec60559d5aa9088520792f326c0b. [Provenance manifest](research/dg-atg-rl/IMPORT.json) records matching Git blobs. Historical evidence, including negative results, is preserved unchanged. Imported files retain their original provenance; third-party dependencies retain their own licenses.

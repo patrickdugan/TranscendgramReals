@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 578" role="img">
+<title>Four draws over eleven rounds, two bits of total leakage</title>
+<desc>Only block lengths 2, 3, 3, 3 guarantee a positive gap under pooled TV. Four schedules do so under fixed TV.</desc>
+<rect width="940" height="578" fill="#fbfcfd"/>
+<g font-family="Segoe UI, sans-serif" font-size="16" fill="#192f40">
+<text x="34" y="40" font-weight="600" font-size="24">Replay length changes the sign of the guarantee</text>
+<text x="34" y="72">11 rounds, 4 draws, 2 bits total, TV 0.035</text>
+<circle cx="603" cy="66" r="5.5" fill="#006b72"/>
+<text x="617" y="72">Fixed cap</text>
+<rect x="741" y="61" width="10" height="10" fill="#b64e20"/>
+<text x="762" y="72">Pooled mean</text>
+<rect x="22" y="99" width="896" height="34" fill="#e1f3ee"/>
+<path d="M285.00 93 V500" stroke="#d7dfe4" stroke-width="1.3"/>
+<text x="285.00" y="525" text-anchor="middle">-1.5</text>
+<path d="M435.00 93 V500" stroke="#d7dfe4" stroke-width="1.3"/>
+<text x="435.00" y="525" text-anchor="middle">-1</text>
+<path d="M585.00 93 V500" stroke="#d7dfe4" stroke-width="1.3"/>
+<text x="585.00" y="525" text-anchor="middle">-0.5</text>
+<path d="M735.00 93 V500" stroke="#627685" stroke-width="1.3"/>
+<text x="735.00" y="525" text-anchor="middle">0</text>
+<path d="M885.00 93 V500" stroke="#d7dfe4" stroke-width="1.3"/>
+<text x="885.00" y="525" text-anchor="middle">0.5</text>
+<text x="38" y="121" font-weight="650">2  ·  3  ·  3  ·  3</text>
+<path d="M848.31 116H819.45" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="848.31" cy="116" r="5.5" fill="#006b72"/>
+<rect x="814.45" y="111" width="10" height="10" fill="#b64e20"/>
+<text x="38" y="158" font-weight="400">2  ·  2  ·  3  ·  4</text>
+<path d="M761.17 153H721.06" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="761.17" cy="153" r="5.5" fill="#006b72"/>
+<rect x="716.06" y="148" width="10" height="10" fill="#b64e20"/>
+<text x="38" y="195" font-weight="400">2  ·  2  ·  2  ·  5</text>
+<path d="M661.53 190H609.61" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="661.53" cy="190" r="5.5" fill="#006b72"/>
+<rect x="604.61" y="185" width="10" height="10" fill="#b64e20"/>
+<text x="38" y="232" font-weight="400">1  ·  3  ·  3  ·  4</text>
+<path d="M755.56 227H713.70" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="755.56" cy="227" r="5.5" fill="#006b72"/>
+<rect x="708.70" y="222" width="10" height="10" fill="#b64e20"/>
+<text x="38" y="269" font-weight="400">1  ·  2  ·  4  ·  4</text>
+<path d="M750.76 264H706.24" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="750.76" cy="264" r="5.5" fill="#006b72"/>
+<rect x="701.24" y="259" width="10" height="10" fill="#b64e20"/>
+<text x="38" y="306" font-weight="400">1  ·  2  ·  3  ·  5</text>
+<path d="M656.80 301H601.87" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="656.80" cy="301" r="5.5" fill="#006b72"/>
+<rect x="596.87" y="296" width="10" height="10" fill="#b64e20"/>
+<text x="38" y="343" font-weight="400">1  ·  2  ·  2  ·  6</text>
+<path d="M550.87 338H484.45" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="550.87" cy="338" r="5.5" fill="#006b72"/>
+<rect x="479.45" y="333" width="10" height="10" fill="#b64e20"/>
+<text x="38" y="380" font-weight="400">1  ·  1  ·  4  ·  5</text>
+<path d="M647.84 375H589.64" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="647.84" cy="375" r="5.5" fill="#006b72"/>
+<rect x="584.64" y="370" width="10" height="10" fill="#b64e20"/>
+<text x="38" y="417" font-weight="400">1  ·  1  ·  3  ·  6</text>
+<path d="M546.79 412H478.35" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="546.79" cy="412" r="5.5" fill="#006b72"/>
+<rect x="473.35" y="407" width="10" height="10" fill="#b64e20"/>
+<text x="38" y="454" font-weight="400">1  ·  1  ·  2  ·  7</text>
+<path d="M436.99 449H356.68" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="436.99" cy="449" r="5.5" fill="#006b72"/>
+<rect x="351.68" y="444" width="10" height="10" fill="#b64e20"/>
+<text x="38" y="491" font-weight="400">1  ·  1  ·  1  ·  8</text>
+<path d="M321.05 486H227.72" stroke="#94a7b1" stroke-width="2"/>
+<circle cx="321.05" cy="486" r="5.5" fill="#006b72"/>
+<rect x="222.72" y="481" width="10" height="10" fill="#b64e20"/>
+<text x="34" y="555" fill="#526572">Block lengths</text>
+<text x="565" y="555" text-anchor="middle">Guaranteed mean gap (percentage points)</text>
+</g>
+</svg>

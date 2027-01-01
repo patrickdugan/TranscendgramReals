@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" role="img">
+<title>First TV tie by adversarial information budget</title>
+<desc>Specialist with one-bit edits falls from 4.6875% to 1.9231%. Direct with extension falls to 3.4091%. The series overlap at small budgets.</desc>
+<rect width="920" height="450" fill="#f9fbfc"/>
+<g font-family="Segoe UI, sans-serif" font-size="15" fill="#203845">
+<text x="38" y="39" font-size="23" font-weight="600">TV at the first tie</text>
+<circle cx="459" cy="33" r="5" fill="#075e7c"/>
+<text x="473" y="38">Specialist ±1 bit</text>
+<rect x="666" y="27" width="12" height="12" fill="#b34518"/>
+<text x="687" y="38">Direct with extension</text>
+<path d="M88 350.00h770" stroke="#d4dfe4"/>
+<text x="76" y="355.00" text-anchor="end">2%</text>
+<path d="M88 310.00h770" stroke="#d4dfe4"/>
+<text x="76" y="315.00" text-anchor="end">2.5%</text>
+<path d="M88 270.00h770" stroke="#d4dfe4"/>
+<text x="76" y="275.00" text-anchor="end">3%</text>
+<path d="M88 230.00h770" stroke="#d4dfe4"/>
+<text x="76" y="235.00" text-anchor="end">3.5%</text>
+<path d="M88 190.00h770" stroke="#d4dfe4"/>
+<text x="76" y="195.00" text-anchor="end">4%</text>
+<path d="M88 150.00h770" stroke="#d4dfe4"/>
+<text x="76" y="155.00" text-anchor="end">4.5%</text>
+<path d="M88 110.00h770" stroke="#d4dfe4"/>
+<text x="76" y="115.00" text-anchor="end">5%</text>
+<text x="88.0" y="390" text-anchor="middle">0</text>
+<text x="242.0" y="390" text-anchor="middle">0.5</text>
+<text x="396.0" y="390" text-anchor="middle">1</text>
+<text x="550.0" y="390" text-anchor="middle">1.5</text>
+<text x="704.0" y="390" text-anchor="middle">2</text>
+<text x="858.0" y="390" text-anchor="middle">2.5</text>
+<text x="473" y="425" text-anchor="middle">Information budget (bits)</text>
+<path d="M396.0 110V366" stroke="#90a4ae" stroke-dasharray="4 5"/>
+<polyline points="88.00,135.00 97.62,154.66 126.50,172.62 165.00,186.00 242.00,201.97 319.00,210.26 396.00,214.56 550.00,223.16 704.00,231.76 781.00,236.05 858.00,237.27" fill="none" stroke="#b34518" stroke-width="2"/>
+<rect x="81.50" y="128.50" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<rect x="91.12" y="148.16" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<rect x="120.00" y="166.12" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<rect x="158.50" y="179.50" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<rect x="235.50" y="195.47" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<rect x="312.50" y="203.76" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<rect x="389.50" y="208.06" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<text x="396.0" y="197.56" text-anchor="middle" fill="#b34518" font-weight="600">3.693%</text>
+<rect x="543.50" y="216.66" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<rect x="697.50" y="225.26" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<rect x="774.50" y="229.55" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<rect x="851.50" y="230.77" width="13" height="13" fill="#f9fbfc" stroke="#b34518" stroke-width="2.5"/>
+<polyline points="88.00,135.00 97.62,154.66 126.50,172.62 165.00,186.38 242.00,210.86 319.00,232.55 396.00,253.85 550.00,295.13 704.00,334.46 781.00,352.44 858.00,356.15" fill="none" stroke="#075e7c" stroke-width="2"/>
+<circle cx="88.00" cy="135.00" r="4.7" fill="#075e7c"/>
+<circle cx="97.62" cy="154.66" r="4.7" fill="#075e7c"/>
+<circle cx="126.50" cy="172.62" r="4.7" fill="#075e7c"/>
+<circle cx="165.00" cy="186.38" r="4.7" fill="#075e7c"/>
+<circle cx="242.00" cy="210.86" r="4.7" fill="#075e7c"/>
+<circle cx="319.00" cy="232.55" r="4.7" fill="#075e7c"/>
+<circle cx="396.00" cy="253.85" r="4.7" fill="#075e7c"/>
+<text x="396.0" y="282.85" text-anchor="middle" fill="#075e7c" font-weight="600">3.202%</text>
+<circle cx="550.00" cy="295.13" r="4.7" fill="#075e7c"/>
+<circle cx="704.00" cy="334.46" r="4.7" fill="#075e7c"/>
+<circle cx="781.00" cy="352.44" r="4.7" fill="#075e7c"/>
+<circle cx="858.00" cy="356.15" r="4.7" fill="#075e7c"/>
+</g>
+</svg>

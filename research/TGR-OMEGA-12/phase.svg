@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 494" role="img">
+<title>When does binary feedback improve the guaranteed transfer gap?</title>
+<desc>For four uses and two draws, each segment runs from zero to the critical cumulative leakage budget. Independent bit flips shorten the segment.</desc>
+<rect width="996" height="494" fill="#f8fafc"/>
+<g font-family="Segoe UI, sans-serif" font-size="14" fill="#193244">
+<text x="30" y="37" font-size="23" font-weight="600">When does a sampled pass or failure help?</text>
+<text x="30" y="65" font-size="16">Four uses, two draws. Adaptive refresh wins strictly between zero and the marked budget.</text>
+<text x="30" y="119" font-weight="600">Bit flips</text>
+<text x="30" y="162">0%</text>
+<text x="30" y="215">5%</text>
+<text x="30" y="268">10%</text>
+<text x="30" y="321">25%</text>
+<text x="30" y="374">40%</text>
+<text x="114" y="119" font-size="17" font-weight="600">TV cap 1/32</text>
+<path d="M114 135 V393" stroke="#ccd6df"/>
+<text x="114" y="413" text-anchor="middle">0</text>
+<path d="M194 135 V393" stroke="#ccd6df"/>
+<text x="194" y="413" text-anchor="middle">0.1</text>
+<path d="M274 135 V393" stroke="#ccd6df"/>
+<text x="274" y="413" text-anchor="middle">0.2</text>
+<path d="M354 135 V393" stroke="#ccd6df"/>
+<text x="354" y="413" text-anchor="middle">0.3</text>
+<path d="M434 135 V393" stroke="#ccd6df"/>
+<text x="434" y="413" text-anchor="middle">0.4</text>
+<path d="M114 148 H284.422" stroke="#006d69" stroke-width="3"/>
+<circle cx="284.422" cy="148" r="4" fill="#006d69"/>
+<text x="293.422" y="153" fill="#006d69">0.21303</text>
+<path d="M114 167 H236.339" stroke="#9e481e" stroke-width="3"/>
+<circle cx="236.339" cy="167" r="4" fill="#9e481e"/>
+<text x="245.339" y="172" fill="#9e481e">0.15292</text>
+<path d="M114 201 H239.174" stroke="#006d69" stroke-width="3"/>
+<circle cx="239.174" cy="201" r="4" fill="#006d69"/>
+<text x="248.174" y="206" fill="#006d69">0.15647</text>
+<path d="M114 220 H207.624" stroke="#9e481e" stroke-width="3"/>
+<circle cx="207.624" cy="220" r="4" fill="#9e481e"/>
+<text x="216.624" y="225" fill="#9e481e">0.11703</text>
+<path d="M114 254 H203.745" stroke="#006d69" stroke-width="3"/>
+<circle cx="203.745" cy="254" r="4" fill="#006d69"/>
+<text x="212.745" y="259" fill="#006d69">0.11218</text>
+<path d="M114 273 H183.849" stroke="#9e481e" stroke-width="3"/>
+<circle cx="183.849" cy="273" r="4" fill="#9e481e"/>
+<text x="192.849" y="278" fill="#9e481e">0.08731</text>
+<path d="M114 307 H140.450" stroke="#006d69" stroke-width="3"/>
+<circle cx="140.450" cy="307" r="4" fill="#006d69"/>
+<text x="149.450" y="312" fill="#006d69">0.03306</text>
+<path d="M114 326 H136.946" stroke="#9e481e" stroke-width="3"/>
+<circle cx="136.946" cy="326" r="4" fill="#9e481e"/>
+<text x="145.946" y="331" fill="#9e481e">0.02868</text>
+<path d="M114 360 H117.258" stroke="#006d69" stroke-width="3"/>
+<circle cx="117.258" cy="360" r="4" fill="#006d69"/>
+<text x="126.258" y="365" fill="#006d69">0.00407</text>
+<path d="M114 379 H117.095" stroke="#9e481e" stroke-width="3"/>
+<circle cx="117.095" cy="379" r="4" fill="#9e481e"/>
+<text x="126.095" y="384" fill="#9e481e">0.00387</text>
+<text x="560" y="119" font-size="17" font-weight="600">TV cap 3/64</text>
+<path d="M560 135 V393" stroke="#ccd6df"/>
+<text x="560" y="413" text-anchor="middle">0</text>
+<path d="M640 135 V393" stroke="#ccd6df"/>
+<text x="640" y="413" text-anchor="middle">0.1</text>
+<path d="M720 135 V393" stroke="#ccd6df"/>
+<text x="720" y="413" text-anchor="middle">0.2</text>
+<path d="M800 135 V393" stroke="#ccd6df"/>
+<text x="800" y="413" text-anchor="middle">0.3</text>
+<path d="M880 135 V393" stroke="#ccd6df"/>
+<text x="880" y="413" text-anchor="middle">0.4</text>
+<path d="M560 148 H898.694" stroke="#006d69" stroke-width="3"/>
+<circle cx="898.694" cy="148" r="4" fill="#006d69"/>
+<text x="907.694" y="153" fill="#006d69">0.42337</text>
+<path d="M560 167 H811.320" stroke="#9e481e" stroke-width="3"/>
+<circle cx="811.320" cy="167" r="4" fill="#9e481e"/>
+<text x="820.320" y="172" fill="#9e481e">0.31415</text>
+<path d="M560 201 H816.637" stroke="#006d69" stroke-width="3"/>
+<circle cx="816.637" cy="201" r="4" fill="#006d69"/>
+<text x="825.637" y="206" fill="#006d69">0.32080</text>
+<path d="M560 220 H756.250" stroke="#9e481e" stroke-width="3"/>
+<circle cx="756.250" cy="220" r="4" fill="#9e481e"/>
+<text x="765.250" y="225" fill="#9e481e">0.24531</text>
+<path d="M560 254 H748.637" stroke="#006d69" stroke-width="3"/>
+<circle cx="748.637" cy="254" r="4" fill="#006d69"/>
+<text x="757.637" y="259" fill="#006d69">0.23580</text>
+<path d="M560 273 H708.918" stroke="#9e481e" stroke-width="3"/>
+<circle cx="708.918" cy="273" r="4" fill="#9e481e"/>
+<text x="717.918" y="278" fill="#9e481e">0.18615</text>
+<path d="M560 307 H618.220" stroke="#006d69" stroke-width="3"/>
+<circle cx="618.220" cy="307" r="4" fill="#006d69"/>
+<text x="627.220" y="312" fill="#006d69">0.07277</text>
+<path d="M560 326 H610.641" stroke="#9e481e" stroke-width="3"/>
+<circle cx="610.641" cy="326" r="4" fill="#9e481e"/>
+<text x="619.641" y="331" fill="#9e481e">0.06330</text>
+<path d="M560 360 H567.304" stroke="#006d69" stroke-width="3"/>
+<circle cx="567.304" cy="360" r="4" fill="#006d69"/>
+<text x="576.304" y="365" fill="#006d69">0.00913</text>
+<path d="M560 379 H566.940" stroke="#9e481e" stroke-width="3"/>
+<circle cx="566.940" cy="379" r="4" fill="#9e481e"/>
+<text x="575.940" y="384" fill="#9e481e">0.00867</text>
+<text x="30" y="463" font-size="16">Total leakage budget in bits</text>
+<circle cx="571" cy="457" r="5" fill="#006d69"/>
+<text x="585" y="462">Direct</text>
+<circle cx="706" cy="457" r="5" fill="#9e481e"/>
+<text x="720" y="462">Specialist</text>
+</g>
+</svg>

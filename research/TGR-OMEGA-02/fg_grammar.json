@@ -1,0 +1,24 @@
+{
+  "blobs": {
+    "curriculum": "bae7f4fb2eda4a4a494158697b91ae82ef858652",
+    "gym": "ae312e2c2014e116d888e2bfdb029477f61cce38"
+  },
+  "codes": {
+    "0000": "period:1",
+    "0001": "period:2",
+    "0010": "period:1",
+    "0011": "period:2",
+    "0100": "period:1",
+    "0101": "period:2",
+    "0110": "period:1",
+    "0111": "period:2",
+    "1000": "period:1",
+    "1001": "period:2",
+    "1010": "period:1"
+  },
+  "mass_sha256": "1858ca8f3c42c2a98f7392969e3b758866ba8beb39ad4fda484f52603644697f",
+  "output_length": 12,
+  "pending": 0,
+  "pin": "8a16f389b0d6d352cf48c838d715b449ed747d19",
+  "tested": 1331
+}

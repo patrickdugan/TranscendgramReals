@@ -1505,8 +1505,12 @@ def run_exp4_stagecraft(hvm4_bin: pathlib.Path) -> dict[str, Any]:
     panel = json.loads(sp.DEFAULT_PANEL_PATH.read_text(encoding="utf-8"))
     require(panel["sealed_confirm_accessed"] is False, "sealed reserve accessed!")
     puzzles = panel["puzzles"]
+    native = sp.run_compiled_stagecraft_baselines(puzzles, reps=200)
+    c_rows = native["c_rows"]
+    rs_rows = native["rust_rows"]
+
     rows = []
-    for p in puzzles:
+    for i, p in enumerate(puzzles):
         ref = [tuple(s) for s in p["oracle_solutions"]]
         gac = sp.solve_gac_mrv(p)
         bt = sp.solve_backtrack_staged(p)
@@ -1514,6 +1518,29 @@ def run_exp4_stagecraft(hvm4_bin: pathlib.Path) -> dict[str, Any]:
         require(gac["solutions"] == ref, f"GAC mismatch on {p['puzzle_id']}")
         require(bt["solutions"] == ref, f"BT mismatch on {p['puzzle_id']}")
         require(hv_st["solutions"] == ref, f"HVM4 staged mismatch on {p['puzzle_id']}")
+
+        c_r = c_rows[i] if c_rows is not None else None
+        if c_r is not None:
+            require(c_r["idx"] == i, f"C row idx mismatch {i}")
+            require(c_r["c_bt_solutions"] == ref, f"C Scope-BT solution mismatch on {p['puzzle_id']}")
+            require(c_r["c_gac_solutions"] == ref, f"C GAC solution mismatch on {p['puzzle_id']}")
+            require(
+                c_r["c_bt_nodes"] == bt["nodes"] and c_r["c_bt_checks"] == bt["constraint_checks"],
+                f"C Scope-BT tree mismatch on {p['puzzle_id']}: {c_r} vs {bt}",
+            )
+            require(
+                c_r["c_gac_nodes"] == gac["nodes"] and c_r["c_gac_steps"] == gac["gac_steps"],
+                f"C GAC tree mismatch on {p['puzzle_id']}: {c_r} vs {gac}",
+            )
+
+        rs_r = rs_rows[i] if rs_rows is not None else None
+        if rs_r is not None:
+            require(rs_r["idx"] == i, f"Rust row idx mismatch {i}")
+            require(rs_r["rust_bt_solutions"] == ref, f"Rust Scope-BT solution mismatch on {p['puzzle_id']}")
+            require(
+                rs_r["rust_bt_nodes"] == bt["nodes"] and rs_r["rust_bt_checks"] == bt["constraint_checks"],
+                f"Rust Scope-BT tree mismatch on {p['puzzle_id']}: {rs_r} vs {bt}",
+            )
 
         hv_fl = None
         if p["search_space"] <= 1000:
@@ -1537,9 +1564,13 @@ def run_exp4_stagecraft(hvm4_bin: pathlib.Path) -> dict[str, Any]:
                 "bt_nodes": bt["nodes"],
                 "bt_checks": bt["constraint_checks"],
                 "bt_wall_s": round(bt["wall_s"], 6),
+                "c_gac_s": round(c_r["c_gac_s"], 9) if c_r else None,
+                "c_bt_s": round(c_r["c_bt_s"], 9) if c_r else None,
+                "rust_bt_s": round(rs_r["rust_bt_s"], 9) if rs_r else None,
                 "hvm4_staged_itrs": hv_st["interactions"],
                 "hvm4_staged_heap": hv_st["heap_nodes"],
                 "hvm4_staged_time_s": hv_st["hvm_time_s"],
+                "hvm4_itrs_per_bt_node": round(hv_st["interactions"] / max(1, bt["nodes"]), 2),
                 "hvm4_flat_itrs": hv_fl["interactions"] if hv_fl else None,
                 "hvm4_flat_time_s": hv_fl["hvm_time_s"] if hv_fl else None,
                 "staged_vs_flat_ratio": (
@@ -1556,19 +1587,92 @@ def run_exp4_stagecraft(hvm4_bin: pathlib.Path) -> dict[str, Any]:
         key = f"{r['tier']}_W{r['W']}"
         grp = by_tier_w.setdefault(
             key,
-            {"count": 0, "gac_steps": 0, "bt_nodes": 0, "hvm4_staged_itrs": 0, "gac_wall_s": 0.0, "hvm4_time_s": 0.0},
+            {
+                "count": 0,
+                "gac_steps": 0,
+                "bt_nodes": 0,
+                "bt_checks": 0,
+                "hvm4_staged_itrs": 0,
+                "gac_wall_s": 0.0,
+                "bt_wall_s": 0.0,
+                "c_gac_s": 0.0,
+                "c_bt_s": 0.0,
+                "rust_bt_s": 0.0,
+                "hvm4_time_s": 0.0,
+            },
         )
         grp["count"] += 1
         grp["gac_steps"] += r["gac_steps"]
         grp["bt_nodes"] += r["bt_nodes"]
+        grp["bt_checks"] += r["bt_checks"]
         grp["hvm4_staged_itrs"] += r["hvm4_staged_itrs"]
         grp["gac_wall_s"] = round(grp["gac_wall_s"] + r["gac_wall_s"], 6)
+        grp["bt_wall_s"] = round(grp["bt_wall_s"] + r["bt_wall_s"], 6)
+        if r["c_gac_s"] is not None:
+            grp["c_gac_s"] = round(grp["c_gac_s"] + r["c_gac_s"], 9)
+        if r["c_bt_s"] is not None:
+            grp["c_bt_s"] = round(grp["c_bt_s"] + r["c_bt_s"], 9)
+        if r["rust_bt_s"] is not None:
+            grp["rust_bt_s"] = round(grp["rust_bt_s"] + r["rust_bt_s"], 9)
         grp["hvm4_time_s"] = round(grp["hvm4_time_s"] + r["hvm4_staged_time_s"], 6)
+
+    for grp in by_tier_w.values():
+        grp["hvm4_itrs_per_bt_node"] = round(grp["hvm4_staged_itrs"] / max(1, grp["bt_nodes"]), 2)
+
+    # Full 30-puzzle aggregate decomposition (Algorithm Selection vs Compilation vs HVM4 IC/SUP)
+    tot_py_gac = sum(r["gac_wall_s"] for r in rows)
+    tot_py_bt = sum(r["bt_wall_s"] for r in rows)
+    tot_c_gac = sum(r["c_gac_s"] for r in rows if r["c_gac_s"] is not None)
+    tot_c_bt = sum(r["c_bt_s"] for r in rows if r["c_bt_s"] is not None)
+    tot_rs_bt = sum(r["rust_bt_s"] for r in rows if r["rust_bt_s"] is not None)
+    tot_hv = sum(r["hvm4_staged_time_s"] for r in rows)
+    tot_bt_nodes = sum(r["bt_nodes"] for r in rows)
+    tot_hv_itrs = sum(r["hvm4_staged_itrs"] for r in rows)
+
+    decomp = {
+        "total_30_puzzles": {
+            "py_gac_s": round(tot_py_gac, 6),
+            "py_bt_s": round(tot_py_bt, 6),
+            "c_gac_s": round(tot_c_gac, 9) if native["c_compiled"] else None,
+            "c_bt_s": round(tot_c_bt, 9) if native["c_compiled"] else None,
+            "rust_bt_s": round(tot_rs_bt, 9) if native["rust_compiled"] else None,
+            "hvm4_staged_s": round(tot_hv, 6),
+            "total_bt_nodes": tot_bt_nodes,
+            "total_hvm4_itrs": tot_hv_itrs,
+            "mean_hvm4_itrs_per_bt_node": round(tot_hv_itrs / max(1, tot_bt_nodes), 2),
+        },
+        "ratios_30_puzzles": {
+            "algo_selection_in_python_gac_over_bt": round(tot_py_gac / max(1e-9, tot_py_bt), 2),
+            "algo_selection_in_c_gac_over_bt": (
+                round(tot_c_gac / max(1e-9, tot_c_bt), 2) if native["c_compiled"] else None
+            ),
+            "runtime_python_over_c_for_bt": (
+                round(tot_py_bt / max(1e-9, tot_c_bt), 2) if native["c_compiled"] else None
+            ),
+            "runtime_python_over_rust_for_bt": (
+                round(tot_py_bt / max(1e-9, tot_rs_bt), 2) if native["rust_compiled"] else None
+            ),
+            "hvm4_staged_over_c_bt_slowdown": (
+                round(tot_hv / max(1e-9, tot_c_bt), 2) if native["c_compiled"] else None
+            ),
+            "hvm4_staged_over_rust_bt_slowdown": (
+                round(tot_hv / max(1e-9, tot_rs_bt), 2) if native["rust_compiled"] else None
+            ),
+            "hvm4_staged_over_c_gac_slowdown": (
+                round(tot_hv / max(1e-9, tot_c_gac), 2) if native["c_compiled"] else None
+            ),
+            "py_gac_over_hvm4_staged_speedup": round(tot_py_gac / max(1e-9, tot_hv), 2),
+        },
+    }
 
     return {
         "panel_count": len(rows),
         "sealed_confirm_accessed": False,
         "exact_parity_all": True,
+        "native_reps": native["reps"],
+        "c_baselines_compiled": native["c_compiled"],
+        "rust_baseline_compiled": native["rust_compiled"],
+        "speedup_decomposition": decomp,
         "by_tier_width": by_tier_w,
         "puzzles": rows,
     }

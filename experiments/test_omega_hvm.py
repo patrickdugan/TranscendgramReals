@@ -107,6 +107,28 @@ class TestStagecraftPanel(unittest.TestCase):
             self.assertEqual(gac["solutions"], ref, p["puzzle_id"])
             self.assertEqual(bt["solutions"], ref, p["puzzle_id"])
 
+    def test_compiled_c_and_rust_stagecraft_parity(self) -> None:
+        panel = json.loads(sp.DEFAULT_PANEL_PATH.read_text(encoding="utf-8"))
+        sample = panel["puzzles"][:4] + panel["puzzles"][-2:]
+        res = sp.run_compiled_stagecraft_baselines(sample, reps=5)
+        for i, p in enumerate(sample):
+            ref = [tuple(s) for s in p["oracle_solutions"]]
+            gac = sp.solve_gac_mrv(p)
+            bt = sp.solve_backtrack_staged(p)
+            if res["c_compiled"]:
+                cr = res["c_rows"][i]
+                self.assertEqual(cr["c_bt_solutions"], ref)
+                self.assertEqual(cr["c_gac_solutions"], ref)
+                self.assertEqual(cr["c_bt_nodes"], bt["nodes"])
+                self.assertEqual(cr["c_bt_checks"], bt["constraint_checks"])
+                self.assertEqual(cr["c_gac_nodes"], gac["nodes"])
+                self.assertEqual(cr["c_gac_steps"], gac["gac_steps"])
+            if res["rust_compiled"]:
+                rr = res["rust_rows"][i]
+                self.assertEqual(rr["rust_bt_solutions"], ref)
+                self.assertEqual(rr["rust_bt_nodes"], bt["nodes"])
+                self.assertEqual(rr["rust_bt_checks"], bt["constraint_checks"])
+
 
 class TestReceiptAndHygiene(unittest.TestCase):
     def test_saved_receipt_and_live_hvm4_if_present(self) -> None:

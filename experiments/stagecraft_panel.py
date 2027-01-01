@@ -13,12 +13,14 @@ import importlib.util
 import itertools
 import json
 import pathlib
+import subprocess
+import tempfile
 import time
 from collections import deque
 from dataclasses import dataclass
 from typing import Any
 
-from hvm_runtime import Hvm4Run, run_hvm4
+from hvm_runtime import Hvm4Run, compile_c_program, compile_rust_program, run_hvm4
 
 PINNED_ENGINE_SHA256 = "d3262a89921c00f0fbe67f4e6730df8687293ba0fac47236f2aaa6c7c098f68b"
 DEFAULT_PANEL_PATH = (
@@ -362,6 +364,583 @@ def solve_hvm4_stagecraft(
         "heap_nodes": run.heap_nodes,
         "hvm_time_s": run.hvm_time_s,
         "wall_s": run.wall_time_s,
+    }
+
+
+def serialize_puzzles_for_native(puzzles: list[dict[str, Any]]) -> str:
+    """Serialize frozen Stagecraft puzzles + exact greedy variable order for C11/Rust runners."""
+    lines: list[str] = [str(len(puzzles))]
+    for p in puzzles:
+        G = int(p["G"])
+        K = int(p["K"])
+        constraints = p["constraints"]
+        order = choose_greedy_variable_order(G, constraints)
+        lines.append(f"{G} {K} {len(constraints)}")
+        lines.append(" ".join(str(x) for x in order))
+        for c in constraints:
+            sc = [int(x) for x in c["scope"]]
+            tups = c["allowed_tuples"]
+            lines.append(f"{len(sc)} {len(tups)} " + " ".join(str(x) for x in sc))
+            flat_vals = " ".join(str(int(v)) for t in tups for v in t)
+            lines.append(flat_vals)
+    return "\n".join(lines) + "\n"
+
+
+def _build_stagecraft_c_source() -> str:
+    """Compiled C11 -O2 exact Stagecraft baselines: Scope-BT + Bitmask GAC+MRV."""
+    return r"""
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <time.h>
+
+#define MAX_G 16
+#define MAX_K 6
+#define MAX_C 64
+#define MAX_ARITY 8
+#define MAX_SOLS 64
+
+typedef struct {
+  int arity;
+  int scope[MAX_ARITY];
+  int n_tups;
+  uint8_t *tups;      // n_tups * arity
+  uint8_t *allowed;   // K^arity dense lookup table
+  // Indexed support buckets for GAC: bucket_off[pos][val]..bucket_off[pos][val+1] into bucket_ids
+  int *bucket_ids;
+  int bucket_off[MAX_ARITY][MAX_K + 1];
+} Constraint;
+
+typedef struct {
+  int G, K, nC;
+  int order[MAX_G];
+  Constraint cs[MAX_C];
+  int trig_cnt[MAX_G];
+  int trig_cid[MAX_G][MAX_C];
+  int g_deg[MAX_G];
+  int g_to_c[MAX_G][MAX_C];
+} Puzzle;
+
+static double now_s(void) {
+  struct timespec ts;
+  timespec_get(&ts, TIME_UTC);
+  return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
+}
+
+static void load_puzzles(const char *path, Puzzle **out_arr, int *out_n) {
+  FILE *fp = fopen(path, "r");
+  if (!fp) { fprintf(stderr, "Cannot open %s\n", path); exit(2); }
+  int n = 0;
+  if (fscanf(fp, "%d", &n) != 1) exit(2);
+  Puzzle *arr = (Puzzle *)calloc((size_t)n, sizeof(Puzzle));
+  for (int i = 0; i < n; i++) {
+    Puzzle *p = &arr[i];
+    if (fscanf(fp, "%d %d %d", &p->G, &p->K, &p->nC) != 3) exit(2);
+    int pos_of[MAX_G];
+    for (int g = 0; g < p->G; g++) {
+      if (fscanf(fp, "%d", &p->order[g]) != 1) exit(2);
+      pos_of[p->order[g]] = g;
+    }
+    for (int cid = 0; cid < p->nC; cid++) {
+      Constraint *c = &p->cs[cid];
+      if (fscanf(fp, "%d %d", &c->arity, &c->n_tups) != 2) exit(2);
+      int last_step = -1;
+      for (int a = 0; a < c->arity; a++) {
+        if (fscanf(fp, "%d", &c->scope[a]) != 1) exit(2);
+        int g = c->scope[a];
+        if (pos_of[g] > last_step) last_step = pos_of[g];
+        p->g_to_c[g][p->g_deg[g]++] = cid;
+      }
+      p->trig_cid[last_step][p->trig_cnt[last_step]++] = cid;
+
+      size_t tbl_sz = 1;
+      for (int a = 0; a < c->arity; a++) tbl_sz *= (size_t)p->K;
+      c->allowed = (uint8_t *)calloc(tbl_sz, 1);
+      c->tups = (uint8_t *)malloc((size_t)c->n_tups * (size_t)c->arity);
+
+      int counts[MAX_ARITY][MAX_K];
+      memset(counts, 0, sizeof(counts));
+      for (int t = 0; t < c->n_tups; t++) {
+        size_t idx = 0;
+        for (int a = 0; a < c->arity; a++) {
+          int v = 0;
+          if (fscanf(fp, "%d", &v) != 1) exit(2);
+          c->tups[t * c->arity + a] = (uint8_t)v;
+          idx = idx * (size_t)p->K + (size_t)v;
+          counts[a][v]++;
+        }
+        c->allowed[idx] = 1;
+      }
+      c->bucket_ids = (int *)malloc((size_t)c->n_tups * (size_t)c->arity * sizeof(int));
+      int cursor = 0;
+      for (int a = 0; a < c->arity; a++) {
+        for (int v = 0; v < p->K; v++) {
+          c->bucket_off[a][v] = cursor;
+          cursor += counts[a][v];
+        }
+        c->bucket_off[a][p->K] = cursor;
+      }
+      int fill[MAX_ARITY][MAX_K];
+      for (int a = 0; a < c->arity; a++)
+        for (int v = 0; v < p->K; v++) fill[a][v] = c->bucket_off[a][v];
+      for (int t = 0; t < c->n_tups; t++) {
+        for (int a = 0; a < c->arity; a++) {
+          int v = c->tups[t * c->arity + a];
+          c->bucket_ids[fill[a][v]++] = t;
+        }
+      }
+    }
+  }
+  fclose(fp);
+  *out_arr = arr;
+  *out_n = n;
+}
+
+// --- Solver 1: Exact Scope-Ordered Incremental Backtracking ---
+static uint64_t bt_nodes = 0, bt_checks = 0;
+static int bt_nsols = 0;
+static uint8_t bt_sols[MAX_SOLS][MAX_G];
+static uint8_t bt_assign[MAX_G];
+
+static void dfs_bt(const Puzzle *p, int step, int record_sols) {
+  if (step == p->G) {
+    if (record_sols && bt_nsols < MAX_SOLS) {
+      memcpy(bt_sols[bt_nsols], bt_assign, (size_t)p->G);
+    }
+    bt_nsols++;
+    return;
+  }
+  int g = p->order[step];
+  int tcnt = p->trig_cnt[step];
+  for (int v = 0; v < p->K; v++) {
+    bt_nodes++;
+    bt_assign[g] = (uint8_t)v;
+    int ok = 1;
+    for (int j = 0; j < tcnt; j++) {
+      bt_checks++;
+      const Constraint *c = &p->cs[p->trig_cid[step][j]];
+      size_t idx = 0;
+      for (int a = 0; a < c->arity; a++) {
+        idx = idx * (size_t)p->K + bt_assign[c->scope[a]];
+      }
+      if (!c->allowed[idx]) { ok = 0; break; }
+    }
+    if (ok) dfs_bt(p, step + 1, record_sols);
+  }
+}
+
+// --- Solver 2: Exact Bitmask GAC/AC-3 + MRV ---
+static uint64_t gac_nodes = 0, gac_steps = 0;
+static int gac_nsols = 0;
+static uint8_t gac_sols[MAX_SOLS][MAX_G];
+
+static inline int popcnt8(uint8_t m) {
+  int c = 0;
+  while (m) { m &= (uint8_t)(m - 1); c++; }
+  return c;
+}
+
+static inline int first_bit8(uint8_t m) {
+  int b = 0;
+  while (((m >> b) & 1) == 0) b++;
+  return b;
+}
+
+static int propagate_gac(const Puzzle *p, uint8_t dom[MAX_G]) {
+  int q_cid[MAX_C * MAX_G], q_var[MAX_C * MAX_G];
+  uint8_t in_q[MAX_C][MAX_G];
+  memset(in_q, 0, sizeof(in_q));
+  int head = 0, tail = 0;
+  const int QCAP = MAX_C * MAX_G;
+
+  for (int cid = 0; cid < p->nC; cid++) {
+    const Constraint *c = &p->cs[cid];
+    for (int a = 0; a < c->arity; a++) {
+      int g = c->scope[a];
+      q_cid[tail] = cid; q_var[tail] = g;
+      tail = (tail + 1) % QCAP;
+      in_q[cid][g] = 1;
+    }
+  }
+  while (head != tail) {
+    int cid = q_cid[head], var = q_var[head];
+    head = (head + 1) % QCAP;
+    in_q[cid][var] = 0;
+    const Constraint *c = &p->cs[cid];
+    int vpos = -1;
+    for (int a = 0; a < c->arity; a++) {
+      if (c->scope[a] == var) { vpos = a; break; }
+    }
+    uint8_t dmask = dom[var];
+    uint8_t rem = 0;
+    for (int v = 0; v < p->K; v++) {
+      if (!((dmask >> v) & 1)) continue;
+      gac_steps++;
+      int supported = 0;
+      int lo = c->bucket_off[vpos][v], hi = c->bucket_off[vpos][v + 1];
+      for (int bi = lo; bi < hi; bi++) {
+        const uint8_t *tup = &c->tups[c->bucket_ids[bi] * c->arity];
+        int ok = 1;
+        for (int a = 0; a < c->arity; a++) {
+          if (a == vpos) continue;
+          if (!((dom[c->scope[a]] >> tup[a]) & 1)) { ok = 0; break; }
+        }
+        if (ok) { supported = 1; break; }
+      }
+      if (!supported) rem |= (uint8_t)(1u << v);
+    }
+    if (rem) {
+      dom[var] &= (uint8_t)(~rem);
+      if (dom[var] == 0) return 0;
+      for (int k = 0; k < p->g_deg[var]; k++) {
+        int ocid = p->g_to_c[var][k];
+        if (ocid == cid) continue;
+        const Constraint *oc = &p->cs[ocid];
+        for (int a = 0; a < oc->arity; a++) {
+          int nb = oc->scope[a];
+          if (nb != var && !in_q[ocid][nb]) {
+            q_cid[tail] = ocid; q_var[tail] = nb;
+            tail = (tail + 1) % QCAP;
+            in_q[ocid][nb] = 1;
+          }
+        }
+      }
+    }
+  }
+  return 1;
+}
+
+static void search_gac(const Puzzle *p, uint8_t dom[MAX_G], int record_sols) {
+  if (gac_nsols >= MAX_SOLS) return;
+  gac_nodes++;
+  int best_g = -1, best_sz = 999, best_deg = -1;
+  for (int g = 0; g < p->G; g++) {
+    int sz = popcnt8(dom[g]);
+    if (sz == 0) return;
+    if (sz > 1) {
+      int deg = p->g_deg[g];
+      if (sz < best_sz || (sz == best_sz && deg > best_deg)) {
+        best_sz = sz; best_deg = deg; best_g = g;
+      }
+    }
+  }
+  if (best_g == -1) {
+    if (record_sols && gac_nsols < MAX_SOLS) {
+      for (int g = 0; g < p->G; g++) gac_sols[gac_nsols][g] = (uint8_t)first_bit8(dom[g]);
+    }
+    gac_nsols++;
+    return;
+  }
+  uint8_t vals = dom[best_g];
+  for (int v = 0; v < p->K; v++) {
+    if (!((vals >> v) & 1)) continue;
+    uint8_t nxt[MAX_G];
+    memcpy(nxt, dom, (size_t)p->G);
+    nxt[best_g] = (uint8_t)(1u << v);
+    if (propagate_gac(p, nxt)) search_gac(p, nxt, record_sols);
+    if (gac_nsols >= MAX_SOLS) return;
+  }
+}
+
+static void print_sols(const uint8_t sols[MAX_SOLS][MAX_G], int nsols, int G) {
+  for (int s = 0; s < nsols; s++) {
+    if (s > 0) putchar(';');
+    for (int g = 0; g < G; g++) {
+      if (g > 0) putchar(',');
+      printf("%u", (unsigned)sols[s][g]);
+    }
+  }
+}
+
+int main(int argc, char **argv) {
+  if (argc < 3) return 1;
+  int reps = atoi(argv[2]);
+  if (reps < 1) reps = 1;
+  Puzzle *arr = NULL;
+  int n = 0;
+  load_puzzles(argv[1], &arr, &n);
+
+  for (int i = 0; i < n; i++) {
+    const Puzzle *p = &arr[i];
+
+    // 1. Scope-BT
+    bt_nodes = 0; bt_checks = 0; bt_nsols = 0;
+    dfs_bt(p, 0, 1);
+    uint64_t ref_bt_nodes = bt_nodes, ref_bt_checks = bt_checks;
+    int ref_bt_nsols = bt_nsols;
+
+    double t0 = now_s();
+    volatile int sink = 0;
+    for (int r = 0; r < reps; r++) {
+      bt_nodes = 0; bt_checks = 0; bt_nsols = 0;
+      dfs_bt(p, 0, 0);
+      sink += bt_nsols;
+    }
+    double bt_mean_s = (now_s() - t0) / (double)reps;
+    (void)sink;
+
+    // 2. GAC+MRV
+    uint8_t init_dom[MAX_G];
+    uint8_t full = (uint8_t)((1u << p->K) - 1u);
+    gac_nodes = 0; gac_steps = 0; gac_nsols = 0;
+    for (int g = 0; g < p->G; g++) init_dom[g] = full;
+    if (propagate_gac(p, init_dom)) search_gac(p, init_dom, 1);
+    else gac_nodes = 1;
+    uint64_t ref_gac_nodes = gac_nodes, ref_gac_steps = gac_steps;
+    int ref_gac_nsols = gac_nsols;
+
+    t0 = now_s();
+    volatile int sink2 = 0;
+    for (int r = 0; r < reps; r++) {
+      gac_nodes = 0; gac_steps = 0; gac_nsols = 0;
+      for (int g = 0; g < p->G; g++) init_dom[g] = full;
+      if (propagate_gac(p, init_dom)) search_gac(p, init_dom, 0);
+      else gac_nodes = 1;
+      sink2 += gac_nsols;
+    }
+    double gac_mean_s = (now_s() - t0) / (double)reps;
+    (void)sink2;
+
+    printf("idx=%d bt_nodes=%llu bt_checks=%llu bt_nsols=%d bt_s=%.9f "
+           "gac_nodes=%llu gac_steps=%llu gac_nsols=%d gac_s=%.9f bt_sols=",
+           i,
+           (unsigned long long)ref_bt_nodes, (unsigned long long)ref_bt_checks,
+           ref_bt_nsols, bt_mean_s,
+           (unsigned long long)ref_gac_nodes, (unsigned long long)ref_gac_steps,
+           ref_gac_nsols, gac_mean_s);
+    print_sols(bt_sols, ref_bt_nsols, p->G);
+    printf(" gac_sols=");
+    print_sols(gac_sols, ref_gac_nsols, p->G);
+    putchar('\n');
+  }
+  return 0;
+}
+"""
+
+
+def _build_stagecraft_rust_source() -> str:
+    """Compiled Rust (-C opt-level=3) exact Scope-BT Stagecraft baseline."""
+    return r"""
+use std::env;
+use std::fs;
+use std::time::Instant;
+
+struct Constraint {
+    scope: Vec<usize>,
+    allowed: Vec<u8>,
+}
+
+struct Puzzle {
+    g_cnt: usize,
+    k_cnt: usize,
+    order: Vec<usize>,
+    cs: Vec<Constraint>,
+    triggers: Vec<Vec<usize>>,
+}
+
+fn load_puzzles(path: &str) -> Vec<Puzzle> {
+    let text = fs::read_to_string(path).expect("read puzzles");
+    let mut it = text.split_whitespace().map(|s| s.parse::<usize>().unwrap());
+    let n = it.next().unwrap();
+    let mut out = Vec::with_capacity(n);
+    for _ in 0..n {
+        let g_cnt = it.next().unwrap();
+        let k_cnt = it.next().unwrap();
+        let n_c = it.next().unwrap();
+        let mut order = Vec::with_capacity(g_cnt);
+        let mut pos_of = vec![0usize; g_cnt];
+        for step in 0..g_cnt {
+            let g = it.next().unwrap();
+            order.push(g);
+            pos_of[g] = step;
+        }
+        let mut cs = Vec::with_capacity(n_c);
+        let mut triggers = vec![Vec::new(); g_cnt];
+        for cid in 0..n_c {
+            let arity = it.next().unwrap();
+            let n_tups = it.next().unwrap();
+            let mut scope = Vec::with_capacity(arity);
+            let mut last_step = 0usize;
+            for _ in 0..arity {
+                let g = it.next().unwrap();
+                if pos_of[g] > last_step { last_step = pos_of[g]; }
+                scope.push(g);
+            }
+            triggers[last_step].push(cid);
+            let mut tbl_sz = 1usize;
+            for _ in 0..arity { tbl_sz *= k_cnt; }
+            let mut allowed = vec![0u8; tbl_sz];
+            for _ in 0..n_tups {
+                let mut idx = 0usize;
+                for _ in 0..arity {
+                    let v = it.next().unwrap();
+                    idx = idx * k_cnt + v;
+                }
+                allowed[idx] = 1;
+            }
+            cs.push(Constraint { scope, allowed });
+        }
+        out.push(Puzzle { g_cnt, k_cnt, order, cs, triggers });
+    }
+    out
+}
+
+fn dfs_bt(
+    p: &Puzzle,
+    step: usize,
+    assign: &mut [usize],
+    nodes: &mut u64,
+    checks: &mut u64,
+    sols: &mut Vec<Vec<usize>>,
+    record: bool,
+    nsols: &mut usize,
+) {
+    if step == p.g_cnt {
+        if record {
+            sols.push(assign[..p.g_cnt].to_vec());
+        }
+        *nsols += 1;
+        return;
+    }
+    let g = p.order[step];
+    let trigs = &p.triggers[step];
+    for v in 0..p.k_cnt {
+        *nodes += 1;
+        assign[g] = v;
+        let mut ok = true;
+        for &cid in trigs {
+            *checks += 1;
+            let c = &p.cs[cid];
+            let mut idx = 0usize;
+            for &sg in &c.scope {
+                idx = idx * p.k_cnt + assign[sg];
+            }
+            if c.allowed[idx] == 0 {
+                ok = false;
+                break;
+            }
+        }
+        if ok {
+            dfs_bt(p, step + 1, assign, nodes, checks, sols, record, nsols);
+        }
+    }
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let path = &args[1];
+    let reps: usize = args[2].parse().unwrap_or(200).max(1);
+    let puzzles = load_puzzles(path);
+
+    for (i, p) in puzzles.iter().enumerate() {
+        let mut assign = vec![0usize; p.g_cnt];
+        let mut nodes = 0u64;
+        let mut checks = 0u64;
+        let mut sols: Vec<Vec<usize>> = Vec::new();
+        let mut nsols = 0usize;
+        dfs_bt(p, 0, &mut assign, &mut nodes, &mut checks, &mut sols, true, &mut nsols);
+
+        let t0 = Instant::now();
+        let mut sink = 0usize;
+        for _ in 0..reps {
+            let mut rn = 0u64;
+            let mut rc = 0u64;
+            let mut rns = 0usize;
+            dfs_bt(p, 0, &mut assign, &mut rn, &mut rc, &mut Vec::new(), false, &mut rns);
+            sink = sink.wrapping_add(rns);
+        }
+        let mean_s = t0.elapsed().as_secs_f64() / (reps as f64);
+        std::hint::black_box(sink);
+
+        let sol_str = sols
+            .iter()
+            .map(|s| s.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(","))
+            .collect::<Vec<_>>()
+            .join(";");
+        println!(
+            "idx={} rust_nodes={} rust_checks={} rust_nsols={} rust_s={:.9} rust_sols={}",
+            i, nodes, checks, nsols, mean_s, sol_str
+        );
+    }
+}
+"""
+
+
+def _parse_sols_field(raw: str) -> list[tuple[int, ...]]:
+    if not raw:
+        return []
+    return sorted(tuple(int(x) for x in grp.split(",")) for grp in raw.split(";") if grp)
+
+
+def run_compiled_stagecraft_baselines(
+    puzzles: list[dict[str, Any]], *, reps: int = 200
+) -> dict[str, Any]:
+    """Compile and run matched C11 -O2 (Scope-BT + GAC+MRV) and Rust -O3 (Scope-BT) baselines."""
+    with tempfile.TemporaryDirectory(prefix="tgr_sc_native_") as tmp:
+        tmp_dir = pathlib.Path(tmp)
+        data_path = tmp_dir / "puzzles.txt"
+        data_path.write_text(serialize_puzzles_for_native(puzzles), encoding="utf-8", newline="\n")
+
+        c_exe = compile_c_program(_build_stagecraft_c_source(), tmp_dir / "stagecraft_c.exe")
+        rs_exe = compile_rust_program(_build_stagecraft_rust_source(), tmp_dir / "stagecraft_rs.exe")
+
+        c_rows: list[dict[str, Any]] | None = None
+        if c_exe is not None:
+            proc = subprocess.run(
+                [str(c_exe), str(data_path), str(reps)],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            c_rows = []
+            for line in proc.stdout.splitlines():
+                if not line.strip():
+                    continue
+                kv = dict(tok.split("=", 1) for tok in line.strip().split())
+                c_rows.append(
+                    {
+                        "idx": int(kv["idx"]),
+                        "c_bt_nodes": int(kv["bt_nodes"]),
+                        "c_bt_checks": int(kv["bt_checks"]),
+                        "c_bt_s": float(kv["bt_s"]),
+                        "c_bt_solutions": _parse_sols_field(kv.get("bt_sols", "")),
+                        "c_gac_nodes": int(kv["gac_nodes"]),
+                        "c_gac_steps": int(kv["gac_steps"]),
+                        "c_gac_s": float(kv["gac_s"]),
+                        "c_gac_solutions": _parse_sols_field(kv.get("gac_sols", "")),
+                    }
+                )
+
+        rs_rows: list[dict[str, Any]] | None = None
+        if rs_exe is not None:
+            proc = subprocess.run(
+                [str(rs_exe), str(data_path), str(reps)],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            rs_rows = []
+            for line in proc.stdout.splitlines():
+                if not line.strip():
+                    continue
+                kv = dict(tok.split("=", 1) for tok in line.strip().split())
+                rs_rows.append(
+                    {
+                        "idx": int(kv["idx"]),
+                        "rust_bt_nodes": int(kv["rust_nodes"]),
+                        "rust_bt_checks": int(kv["rust_checks"]),
+                        "rust_bt_s": float(kv["rust_s"]),
+                        "rust_bt_solutions": _parse_sols_field(kv.get("rust_sols", "")),
+                    }
+                )
+
+    return {
+        "reps": reps,
+        "c_compiled": c_rows is not None,
+        "rust_compiled": rs_rows is not None,
+        "c_rows": c_rows,
+        "rust_rows": rs_rows,
     }
 
 

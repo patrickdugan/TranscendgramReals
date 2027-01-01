@@ -25,31 +25,34 @@ Suppose a finite AST grammar $G_D$ is encoded as an Interaction Calculus superpo
 
 ---
 
-## 2. Two-Regime Complexity Separation (Why SUP Wins in Regime B, Not Regime A)
+## 2. Empirical Two-Regime Performance Boundary (Scoped — Not an Unconditional `iff`)
 
-Let $N = |G|$ be the number of programs in the finite prefix-free grammar and $L$ the program execution length.
+Let $N = |G|$ be the number of programs in the finite prefix-free grammar and $L$ the program execution length. The performance separation measured in this study is an **empirical boundary for single-threaded `HVM4` on the tested finite grammars** — not an unconditional "if and only if" theorem across all Interaction Calculus runtimes, parallel/GPU backends, or higher-order sharing workloads.
 
-- **Regime A — Exhaustive Full-$\Omega$ Class Ledger (Zero Pruning):**
-  Every program $p \in G$ survives and must contribute $2^{-|p|}$ to its semantic class bucket $m_T(c(p))$.
+- **Observed Exhaustive Regime (Full-$\Omega$ Class Ledger Without Pruning — Exp 2, Exp 3b):**
+  When every program $p \in G$ survives and must contribute $2^{-|p|}$ to its semantic class bucket $m_T(c(p))$:
   - Naive per-program evaluation takes $\Theta(N \cdot L)$ state transitions.
-  - Prefix-shared SUP evaluation computes each shared prefix once, reducing evaluation work to $\Theta(N)$ (matching explicit prefix-trie DFS asymptotically), **but** CNF collapse still must materialize all $N$ surviving leaves. Because each Interaction Calculus node carries graph-allocation and collapser overhead, an explicit compiled prefix-trie enumerator achieves the same $\Theta(N)$ algorithmic sharing with a much smaller constant factor (`~147×` faster wall clock in Exp 2 at $N=16{,}384$).
-  - Similarly, when an opaque transition (such as a random bijection on $8$ tiles, Exp 3b) prevents pruning any partial prefix prior to depth $L$, work remains $\Theta(N)$.
+  - Prefix-shared `SUP` evaluation computes each shared prefix once, reducing evaluation work to $\Theta(N)$ (matching explicit prefix-trie DFS asymptotically), **but** sequential CNF collapse still must materialize all $N$ surviving leaves. On our single-threaded `HVM4` runtime, per-node graph allocation and collapser overhead leave `HVM4` over two orders of magnitude slower than an explicit compiled C11 `-O2` prefix-trie enumerator (`103×` slower wall clock in Exp 2 at $N = 16{,}384$: `170 ms` vs `1.64 ms`).
+  - Similarly, on the unprunable random-bijection target search (Exp 3b), opaque state transitions prevent pruning prior to depth $L$, so work remains $\Theta(N)$.
+  - *Scope caveat:* This empirical penalty reflects mandatory full-leaf collapse plus sequential IC constant factors on first-order grammars; it does not rule out faster parallel/compiled IC runtimes or higher-order/lambda-calculus exhaustive workloads where optimal beta-sharing beats naive traversal.
 
-- **Regime B — Targeted / Demand-Driven $\Omega$-Qualification (Early Erasure):**
+- **Observed Demand-Driven Pruning Regime (Targeted Finite-$\Omega$ Qualification — Exp 3a):**
   When the verifier inspects candidate outputs incrementally (e.g., head-bit equality `@bin_eq` on recursive `Bin -> Bin` ASTs in Exp 3a), emitting head constructors eagerly causes a mismatch at depth $k$ to produce `&{}` (`ERA`), annihilating the entire unexpanded superposition of all $|G_{D-k}|^r$ completions in $O(1)$.
   - Naive enumeration scales as $\Theta(|G_D|)$ (e.g., $|G_4| = 228{,}947{,}131$).
-  - Demand-driven SUP enumeration scales with the size of the *demanded partial-AST frontier* $W_{\text{demand}} \ll |G_D|$ (`225,619`–`411,910` interactions at $D=4$, i.e. $< 0.002$ interactions per grammar program), matching the asymptotic pruning of a bespoke hand-coded C partial evaluator while requiring only a ~35-line declarative AST interpreter.
+  - Demand-driven `SUP` enumeration scales with the size of the *demanded partial-AST frontier* $W_{\text{demand}} \ll |G_D|$ (`225,619`–`411,910` interactions at $D=4$, i.e. $< 0.002$ interactions per grammar program), matching the asymptotic pruning of a bespoke hand-coded C partial evaluator while requiring only a ~35-line declarative AST interpreter.
 
 **Corollary (Dead-Branch $\Omega$-Mass Inflation Under Partial Test Suites).**
 If a finite test suite $(x_i, y_i)$ never executes some reachable branch of an AST (e.g., the `O O` sub-branch of `Mat(Mat(DEAD, ...), ...)` in `inc_underdetermined`), every completion of `DEAD` passes verification and inflates both survivor count (`275` vs `9`) and exact empirical $\Omega$-mass (`2152549109/8796093022208` vs `33632301/137438953472`). Exhaustive survivor collapse immediately exposes such test-suite under-determination, whereas first-hit program search hides it.
 
 ---
 
-## 3. Stagecraft Quasigroup Arc-Consistency Boundary
+## 3. Stagecraft Quasigroup Arc-Consistency Boundary & Speedup Attribution
 
 Each Stagecraft $a$-ary quasigroup constraint satisfies $\sum_{j=1}^a \pi_j(x_{g_j}) \equiv r \pmod K$ where every $\pi_j$ is a bijection on $\{0,\dots,K-1\}$. For any unassigned variable $g_j$ and any candidate value $v \in \{0,\dots,K-1\}$, as long as at least one other variable in scope has full domain $\{0,\dots,K-1\}$, there exists a supporting tuple.
 
-Therefore, at high primal treewidth $W \ge 2$, individual clauses are **strictly 1-arc-consistent**: running full AC-3 / Generalized Arc Consistency (GAC) after every single variable assignment checks all incident clause supports yet eliminates zero values until $a-1$ variables in a clause are fixed. Ordering variable introduction to close constraint scopes as early as possible and erasing violations immediately via `&{}` avoids fruitless GAC propagation loops while preserving 100% exact solution-set completeness (including certified `UNSAT` and exact `multi` counts). Conversely, on non-quasigroup CSPs with tight unary/binary constraints that cascade globally, GAC+MRV can prune earlier than fixed-order tree SUPs.
+Therefore, at high primal treewidth $W \ge 2$, individual clauses are **strictly 1-arc-consistent**: running full AC-3 / Generalized Arc Consistency (GAC) after every single variable assignment checks all incident clause supports yet eliminates zero values until $a-1$ variables in a clause are fixed. Ordering variable introduction to close constraint scopes as early as possible and rejecting violations immediately (whether via compiled C/Rust backtracking or HVM4 `&{}` erasure) avoids fruitless GAC propagation loops while preserving 100% exact solution-set completeness (including certified `UNSAT` and exact `multi` counts).
+
+Crucially, sequential scope-ordered `SUP` nesting (`! &g0 = ...; ! &g1 = ...;`) explores the **same pruned search tree** as chronological scope-ordered backtracking rather than introducing extra cross-branch sharing across independent subproblems. Comparing the identical algorithm in Python, compiled C11 `-O2`, compiled Rust `-C opt-level=3`, and `HVM4` cleanly separates **algorithm selection** (`GAC+MRV` vs `Scope-BT`), **runtime compilation** (`CPython` vs native code), and **HVM4 IC/SUP overhead** (see `REPORT.md §5`). Conversely, on non-quasigroup CSPs with tight unary/binary constraints that cascade globally, `GAC+MRV` can prune earlier than fixed-order scope pruning.
 
 ---
 

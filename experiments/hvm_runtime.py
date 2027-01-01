@@ -261,3 +261,30 @@ def compile_c_program(c_source: str, out_exe: pathlib.Path) -> pathlib.Path | No
                 if proc.returncode == 0 and out_exe.is_file():
                     return out_exe
     return None
+
+
+def compile_rust_program(rs_source: str, out_exe: pathlib.Path) -> pathlib.Path | None:
+    """Compile a self-contained single-file Rust benchmark with rustc -C opt-level=3."""
+    out_exe.parent.mkdir(parents=True, exist_ok=True)
+    src_path = out_exe.with_suffix(".rs")
+    src_path.write_text(rs_source, encoding="utf-8", newline="\n")
+
+    rustc = shutil.which("rustc")
+    if not rustc:
+        home_rustc = pathlib.Path.home() / ".cargo" / "bin" / ("rustc.exe" if os.name == "nt" else "rustc")
+        if home_rustc.is_file():
+            rustc = str(home_rustc)
+    if not rustc:
+        return None
+
+    # On Windows prefer the MSVC toolchain when installed so linking uses VS BuildTools cleanly
+    cmd_variants: list[list[str]] = []
+    if os.name == "nt":
+        cmd_variants.append([rustc, "+stable-x86_64-pc-windows-msvc", "-C", "opt-level=3", str(src_path), "-o", str(out_exe)])
+    cmd_variants.append([rustc, "-C", "opt-level=3", str(src_path), "-o", str(out_exe)])
+
+    for cmd in cmd_variants:
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if proc.returncode == 0 and out_exe.is_file():
+            return out_exe
+    return None

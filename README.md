@@ -117,7 +117,7 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 
 [TGR-OMEGA-26](research/TGR-OMEGA-26/REPORT.md) certifies **0.342077008833685–0.384612648216687 bits** for the first tie and proves that Ω-25's nine response patterns cannot attain the unrestricted optimum. See the [proof](research/TGR-OMEGA-26/THEORY.md) and run `python -B experiments/tgr26.py --check` on CPU.
 
-[TGR-OMEGA-27](research/TGR-OMEGA-27/REPORT.md) narrows the crossing to **0.345319706422315–0.384556602303126 bits** (7.7552% of Ω-26's gap closed), adds a cycle-42 harmonic phase penalty, and refutes Ω-26's 11-pattern family with an explicit entering response (`item 3510`). See the [proof](research/TGR-OMEGA-27/THEORY.md) and run `python -B experiments/tgr27.py --check` on CPU.
+[TGR-OMEGA-27](research/TGR-OMEGA-27/REPORT.md) separates Ω-26's eleven patterns and narrows the crossing to **0.345319706422315–0.384556602303126 bits**. At 0.35 bits, the nine new patterns with up to four mixed-cycle label changes leave a strict advantage. The unrestricted sign remains open. Run `python -B experiments/tgr27.py --check` and `python -B experiments/tgr27_radius.py --check` on CPU.
 
 ## Research archive
 

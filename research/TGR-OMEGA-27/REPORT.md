@@ -1,63 +1,71 @@
-# Astra TGR-OMEGA-27 · Harmonic lower bound and refutation of Ω-26's 11 patterns
+# Astra TGR-OMEGA-27 · A better attack and a four-label guarantee
 
-**The unrestricted crossing remains open.** The certified interval for the fixed Ω-23 lottery on Distillfall is now **[0.345319706422315, 0.384556602303126] bits** per complete draw (width `< 0.039236895880811` bits). This closes **7.7552%** of the gap left by Ω-26 (`+0.003242697588630` bits on the lower side, `-0.000056045913561` bits on the upper side). The lower endpoint guarantees strict advantage over Ω-22's 3,663 optimum at smaller budgets; the upper endpoint admits an explicit nine-pattern channel that forces a tie or worse.
+**The eleven-pattern family in Ω-26 is suboptimal.** Adding one label and reoptimizing gives a channel that reaches the tie by **0.384556602303126 bits** per complete draw. The universal guarantee holds below **0.345319706422315 bits**. The interval is 7.7552% narrower than in [Ω-26](../TGR-OMEGA-26/REPORT.md).
 
-| Information budget | Certified conclusion for the credited root-checkpoint margin |
-|---|---|
-| 0 bits | Ω-23 guarantees 3,677.365759 against Ω-22's deterministic 3,663 |
-| 0.34 bits | Ω-23 still guarantees at least 3,663.11522 |
-| 0.345 bits | Ω-23 still guarantees at least 3,663.00692 |
-| 0.35 bits | Unresolved: universal lower bound is 3,662.89862; a 9-pattern attack holds the margin at or below 3,663.61465 |
-| 0.384556602303126 bits | A 9-pattern channel reaches at most 3,663. Ω-26's 11-pattern family still stays strictly above 3,663 (`R >= 0.384612648215489`) |
+**At 0.35 bits the unrestricted sign remains open.** The lottery stays strictly ahead of Ω-22 if the adversary uses the new nine patterns, their isolated translations, and up to four mixed-cycle label changes per response.
 
-[Proof](THEORY.md) · [Receipt](receipt.json) · [Universal certificate](proof.json.gz) · [CPU verifier](../../experiments/tgr27.py) · [Harmonic bound](../../experiments/tgr27_bound.py) · [Separation probe](../../experiments/tgr27_price.py) · [Budget check](../../experiments/tgr27_budget.py) · [Tests](../../experiments/test_tgr27.py)
-
-## Refuting Ω-26's family and tightening the attack
-
-Appending item `3510` (cycle position `(38, 6)`) to pattern `8` of Ω-26's 11-pattern channel while keeping its complete reference creates a legal entering response whose phase-weighted marginal ratio against Ω-26's 173,082-row denominator is strictly in `[1.000578323263799, 1.000578323263800] > 1`. **Every globally optimal attack must therefore go outside Ω-26's 11-pattern family.**
-
-Replacing pattern `8` with this augmented response, dropping patterns `9` and `10`, and reweighting the nine surviving patterns at tilt `1.04091373759827` produces a tighter feasible channel with `163,139` grouped joint-phase rows:
-
-| Response family | Lower bound (bits) | Upper bound (bits) | Grouped rows |
-|---|---:|---:|---:|
-| Eleven patterns from [Ω-26](../TGR-OMEGA-26/REPORT.md) | 0.384612648215489 | 0.384612648216687 | 173,082 |
-| Nine patterns in Ω-27 | 0.384556602298439 | 0.384556602303126 | 163,139 |
-
-The intervals are disjoint by at least **0.000056045912363 bits** (`improvement_floor = 56045912363/1000000000000000`). The nine-pattern channel has expected excess in `[-7.6897, -7.6896] × 10⁻¹¹` and maximum normalization ratio `1.000000000000165`. Its canonical channel definition is derived deterministically from Ω-26's `channel.json.gz` (SHA-256 `8b5393e62a95fbd68ee93dedbaa72be960f4fa198b64384ab66bd568e8b206d3`).
-
-## Harmonic phase bound on the lower side
-
-The [universal verifier](../../experiments/tgr27_bound.py) keeps tilt `s = 0.032` and tightens Ω-26's cycle-42 cubic exponential bound by adding a nonnegative price on the harmonic norm loss `1 - |Σ y_j exp(2πij/43)|² / R²` (`R = 137/10`), certified using a lower-truncated 20-digit `π` and 18th-order even Taylor upper bound for `cos(iπ/43)`. Across shared-cycle conflicts with cycles 37–41, a radial/angular lower enclosure (`21` radii × `86` angles, secant factor `100067/100000`) converts the harmonic penalty into a valid linear offset and scalar debt inside the integer Schur matrices.
-
-For reference-endpoint moment bounds, [proof.json.gz](proof.json.gz) (43,457 bytes, canonical SHA-256 `5f976e2abc30b658e2080cd9163541929cd3bb6952d3020f27d01f2f7e758bb3`) certifies all seven unique cycle-42 templates and six boxes (`0-18`, `0-47`, `1-19`, `1-47`, `3-18`, `3-47`; reference 2 reuses reference 0 after exact equality verification):
-
-| Reference–endpoint | Moment upper bound |
+| Adversary at 0.35 bits | Certified excess over 3,663 in credited root-checkpoints |
 |---|---:|
-| `0-18` / `2-18` | 1.000634498448767 |
-| `0-47` / `2-47` | 1.000634600443861 |
-| `1-19` | 1.000550936532549 |
-| `1-47` | 1.000549464888962 |
-| `3-18` | 1.000599052415847 |
-| `3-47` | 1.000615079840351 |
+| Nine patterns with all isolated translations | [0.614648967492975, 0.614648967549423] |
+| Same family with up to four mixed-cycle label changes | [0.09869192807674, 0.614648967549423] |
+| Unrestricted legal responses | [−0.101379134298894, 0.614648967549423] |
 
-For arbitrary budget \(R\) in bits, the universal lower line is
+The upper endpoints come from a concrete channel using at most 0.349999999997073 bits. The same channel is feasible in all three games. The first lower endpoint is a statement about the best adversary in the restricted family. It cannot be applied to omitted responses.
+
+[Proof](THEORY.md) · [Main receipt](receipt.json) · [Radius receipt](radius.json) · [Universal certificate](proof.json.gz) · [CPU verifier](../../experiments/tgr27.py) · [Neighborhood check](../../experiments/tgr27_radius.py)
+
+## Separation of the previous family
+
+The [phase checker](../../experiments/tgr27_price.py) adds ledger item `3510` at position 6 of cycle 38 to pattern 8, using zero-based indices. It keeps the comparator fixed, checks pooled counts and evaluates the new column against the original partition on 173,082 grouped rows. Its normalization ratio is between 1.000578323263799 and 1.000578323263800, strictly above one. This gives a direction of improvement at the original tilt.
+
+Replacing pattern 8 by the modified pattern, dropping patterns 9 and 10, and reweighting the survivors at tilt 1.04091373759827 yields 163,139 grouped rows. All computations integrate the same 20,201,400 underlying phase rows.
+
+| Response family | Lower bound on tie rate, bits | Upper bound on tie rate, bits |
+|---|---:|---:|
+| Ω-26 eleven | 0.384612648215489 | 0.384612648216687 |
+| Ω-27 nine | 0.384556602298439 | 0.384556602303126 |
+
+The new upper endpoint beats the old family's lower endpoint by at least **0.000056045912363 bits**. This comparison rules out every choice of conditional probabilities on the old family. A separation witness suffices to refute optimality. No exhaustive maximum over omitted actions is claimed for the new family.
+
+## How far the 0.35-bit result extends
+
+For each output, the adversary may pick any of the nine patterns and any isolated translation, keeping its comparator and decisions outside the roots that contain cycles 37–42. On those roots it may change the moving member or use the best static alternative. Count changes in the 74 indicator bits of the moving members. A swap costs two. All choices must satisfy the original constraints.
+
+The verifier propagates the frequencies of each member's possible durations through the joint phase calculation. Hölder's inequality bounds the cost of simultaneous changes without assuming that these changes are independent. Each row below allows **up to** the stated number of changes.
+
+| Label changes | Certified tie rate lower bound, bits | Strict advantage at 0.35 certified? |
+|---:|---:|---|
+| 1 | 0.37320317033649 | Yes |
+| 2 | 0.36872374009646 | Yes |
+| 3 | 0.36433562918984 | Yes |
+| 4 | 0.35570937885048 | Yes |
+| 5 | 0.34560486874428 | Undecided |
+
+A tie at 0.35, if attainable, must put positive probability on responses outside the four-change family. The fifth row gives no example of a successful attack.
+
+## Universal bound
+
+The [harmonic verifier](../../experiments/tgr27_bound.py) measures how strongly the selected positions on the 43-member cycle cluster around a common direction. A cubic moment bound prices both the count and the squared first harmonic. A grid of 21 radii and 86 directions controls conflicts with the five smaller cycles. Fourteen matrix checks cover every reference and both endpoint allocations, reusing one identical reference after a coefficient check.
+
+The proof uses the lower bound on harmonic loss **minus** the small-cycle price sum, matching the integer verifier. The resulting guarantee for a budget of R bits per draw is
+
 \[
- V(R) \ge 3663 + \frac{\ln 2}{0.032}(0.345319706422315 - R).
+ V(R)\ge 3663+\frac{\ln 2}{0.032}(0.345319706422315-R).
 \]
-At `R = 0.35`, the reweighted nine-pattern channel (`tilt = 1.0385817741586723`) satisfies `rate_upper = 0.349999999997073` and pins its own expected excess to `[0.614648967492975, 0.614648967549423]` (maximum ratio `1.000000000000108`), while the universal lower excess is `-0.101379134298894`. Thus `resolved_at_035 = false`.
 
-## Evidence and reproduction
+At 0.345 bits this still guarantees more than 3,663.00692. At 0.35 the lower bound falls below the target. The remaining unrestricted width is less than 0.039236895881 bits.
 
-Parent commit `9ef246eec77663bcc10a9e002169cf6fdc7105c6` pins Ω-26's receipt (`f9ef3821a6d7ddc641470a7974ce4d97bf41c364fe92b428cb04d6e4b4103ce7`). The game, 20,201,400 underlying phase rows, 2,048,000 supervised tokens (`307,200` task + `204,800` replay per wave), 15 skill floors, and `10,209,754 / 10,533,267` prompt cap are unchanged.
+## Scope and verification
 
-Verified with standard-library Python from `E:\tgr-omega-27`:
+The baseline is Ω-26 commit `9ef246eec77663bcc10a9e002169cf6fdc7105c6`. The Ω-23 lottery, four waves of 307,200 task and 204,800 replay supervised tokens, 15 skill floors and prompt bound of 10,209,754 under a 10,533,267 cap are unchanged. The total is **2,048,000 supervised tokens**. This study concerns an offline exposure measure. Neural transfer is unknown. All calculations ran on CPU without training.
+
+Run from the TGR root with standard-library Python 3.12.
 
 ```sh
 python -B experiments/tgr27.py --check
-python -B -m unittest discover -s experiments -p "test_tgr27.py" -v
+python -B experiments/tgr27_radius.py --check
+python -B -m unittest discover -s experiments -p "test_tgr27*.py"
 python -B experiments/tgr27.py --check --resolve ../omega13-sources
 ```
 
-All three passed (`tgr27_check=0`, `6/6` tests OK in `42.398s`, source-frame/ledger/exclusion/credit-join audit `resolve_rc=0`). Receipt SHA-256 (LF endings) is `b478e48c395b780c8c6ef76c101410300998e015a1bf480b7dd4c0a6347a85c9`.
-
-These are offline exposure guarantees under the pooled count model. Neural outcomes remain unknown (`neural_outcomes: null`). CPU only, no training or changes to Aleph.
+The last command also checks the original source frames. The main receipt SHA-256 with LF endings is `b478e48c395b780c8c6ef76c101410300998e015a1bf480b7dd4c0a6347a85c9`. The [additional receipt](radius.json) pins that digest.

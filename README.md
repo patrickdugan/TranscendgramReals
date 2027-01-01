@@ -117,6 +117,8 @@ Replay with Node.js: `node experiments/hybrid_metric.js`. The script has no depe
 
 [TGR-OMEGA-26](research/TGR-OMEGA-26/REPORT.md) certifies **0.342077008833685–0.384612648216687 bits** for the first tie and proves that Ω-25's nine response patterns cannot attain the unrestricted optimum. See the [proof](research/TGR-OMEGA-26/THEORY.md) and run `python -B experiments/tgr26.py --check` on CPU.
 
+[TGR-OMEGA-27](research/TGR-OMEGA-27/REPORT.md) narrows the crossing to **0.345319706422315–0.384556602303126 bits** (7.7552% of Ω-26's gap closed), adds a cycle-42 harmonic phase penalty, and refutes Ω-26's 11-pattern family with an explicit entering response (`item 3510`). See the [proof](research/TGR-OMEGA-27/THEORY.md) and run `python -B experiments/tgr27.py --check` on CPU.
+
 ## Research archive
 
 [ATG-01–26](research/dg-atg-rl) imports all 62 research files from [DataGoblin PR #334](https://github.com/MoralityLabAI/DataGoblin/pull/334), pinned at b9920527c7a4ec60559d5aa9088520792f326c0b. [Provenance manifest](research/dg-atg-rl/IMPORT.json) records matching Git blobs. Historical evidence, including negative results, is preserved unchanged. Imported files retain their original provenance; third-party dependencies retain their own licenses.
